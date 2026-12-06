@@ -245,9 +245,14 @@ assert gsh["substitution_check"]["refused"] > 0 and gsh["pipelines"]["free_names
 bsh, _ = quiet(SB + ["--skip-nonames", "--shadow-check", "--batch", "--state-dir", tempfile.mkdtemp()],
                client=DualAPI({}, Scripted(doubt_home=True)))
 assert bsh["pipelines"] == P_sh and bsh["substitution_check"] == S_sh, (bsh["substitution_check"], S_sh)
-# seed 29 is the measured seed of phase D'': the diagnosis tool refuses it, a measurement command is not refused upfront
+# seed 29, measured in phase D'' (logbook 101): the diagnosis tool refuses it, and so does a second measurement
 import living_bench as LB
-assert 29 in LB.MEASURED_SEEDS and 29 not in LB.USED_SEEDS and 23 in LB.USED_SEEDS
+assert 29 in LB.MEASURED_SEEDS and 29 in LB.USED_SEEDS and 23 in LB.USED_SEEDS
+try:
+    quiet(["--seed", "29", "--worlds", "20", "--batch", "--skip-nonames", "--shadow-check", "--no-write"], client=Scripted())
+    raise AssertionError("seed 29 is used: a measurement on it must be refused")
+except SystemExit:
+    pass
 r29 = Q.main(["--seed", "29", "--worlds", "20", "--batch", "--skip-nonames", "--shadow-check", "--dry-run"])
 assert r29["questions"] > 400 and r29["estimated_usd"] < 3, r29
 
