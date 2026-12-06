@@ -31,7 +31,8 @@ Talk with Khaled in French. Code, commits, benches, notebooks, LOGBOOK, STATUS a
 
 ## Environment (once)
 - Python 3.11+, git. In the repository: `python -m venv .venv`, activate it, then
-  `pip install anthropic clingo sympy networkx psutil`.
+  `pip install anthropic clingo sympy networkx psutil numpy pyyaml` (numpy and pyyaml are preinstalled on Colab, not on a
+  fresh Windows venv; logbook 100).
 - Windows: set `PYTHONUTF8=1` (user variable) so every file is read as UTF-8, child processes included.
 - FOLIO is downloaded on first use into `tests_lab/data/` (git-ignored).
 

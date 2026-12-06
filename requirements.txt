@@ -3,4 +3,5 @@ numpy
 networkx
 sympy
 psutil
+pyyaml             # the full profile's CognitiveOrchestrator imports yaml (logbook 100)
 anthropic          # LLM translator (Claude); optional: without a key GrandNexus runs in grammar mode
