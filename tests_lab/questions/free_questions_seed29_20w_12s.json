@@ -1,0 +1,8702 @@
+{
+ "args": {
+  "seed": 29,
+  "worlds": 20,
+  "sessions": 12,
+  "writer": "claude-opus-5-5",
+  "judge": "claude-haiku-5-5",
+  "generation": "g1"
+ },
+ "sha": "0f32ad55b6f814ff89d74593bb72f64e28cf3b2925bf7400585df30c2788fa9f",
+ "stats": {
+  "questions": 534,
+  "fallbacks": 0,
+  "reworded_first_try": 508,
+  "refusals": {
+   "form": 2,
+   "judge": 27
+  },
+  "template_share": 0.0
+ },
+ "cost": {
+  "claude-opus-5-5": {
+   "usd": 0.7445,
+   "usd_without_cache": 0.7445,
+   "calls": 49,
+   "batch": false,
+   "cache_hit_share": 0.0
+  },
+  "claude-haiku-5-5": {
+   "usd": 0.0137,
+   "usd_without_cache": 0.0137,
+   "calls": 561,
+   "batch": false,
+   "cache_hit_share": 0.0
+  },
+  "usd": 0.7582
+ },
+ "retries": 0,
+ "written": "2026-12-06 20:20:21",
+ "items": [
+  {
+   "world": 0,
+   "session": 2,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Wendy curious?",
+   "free": "Does Wendy have a curious nature?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Wendy have a curious nature?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 3,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Tina generous?",
+   "free": "Would you describe Tina as a generous person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Tina as a generous person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 3,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Rita curious?",
+   "free": "Is curiosity one of Rita's traits?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is curiosity one of Rita's traits?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 3,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Uma a baker?",
+   "free": "Does Uma work as a baker?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Uma work as a baker?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 4,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Nina calm?",
+   "free": "Would you say Nina is a calm person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you say Nina is a calm person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 4,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Uma patient?",
+   "free": "Does Uma have patience?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Uma have patience?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 4,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Bob a gardener?",
+   "free": "Does Bob work as a gardener?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Bob work as a gardener?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 5,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Wendy honest?",
+   "free": "Is honesty one of Wendy's qualities?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is honesty one of Wendy's qualities?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 5,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Judy a musician?",
+   "free": "Does Judy make music?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Judy make music?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 5,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Tina honest?",
+   "free": "Would you describe Tina as truthful?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Tina as truthful?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 6,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Judy careful?",
+   "free": "Does Judy act with care?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Judy act with care?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 6,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Nina a painter?",
+   "free": "Does Nina paint?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Nina paint?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 6,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Sam a teacher?",
+   "free": "Does Sam teach?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Sam teach?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 7,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Tina generous?",
+   "free": "Is generosity part of Tina's character?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is generosity part of Tina's character?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 7,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Uma live in Rennes?",
+   "free": "Is Rennes where Uma lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Rennes where Uma lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 7,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Nina a painter?",
+   "free": "Would you call Nina a painter?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Nina a painter?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 8,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Uma a baker?",
+   "free": "Is baking Uma's trade?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is baking Uma's trade?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 8,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Wendy a gardener?",
+   "free": "Does Wendy work as a gardener?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Wendy work as a gardener?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 8,
+   "index": 2,
+   "kind": "chain",
+   "gold": "yes",
+   "canonical": "Is Wendy careful?",
+   "free": "Would you describe Wendy as a careful person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Wendy as a careful person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 9,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Tina a gardener?",
+   "free": "Is gardening Tina's occupation?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is gardening Tina's occupation?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 9,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Judy a musician?",
+   "free": "Would you call Judy a musician?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Judy a musician?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 9,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Wendy a gardener?",
+   "free": "Is gardening Wendy's occupation?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is gardening Wendy's occupation?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 10,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Tina a gardener?",
+   "free": "Does Tina work as a gardener?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Tina work as a gardener?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 10,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Wendy a gardener?",
+   "free": "Would you call Wendy a gardener?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Wendy a gardener?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 10,
+   "index": 2,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Uma live in Tours?",
+   "free": "Is Tours the city where Uma lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Tours the city where Uma lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 11,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Nina strong?",
+   "free": "Would you describe Nina as a strong person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is strength one of Nina's qualities?",
+     "refused": "judge"
+    },
+    {
+     "text": "Would you describe Nina as a strong person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 11,
+   "index": 1,
+   "kind": "chain2",
+   "gold": "yes",
+   "canonical": "Is Tina calm?",
+   "free": "Does Tina have a calm temperament?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Tina have a calm temperament?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 2,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Judy brave?",
+   "free": "Would you say Judy has courage?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you say Judy has courage?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 3,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Wendy generous?",
+   "free": "Is Wendy a giving person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Wendy a giving person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 3,
+   "index": 1,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Mike live in Paris?",
+   "free": "Is Paris Mike's place of residence?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Paris Mike's place of residence?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 3,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Alice brave?",
+   "free": "Does Alice show bravery?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Alice show bravery?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 4,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Judy a baker?",
+   "free": "Is baking Judy's trade?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is baking Judy's trade?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 4,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Wendy a chess player?",
+   "free": "Does Wendy play chess?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Wendy play chess?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 5,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Judy brave?",
+   "free": "Is Judy a courageous person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Judy a courageous person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 5,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Judy a baker?",
+   "free": "Would you describe Judy as a baker?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Judy someone who bakes professionally?",
+     "refused": "judge"
+    },
+    {
+     "text": "Would you describe Judy as a baker?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 5,
+   "index": 2,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Judy live in Dijon?",
+   "free": "Is Dijon Judy's home city?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Dijon Judy's home city?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 6,
+   "index": 0,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Wendy curious?",
+   "free": "Does Wendy have an inquisitive nature?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Wendy have an inquisitive nature?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 6,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Judy a baker?",
+   "free": "Does Judy earn her living by baking?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Judy earn her living by baking?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 6,
+   "index": 2,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Mike live in Tours?",
+   "free": "Does Mike reside in Tours?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Mike reside in Tours?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 7,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Alice live in Rennes?",
+   "free": "Is Rennes the city where Alice lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Rennes the city where Alice lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 7,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Oscar calm?",
+   "free": "Does Oscar have a composed temperament?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Oscar have a composed temperament?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 7,
+   "index": 2,
+   "kind": "chain2",
+   "gold": "yes",
+   "canonical": "Is Wendy patient?",
+   "free": "Does Wendy have patience?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Wendy have patience?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 8,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Wendy a chess player?",
+   "free": "Does Wendy play chess?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is chess a game Wendy plays?",
+     "refused": "judge"
+    },
+    {
+     "text": "Does Wendy play chess?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 8,
+   "index": 1,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Judy live in Dijon?",
+   "free": "Does Judy make her home in Dijon?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Judy make her home in Dijon?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 8,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Zack a gardener?",
+   "free": "Is Zack someone who gardens?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Zack someone who gardens?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 9,
+   "index": 0,
+   "kind": "chain2",
+   "gold": "no",
+   "canonical": "Is Oscar honest?",
+   "free": "Is Oscar truthful?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Oscar truthful?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 9,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Alice calm?",
+   "free": "Is Alice a composed person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Alice a composed person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 9,
+   "index": 2,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Wendy curious?",
+   "free": "Would you call Wendy a curious person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is curiosity one of Wendy's traits?",
+     "refused": "judge"
+    },
+    {
+     "text": "Would you call Wendy a curious person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 10,
+   "index": 0,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Bob live in Metz?",
+   "free": "Is Metz where Bob lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Metz where Bob lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 10,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Judy live in Dijon?",
+   "free": "Is Judy a resident of Dijon?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Judy a resident of Dijon?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 10,
+   "index": 2,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Oscar strong?",
+   "free": "Does Oscar have strength?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Oscar have strength?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 11,
+   "index": 0,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Uma live in Metz?",
+   "free": "Is Uma's home in Metz?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Uma's home in Metz?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 11,
+   "index": 1,
+   "kind": "chain2",
+   "gold": "no",
+   "canonical": "Is Alice curious?",
+   "free": "Is Alice an inquisitive person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Alice an inquisitive person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 11,
+   "index": 2,
+   "kind": "chain2",
+   "gold": "no",
+   "canonical": "Is Alice curious?",
+   "free": "Does Alice show curiosity?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Alice show curiosity?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 2,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Grace curious?",
+   "free": "Would you describe Grace as a curious person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Grace as a curious person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 2,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Ivan calm?",
+   "free": "Would you describe Ivan as composed?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Ivan as composed?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 4,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Ivan a pilot?",
+   "free": "Does Ivan pilot aircraft?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Ivan pilot aircraft?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 4,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Dave a chess player?",
+   "free": "Does Dave play chess?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Dave play chess?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 4,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Ivan honest?",
+   "free": "Is honesty one of Ivan's qualities?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is honesty one of Ivan's qualities?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 5,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Grace a baker?",
+   "free": "Would you call Grace a baker?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Grace a baker?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 5,
+   "index": 1,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Dave live in Dijon?",
+   "free": "Is Dijon where Dave lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Dijon where Dave lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 6,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Oscar honest?",
+   "free": "Would you say Oscar is truthful?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you say Oscar is truthful?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 6,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Grace live in Rennes?",
+   "free": "Is Rennes Grace's place of residence?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Rennes Grace's place of residence?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 6,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Grace generous?",
+   "free": "Would you describe Grace as a giving person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Grace as a giving person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 7,
+   "index": 0,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Nina live in Tours?",
+   "free": "Does Nina reside in Tours?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Tours Nina's home city?",
+     "refused": "judge"
+    },
+    {
+     "text": "Does Nina reside in Tours?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 7,
+   "index": 1,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Frank live in Paris?",
+   "free": "Is Paris where Frank resides?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Paris where Frank resides?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 7,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Quinn calm?",
+   "free": "Would you call Quinn a calm person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Quinn a calm person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 8,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Grace live in Rennes?",
+   "free": "Does Grace reside in Rennes?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Grace reside in Rennes?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 8,
+   "index": 1,
+   "kind": "chain2",
+   "gold": "yes",
+   "canonical": "Is Ivan calm?",
+   "free": "Is Ivan a calm person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Ivan a calm person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 8,
+   "index": 2,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Ivan honest?",
+   "free": "Is Ivan truthful?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Ivan truthful?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 9,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Oscar strong?",
+   "free": "Would you describe Oscar as a strong person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Oscar as a strong person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 9,
+   "index": 1,
+   "kind": "chain2",
+   "gold": "yes",
+   "canonical": "Is Ivan calm?",
+   "free": "Would you describe Ivan as a calm person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is calmness one of Ivan's traits?",
+     "refused": "judge"
+    },
+    {
+     "text": null,
+     "refused": "form"
+    },
+    {
+     "text": "Would you describe Ivan as a calm person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 9,
+   "index": 2,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Dave live in Dijon?",
+   "free": "Does Dave reside in Dijon?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Dave reside in Dijon?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 10,
+   "index": 0,
+   "kind": "chain2",
+   "gold": "yes",
+   "canonical": "Is Quinn patient?",
+   "free": "Is patience one of Quinn's qualities?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is patience one of Quinn's qualities?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 10,
+   "index": 1,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Zack live in Rennes?",
+   "free": "Is Rennes where Zack lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Rennes where Zack lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 10,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Grace a baker?",
+   "free": "Is baker a fitting description of Grace?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is baker a fitting description of Grace?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 11,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Nina generous?",
+   "free": "Is generosity one of Nina's qualities?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is generosity one of Nina's qualities?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 11,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Nina a gardener?",
+   "free": "Is Nina someone who gardens?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Nina someone who gardens?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 11,
+   "index": 2,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Frank live in Tours?",
+   "free": "Is Frank a resident of Tours?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Frank a resident of Tours?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 2,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Alice calm?",
+   "free": "Would you call Alice a calm person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Alice a calm person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 2,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Yara generous?",
+   "free": "Does Yara have a generous nature?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Yara have a generous nature?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 2,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Yara strong?",
+   "free": "Would you describe Yara as a strong person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is strength one of Yara's qualities?",
+     "refused": "judge"
+    },
+    {
+     "text": "Would you describe Yara as a strong person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 3,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Tina live in Rennes?",
+   "free": "Is Rennes where Tina lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Rennes where Tina lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 3,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Alice patient?",
+   "free": "Does Alice show patience?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Alice show patience?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 3,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Uma generous?",
+   "free": "Would you describe Uma as generous?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Uma as generous?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 4,
+   "index": 0,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Tina live in Tours?",
+   "free": "Is Tours Tina's place of residence?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Tours Tina's place of residence?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 4,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Nina live in Tours?",
+   "free": "Is Tours the city where Nina lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Tours the city where Nina lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 4,
+   "index": 2,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Nina live in Tours?",
+   "free": "Does Nina reside in Tours?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Nina reside in Tours?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 5,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Tina a baker?",
+   "free": "Does Tina work as a baker?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Tina work as a baker?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 5,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Quinn a painter?",
+   "free": "Does Quinn paint?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Quinn paint?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 5,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Uma calm?",
+   "free": "Does Uma have a calm temperament?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Uma have a calm temperament?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 6,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Quinn honest?",
+   "free": "Would you say Quinn is truthful?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you say Quinn is truthful?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 6,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Uma calm?",
+   "free": "Is calmness a trait of Uma's?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is calmness a trait of Uma's?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 6,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Yara a baker?",
+   "free": "Would you call Yara a baker?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Yara a baker?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 7,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Nina live in Tours?",
+   "free": "Is Nina a resident of Tours?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Nina a resident of Tours?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 7,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Nina live in Tours?",
+   "free": "Is Nina's home in Tours?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Nina's home in Tours?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 7,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Tina a baker?",
+   "free": "Is baking Tina's trade?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is baking Tina's trade?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 8,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Yara a baker?",
+   "free": "Does Yara work as a baker?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Yara work as a baker?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 8,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Quinn live in Paris?",
+   "free": "Is Paris where Quinn lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Paris where Quinn lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 8,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Quinn honest?",
+   "free": "Is honesty one of Quinn's qualities?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is honesty one of Quinn's qualities?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 9,
+   "index": 0,
+   "kind": "chain2",
+   "gold": "no",
+   "canonical": "Is Uma honest?",
+   "free": "Would you describe Uma as an honest person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Uma as an honest person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 9,
+   "index": 1,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Tina live in Tours?",
+   "free": "Does Tina reside in Tours?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Tina reside in Tours?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 9,
+   "index": 2,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Nina live in Caen?",
+   "free": "Is Caen Nina's place of residence?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Caen Nina's place of residence?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 10,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Tina live in Rennes?",
+   "free": "Is Tina a resident of Rennes?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Tina a resident of Rennes?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 10,
+   "index": 1,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Quinn live in Tours?",
+   "free": "Is Tours the city Quinn lives in?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Tours the city Quinn lives in?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 10,
+   "index": 2,
+   "kind": "chain2",
+   "gold": "no",
+   "canonical": "Is Quinn honest?",
+   "free": "Is Quinn a truthful person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Quinn a truthful person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 11,
+   "index": 0,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Quinn live in Tours?",
+   "free": "Does Quinn reside in Tours?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Quinn reside in Tours?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 11,
+   "index": 1,
+   "kind": "chain",
+   "gold": "yes",
+   "canonical": "Is Ivan brave?",
+   "free": "Does Ivan have courage?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Ivan have courage?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 11,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Xavier a musician?",
+   "free": "Would you call Xavier a musician?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Xavier a musician?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 2,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Judy a nurse?",
+   "free": "Does Judy work as a nurse?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Judy work as a nurse?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 2,
+   "index": 1,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Dave live in Lyon?",
+   "free": "Is Lyon where Dave lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Lyon where Dave lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 2,
+   "index": 2,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Uma live in Metz?",
+   "free": "Is Uma a resident of Metz?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Uma a resident of Metz?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 3,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Rita careful?",
+   "free": "Would you say Rita is a careful person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you say Rita is a careful person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 3,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Dave live in Paris?",
+   "free": "Is Dave's home in Paris?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Dave's home in Paris?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 4,
+   "index": 0,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Uma live in Caen?",
+   "free": "Is Caen the city where Uma lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Caen the city where Uma lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 4,
+   "index": 1,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Sam calm?",
+   "free": "Is Sam a calm person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Sam a calm person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 5,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Judy a nurse?",
+   "free": "Is nursing Judy's profession?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is nursing Judy's profession?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 5,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Judy a nurse?",
+   "free": "Would you call Judy a nurse?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Judy a nurse?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 6,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Judy strong?",
+   "free": "Is Judy a strong person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Judy a strong person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 6,
+   "index": 1,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Judy calm?",
+   "free": "Would you describe Judy as calm?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Judy as calm?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 6,
+   "index": 2,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Uma live in Lyon?",
+   "free": "Does Uma reside in Lyon?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Uma reside in Lyon?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 7,
+   "index": 0,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Rita live in Caen?",
+   "free": "Is Rita a resident of Caen?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Rita a resident of Caen?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 7,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Rita patient?",
+   "free": "Is patience a quality Rita has?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is patience a quality Rita has?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 7,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Rita a pilot?",
+   "free": "Does Rita work as a pilot?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Rita work as a pilot?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 8,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Uma live in Caen?",
+   "free": "Is Uma's home in Caen?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Uma's home in Caen?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 8,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Rita live in Lille?",
+   "free": "Is Lille where Rita lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Lille where Rita lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 8,
+   "index": 2,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Rita live in Lille?",
+   "free": "Does Rita reside in Lille?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Rita reside in Lille?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 9,
+   "index": 0,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Rita calm?",
+   "free": "Would you describe Rita as a calm person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Rita as a calm person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 9,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Mike a pilot?",
+   "free": "Does Mike work as a pilot?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Mike work as a pilot?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 9,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Sam brave?",
+   "free": "Is Sam a courageous person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Sam a courageous person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 10,
+   "index": 0,
+   "kind": "chain2",
+   "gold": "yes",
+   "canonical": "Is Sam curious?",
+   "free": "Would you say Sam is a curious person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you say Sam is a curious person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 10,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Sam a pilot?",
+   "free": "Is Sam's profession that of a pilot?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Sam's profession that of a pilot?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 10,
+   "index": 2,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Dave live in Paris?",
+   "free": "Does Dave reside in Paris?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Dave reside in Paris?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 11,
+   "index": 0,
+   "kind": "chain2",
+   "gold": "yes",
+   "canonical": "Is Judy strong?",
+   "free": "Would you describe Judy as strong?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Judy as strong?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 11,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Sam a pilot?",
+   "free": "Would you call Sam a pilot?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Sam a pilot?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 11,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Sam brave?",
+   "free": "Would you describe Sam as brave?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Sam as brave?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 2,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Grace strong?",
+   "free": "Does Grace have strength?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Grace have strength?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 2,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Uma curious?",
+   "free": "Is Uma an inquisitive person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Uma an inquisitive person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 2,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Ivan honest?",
+   "free": "Is Ivan truthful?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Ivan truthful?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 3,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Wendy a baker?",
+   "free": "Does Wendy work as a baker?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Wendy work as a baker?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 3,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Wendy a baker?",
+   "free": "Is baking Wendy's profession?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is baking Wendy's profession?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 3,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Rita a gardener?",
+   "free": "Does Rita work as a gardener?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Rita work as a gardener?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 4,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Wendy live in Metz?",
+   "free": "Is Metz where Wendy lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Metz where Wendy lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 4,
+   "index": 1,
+   "kind": "chain2",
+   "gold": "yes",
+   "canonical": "Is Grace patient?",
+   "free": "Does Grace have patience?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Grace have patience?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 4,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Rita brave?",
+   "free": "Is Rita courageous?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Rita courageous?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 5,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Ivan generous?",
+   "free": "Would you describe Ivan as a generous person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Ivan as a generous person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 5,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Rita curious?",
+   "free": "Is Rita inquisitive?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Rita inquisitive?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 5,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Ivan calm?",
+   "free": "Is Ivan a calm person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Ivan a calm person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 6,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Uma a teacher?",
+   "free": "Does Uma work as a teacher?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Uma work as a teacher?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 6,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Uma honest?",
+   "free": "Is Uma an honest person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Uma an honest person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 6,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Ivan strong?",
+   "free": "Is Ivan a strong person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Ivan a strong person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 7,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Quinn patient?",
+   "free": "Does Quinn have patience?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Quinn a patient person?",
+     "refused": "judge"
+    },
+    {
+     "text": "Does Quinn have patience?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 7,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Wendy a baker?",
+   "free": "Would you call Wendy a baker?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Wendy a baker?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 7,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Wendy brave?",
+   "free": "Does Wendy have courage?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Wendy have courage?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 8,
+   "index": 0,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Bob live in Brest?",
+   "free": "Is Brest the city where Bob lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Brest the city where Bob lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 8,
+   "index": 1,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Yara curious?",
+   "free": "Does Yara have a curious nature?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Yara have a curious nature?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 8,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Wendy a baker?",
+   "free": "Is Wendy a baker by trade?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Wendy a baker by trade?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 9,
+   "index": 0,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Rita honest?",
+   "free": "Would you describe Rita as honest?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Rita as honest?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 9,
+   "index": 1,
+   "kind": "chain2",
+   "gold": "yes",
+   "canonical": "Is Grace patient?",
+   "free": "Would you call Grace a patient person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Grace a patient person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 9,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Wendy a baker?",
+   "free": "Is Wendy someone who works as a baker?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Wendy someone who works as a baker?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 10,
+   "index": 0,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Uma live in Tours?",
+   "free": "Is Tours where Uma lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Tours where Uma lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 10,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Ivan strong?",
+   "free": "Would you describe Ivan as strong?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is strength one of Ivan's qualities?",
+     "refused": "judge"
+    },
+    {
+     "text": "Would you describe Ivan as strong?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 10,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Quinn calm?",
+   "free": "Would you describe Quinn as calm?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Quinn as calm?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 11,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Wendy a baker?",
+   "free": "Is Wendy's job that of a baker?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Wendy's job that of a baker?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 11,
+   "index": 1,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Uma curious?",
+   "free": "Does Uma show curiosity?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Uma show curiosity?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "session": 11,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Wendy a baker?",
+   "free": "Is Wendy employed as a baker?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Wendy employed as a baker?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 2,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Ivan strong?",
+   "free": "Would you describe Ivan as a strong person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Ivan as a strong person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 2,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Ivan a gardener?",
+   "free": "Does Ivan garden?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Ivan garden?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 3,
+   "index": 0,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Heidi careful?",
+   "free": "Does Heidi act with care?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Heidi act with care?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 3,
+   "index": 1,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Uma live in Lille?",
+   "free": "Is Lille where Uma lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Lille where Uma lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 3,
+   "index": 2,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Uma live in Lyon?",
+   "free": "Is Uma's home in Lyon?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Uma's home in Lyon?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 4,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Heidi curious?",
+   "free": "Does Heidi have a curious nature?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Heidi have a curious nature?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 4,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Paula generous?",
+   "free": "Would you call Paula a generous person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Paula a generous person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 4,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Uma a painter?",
+   "free": "Does Uma paint?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Uma paint?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 5,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Yara strong?",
+   "free": "Would you describe Yara as a strong person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is strength one of Yara's qualities?",
+     "refused": "judge"
+    },
+    {
+     "text": "Would you describe Yara as a strong person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 5,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Paula calm?",
+   "free": "Would you say Paula is a calm person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you say Paula is a calm person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 5,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Ivan careful?",
+   "free": "Is Ivan a cautious person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Ivan a cautious person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 6,
+   "index": 0,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Uma careful?",
+   "free": "Would you describe Uma as a careful person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Uma as a careful person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 6,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Uma live in Lyon?",
+   "free": "Is Lyon the city where Uma lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Lyon the city where Uma lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 7,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Yara a baker?",
+   "free": "Does Yara bake?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Yara bake?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 7,
+   "index": 1,
+   "kind": "chain",
+   "gold": "yes",
+   "canonical": "Is Paula brave?",
+   "free": "Does Paula have courage?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Paula have courage?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 7,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Yara a baker?",
+   "free": "Is Yara someone who bakes?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Yara someone who bakes?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 8,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Paula curious?",
+   "free": "Would you describe Paula as inquisitive?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Paula as inquisitive?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 8,
+   "index": 1,
+   "kind": "chain",
+   "gold": "yes",
+   "canonical": "Is Paula brave?",
+   "free": "Is Paula courageous?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Paula courageous?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 8,
+   "index": 2,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Victor live in Brest?",
+   "free": "Is Brest where Victor lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Brest where Victor lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 9,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Uma live in Lyon?",
+   "free": "Does Uma reside in Lyon?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Uma reside in Lyon?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 9,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Victor live in Metz?",
+   "free": "Is Victor's home in Metz?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Victor's home in Metz?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 9,
+   "index": 2,
+   "kind": "chain",
+   "gold": "yes",
+   "canonical": "Is Yara calm?",
+   "free": "Would you say that Yara is calm?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is calmness one of Yara's qualities?",
+     "refused": "judge"
+    },
+    {
+     "text": "Would you say that Yara is calm?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 10,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Ivan a gardener?",
+   "free": "Is Ivan someone who gardens?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Ivan someone who gardens?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 10,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Yara a baker?",
+   "free": "Would you describe Yara as a baker?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Yara as a baker?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 10,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Uma curious?",
+   "free": "Is Uma inquisitive?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Uma inquisitive?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 11,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Grace brave?",
+   "free": "Would you describe Grace as courageous?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Grace as courageous?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 11,
+   "index": 1,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Uma honest?",
+   "free": "Is honesty one of Uma's qualities?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is honesty one of Uma's qualities?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "session": 11,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Grace a swimmer?",
+   "free": "Does Grace swim?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Grace swim?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 7,
+   "session": 2,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Yara curious?",
+   "free": "Would you describe Yara as an inquisitive person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Yara as an inquisitive person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 7,
+   "session": 3,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Alice live in Brest?",
+   "free": "Is Brest where Alice lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Brest where Alice lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 7,
+   "session": 3,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Uma generous?",
+   "free": "Would you call Uma a generous person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Uma a generous person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 7,
+   "session": 3,
+   "index": 2,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Victor live in Caen?",
+   "free": "Is Caen the city where Victor resides?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Caen the city where Victor resides?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 7,
+   "session": 4,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Uma curious?",
+   "free": "Is curiosity one of Uma's traits?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is curiosity one of Uma's traits?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 7,
+   "session": 5,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Carol calm?",
+   "free": "Would you describe Carol as a calm person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Carol as a calm person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 7,
+   "session": 5,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Ivan live in Nice?",
+   "free": "Is Nice where Ivan makes his home?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Nice where Ivan makes his home?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 7,
+   "session": 5,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Yara a swimmer?",
+   "free": "Does Yara swim?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Yara swim?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 7,
+   "session": 6,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Victor live in Caen?",
+   "free": "Does Victor reside in Caen?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Victor reside in Caen?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 7,
+   "session": 6,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Alice a gardener?",
+   "free": "Does Alice garden?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Alice garden?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 7,
+   "session": 6,
+   "index": 2,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Ivan live in Tours?",
+   "free": "Is Tours the city Ivan lives in?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Tours the city Ivan lives in?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 7,
+   "session": 7,
+   "index": 0,
+   "kind": "chain",
+   "gold": "yes",
+   "canonical": "Is Uma curious?",
+   "free": "Is Uma an inquisitive person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Uma an inquisitive person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 7,
+   "session": 7,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Alice a gardener?",
+   "free": "Would you call Alice a gardener?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Alice a gardener?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 7,
+   "session": 7,
+   "index": 2,
+   "kind": "chain",
+   "gold": "yes",
+   "canonical": "Is Uma curious?",
+   "free": "Does Uma show curiosity?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Uma show curiosity?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 7,
+   "session": 8,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Quinn brave?",
+   "free": "Would you describe Quinn as courageous?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Quinn as courageous?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 7,
+   "session": 8,
+   "index": 1,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Alice calm?",
+   "free": "Would you describe Alice as calm?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is calmness one of Alice's traits?",
+     "refused": "judge"
+    },
+    {
+     "text": "Would you describe Alice as calm?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 7,
+   "session": 8,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Quinn brave?",
+   "free": "Does Quinn have courage?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Quinn have courage?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 7,
+   "session": 9,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Ivan live in Nice?",
+   "free": "Does Ivan reside in Nice?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Ivan reside in Nice?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 7,
+   "session": 9,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Carol live in Rennes?",
+   "free": "Is Rennes where Carol lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Rennes where Carol lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 7,
+   "session": 9,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Quinn generous?",
+   "free": "Is generosity one of Quinn's qualities?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is generosity one of Quinn's qualities?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 7,
+   "session": 10,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Alice a gardener?",
+   "free": "Is Alice someone who gardens?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Alice someone who gardens?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 7,
+   "session": 10,
+   "index": 1,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Dave live in Metz?",
+   "free": "Is Metz the city where Dave resides?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Metz the city where Dave resides?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 7,
+   "session": 10,
+   "index": 2,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Dave live in Lyon?",
+   "free": "Is Lyon where Dave makes his home?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Lyon where Dave makes his home?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 7,
+   "session": 11,
+   "index": 0,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Tina honest?",
+   "free": "Would you describe Tina as truthful?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Tina as truthful?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 7,
+   "session": 11,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Yara a swimmer?",
+   "free": "Would you call Yara a swimmer?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Yara a swimmer?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 7,
+   "session": 11,
+   "index": 2,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Alice live in Dijon?",
+   "free": "Is Dijon the city Alice lives in?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Dijon the city Alice lives in?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 2,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Alice a swimmer?",
+   "free": "Does Alice swim?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Alice swim?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 2,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Ivan generous?",
+   "free": "Would you call Ivan a generous person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Ivan a generous person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 2,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Quinn calm?",
+   "free": "Would you call Quinn calm?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is calmness one of Quinn's traits?",
+     "refused": "judge"
+    },
+    {
+     "text": "Would you call Quinn calm?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 3,
+   "index": 0,
+   "kind": "chain2",
+   "gold": "no",
+   "canonical": "Is Dave calm?",
+   "free": "Would you describe Dave as composed?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Dave as composed?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 3,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Yara a chess player?",
+   "free": "Does Yara play chess?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Yara play chess?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 3,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Yara strong?",
+   "free": "Does Yara possess strength?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Yara possess strength?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 4,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Ivan a painter?",
+   "free": "Does Ivan paint?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Ivan paint?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 4,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Oscar honest?",
+   "free": "Is honesty one of Oscar's qualities?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is honesty one of Oscar's qualities?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 4,
+   "index": 2,
+   "kind": "chain",
+   "gold": "yes",
+   "canonical": "Is Alice strong?",
+   "free": "Would you describe Alice as a strong person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Alice as a strong person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 5,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Zack a painter?",
+   "free": "Is Zack someone who paints?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Zack someone who paints?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 5,
+   "index": 1,
+   "kind": "chain",
+   "gold": "yes",
+   "canonical": "Is Yara brave?",
+   "free": "Does Yara show courage?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Yara show courage?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 5,
+   "index": 2,
+   "kind": "chain",
+   "gold": "yes",
+   "canonical": "Is Dave strong?",
+   "free": "Would you describe Dave as strong?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is strength one of Dave's qualities?",
+     "refused": "judge"
+    },
+    {
+     "text": "Would you describe Dave as strong?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 6,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Zack careful?",
+   "free": "Does Zack act with care?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Zack act with care?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 6,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Yara a chess player?",
+   "free": "Does Yara play chess?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is chess a game Yara plays?",
+     "refused": "judge"
+    },
+    {
+     "text": "Does Yara play chess?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 6,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Tina careful?",
+   "free": "Would you say Tina is a cautious person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you say Tina is a cautious person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 7,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Tina live in Tours?",
+   "free": "Is Tours where Tina lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Tours where Tina lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 7,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Oscar patient?",
+   "free": "Does Oscar have patience?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Oscar have patience?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 7,
+   "index": 2,
+   "kind": "chain",
+   "gold": "yes",
+   "canonical": "Is Yara brave?",
+   "free": "Is Yara courageous?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Yara courageous?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 8,
+   "index": 0,
+   "kind": "chain",
+   "gold": "yes",
+   "canonical": "Is Oscar honest?",
+   "free": "Would you describe Oscar as truthful?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Oscar as truthful?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 8,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Dave a swimmer?",
+   "free": "Does Dave swim?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Dave swim?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 8,
+   "index": 2,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Dave live in Nantes?",
+   "free": "Is Nantes the city where Dave lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Nantes the city where Dave lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 9,
+   "index": 0,
+   "kind": "chain2",
+   "gold": "no",
+   "canonical": "Is Ivan curious?",
+   "free": "Does Ivan have an inquisitive nature?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Ivan have an inquisitive nature?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 9,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Alice honest?",
+   "free": "Would you call Alice truthful?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Alice truthful?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 9,
+   "index": 2,
+   "kind": "chain",
+   "gold": "yes",
+   "canonical": "Is Yara brave?",
+   "free": "Is bravery a quality Yara has?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is bravery a quality Yara has?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 10,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Dave a swimmer?",
+   "free": "Is Dave someone who swims?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Dave someone who swims?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 10,
+   "index": 1,
+   "kind": "chain2",
+   "gold": "no",
+   "canonical": "Is Zack curious?",
+   "free": "Is Zack an inquisitive person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Zack an inquisitive person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 10,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Oscar a farmer?",
+   "free": "Does Oscar farm?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Oscar farm?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 11,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Uma calm?",
+   "free": "Would you describe Uma as a composed person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Uma as a composed person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 11,
+   "index": 1,
+   "kind": "chain",
+   "gold": "yes",
+   "canonical": "Is Oscar honest?",
+   "free": "Is Oscar a truthful person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Oscar a truthful person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "session": 11,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Dave a swimmer?",
+   "free": "Is swimming something Dave does?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is swimming something Dave does?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "session": 2,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Karl strong?",
+   "free": "Would you describe Karl as a strong person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Karl as a strong person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "session": 2,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Karl honest?",
+   "free": "Is honesty one of Karl's qualities?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is honesty one of Karl's qualities?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "session": 2,
+   "index": 2,
+   "kind": "chain2",
+   "gold": "yes",
+   "canonical": "Is Karl patient?",
+   "free": "Does Karl have patience?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Karl have patience?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "session": 3,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Karl a gardener?",
+   "free": "Does Karl work as a gardener?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Karl work as a gardener?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "session": 3,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Karl calm?",
+   "free": "Would you say Karl is a calm person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you say Karl is a calm person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "session": 4,
+   "index": 0,
+   "kind": "chain2",
+   "gold": "yes",
+   "canonical": "Is Karl patient?",
+   "free": "Is patience something Karl has?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is patience something Karl has?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "session": 4,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Karl brave?",
+   "free": "Would you call Karl a brave person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Karl have courage?",
+     "refused": "judge"
+    },
+    {
+     "text": "Would you call Karl a brave person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "session": 5,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Karl a gardener?",
+   "free": "Is Karl someone who gardens?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Karl someone who gardens?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "session": 5,
+   "index": 1,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Paula live in Nantes?",
+   "free": "Is Nantes where Paula lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Nantes where Paula lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "session": 5,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Paula brave?",
+   "free": "Is Paula courageous?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Paula courageous?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "session": 6,
+   "index": 0,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Paula strong?",
+   "free": "Does Paula have strength?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Paula have strength?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "session": 6,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Alice live in Paris?",
+   "free": "Is Paris the city Alice lives in?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Paris the city Alice lives in?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "session": 7,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Paula a swimmer?",
+   "free": "Does Paula swim?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Paula swim?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "session": 7,
+   "index": 1,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Karl curious?",
+   "free": "Is curiosity one of Karl's traits?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is curiosity one of Karl's traits?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "session": 7,
+   "index": 2,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Paula live in Nantes?",
+   "free": "Is Paula a resident of Nantes?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Paula a resident of Nantes?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "session": 8,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Karl brave?",
+   "free": "Is Karl a courageous person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Karl a courageous person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "session": 8,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Ivan a farmer?",
+   "free": "Does Ivan farm?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Ivan farm?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "session": 8,
+   "index": 2,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Paula live in Nantes?",
+   "free": "Does Paula reside in Nantes?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Paula reside in Nantes?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "session": 9,
+   "index": 0,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Frank live in Metz?",
+   "free": "Is Metz where Frank lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Metz where Frank lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "session": 9,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Ivan calm?",
+   "free": "Does Ivan have a calm temperament?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Ivan have a calm temperament?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "session": 9,
+   "index": 2,
+   "kind": "chain2",
+   "gold": "yes",
+   "canonical": "Is Grace patient?",
+   "free": "Does Grace have patience?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Grace have patience?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "session": 10,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Grace generous?",
+   "free": "Is generosity one of Grace's qualities?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is generosity one of Grace's qualities?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "session": 10,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Paula a swimmer?",
+   "free": "Is Paula someone who swims?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Paula someone who swims?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "session": 10,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Bob brave?",
+   "free": "Does Bob have courage?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Bob have courage?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "session": 11,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Bob a gardener?",
+   "free": "Does Bob garden?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Bob garden?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "session": 11,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Frank live in Dijon?",
+   "free": "Is Frank a resident of Dijon?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Frank a resident of Dijon?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "session": 11,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Karl a gardener?",
+   "free": "Would you call Karl a gardener?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Karl a gardener?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 10,
+   "session": 2,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Victor calm?",
+   "free": "Would you describe Victor as a calm person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Victor as a calm person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 10,
+   "session": 3,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Rita a swimmer?",
+   "free": "Does Rita swim?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Rita swim?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 10,
+   "session": 3,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Rita a swimmer?",
+   "free": "Would you call Rita a swimmer?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Rita a swimmer?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 10,
+   "session": 4,
+   "index": 0,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Paula live in Paris?",
+   "free": "Does Paula reside in Paris?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Paris where Paula lives?",
+     "refused": "judge"
+    },
+    {
+     "text": "Does Paula reside in Paris?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 10,
+   "session": 4,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Paula live in Nice?",
+   "free": "Is Nice the city Paula lives in?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Nice the city Paula lives in?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 10,
+   "session": 4,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Victor a farmer?",
+   "free": "Does Victor work as a farmer?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Victor work as a farmer?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 10,
+   "session": 5,
+   "index": 0,
+   "kind": "chain",
+   "gold": "yes",
+   "canonical": "Is Heidi curious?",
+   "free": "Is curiosity one of Heidi's traits?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is curiosity one of Heidi's traits?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 10,
+   "session": 5,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Heidi a musician?",
+   "free": "Does Heidi make music?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Heidi make music?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 10,
+   "session": 6,
+   "index": 0,
+   "kind": "chain",
+   "gold": "yes",
+   "canonical": "Is Rita careful?",
+   "free": "Would you say Rita is a cautious person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you say Rita is a cautious person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 10,
+   "session": 6,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Carol strong?",
+   "free": "Is Carol a strong person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Carol a strong person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 10,
+   "session": 6,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Heidi a musician?",
+   "free": "Is Heidi someone who plays music?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Heidi someone who plays music?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 10,
+   "session": 7,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Victor live in Paris?",
+   "free": "Is Paris Victor's city of residence?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Paris Victor's city of residence?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 10,
+   "session": 7,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Yara live in Paris?",
+   "free": "Is Yara a resident of Paris?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Yara a resident of Paris?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 10,
+   "session": 7,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Heidi a musician?",
+   "free": "Would you call Heidi a musician?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Heidi a musician?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 10,
+   "session": 8,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Victor a farmer?",
+   "free": "Is Victor someone who farms?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Victor someone who farms?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 10,
+   "session": 8,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Uma strong?",
+   "free": "Would you call Uma strong?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Uma strong?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 10,
+   "session": 8,
+   "index": 2,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Victor live in Dijon?",
+   "free": "Is Dijon where Victor lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Dijon where Victor lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 10,
+   "session": 9,
+   "index": 0,
+   "kind": "chain",
+   "gold": "yes",
+   "canonical": "Is Rita careful?",
+   "free": "Is Rita a careful person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Rita a careful person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 10,
+   "session": 9,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Heidi a musician?",
+   "free": "Would you describe Heidi as a musician?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Heidi as a musician?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 10,
+   "session": 9,
+   "index": 2,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Victor patient?",
+   "free": "Does Victor have patience?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Victor have patience?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 10,
+   "session": 10,
+   "index": 0,
+   "kind": "chain",
+   "gold": "yes",
+   "canonical": "Is Tina careful?",
+   "free": "Is Tina cautious?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Tina cautious?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 10,
+   "session": 10,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Victor live in Paris?",
+   "free": "Does Victor reside in Paris?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Victor reside in Paris?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 10,
+   "session": 10,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Tina honest?",
+   "free": "Would you describe Tina as an honest person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Tina as an honest person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 10,
+   "session": 11,
+   "index": 0,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Bob live in Nantes?",
+   "free": "Is Nantes where Bob lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Nantes where Bob lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 10,
+   "session": 11,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Bob curious?",
+   "free": "Does Bob have a curious mind?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Bob have a curious mind?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 10,
+   "session": 11,
+   "index": 2,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Tina live in Paris?",
+   "free": "Is Tina a Paris resident?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Tina a Paris resident?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 11,
+   "session": 2,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Wendy calm?",
+   "free": "Would you describe Wendy as a calm person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Wendy as a calm person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 11,
+   "session": 2,
+   "index": 1,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Heidi live in Metz?",
+   "free": "Is Metz where Heidi lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Metz where Heidi lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 11,
+   "session": 4,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Heidi live in Caen?",
+   "free": "Does Heidi reside in Caen?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Heidi reside in Caen?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 11,
+   "session": 4,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Ivan honest?",
+   "free": "Is honesty one of Ivan's qualities?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is honesty one of Ivan's qualities?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 11,
+   "session": 5,
+   "index": 0,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Heidi live in Metz?",
+   "free": "Is Heidi a resident of Metz?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Heidi a resident of Metz?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 11,
+   "session": 5,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Wendy a farmer?",
+   "free": "Does Wendy work as a farmer?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Wendy work as a farmer?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 11,
+   "session": 5,
+   "index": 2,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Heidi live in Metz?",
+   "free": "Does Heidi make her home in Metz?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Heidi make her home in Metz?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 11,
+   "session": 6,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Judy live in Brest?",
+   "free": "Is Brest where Judy lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Brest where Judy lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 11,
+   "session": 6,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Wendy a farmer?",
+   "free": "Is farming Wendy's occupation?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is farming Wendy's occupation?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 11,
+   "session": 6,
+   "index": 2,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Judy live in Brest?",
+   "free": "Is Judy a resident of Brest?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Judy a resident of Brest?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 11,
+   "session": 7,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Mike live in Lyon?",
+   "free": "Does Mike reside in Lyon?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Mike reside in Lyon?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 11,
+   "session": 7,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Wendy a farmer?",
+   "free": "Would you call Wendy a farmer?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Wendy a farmer?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 11,
+   "session": 7,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Heidi honest?",
+   "free": "Would you describe Heidi as an honest person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Heidi as an honest person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 11,
+   "session": 8,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Judy live in Brest?",
+   "free": "Does Judy reside in Brest?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Judy reside in Brest?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 11,
+   "session": 8,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Ivan a baker?",
+   "free": "Does Ivan work as a baker?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Ivan work as a baker?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 11,
+   "session": 8,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Ivan a baker?",
+   "free": "Is baking Ivan's trade?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is baking Ivan's trade?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 11,
+   "session": 9,
+   "index": 0,
+   "kind": "chain2",
+   "gold": "no",
+   "canonical": "Is Ivan calm?",
+   "free": "Is calmness one of Ivan's qualities?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is calmness one of Ivan's qualities?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 11,
+   "session": 9,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Heidi live in Caen?",
+   "free": "Is Caen where Heidi lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Caen where Heidi lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 11,
+   "session": 9,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Mike a nurse?",
+   "free": "Does Mike work as a nurse?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Mike work as a nurse?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 11,
+   "session": 10,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Heidi live in Caen?",
+   "free": "Is Heidi a resident of Caen?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Heidi a resident of Caen?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 11,
+   "session": 10,
+   "index": 1,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Judy live in Lille?",
+   "free": "Is Lille where Judy lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Lille where Judy lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 11,
+   "session": 10,
+   "index": 2,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Mike live in Caen?",
+   "free": "Is Caen where Mike lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Caen where Mike lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 11,
+   "session": 11,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Paula a musician?",
+   "free": "Does Paula work as a musician?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Paula work as a musician?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 11,
+   "session": 11,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Heidi live in Caen?",
+   "free": "Does Heidi make her home in Caen?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Heidi make her home in Caen?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 11,
+   "session": 11,
+   "index": 2,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Mike live in Caen?",
+   "free": "Is Mike a resident of Caen?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Mike a resident of Caen?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 12,
+   "session": 2,
+   "index": 0,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Grace careful?",
+   "free": "Would you describe Grace as a careful person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Grace as a careful person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 12,
+   "session": 2,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Nina brave?",
+   "free": "Does Nina have courage?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Nina have courage?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 12,
+   "session": 2,
+   "index": 2,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Tina live in Metz?",
+   "free": "Is Metz where Tina lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Metz where Tina lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 12,
+   "session": 3,
+   "index": 0,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Tina live in Lille?",
+   "free": "Is Tina a resident of Lille?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Tina a resident of Lille?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 12,
+   "session": 3,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Victor a teacher?",
+   "free": "Does Victor work as a teacher?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Victor work as a teacher?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 12,
+   "session": 4,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Nina brave?",
+   "free": "Would you call Nina a brave person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Nina a brave person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 12,
+   "session": 5,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Heidi a pilot?",
+   "free": "Does Heidi work as a pilot?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Heidi work as a pilot?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 12,
+   "session": 6,
+   "index": 0,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Grace careful?",
+   "free": "Is carefulness one of Grace's qualities?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is carefulness one of Grace's qualities?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 12,
+   "session": 6,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Tina live in Metz?",
+   "free": "Does Tina make her home in Metz?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Tina make her home in Metz?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 12,
+   "session": 6,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Karl a farmer?",
+   "free": "Would you describe Karl as a farmer?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Karl as a farmer?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 12,
+   "session": 7,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Tina honest?",
+   "free": "Is honesty one of Tina's qualities?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is honesty one of Tina's qualities?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 12,
+   "session": 7,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Grace brave?",
+   "free": "Does Grace show bravery?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Grace show bravery?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 12,
+   "session": 7,
+   "index": 2,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Zack live in Lyon?",
+   "free": "Is Lyon where Zack lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Lyon where Zack lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 12,
+   "session": 8,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Judy curious?",
+   "free": "Would you say Judy is a curious person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you say Judy is a curious person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 12,
+   "session": 8,
+   "index": 1,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Victor careful?",
+   "free": "Is Victor someone who acts with care?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Victor someone who acts with care?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 12,
+   "session": 9,
+   "index": 0,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Tina live in Nice?",
+   "free": "Is Nice the city where Tina lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Nice the city where Tina lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 12,
+   "session": 9,
+   "index": 1,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Tina live in Nice?",
+   "free": "Does Tina reside in Nice?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Tina reside in Nice?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 12,
+   "session": 9,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Mike curious?",
+   "free": "Is Mike a curious person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Mike a curious person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 12,
+   "session": 10,
+   "index": 0,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Victor careful?",
+   "free": "Would you describe Victor as careful?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Victor as careful?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 12,
+   "session": 10,
+   "index": 1,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Judy careful?",
+   "free": "Is Judy a careful person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Judy a careful person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 12,
+   "session": 10,
+   "index": 2,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Victor careful?",
+   "free": "Does Victor show carefulness?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Victor show carefulness?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 12,
+   "session": 11,
+   "index": 0,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Nina live in Rouen?",
+   "free": "Is Rouen where Nina lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Rouen where Nina lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 12,
+   "session": 11,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Tina live in Lille?",
+   "free": "Does Tina make her home in Lille?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Tina make her home in Lille?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 12,
+   "session": 11,
+   "index": 2,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Zack live in Lyon?",
+   "free": "Is Zack a resident of Lyon?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Zack a resident of Lyon?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 13,
+   "session": 4,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Uma a farmer?",
+   "free": "Does Uma farm?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Uma farm?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 13,
+   "session": 4,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Uma a farmer?",
+   "free": "Is farming Uma's occupation?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is farming Uma's occupation?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 13,
+   "session": 5,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Uma a farmer?",
+   "free": "Would you describe Uma as a farmer?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Uma as a farmer?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 13,
+   "session": 5,
+   "index": 1,
+   "kind": "chain2",
+   "gold": "no",
+   "canonical": "Is Uma brave?",
+   "free": "Is Uma courageous?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Uma courageous?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 13,
+   "session": 5,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Ivan careful?",
+   "free": "Is Ivan a cautious person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Ivan a cautious person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 13,
+   "session": 6,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Ivan patient?",
+   "free": "Does Ivan have patience?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Ivan have patience?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 13,
+   "session": 6,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Sam a teacher?",
+   "free": "Does Sam teach?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Sam teach?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 13,
+   "session": 6,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Ivan careful?",
+   "free": "Does Ivan act with care?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Ivan act with care?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 13,
+   "session": 7,
+   "index": 0,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Sam live in Caen?",
+   "free": "Is Caen where Sam lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Caen where Sam lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 13,
+   "session": 7,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Sam live in Rouen?",
+   "free": "Is Sam a resident of Rouen?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Sam a resident of Rouen?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 13,
+   "session": 8,
+   "index": 0,
+   "kind": "chain2",
+   "gold": "no",
+   "canonical": "Is Uma brave?",
+   "free": "Does Uma have courage?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Uma have courage?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 13,
+   "session": 8,
+   "index": 1,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Paula live in Lyon?",
+   "free": "Does Paula reside in Lyon?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Paula reside in Lyon?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 13,
+   "session": 8,
+   "index": 2,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Dave live in Rouen?",
+   "free": "Is Rouen the city Dave lives in?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Rouen the city Dave lives in?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 13,
+   "session": 9,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Ivan patient?",
+   "free": "Would you describe Ivan as a patient person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Ivan as a patient person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 13,
+   "session": 9,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Victor careful?",
+   "free": "Would you call Victor cautious?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Victor cautious?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 13,
+   "session": 9,
+   "index": 2,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Erin brave?",
+   "free": "Is Erin a courageous person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Erin a courageous person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 13,
+   "session": 10,
+   "index": 0,
+   "kind": "chain2",
+   "gold": "no",
+   "canonical": "Is Victor brave?",
+   "free": "Does Victor show courage?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Victor show courage?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 13,
+   "session": 10,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Dave patient?",
+   "free": "Is Dave someone with patience?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Dave someone with patience?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 13,
+   "session": 10,
+   "index": 2,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Paula live in Lyon?",
+   "free": "Is Lyon where Paula lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Lyon where Paula lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 13,
+   "session": 11,
+   "index": 0,
+   "kind": "chain2",
+   "gold": "no",
+   "canonical": "Is Dave brave?",
+   "free": "Would you describe Dave as courageous?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Dave as courageous?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 13,
+   "session": 11,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Dave a nurse?",
+   "free": "Does Dave work as a nurse?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Dave work as a nurse?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 13,
+   "session": 11,
+   "index": 2,
+   "kind": "chain",
+   "gold": "yes",
+   "canonical": "Is Uma curious?",
+   "free": "Is Uma an inquisitive person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Uma an inquisitive person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 14,
+   "session": 2,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Judy a painter?",
+   "free": "Does Judy paint?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Judy paint?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 14,
+   "session": 3,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Yara live in Paris?",
+   "free": "Is Paris where Yara lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Paris where Yara lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 14,
+   "session": 3,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Carol live in Brest?",
+   "free": "Is Carol a resident of Brest?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Brest Carol's home city?",
+     "refused": "judge"
+    },
+    {
+     "text": "Is Carol a resident of Brest?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 14,
+   "session": 3,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Dave brave?",
+   "free": "Does Dave have courage?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Dave have courage?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 14,
+   "session": 4,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Dave a baker?",
+   "free": "Does Dave work as a baker?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Dave work as a baker?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 14,
+   "session": 4,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Laura live in Paris?",
+   "free": "Is Laura a resident of Paris?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Laura a resident of Paris?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 14,
+   "session": 5,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Uma curious?",
+   "free": "Would you call Uma a curious person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Uma a curious person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 14,
+   "session": 5,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Carol live in Brest?",
+   "free": "Does Carol reside in Brest?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Carol reside in Brest?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 14,
+   "session": 5,
+   "index": 2,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Judy patient?",
+   "free": "Does Judy have patience?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Judy have patience?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 14,
+   "session": 6,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Laura live in Paris?",
+   "free": "Is Laura's home in Paris?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Laura's home in Paris?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 14,
+   "session": 6,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Bob a pilot?",
+   "free": "Does Bob work as a pilot?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Bob work as a pilot?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 14,
+   "session": 6,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Dave curious?",
+   "free": "Would you say that Dave is a curious person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is curiosity one of Dave's traits?",
+     "refused": "judge"
+    },
+    {
+     "text": "Would you say that Dave is a curious person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 14,
+   "session": 7,
+   "index": 0,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Laura live in Dijon?",
+   "free": "Is Dijon the city Laura lives in?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Dijon the city Laura lives in?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 14,
+   "session": 7,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Yara live in Brest?",
+   "free": "Is Yara a resident of Brest?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Yara a resident of Brest?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 14,
+   "session": 7,
+   "index": 2,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Bob live in Nantes?",
+   "free": "Is Nantes where Bob lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Nantes where Bob lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 14,
+   "session": 8,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Karl honest?",
+   "free": "Would you describe Karl as honest?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Karl as honest?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 14,
+   "session": 8,
+   "index": 1,
+   "kind": "chain2",
+   "gold": "no",
+   "canonical": "Is Uma brave?",
+   "free": "Is Uma courageous?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Uma courageous?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 14,
+   "session": 8,
+   "index": 2,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Laura live in Paris?",
+   "free": "Does Laura reside in Paris?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Laura reside in Paris?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 14,
+   "session": 9,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Judy a painter?",
+   "free": "Would you call Judy a painter?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Judy a painter?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 14,
+   "session": 9,
+   "index": 1,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Carol live in Metz?",
+   "free": "Is Metz Carol's place of residence?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Metz Carol's place of residence?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 14,
+   "session": 9,
+   "index": 2,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Bob patient?",
+   "free": "Does Bob have patience?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Bob a patient person?",
+     "refused": "judge"
+    },
+    {
+     "text": "Does Bob have patience?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 14,
+   "session": 10,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Bob strong?",
+   "free": "Would you describe Bob as strong?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Bob as strong?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 14,
+   "session": 10,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Victor honest?",
+   "free": "Is Victor an honest person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Victor an honest person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 14,
+   "session": 10,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Dave a baker?",
+   "free": "Is baking Dave's job?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is baking Dave's job?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 14,
+   "session": 11,
+   "index": 0,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Bob live in Rouen?",
+   "free": "Does Bob reside in Rouen?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Bob reside in Rouen?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 14,
+   "session": 11,
+   "index": 1,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Judy live in Rennes?",
+   "free": "Is Rennes where Judy lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Rennes where Judy lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 14,
+   "session": 11,
+   "index": 2,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Judy patient?",
+   "free": "Would you describe Judy as patient?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Judy as patient?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 15,
+   "session": 2,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Mike a teacher?",
+   "free": "Does Mike work as a teacher?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Mike work as a teacher?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 15,
+   "session": 2,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Mike honest?",
+   "free": "Would you describe Mike as an honest person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Mike as an honest person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 15,
+   "session": 2,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Bob honest?",
+   "free": "Does Bob have the quality of honesty?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Bob have the quality of honesty?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 15,
+   "session": 3,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Paula a gardener?",
+   "free": "Would you call Paula a gardener?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Paula a gardener?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 15,
+   "session": 4,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Bob a chess player?",
+   "free": "Does Bob play chess?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Bob play chess?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 15,
+   "session": 4,
+   "index": 1,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Sam live in Brest?",
+   "free": "Is Brest where Sam lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Brest where Sam lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 15,
+   "session": 4,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Paula curious?",
+   "free": "Does Paula have a curious nature?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Paula have a curious nature?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 15,
+   "session": 5,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Bob patient?",
+   "free": "Does Bob show patience?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Bob show patience?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 15,
+   "session": 5,
+   "index": 1,
+   "kind": "chain2",
+   "gold": "no",
+   "canonical": "Is Wendy calm?",
+   "free": "Would you say Wendy is a calm person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you say Wendy is a calm person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 15,
+   "session": 6,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Uma a gardener?",
+   "free": "Is gardening what Uma does?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is gardening what Uma does?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 15,
+   "session": 6,
+   "index": 1,
+   "kind": "chain",
+   "gold": "yes",
+   "canonical": "Is Uma strong?",
+   "free": "Does Uma have strength?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Uma have strength?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 15,
+   "session": 6,
+   "index": 2,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Sam live in Brest?",
+   "free": "Is Sam a resident of Brest?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Sam a resident of Brest?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 15,
+   "session": 7,
+   "index": 0,
+   "kind": "chain2",
+   "gold": "no",
+   "canonical": "Is Wendy calm?",
+   "free": "Does Wendy have a calm temperament?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Wendy have a calm temperament?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 15,
+   "session": 7,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Judy careful?",
+   "free": "Would you describe Judy as careful?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Judy as careful?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 15,
+   "session": 7,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Judy a nurse?",
+   "free": "Does Judy work as a nurse?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Judy work as a nurse?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 15,
+   "session": 8,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Uma live in Nantes?",
+   "free": "Is Nantes the city where Uma lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Nantes the city where Uma lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 15,
+   "session": 8,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Bob a chess player?",
+   "free": "Is Bob someone who plays chess?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Bob someone who plays chess?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 15,
+   "session": 8,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Bob a chess player?",
+   "free": "Would you call Bob a chess player?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Bob a chess player?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 15,
+   "session": 9,
+   "index": 0,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Bob live in Lille?",
+   "free": "Is Lille where Bob lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Lille where Bob lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 15,
+   "session": 9,
+   "index": 1,
+   "kind": "chain",
+   "gold": "yes",
+   "canonical": "Is Judy strong?",
+   "free": "Would you describe Judy as a strong person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Judy as a strong person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 15,
+   "session": 9,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Mike strong?",
+   "free": "Does Mike possess strength?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Mike possess strength?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 15,
+   "session": 10,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Sam live in Lyon?",
+   "free": "Is Sam a resident of Lyon?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Sam a resident of Lyon?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 15,
+   "session": 10,
+   "index": 1,
+   "kind": "chain2",
+   "gold": "yes",
+   "canonical": "Is Bob curious?",
+   "free": "Would you say Bob is a curious person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you say Bob is a curious person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 15,
+   "session": 10,
+   "index": 2,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Wendy live in Tours?",
+   "free": "Is Tours the city Wendy lives in?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Tours the city Wendy lives in?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 15,
+   "session": 11,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Wendy a painter?",
+   "free": "Does Wendy work as a painter?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Wendy work as a painter?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 15,
+   "session": 11,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Uma live in Lyon?",
+   "free": "Is Lyon where Uma lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Lyon where Uma lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 15,
+   "session": 11,
+   "index": 2,
+   "kind": "chain2",
+   "gold": "no",
+   "canonical": "Is Paula calm?",
+   "free": "Would you describe Paula as a calm person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Paula as a calm person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 16,
+   "session": 2,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Judy strong?",
+   "free": "Would you call Judy a strong person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Judy a strong person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 16,
+   "session": 3,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Oscar brave?",
+   "free": "Does Oscar have courage?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Oscar have courage?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 16,
+   "session": 3,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Judy patient?",
+   "free": "Is patience one of Judy's qualities?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is patience one of Judy's qualities?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 16,
+   "session": 4,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Oscar calm?",
+   "free": "Would you describe Oscar as a calm person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Oscar as a calm person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 16,
+   "session": 4,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Oscar calm?",
+   "free": "Is calmness a trait of Oscar's?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is calmness a trait of Oscar's?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 16,
+   "session": 4,
+   "index": 2,
+   "kind": "chain",
+   "gold": "yes",
+   "canonical": "Is Uma patient?",
+   "free": "Does Uma have patience?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Uma have patience?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 16,
+   "session": 5,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Sam live in Caen?",
+   "free": "Is Caen where Sam lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Caen where Sam lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 16,
+   "session": 5,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Sam generous?",
+   "free": "Would you call Sam a generous person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Sam a generous person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 16,
+   "session": 5,
+   "index": 2,
+   "kind": "chain2",
+   "gold": "yes",
+   "canonical": "Is Sam curious?",
+   "free": "Does Sam have a curious nature?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Sam have a curious nature?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 16,
+   "session": 6,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Uma brave?",
+   "free": "Is Uma a courageous person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is bravery one of Uma's qualities?",
+     "refused": "judge"
+    },
+    {
+     "text": "Is Uma a courageous person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 16,
+   "session": 6,
+   "index": 1,
+   "kind": "chain",
+   "gold": "yes",
+   "canonical": "Is Uma patient?",
+   "free": "Does Uma have patience?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Uma as a patient person?",
+     "refused": "judge"
+    },
+    {
+     "text": "Does Uma have patience?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 16,
+   "session": 7,
+   "index": 0,
+   "kind": "chain2",
+   "gold": "yes",
+   "canonical": "Is Judy strong?",
+   "free": "Does Judy have strength?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Judy have strength?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 16,
+   "session": 7,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Oscar calm?",
+   "free": "Is Oscar a calm person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Oscar a calm person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 16,
+   "session": 7,
+   "index": 2,
+   "kind": "chain",
+   "gold": "yes",
+   "canonical": "Is Uma patient?",
+   "free": "Does Uma have patience?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is patience part of Uma's character?",
+     "refused": "judge"
+    },
+    {
+     "text": "Would you describe Uma as a patient person?",
+     "refused": "judge"
+    },
+    {
+     "text": "Does Uma have patience?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 16,
+   "session": 8,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Sam live in Rouen?",
+   "free": "Is Sam a resident of Rouen?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Sam a resident of Rouen?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 16,
+   "session": 8,
+   "index": 1,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Uma calm?",
+   "free": "Does Uma have a calm temperament?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Uma have a calm temperament?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 16,
+   "session": 8,
+   "index": 2,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Sam live in Rouen?",
+   "free": "Is Rouen the city where Sam lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Rouen the city where Sam lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 16,
+   "session": 9,
+   "index": 0,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Sam live in Nantes?",
+   "free": "Is Nantes Sam's place of residence?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Nantes Sam's place of residence?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 16,
+   "session": 9,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Sam careful?",
+   "free": "Would you describe Sam as a careful person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Sam as a careful person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 16,
+   "session": 9,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Judy a painter?",
+   "free": "Does Judy paint?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Judy paint?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 16,
+   "session": 10,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Uma a pilot?",
+   "free": "Does Uma work as a pilot?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Uma work as a pilot?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 16,
+   "session": 10,
+   "index": 1,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Quinn live in Lille?",
+   "free": "Is Quinn a resident of Lille?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Quinn a resident of Lille?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 16,
+   "session": 10,
+   "index": 2,
+   "kind": "chain2",
+   "gold": "yes",
+   "canonical": "Is Uma strong?",
+   "free": "Is strength one of Uma's qualities?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is strength one of Uma's qualities?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 16,
+   "session": 11,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Oscar a farmer?",
+   "free": "Does Oscar work as a farmer?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Oscar work as a farmer?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 16,
+   "session": 11,
+   "index": 1,
+   "kind": "chain2",
+   "gold": "no",
+   "canonical": "Is Oscar honest?",
+   "free": "Would you say Oscar is an honest person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you say Oscar is an honest person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 16,
+   "session": 11,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Judy a painter?",
+   "free": "Is Judy someone who paints?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Judy someone who paints?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 17,
+   "session": 3,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Xavier a chess player?",
+   "free": "Does Xavier play chess?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Xavier play chess?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 17,
+   "session": 3,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Xavier careful?",
+   "free": "Would you describe Xavier as a careful person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Xavier as a careful person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 17,
+   "session": 4,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Frank a gardener?",
+   "free": "Does Frank garden?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Frank garden?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 17,
+   "session": 4,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Frank a gardener?",
+   "free": "Is gardening what Frank does?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is gardening what Frank does?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 17,
+   "session": 5,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Quinn generous?",
+   "free": "Would you call Quinn a generous person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Quinn a generous person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 17,
+   "session": 5,
+   "index": 1,
+   "kind": "chain2",
+   "gold": "no",
+   "canonical": "Is Xavier generous?",
+   "free": "Does Xavier have a generous nature?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Xavier have a generous nature?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 17,
+   "session": 5,
+   "index": 2,
+   "kind": "chain2",
+   "gold": "no",
+   "canonical": "Is Mike generous?",
+   "free": "Is generosity one of Mike's qualities?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is generosity one of Mike's qualities?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 17,
+   "session": 6,
+   "index": 0,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Sam live in Tours?",
+   "free": "Is Tours where Sam lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Tours where Sam lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 17,
+   "session": 6,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Quinn calm?",
+   "free": "Would you describe Quinn as a calm person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Quinn as a calm person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 17,
+   "session": 6,
+   "index": 2,
+   "kind": "chain2",
+   "gold": "no",
+   "canonical": "Is Xavier generous?",
+   "free": "Is Xavier a generous person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Xavier a generous person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 17,
+   "session": 7,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Uma live in Rennes?",
+   "free": "Is Rennes where Uma lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Rennes where Uma lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 17,
+   "session": 7,
+   "index": 1,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Sam live in Tours?",
+   "free": "Is Sam a resident of Tours?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Sam a resident of Tours?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 17,
+   "session": 7,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Judy a gardener?",
+   "free": "Does Judy work as a gardener?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Judy work as a gardener?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 17,
+   "session": 8,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Xavier patient?",
+   "free": "Does Xavier have patience?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Xavier have patience?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 17,
+   "session": 8,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Uma calm?",
+   "free": "Is calmness one of Uma's qualities?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is calmness one of Uma's qualities?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 17,
+   "session": 8,
+   "index": 2,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Uma live in Caen?",
+   "free": "Is Caen the city where Uma lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Caen the city where Uma lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 17,
+   "session": 9,
+   "index": 0,
+   "kind": "chain2",
+   "gold": "yes",
+   "canonical": "Is Mike careful?",
+   "free": "Is Mike a careful person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Mike a careful person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 17,
+   "session": 9,
+   "index": 1,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Sam live in Tours?",
+   "free": "Does Sam make Tours home?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Sam make Tours home?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 17,
+   "session": 9,
+   "index": 2,
+   "kind": "chain2",
+   "gold": "yes",
+   "canonical": "Is Quinn careful?",
+   "free": "Would you say Quinn is a careful person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you say Quinn is a careful person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 17,
+   "session": 10,
+   "index": 0,
+   "kind": "chain2",
+   "gold": "yes",
+   "canonical": "Is Paula careful?",
+   "free": "Is carefulness one of Paula's qualities?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is carefulness one of Paula's qualities?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 17,
+   "session": 10,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Uma live in Rennes?",
+   "free": "Is Uma a resident of Rennes?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Uma a resident of Rennes?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 17,
+   "session": 10,
+   "index": 2,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Xavier live in Rennes?",
+   "free": "Is Rennes where Xavier lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Rennes where Xavier lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 17,
+   "session": 11,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Oscar a baker?",
+   "free": "Does Oscar bake?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Oscar bake?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 17,
+   "session": 11,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Uma a musician?",
+   "free": "Does Uma make music?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Uma make music?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 17,
+   "session": 11,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Mike a swimmer?",
+   "free": "Does Mike swim?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Mike swim?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 2,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Oscar live in Tours?",
+   "free": "Is Tours where Oscar lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Tours where Oscar lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 2,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Laura patient?",
+   "free": "Does Laura have patience?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Laura have patience?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 2,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Laura a gardener?",
+   "free": "Would you call Laura a gardener?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Laura a gardener?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 3,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Laura curious?",
+   "free": "Is Laura an inquisitive person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Laura an inquisitive person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 3,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Oscar live in Tours?",
+   "free": "Is Oscar a resident of Tours?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Oscar a resident of Tours?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 3,
+   "index": 2,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Oscar live in Lyon?",
+   "free": "Is Lyon the place where Oscar lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Lyon the place where Oscar lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 4,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Zack a painter?",
+   "free": "Does Zack paint?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Zack paint?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 4,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Judy patient?",
+   "free": "Would you describe Judy as a patient person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Judy as a patient person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 4,
+   "index": 2,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Oscar brave?",
+   "free": "Does Oscar have courage?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Oscar have courage?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 5,
+   "index": 0,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Rita live in Lyon?",
+   "free": "Is Rita a resident of Lyon?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Rita a resident of Lyon?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 5,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Laura calm?",
+   "free": "Would you describe Laura as a calm person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Laura as a calm person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 5,
+   "index": 2,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Oscar live in Rouen?",
+   "free": "Is Rouen where Oscar lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Rouen where Oscar lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 6,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Laura live in Paris?",
+   "free": "Is Paris the place where Laura lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Paris the place where Laura lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 6,
+   "index": 1,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Heidi strong?",
+   "free": "Does Heidi have strength?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Heidi have strength?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 7,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Laura calm?",
+   "free": "Does Laura have a calm temperament?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Laura have a calm temperament?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 7,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Zack a painter?",
+   "free": "Would you call Zack a painter?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Zack a painter?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 7,
+   "index": 2,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Laura live in Brest?",
+   "free": "Is Laura a resident of Brest?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Laura a resident of Brest?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 8,
+   "index": 0,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Judy generous?",
+   "free": "Would you describe Judy as a generous person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Judy as a generous person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 8,
+   "index": 1,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Judy a musician?",
+   "free": "Does Judy make music?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Judy make music?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 8,
+   "index": 2,
+   "kind": "chain2",
+   "gold": "no",
+   "canonical": "Is Judy careful?",
+   "free": "Is Judy a cautious person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Judy a cautious person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 9,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Laura a gardener?",
+   "free": "Does Laura do gardening?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Laura do gardening?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 9,
+   "index": 1,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Rita live in Metz?",
+   "free": "Is Metz where Rita lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Metz where Rita lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 9,
+   "index": 2,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Rita live in Lyon?",
+   "free": "Does Rita reside in Lyon?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Lyon the place where Rita lives?",
+     "refused": "judge"
+    },
+    {
+     "text": "Does Rita reside in Lyon?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 10,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Laura live in Paris?",
+   "free": "Is Laura a resident of Paris?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Laura a resident of Paris?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 10,
+   "index": 1,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Judy generous?",
+   "free": "Does Judy have generosity?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Judy have generosity?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 10,
+   "index": 2,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Zack brave?",
+   "free": "Would you describe Zack as a brave person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Zack as a brave person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 11,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Tina a painter?",
+   "free": "Does Tina paint?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Tina paint?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 11,
+   "index": 1,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Tina live in Lille?",
+   "free": "Is Lille where Tina lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Lille where Tina lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 18,
+   "session": 11,
+   "index": 2,
+   "kind": "chain2",
+   "gold": "no",
+   "canonical": "Is Tina strong?",
+   "free": "Would you describe Tina as a strong person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Tina as a strong person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 19,
+   "session": 2,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Heidi generous?",
+   "free": "Would you call Heidi a generous person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you call Heidi a generous person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 19,
+   "session": 3,
+   "index": 0,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Heidi careful?",
+   "free": "Does Heidi act with care?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Heidi act with care?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 19,
+   "session": 4,
+   "index": 0,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Ivan brave?",
+   "free": "Does Ivan have courage?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Ivan have courage?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 19,
+   "session": 4,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Ivan generous?",
+   "free": "Is generosity one of Ivan's traits?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is generosity one of Ivan's traits?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 19,
+   "session": 4,
+   "index": 2,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Karl careful?",
+   "free": "Would you describe Karl as careful?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Karl as careful?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 19,
+   "session": 5,
+   "index": 0,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Karl live in Rennes?",
+   "free": "Is Rennes where Karl lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Rennes where Karl lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 19,
+   "session": 5,
+   "index": 1,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Karl live in Rennes?",
+   "free": "Does Karl reside in Rennes?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Karl reside in Rennes?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 19,
+   "session": 5,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Ivan a teacher?",
+   "free": "Does Ivan work as a teacher?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Ivan work as a teacher?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 19,
+   "session": 6,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Heidi a chess player?",
+   "free": "Does Heidi play chess?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Heidi play chess?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 19,
+   "session": 6,
+   "index": 1,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Karl careful?",
+   "free": "Is Karl a careful person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Karl a careful person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 19,
+   "session": 6,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Heidi a chess player?",
+   "free": "Does Heidi play chess?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is chess a game that Heidi plays?",
+     "refused": "judge"
+    },
+    {
+     "text": "Does Heidi play chess?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 19,
+   "session": 7,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Wendy a teacher?",
+   "free": "Is Wendy employed as a teacher?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Wendy employed as a teacher?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 19,
+   "session": 7,
+   "index": 1,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Yara live in Tours?",
+   "free": "Is Tours the city where Yara lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Tours the city where Yara lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 19,
+   "session": 7,
+   "index": 2,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Quinn live in Caen?",
+   "free": "Is Quinn a resident of Caen?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Caen the place where Quinn lives?",
+     "refused": "judge"
+    },
+    {
+     "text": null,
+     "refused": "form"
+    },
+    {
+     "text": "Is Quinn a resident of Caen?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 19,
+   "session": 8,
+   "index": 0,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Karl careful?",
+   "free": "Is carefulness a quality Karl has?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is carefulness a quality Karl has?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 19,
+   "session": 8,
+   "index": 1,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Quinn live in Caen?",
+   "free": "Does Quinn reside in Caen?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Quinn reside in Caen?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 19,
+   "session": 8,
+   "index": 2,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Heidi generous?",
+   "free": "Does Heidi have a generous nature?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Heidi have a generous nature?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 19,
+   "session": 9,
+   "index": 0,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Yara a teacher?",
+   "free": "Does Yara teach for a living?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Yara teach for a living?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 19,
+   "session": 9,
+   "index": 1,
+   "kind": "chain2",
+   "gold": "yes",
+   "canonical": "Is Heidi calm?",
+   "free": "Would you describe Heidi as a calm person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you describe Heidi as a calm person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 19,
+   "session": 9,
+   "index": 2,
+   "kind": "chain",
+   "gold": "no",
+   "canonical": "Is Karl careful?",
+   "free": "Would you say Karl is careful?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you say Karl is careful?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 19,
+   "session": 10,
+   "index": 0,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Mike live in Metz?",
+   "free": "Is Metz where Mike lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Metz where Mike lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 19,
+   "session": 10,
+   "index": 1,
+   "kind": "unknown",
+   "gold": "unknown",
+   "canonical": "Is Wendy careful?",
+   "free": "Would you say Wendy is a careful person?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Would you say Wendy is a careful person?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 19,
+   "session": 10,
+   "index": 2,
+   "kind": "chain2",
+   "gold": "no",
+   "canonical": "Is Carol patient?",
+   "free": "Does Carol have patience?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Carol have patience?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 19,
+   "session": 11,
+   "index": 0,
+   "kind": "update_old",
+   "gold": "no",
+   "canonical": "Does Zack live in Dijon?",
+   "free": "Is Dijon the city where Zack lives?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Dijon the city where Zack lives?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 19,
+   "session": 11,
+   "index": 1,
+   "kind": "update_new",
+   "gold": "yes",
+   "canonical": "Does Zack live in Caen?",
+   "free": "Does Zack reside in Caen?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Does Zack reside in Caen?",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 19,
+   "session": 11,
+   "index": 2,
+   "kind": "recall",
+   "gold": "yes",
+   "canonical": "Is Yara a teacher?",
+   "free": "Is Yara a teacher by profession?",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Is Yara a teacher by profession?",
+     "refused": null
+    }
+   ]
+  }
+ ]
+}
