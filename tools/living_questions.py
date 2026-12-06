@@ -794,7 +794,7 @@ def main(argv=None, client=None) -> dict:
     if (a.gate or a.sandbox or a.audit_sheet or a.audit_verdict) and not debug:
         raise SystemExit(f"STOP: gate, sandbox and audit work on the debug seeds {DEBUG_SEEDS} only")
     if not (a.gate or a.sandbox or a.dry_run or debug) and a.seed in USED_SEEDS:
-        raise SystemExit(f"STOP: seed {a.seed} has already been used; a measurement needs never-used worlds (phase D'', logbook 98: seed 29)")
+        raise SystemExit(f"STOP: seed {a.seed} has already been used; a measurement needs never-used worlds (next free seed: 31, logbook 101)")
     if debug and not (a.gate or a.sandbox or a.generate_only or a.audit_verdict is not None or a.dry_run):
         raise SystemExit(f"STOP: seed {a.seed} is a debug seed: use --gate (step 1 of logbook 91) or --sandbox (no claim)")
     if a.dry_run:
