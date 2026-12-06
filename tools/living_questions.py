@@ -38,12 +38,19 @@ the names of the memory by itself.
    in the question is checked by the fidelity judge against it; DIFFERENT -> unknown). free_names is the checked
    answer, free_names_unchecked the same readings without the check. --question-note 1 --no-substitution-check
    reproduces n°91. Phase D': --seed 23 --worlds 20 --batch --skip-nonames.
+6. Phase D'' (logbook 97-98): in phase D' the check refused 14 right readings and caught nothing. --shadow-check keeps
+   the check in SHADOW: computed on the same readings by the same rule and judge, reported, never applied. free_names
+   is then the goal answered as read (question note 2); free_names_checked is what the check would have answered, and
+   every check is tallied by what it would have done (a refusal that loses a right answer, catches an asserted error
+   or meets a wrong unknown; a keep that lets an asserted error through). Phase D'': --seed 29 --worlds 20 --batch
+   --skip-nonames --shadow-check, with the gate (--gate --shadow-check) on the same debug set and audit.
 
   step 1a  python tools/living_questions.py --seed 11 --worlds 5 --generate-only --audit-sheet
   step 1b  python tools/living_questions.py --seed 11 --worlds 5 --audit-verdict none        (or "4,17")
   step 1c  python tools/living_questions.py --seed 11 --worlds 5 --gate
   step 2   python tools/living_questions.py --seed 19 --worlds 10 --batch --state-dir <Drive folder>   (n°91; phase D':
-           --seed 23 --worlds 20 --batch --skip-nonames, with the gate on the same debug set and audit)
+           --seed 23 --worlds 20 --batch --skip-nonames, with the gate on the same debug set and audit; phase D'':
+           --seed 29 --worlds 20 --batch --skip-nonames --shadow-check, the gate with --gate --shadow-check)
   any step with --dry-run prints its calls and an estimated cost without a call
 """
 from __future__ import annotations
@@ -70,7 +77,8 @@ from living_lab_language import reading, sign_test, surfaces                    
 WRITER_MODEL, JUDGE_MODEL, READER_MODEL = "claude-opus-5-5", "claude-haiku-5-5", "claude-sonnet-5-5"
 GENERATION_VERSION = "g1"            # writer prompt, checks and judge prompt below; recorded in the frozen set
 MAX_WORDS, MAX_REWRITES, AUDIT_N = 25, 2, 30
-PIPELINES = ("canon", "free_names", "free_names_unchecked", "free_names_bfs", "free_nonames", "free_template")
+PIPELINES = ("canon", "free_names", "free_names_unchecked", "free_names_checked", "free_names_bfs", "free_nonames",
+             "free_template")
 QUESTIONS_DIR = ROOT / "tests_lab" / "questions"
 RESULTS_DIR = ROOT / "tests_lab" / "resultats" / "living"
 
@@ -561,7 +569,9 @@ def run(a, client=None) -> dict:
     # ---- 3. offline: memories rebuilt from the chains, every pipeline decided
     rows, questions = [], []
     failed = {"fact_readings": 0, "question_names": 0, "question_nonames": 0}
-    checks, check_ledger = {"checked": 0, "kept": 0, "refused": 0}, Ledger()
+    checks = {"checked": 0, "kept": 0, "refused": 0, "refused_lost_right": 0, "refused_caught_asserted": 0,
+              "refused_wrong_unknown": 0, "kept_let_asserted": 0}
+    check_ledger = Ledger()
     for w, sess in surf.items():
         mem, chain = B.Memory(), chains[f"lex|{w}"]
         for s, (texts, qs) in enumerate(sess):
@@ -582,6 +592,8 @@ def run(a, client=None) -> dict:
                         ans[f"free_{c}"] = ("unknown", 0, True)
                         if c == "names":
                             ans["free_names_bfs"] = ans["free_names_unchecked"] = ("unknown", 0, True)
+                            if a.shadow_check:
+                                ans["free_names_checked"] = ("unknown", 0, True)
                         rec[f"goal_{c}"] = None
                         continue
                     prog = parse(r["program"])
@@ -589,6 +601,8 @@ def run(a, client=None) -> dict:
                     if c == "names":
                         ans["free_names_bfs"] = (*mem.decide_goal(prog, trivial=True), False)
                         ans["free_names_unchecked"] = ans["free_names"]
+                        if a.shadow_check:
+                            ans["free_names_checked"] = ans["free_names"]
                         g = B.goal_of_program(prog)
                         if a.substitution_check and g is not None and not g[2]:
                             chk = check_substitution(raw, check_ledger, a.judge, it["free"], g[1])
@@ -596,10 +610,18 @@ def run(a, client=None) -> dict:
                                 checks["checked"] += 1
                                 checks["kept" if chk["kept"] else "refused"] += 1
                                 rec["check"] = "kept" if chk["kept"] else "refused"
+                                was = ans["free_names_unchecked"][0]               # what the check would do (logbook 98)
+                                effect = ("lost_right" if was == gold else "caught_asserted" if was != "unknown"
+                                          else "wrong_unknown") if not chk["kept"] else \
+                                         ("let_asserted" if was != gold and was != "unknown" else None)
+                                if effect:
+                                    checks[("refused_" if not chk["kept"] else "kept_") + effect] += 1
+                                    rec["check_effect"] = effect
                                 if debug:
                                     rec["check_rendered"] = chk["rendered"]
                                 if not chk["kept"]:
-                                    ans["free_names"] = ("unknown", 0, False)          # the system abstains
+                                    target = "free_names_checked" if a.shadow_check else "free_names"
+                                    ans[target] = ("unknown", 0, False)                # the system abstains (in shadow: reported only)
                     rec[f"goal_{c}"] = (B.goal_of_program(prog) or (None,))[0]
                     rec[f"rounds_{c}"] = r["rounds"]
                     if debug:
@@ -633,12 +655,17 @@ def run(a, client=None) -> dict:
               + f" {st['asserted_errors']:>13} {st['facts_per_question']:>8.2f}")
     agree = sum(q.get("goal_names") == q["goal_canon"] for q in questions)
     print(f"goal read with the names = canonical goal: {agree}/{n_q} ({100 * agree / max(1, n_q):.1f}%, reported)")
-    out["substitution_check"] = {**checks, "on": a.substitution_check, "question_note": a.question_note,
+    check_mode = "shadow" if a.shadow_check else "on" if a.substitution_check else "off"
+    out["substitution_check"] = {**checks, "on": a.substitution_check, "mode": check_mode, "question_note": a.question_note,
                                  "per_kind": {k: [sum(q.get("check") == v and q["kind"] == k for q in questions)
                                                   for v in ("kept", "refused")] for k in KINDS_V2}}
-    print(f"question note {a.question_note}; substitution check {'on' if a.substitution_check else 'off'}: "
+    print(f"question note {a.question_note}; substitution check {check_mode}: "
           f"{checks['checked']} goals named something the question does not say, {checks['kept']} kept by the judge, "
-          f"{checks['refused']} refused (answered unknown)")
+          f"{checks['refused']} refused ({'reported as free_names_checked, never applied' if a.shadow_check else 'answered unknown'})")
+    if checks["checked"]:
+        print(f"   what the check {'would have done' if a.shadow_check else 'did'}: refusals that lose a right answer "
+              f"{checks['refused_lost_right']}, that catch an asserted error {checks['refused_caught_asserted']}, that meet a "
+              f"wrong unknown {checks['refused_wrong_unknown']}; keeps that let an asserted error through {checks['kept_let_asserted']}")
     print(f"failed calls: {failed} (a failed question reading counts as wrong, a failed fact reading as an empty reading)")
     # ---- criteria (logbook 91)
     P = out["pipelines"]
@@ -663,7 +690,13 @@ def run(a, client=None) -> dict:
               f"names right {l_} | sign test p = {sign_test(w_, l_):.2g}  {'PASS' if crit['D2'] else 'FAIL'}{tag}")
     if mode == "measurement":
         crit["claim"] = v_ok and d1 and d3
-        scope = "logbook 91" + (", phase D' of logbook 94" if a.question_note == 2 else "")
+        scope = "logbook 91" + ((", phase D'' of logbook 98 (question note 2, the check in shadow)" if a.shadow_check
+                                 else ", phase D' of logbook 94") if a.question_note == 2 else "")
+        if P["free_names"]["asserted_errors"] == 0:
+            n_fn = P["free_names"]["n"]
+            crit["asserted_rate_upper95"] = round(3 / n_fn, 4)
+            print(f"reported: 0 asserted error in {n_fn} questions -> 95% upper bound of the asserted-error rate "
+                  f"{100 * 3 / n_fn:.2f}% (rule of three)")
         print(f"CLAIM (V, D1 and D3): {('ESTABLISHED within the scope of ' + scope) if crit['claim'] else 'NOT established'}")
     out["criteria"] = crit
     if a.gate:
@@ -741,6 +774,8 @@ def main(argv=None, client=None) -> dict:
     ap.add_argument("--question-note", type=int, default=2, choices=(1, 2), help="1: logbook 91; 2: logbook 94 (default)")
     ap.add_argument("--no-substitution-check", dest="substitution_check", action="store_false",
                     help="answer the goal read with the names as it is (logbook 91); default: the check of logbook 94")
+    ap.add_argument("--shadow-check", action="store_true",
+                    help="phase D'' (logbook 98): compute and report the substitution check, never apply it")
     ap.add_argument("--skip-nonames", action="store_true", help="do not read the questions without the names (phase D')")
     ap.add_argument("--batch", action="store_true")
     ap.add_argument("--state-dir", help="where the batch state is kept and the result copied (on Colab: a Drive folder, so that a reset runtime resumes)")
@@ -749,6 +784,8 @@ def main(argv=None, client=None) -> dict:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-write", action="store_true")
     a = ap.parse_args(argv)
+    if a.shadow_check and not a.substitution_check:
+        raise SystemExit("STOP: --shadow-check computes the check: it cannot go with --no-substitution-check")
     global ARCHIVE
     ARCHIVE = not a.no_write
     debug = a.seed in DEBUG_SEEDS
@@ -757,7 +794,7 @@ def main(argv=None, client=None) -> dict:
     if (a.gate or a.sandbox or a.audit_sheet or a.audit_verdict) and not debug:
         raise SystemExit(f"STOP: gate, sandbox and audit work on the debug seeds {DEBUG_SEEDS} only")
     if not (a.gate or a.sandbox or a.dry_run or debug) and a.seed in USED_SEEDS:
-        raise SystemExit(f"STOP: seed {a.seed} has already been used; a measurement needs never-used worlds (phase D', logbook 94: seed 23)")
+        raise SystemExit(f"STOP: seed {a.seed} has already been used; a measurement needs never-used worlds (phase D'', logbook 98: seed 29)")
     if debug and not (a.gate or a.sandbox or a.generate_only or a.audit_verdict is not None or a.dry_run):
         raise SystemExit(f"STOP: seed {a.seed} is a debug seed: use --gate (step 1 of logbook 91) or --sandbox (no claim)")
     if a.dry_run:

@@ -212,6 +212,45 @@ try:
     assert again["gate"]["G1"] and again["gate"]["pass"], again["gate"]
 finally:
     Q.QUESTIONS_DIR = keep_q
+# ---- 8b. phase D'' (logbook 98): the check in SHADOW, computed and reported, never applied
+off, _ = quiet(SB + ["--skip-nonames", "--no-substitution-check"], client=Scripted(doubt_home=True))
+on, _ = quiet(SB + ["--skip-nonames"], client=Scripted(doubt_home=True))
+sh, shtext = quiet(SB + ["--skip-nonames", "--shadow-check"], client=Scripted(doubt_home=True))
+P_off, P_on, P_sh, S_on, S_sh = off["pipelines"], on["pipelines"], sh["pipelines"], on["substitution_check"], sh["substitution_check"]
+assert S_on["refused"] > 0 and S_on["refused_lost_right"] == S_on["refused"] and S_on["refused_caught_asserted"] == 0, S_on
+assert P_on["free_names"]["pct"] < P_off["free_names"]["pct"], "phase D': the check turns right readings into unknown"
+assert P_sh["free_names"] == P_off["free_names"] == P_sh["free_names_unchecked"], "in shadow the answers are the readings as read"
+assert P_sh["free_names_checked"] == P_on["free_names"], "free_names_checked = what the applied check answers"
+assert {k: S_sh[k] for k in S_on if k not in ("mode",)} == {k: S_on[k] for k in S_on if k not in ("mode",)}, (S_sh, S_on)
+assert S_sh["mode"] == "shadow" and S_on["mode"] == "on" and off["substitution_check"]["mode"] == "off"
+assert "free_names_checked" not in P_on and "free_names_checked" not in P_off
+assert "never applied" in shtext and "would have done" in shtext
+assert all(q["free_names"] == q["free_names_unchecked"] for q in sh["questions"])
+assert sum(q.get("check_effect") == "lost_right" for q in sh["questions"]) == S_sh["refused_lost_right"]
+# an asserted error the shadow check would have caught still counts: D1 fails (logbook 98)
+sh93, _ = quiet(SB + ["--skip-nonames", "--shadow-check", "--question-note", "1"], client=Scripted(attract=True))
+assert sh93["pipelines"]["free_names"]["asserted_errors"] >= 1 and not sh93["criteria"]["D1"], sh93["pipelines"]["free_names"]
+assert sh93["substitution_check"]["refused_caught_asserted"] == sh93["pipelines"]["free_names"]["asserted_errors"]
+assert sh93["pipelines"]["free_names_checked"]["asserted_errors"] == 0
+try:
+    quiet(SB + ["--shadow-check", "--no-substitution-check"], client=Scripted())
+    raise AssertionError("--shadow-check with --no-substitution-check must be refused")
+except SystemExit:
+    pass
+# the gate in shadow, on the same set and audit
+gsh, _ = quiet(ARGS + ["--gate", "--shadow-check"], client=Scripted(doubt_home=True))
+assert gsh["gate"]["pass"] and gsh["args"]["shadow_check"] is True and gsh["substitution_check"]["mode"] == "shadow"
+assert gsh["substitution_check"]["refused"] > 0 and gsh["pipelines"]["free_names"]["pct"] == 100
+# the Batch path in shadow gives the synchronous results (the checks are synchronous calls after the readings)
+bsh, _ = quiet(SB + ["--skip-nonames", "--shadow-check", "--batch", "--state-dir", tempfile.mkdtemp()],
+               client=DualAPI({}, Scripted(doubt_home=True)))
+assert bsh["pipelines"] == P_sh and bsh["substitution_check"] == S_sh, (bsh["substitution_check"], S_sh)
+# seed 29 is the measured seed of phase D'': the diagnosis tool refuses it, a measurement command is not refused upfront
+import living_bench as LB
+assert 29 in LB.MEASURED_SEEDS and 29 not in LB.USED_SEEDS and 23 in LB.USED_SEEDS
+r29 = Q.main(["--seed", "29", "--worlds", "20", "--batch", "--skip-nonames", "--shadow-check", "--dry-run"])
+assert r29["questions"] > 400 and r29["estimated_usd"] < 3, r29
+
 # ---- 9. logbook 96: every API call of the tool through the REAL SDK, offline (its own argument checks)
 from scripted_translator import sdk_offline_client, SDK_PARAMS
 try:
@@ -231,6 +270,10 @@ else:
     viasdk, _ = quiet(["--seed", "5", "--worlds", "2", "--sessions", "8", "--questions-dir", str(tmp4), "--no-write",
                        "--sandbox"], client=sdk_offline_client(Scripted(attract=True)))
     assert viasdk["criteria"]["D1"] and viasdk["substitution_check"]["checked"] > 0, viasdk["substitution_check"]
+    shsdk, _ = quiet(["--seed", "5", "--worlds", "2", "--sessions", "8", "--questions-dir", str(tmp4), "--no-write",
+                      "--sandbox", "--skip-nonames", "--shadow-check"], client=sdk_offline_client(Scripted(doubt_home=True)))
+    assert shsdk["substitution_check"]["mode"] == "shadow" and shsdk["substitution_check"]["checked"] > 0
+    assert shsdk["pipelines"]["free_names"] == shsdk["pipelines"]["free_names_unchecked"]
     import grandnexus.llm_interface.translator_v5 as T5
     trx = T5.Translator(client=sdk_offline_client())
     assert trx._call(T5.SYSTEM_TRANSLATE, "TEXT:\nA is p.\n\nQUESTION (or statement to verify):\nIs A p?", "x")
