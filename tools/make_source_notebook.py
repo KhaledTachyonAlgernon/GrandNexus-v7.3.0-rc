@@ -2,7 +2,7 @@
 """
 Source notebook for the project folder: STATUS.md, the git history, then every text file of the repository as a
 `%%writefile` cell (Runtime > Run all rewrites the package under /content/GrandNexus). Excluded: the archive/ and
-services_1505/ originals, result JSONs and saved memories (they quote item texts), caches, empty files, notebooks.
+services_1505/ originals, result JSONs and saved memories (they quote item texts), the frozen question sets, caches, empty files, notebooks.
 The complete zip (with .git) stays the reference; this notebook exists because the project folder takes no zip.
 
   python tools/make_source_notebook.py --version v7.2.4-rc --out GrandNexus_v7_2_4-rc_source.ipynb \\
@@ -18,7 +18,8 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TEXT_SUFFIXES = {".py", ".md", ".txt", ".sh", ".toml", ".cfg", ".ini", ".yaml", ".yml", ".nx", ".json"}
-EXCLUDE_DIRS = ("archive/", "services_1505/", "tests_lab/resultats/", "tests_lab/data/", "notebooks/", ".git/")
+EXCLUDE_DIRS = ("archive/", "services_1505/", "tests_lab/resultats/", "tests_lab/data/", "notebooks/", ".git/",
+                "tests_lab/questions/")   # frozen question sets: a measured seed's questions are never shown (logbook 99)
 EXCLUDE_FILES = {"LOGBOOK.md"}           # delivered apart as LOGBOOK_<version>.md
 
 
