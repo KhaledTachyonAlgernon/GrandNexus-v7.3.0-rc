@@ -125,13 +125,16 @@ def read_free(q, preds, attract=False):
 
 
 class Scripted:
-    def __init__(self, defects=None, mute_once=(), attract=False):
+    def __init__(self, defects=None, mute_once=(), attract=False, doubt_home=False):
         """defects (logbook 91): {canonical question: 'name' | 'negation' | 'other' | 'judge' | 'stubborn'} plants a
         defect in the first rewording of that question ('stubborn': in every rewording), or {'malformed': n} makes
-        the n first list replies malformed. mute_once: free questions whose first reading has no question line."""
+        the n first list replies malformed. mute_once: free questions whose first reading has no question line.
+        attract: under the question note 1, a quality absent from memory is read as a neighbouring one (logbook 93).
+        doubt_home: the judge refuses "X's home in C" against "X lives in C", a right reading (logbook 97)."""
         self.messages, self.calls, self.by = self, 0, Counter()
         self.defects, self.mute, self.malformed = dict(defects or {}), set(mute_once), int((defects or {}).get("malformed", 0))
         self.attract = attract
+        self.doubt_home = doubt_home     # logbook 97-98: the real judge refused some right residence rewordings
 
     def _reply(self, model, text):
         return SimpleNamespace(id="s", model=model, content=[SimpleNamespace(text=text)],
@@ -168,6 +171,7 @@ class Scripted:
         bad = bad or (qual(first) and qual(second) and qual(first) != qual(second))     # two different qualities
         place = lambda t: set(re.findall(r"\b(" + "|".join(CITIES) + r")\b", t))
         bad = bad or (place(first) and place(second) and place(first) != place(second))  # two different places
+        bad = bad or (self.doubt_home and "'s home in" in first and "lives in" in second)   # a right reading refused
         return self._reply(model, "DIFFERENT" if bad else "SAME")
 
     def _question(self, model, u):
