@@ -86,10 +86,13 @@ seed 37, 40 worlds x 12 sessions, frozen by sha before any run.**
   identical to the run without restart on 100% of the questions.
 - L3 footprint: boot under 0.5 s, shutdown leaves no thread; the minimal and full profiles unchanged
   (`tools/boot_profiles.py` four PASS + one for the living profile).
-- L4 replay: on the archived translator programs of the debug seeds (5, 11; 0 call), `tell` fed with those programs
-  gives the archived verdicts on 100% of the questions.
-- **Dumb control**, through the same `tell` / `ask` interface: `concat` (every fact told so far put back in the text
-  for the reasoner) and `always_unknown`. Expected from n°79: concat about 89% with dozens of asserted errors (moves);
+- L4 translator path: on the debug seeds (5, 11), `tell` with the scripted translator of the offline tests gives the
+  same verdicts as the bench's llm_lexicon / canon pipelines with that same scripted translator (0 call). No archive of
+  a measured seed is replayed: their fact readings were never kept (the batch state is deleted after a run; the result
+  files hold verdict rows only), so seeds 7-29 are not touched.
+- **Dumb control**, through the same `tell` / `ask` interface, offline and regenerated on seed 37 (not an archive):
+  `concat` (every sentence told so far plus the question, read by the grammar pathway, the concat of n°79-80),
+  `latest` (the trivial supersession rule of n°76) and `always_unknown`. Expected from n°79: concat about 89% with dozens of asserted errors (moves);
   L1 is only meaningful if the memory, not the interface, makes the difference.
 **Expected:** L1-L4 pass (the logic is moved, not changed); the risk is the 2025 modules' global state when two profiles
 boot in one process. **Cost:** 0 API call; offline tests added to `tests_lab/`.
