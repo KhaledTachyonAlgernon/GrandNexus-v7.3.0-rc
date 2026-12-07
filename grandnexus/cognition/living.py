@@ -71,12 +71,26 @@ class LivingMemory:
 
     # ---- state
     def reset(self) -> None:
-        self.lab = Structured()                 # grammar reader
-        self.mem = Memory()                     # translator reader
+        self._lab = None                        # grammar reader: Structured, built on first use (logbook 106)
+        self._mem = None                        # translator reader: Memory, built on first use (logbook 106)
         self.session = -1
         self.texts: List[tuple] = []            # (session, text, subjects whose residence it gives): concat / latest
         self.journal: List[list] = []           # what save() writes and load() replays
         self.failed_readings = 0
+
+    # The memories import the 2025 graph engine (networkx, numpy): about 1 s on Windows, so they are built on first use
+    # rather than at boot (logbook 105-106); their logic is unchanged.
+    @property
+    def lab(self) -> Structured:
+        if self._lab is None:
+            self._lab = Structured()
+        return self._lab
+
+    @property
+    def mem(self) -> Memory:
+        if self._mem is None:
+            self._mem = Memory()
+        return self._mem
 
     def new_session(self) -> int:
         self.session += 1

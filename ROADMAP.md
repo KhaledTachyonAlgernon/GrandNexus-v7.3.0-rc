@@ -3,7 +3,7 @@
 Written 2026-12-07, after phase D'' (logbook 101). Nothing here is measured or pre-registered. When Khaled picks a
 track, its proposal is copied into a new LOGBOOK entry marked "(pre-registered)", amended there if needed, and only
 then is the tool built and the run made (the rule of n°98: criteria fixed BEFORE building the tool).
-Seeds: used 1, 3, 5, 7, 11, 13, 17, 19, 23, 29; debug 5, 11. Proposed: 31 for phase E, 37 for the living profile.
+Seeds: used 1, 3, 5, 7, 11, 13, 17, 19, 23, 29, 37 (track L); debug 5, 11. Proposed: 31 for phase E.
 Every number below "expected" or "cost" is an estimate, not a criterion.
 
 ## Track E — facts in free language (the heaviest crutch left; API, about $3)
@@ -97,6 +97,10 @@ seed 37, 40 worlds x 12 sessions, frozen by sha before any run.**
 **Expected:** L1-L4 pass (the logic is moved, not changed); the risk is the 2025 modules' global state when two profiles
 boot in one process. **Cost:** 0 API call; offline tests added to `tests_lab/`.
 Later (not in this proposal): `tell` with the translator on real text, which is what Track F needs on Khaled's PC.
+
+**Done (logbook 102-105):** L1, L2, L4, L5 PASS on seed 37; L3 FAIL on boot time only (about 1 s on Windows, limit
+0.5 s). **L' (proposed):** build the memories on first use instead of at boot (networkx and numpy then load at the
+first tell), re-run `tools/boot_profiles.py` alone on Khaled's PC: five PASS with the living boot < 0.5 s; no new seed.
 
 ## Track F — Khaled's own small world (API, under $0.5; after E, needs L)
 

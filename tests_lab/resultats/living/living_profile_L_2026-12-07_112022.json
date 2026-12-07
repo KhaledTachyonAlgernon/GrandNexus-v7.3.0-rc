@@ -1,0 +1,214 @@
+{
+ "args": {
+  "seed": 37,
+  "worlds": 40,
+  "sessions": 12,
+  "translator_worlds": 5,
+  "expect_sha": "e8e2ae1cbfe276bb",
+  "dry_run": false,
+  "skip_boot_profiles": false,
+  "no_write": false
+ },
+ "content_sha": "e8e2ae1cbfe276bb",
+ "facts": 2139,
+ "questions": 1027,
+ "summary": {
+  "reference": {
+   "right": 1027,
+   "n": 1027,
+   "pct": 100.0,
+   "asserted_errors": 0,
+   "per_kind": {
+    "recall": [
+     223,
+     223
+    ],
+    "chain": [
+     158,
+     158
+    ],
+    "chain2": [
+     102,
+     102
+    ],
+    "update_new": [
+     149,
+     149
+    ],
+    "update_old": [
+     144,
+     144
+    ],
+    "unknown": [
+     251,
+     251
+    ]
+   }
+  },
+  "structured": {
+   "right": 1027,
+   "n": 1027,
+   "pct": 100.0,
+   "asserted_errors": 0,
+   "per_kind": {
+    "recall": [
+     223,
+     223
+    ],
+    "chain": [
+     158,
+     158
+    ],
+    "chain2": [
+     102,
+     102
+    ],
+    "update_new": [
+     149,
+     149
+    ],
+    "update_old": [
+     144,
+     144
+    ],
+    "unknown": [
+     251,
+     251
+    ]
+   }
+  },
+  "concat": {
+   "right": 883,
+   "n": 1027,
+   "pct": 85.98,
+   "asserted_errors": 144,
+   "per_kind": {
+    "recall": [
+     223,
+     223
+    ],
+    "chain": [
+     158,
+     158
+    ],
+    "chain2": [
+     102,
+     102
+    ],
+    "update_new": [
+     149,
+     149
+    ],
+    "update_old": [
+     0,
+     144
+    ],
+    "unknown": [
+     251,
+     251
+    ]
+   }
+  },
+  "latest": {
+   "right": 883,
+   "n": 1027,
+   "pct": 85.98,
+   "asserted_errors": 0,
+   "per_kind": {
+    "recall": [
+     223,
+     223
+    ],
+    "chain": [
+     158,
+     158
+    ],
+    "chain2": [
+     102,
+     102
+    ],
+    "update_new": [
+     149,
+     149
+    ],
+    "update_old": [
+     0,
+     144
+    ],
+    "unknown": [
+     251,
+     251
+    ]
+   }
+  },
+  "always_unknown": {
+   "right": 251,
+   "n": 1027,
+   "pct": 24.44,
+   "asserted_errors": 0,
+   "per_kind": {
+    "recall": [
+     0,
+     223
+    ],
+    "chain": [
+     0,
+     158
+    ],
+    "chain2": [
+     0,
+     102
+    ],
+    "update_new": [
+     0,
+     149
+    ],
+    "update_old": [
+     0,
+     144
+    ],
+    "unknown": [
+     251,
+     251
+    ]
+   }
+  }
+ },
+ "agreement": {
+  "same": 1027,
+  "n": 1027
+ },
+ "restart": {
+  "n": 707,
+  "same": 707,
+  "worlds_not_paired": 0
+ },
+ "translator": {
+  "n": 247,
+  "right": 247,
+  "same_llm_lexicon": 247,
+  "same_canon": 247,
+  "differences": []
+ },
+ "boot_profiles": {
+  "C-equivalence": true,
+  "C-footprint": true,
+  "C-tags": true,
+  "full profile unchanged": true,
+  "living profile": false
+ },
+ "L5": {
+  "only_concat_asserted": 144,
+  "only_structured_asserted": 0,
+  "p": 8.96831017167883e-44
+ },
+ "floor_pct": 24.44,
+ "criteria": {
+  "L1": true,
+  "L2": true,
+  "L3": false,
+  "L4": true,
+  "L5": true
+ },
+ "claim": false
+}
