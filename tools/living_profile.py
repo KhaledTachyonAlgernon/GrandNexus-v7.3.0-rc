@@ -20,7 +20,8 @@ Per world of (b)
 Criteria (logbook 102)
   L1  on (a), structured = the reference on 100% of the questions, >= 99% right, 0 asserted error
   L2  on (a), the restart gives the verdicts of the run without restart on 100% of the questions of sessions 7-12
-  L3  tools/boot_profiles.py: its four PASS + the living profile's PASS (boot < 0.5 s, no thread left, L1-L2 on 2 debug worlds)
+  L3  tools/boot_profiles.py: its four PASS + the living profile's PASS (boot < 0.5 s, no thread left, L1-L2 on 2 debug worlds
+      asked of the booted instance itself, in lab and in live mode: logbook 104)
   L4  on (b), the profile = both references on 100% of the questions
   L5  on (a), structured beats concat on asserted errors: paired sign test on the questions where exactly one of them
       asserts an error, p < 0.05
@@ -67,32 +68,45 @@ def _boot(**kw):
     return boot(log_level=logging.CRITICAL, llm="off", profile="living", **kw)
 
 
-def profile_world(world, pipelines=PIPELINES, restart_after: int | None = None, boot_kw=None) -> list:
-    """Tell / ask through boot(profile="living") on one world; [(session, kind, gold, {pipeline: verdict})].
-    restart_after=k: save after session k (1-based), shut down, boot again, load, go on."""
+def profile_world(world, pipelines=PIPELINES, restart_after: int | None = None, boot_kw=None, gn=None) -> list:
+    """Tell / ask through boot(profile="living") on one world; [(session, kind, question, gold, {pipeline: verdict})].
+    restart_after=k: save after session k (1-based), shut down, boot again (same boot_kw), load, go on.
+    gn: ask an instance already booted (for instance in live mode, tools/boot_profiles.py): its living memory is reset
+    first and the instance is left running (without restart_after) for its owner to shut down (logbook 104)."""
     boot_kw = boot_kw or {}
-    gn, out = _boot(**boot_kw), []
+    own = gn is None
+    if own:
+        gn = _boot(**boot_kw)
+    else:
+        gn.core_modules["living_memory"].reset()
+    out = []
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="living_"))
     for s, (facts, questions) in enumerate(world.sessions):
         if restart_after is not None and s == restart_after:
             gn.save(tmp / "memory.json")
             gn.shutdown()
-            gn = _boot(**boot_kw)
+            gn, own = _boot(**boot_kw), True
             gn.load(tmp / "memory.json")
         gn.new_session()
         for f in facts:
             gn.tell(f)
         for kind, q, gold in questions:
-            out.append((s, kind, gold, {p: gn.ask(q, pipeline=p) for p in pipelines}))
-    gn.shutdown()
+            out.append((s, kind, q, gold, {p: gn.ask(q, pipeline=p) for p in pipelines}))
+    if own:
+        gn.shutdown()
     return out
+
+
+def same_questions(a: list, b: list) -> bool:
+    """Two runs saw exactly the same questions, in the same order (logbook 104: checked before any pairing)."""
+    return len(a) == len(b) and all(x[:4] == y[:4] for x, y in zip(a, b))
 
 
 def lab_reference(world, extractor, reasoner) -> list:
     """tools/living_lab.py run directly: the graph+episodic verdict of every question, in order."""
     import living_lab as LAB
     rows, _fid = LAB.run_world(world, extractor, reasoner)
-    return [r["answer"] for r in rows if r["pipeline"] == "graph+episodic"]
+    return [(r["kind"], r["gold"], r["answer"]) for r in rows if r["pipeline"] == "graph+episodic"]
 
 
 def check_a(seed: int, n_worlds: int, sessions: int, restart_after: int = 6, log=print) -> dict:
@@ -100,21 +114,51 @@ def check_a(seed: int, n_worlds: int, sessions: int, restart_after: int = 6, log
     from grandnexus.cognition.perception.premise_extractor import PremiseExtractor
     from grandnexus.cognition.reasoning.text_reasoner import TextReasoner
     extractor, reasoner = PremiseExtractor(), TextReasoner()
-    rows, restart = [], {"n": 0, "same": 0}
+    rows, restart = [], {"n": 0, "same": 0, "worlds_not_paired": 0}
     for w in range(n_worlds):
         world = WorldV2(seed * 1000 + w, sessions, 5, 3)
         ref = lab_reference(world, extractor, reasoner)
         run = profile_world(world)
-        assert len(ref) == len(run), "the reference and the profile did not see the same questions"
+        assert len(ref) == len(run) and [(k, g) for k, g, _a in ref] == [(x[1], x[3]) for x in run], \
+            "the reference and the profile did not see the same questions"
         again = profile_world(world, pipelines=PIPELINES, restart_after=restart_after)
-        for (s, kind, gold, ans), r, (s2, _k, _g, ans2) in zip(run, ref, again):
+        paired = same_questions(run, again)          # logbook 104: never zip runs of different lengths or questions
+        if not paired:
+            restart["worlds_not_paired"] += 1
+        for i, ((s, kind, _q, gold, ans), (_k, _g, r)) in enumerate(zip(run, ref)):
             rows.append({"world": w, "session": s, "kind": kind, "gold": gold, "reference": r, **ans})
             if s >= restart_after:
                 restart["n"] += 1
-                restart["same"] += ans2 == ans
+                restart["same"] += paired and again[i][4] == ans
         if log and (w + 1) % 10 == 0:
             log(f"  (a) {w + 1}/{n_worlds} worlds")
     return {"rows": rows, "restart": restart}
+
+
+def check_instance(gn, seed: int, n_worlds: int, sessions: int, boot_kw: dict, restart_after: int = 6) -> dict:
+    """The living check of tools/boot_profiles.py (L3), asked of the booted instance itself (lab or live mode,
+    logbook 104): on debug worlds, gn's own tell / ask against tools/living_lab.py's graph+episodic, and a restart
+    booted with the same boot_kw (same mode) against gn's answers."""
+    from grandnexus.cognition.perception.premise_extractor import PremiseExtractor
+    from grandnexus.cognition.reasoning.text_reasoner import TextReasoner
+    extractor, reasoner = PremiseExtractor(), TextReasoner()
+    out = {"n": 0, "agree": 0, "restart_n": 0, "restart_same": 0, "not_paired": 0}
+    for w in range(n_worlds):
+        world = WorldV2(seed * 1000 + w, sessions, 5, 3)
+        ref = lab_reference(world, extractor, reasoner)
+        run = profile_world(world, pipelines=("structured",), gn=gn)
+        again = profile_world(world, pipelines=("structured",), restart_after=restart_after, boot_kw=boot_kw)
+        ok_ref = len(ref) == len(run) and [(k, g) for k, g, _a in ref] == [(x[1], x[3]) for x in run]
+        ok_again = same_questions(run, again)
+        out["not_paired"] += (not ok_ref) + (not ok_again)
+        for i, x in enumerate(run):
+            out["n"] += 1
+            out["agree"] += ok_ref and x[4]["structured"] == ref[i][2]
+            if x[0] >= restart_after:
+                out["restart_n"] += 1
+                out["restart_same"] += ok_again and again[i][4] == x[4]
+    gn.core_modules["living_memory"].reset()
+    return out
 
 
 def check_b(seeds=DEBUG_SEEDS, n_worlds: int = 5, sessions: int = 12, log=print) -> dict:
@@ -222,7 +266,7 @@ def main(argv=None) -> dict:
     st = summ["structured"]
     crit = {
         "L1": agree == len(rows) and st["pct"] >= 99 and st["asserted_errors"] == 0,
-        "L2": A["restart"]["same"] == A["restart"]["n"] and A["restart"]["n"] > 0,
+        "L2": A["restart"]["same"] == A["restart"]["n"] and A["restart"]["n"] > 0 and A["restart"]["worlds_not_paired"] == 0,
         "L3": None if L3 is None else all(L3.values()) and "living profile" in L3,
         "L4": Bres["same_llm_lexicon"] == Bres["n"] and Bres["same_canon"] == Bres["n"] and Bres["n"] > 0,
         "L5": w5 > l5 and p5 < 0.05,
@@ -235,7 +279,7 @@ def main(argv=None) -> dict:
     floor = 100 * sum(r["gold"] == "unknown" for r in rows) / max(1, len(rows))
     print(f"\nL1 agreement with the reference: {agree}/{len(rows)}; structured {st['pct']:.2f}% right, {st['asserted_errors']} asserted"
           f" -> {'PASS' if crit['L1'] else 'FAIL'}")
-    print(f"L2 restart after session 6: {A['restart']['same']}/{A['restart']['n']} questions of sessions 7-{a.sessions} identical"
+    print(f"L2 restart after session 6: {A['restart']['same']}/{A['restart']['n']} questions of sessions 7-{a.sessions} identical, {A['restart']['worlds_not_paired']} world(s) not paired"
           f" -> {'PASS' if crit['L2'] else 'FAIL'}")
     print(f"L3 boot_profiles: {L3} -> {'not run' if crit['L3'] is None else 'PASS' if crit['L3'] else 'FAIL'}")
     print(f"L4 translator reader (scripted): {Bres['same_llm_lexicon']}/{Bres['n']} = llm_lexicon, {Bres['same_canon']}/{Bres['n']} = canon ({Bres['right']} right)"

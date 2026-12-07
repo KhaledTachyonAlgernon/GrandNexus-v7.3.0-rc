@@ -78,9 +78,8 @@ living = None
 if profile == "living":            # logbook 102: tell / ask on 2 debug worlds against the bench, and a restart
     sys.path.insert(0, ROOT + "/tools")
     import living_profile
-    A = living_profile.check_a(5, 2, 12, log=None)
-    living = {"n": len(A["rows"]), "agree": sum(r["structured"] == r["reference"] for r in A["rows"]),
-              "restart_n": A["restart"]["n"], "restart_same": A["restart"]["same"]}
+    # asked of this instance itself (live or lab), the restart booted in the same mode (logbook 104)
+    living = living_profile.check_instance(gn, 5, 2, 12, boot_kw={"start_core": live})
 steps_ok, steps = sum(s.ok for s in gn.report), len(gn.report)
 t2 = time.time(); gn.shutdown(); t3 = time.time()
 time.sleep(0.5)
@@ -156,7 +155,7 @@ def main(argv=None) -> dict:
         if r["steps_ok"] != r["steps"]:
             bad.append(f"{mode}: steps {r['steps_ok']}/{r['steps']}")
         bad += [f"{mode}:{k}" for k, v in res[f"minimal/{mode}"]["answers"].items() if r["answers"].get(k) != v]
-        if not lv or lv["agree"] != lv["n"] or lv["restart_same"] != lv["restart_n"]:
+        if not lv or lv["n"] == 0 or lv["agree"] != lv["n"] or lv["restart_same"] != lv["restart_n"] or lv["not_paired"]:
             bad.append(f"{mode}: tell/ask {lv}")
     out["criteria"]["living profile"] = {"pass": not bad, "failures": bad}
     print()
