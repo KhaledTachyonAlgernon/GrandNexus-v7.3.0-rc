@@ -1,0 +1,296 @@
+{
+ "args": {
+  "seed": 31,
+  "worlds": 20,
+  "sessions": 12,
+  "model": "claude-sonnet-5-5",
+  "writer": "claude-opus-5-5",
+  "judge": "claude-haiku-5-5",
+  "preflight": false,
+  "generate_only": false,
+  "audit_sheet": false,
+  "audit_verdict": null,
+  "gate": false,
+  "sandbox": false,
+  "batch": true,
+  "state_dir": null,
+  "facts_dir": null,
+  "dry_run": false,
+  "max_gen_usd": null,
+  "no_write": false
+ },
+ "mode": "measurement",
+ "facts_sha": "8a1d45c3299755e6ed80ae33983a82346719eee2ede8b14f9f111f44a75e5bb8",
+ "generation": {
+  "facts": 1066,
+  "rewritten_first_try": 1016,
+  "refusals": {
+   "hedge": 2,
+   "judge": 49,
+   "negation": 2
+  },
+  "replacements": {
+   "replaced": 0,
+   "facts": 1066,
+   "rate": 0.0,
+   "per_kind": {
+    "role": [
+     0,
+     312
+    ],
+    "class_rule": [
+     0,
+     121
+    ],
+    "property_rule": [
+     0,
+     282
+    ],
+    "first_residence": [
+     0,
+     171
+    ],
+    "move": [
+     0,
+     180
+    ]
+   }
+  }
+ },
+ "failed_readings": {
+  "free": 0,
+  "seeded": 0
+ },
+ "pipelines": {
+  "free_facts": {
+   "right": 509,
+   "n": 515,
+   "pct": 98.83,
+   "asserted_errors": 0,
+   "per_kind": {
+    "recall": [
+     122,
+     127
+    ],
+    "chain": [
+     68,
+     68
+    ],
+    "chain2": [
+     50,
+     51
+    ],
+    "update_new": [
+     64,
+     64
+    ],
+    "update_old": [
+     62,
+     62
+    ],
+    "unknown": [
+     143,
+     143
+    ]
+   }
+  },
+  "seeded": {
+   "right": 513,
+   "n": 515,
+   "pct": 99.61,
+   "asserted_errors": 0,
+   "per_kind": {
+    "recall": [
+     127,
+     127
+    ],
+    "chain": [
+     68,
+     68
+    ],
+    "chain2": [
+     51,
+     51
+    ],
+    "update_new": [
+     64,
+     64
+    ],
+    "update_old": [
+     60,
+     62
+    ],
+    "unknown": [
+     143,
+     143
+    ]
+   }
+  },
+  "free_facts_bfs": {
+   "right": 509,
+   "n": 515,
+   "pct": 98.83,
+   "asserted_errors": 0,
+   "per_kind": {
+    "recall": [
+     122,
+     127
+    ],
+    "chain": [
+     68,
+     68
+    ],
+    "chain2": [
+     50,
+     51
+    ],
+    "update_new": [
+     64,
+     64
+    ],
+    "update_old": [
+     62,
+     62
+    ],
+    "unknown": [
+     143,
+     143
+    ]
+   }
+  },
+  "grammar_free": {
+   "right": 143,
+   "n": 515,
+   "pct": 27.77,
+   "asserted_errors": 0,
+   "per_kind": {
+    "recall": [
+     0,
+     127
+    ],
+    "chain": [
+     0,
+     68
+    ],
+    "chain2": [
+     0,
+     51
+    ],
+    "update_new": [
+     0,
+     64
+    ],
+    "update_old": [
+     0,
+     62
+    ],
+    "unknown": [
+     143,
+     143
+    ]
+   }
+  },
+  "always_unknown": {
+   "right": 143,
+   "n": 515,
+   "pct": 27.77,
+   "asserted_errors": 0,
+   "per_kind": {
+    "recall": [
+     0,
+     127
+    ],
+    "chain": [
+     0,
+     68
+    ],
+    "chain2": [
+     0,
+     51
+    ],
+    "update_new": [
+     0,
+     64
+    ],
+    "update_old": [
+     0,
+     62
+    ],
+    "unknown": [
+     143,
+     143
+    ]
+   }
+  }
+ },
+ "criteria": {
+  "VR": true,
+  "VR_replacements": {
+   "replaced": 0,
+   "facts": 1066,
+   "rate": 0.0,
+   "per_kind": {
+    "role": [
+     0,
+     312
+    ],
+    "class_rule": [
+     0,
+     121
+    ],
+    "property_rule": [
+     0,
+     282
+    ],
+    "first_residence": [
+     0,
+     171
+    ],
+    "move": [
+     0,
+     180
+    ]
+   }
+  },
+  "V": true,
+  "V_grammar_share": 0.0882,
+  "E1": true,
+  "E3": true,
+  "E2_reported": [
+   366,
+   0,
+   1.3306124500025471e-110
+  ],
+  "claim": true,
+  "asserted_rate_upper95": 0.0058
+ },
+ "cost": {
+  "reader": {
+   "usd": 0.9063,
+   "usd_without_cache": 1.9405,
+   "calls": 480,
+   "batch": true,
+   "cache_hit_share": 0.781
+  },
+  "generation": {
+   "claude-opus-5-5": {
+    "usd": 1.7793,
+    "usd_without_cache": 1.7793,
+    "calls": 42,
+    "batch": false,
+    "cache_hit_share": 0.0
+   },
+   "claude-haiku-5-5": {
+    "usd": 0.0487,
+    "usd_without_cache": 0.0487,
+    "calls": 1115,
+    "batch": false,
+    "cache_hit_share": 0.0
+   },
+   "usd": 1.828
+  },
+  "usd": 2.7343
+ },
+ "retries": 0,
+ "batches": 12
+}

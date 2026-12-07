@@ -19,7 +19,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TEXT_SUFFIXES = {".py", ".md", ".txt", ".sh", ".toml", ".cfg", ".ini", ".yaml", ".yml", ".nx", ".json"}
 EXCLUDE_DIRS = ("archive/", "services_1505/", "tests_lab/resultats/", "tests_lab/data/", "notebooks/", ".git/",
-                "tests_lab/questions/")   # frozen question sets: a measured seed's questions are never shown (logbook 99)
+                "tests_lab/questions/", "tests_lab/facts/")   # frozen sets: a measured seed's items are never shown (logbook 99, 113)
 EXCLUDE_FILES = {"LOGBOOK.md"}           # delivered apart as LOGBOOK_<version>.md
 
 
