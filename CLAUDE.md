@@ -40,5 +40,5 @@ Talk with Khaled in French. Code, commits, benches, notebooks, LOGBOOK, STATUS a
 - The current version and what is pending are in `STATUS.md` (section Handover); this file does not repeat them, so it
   cannot go stale (it said v7.3.0 until v7.7.3).
 - Offline checks (0 API call) can be run at any time: every `tests_lab/test_*.py` with `python -W ignore` (each must exit
-  0 and its last line must not start with FAIL), and `python -W ignore tools/boot_profiles.py` (four PASS lines).
+  0 and its last line must not start with FAIL), and `python -W ignore tools/boot_profiles.py` (five PASS lines: four for the full and minimal profiles, one for the living profile, logbook 102-103).
 - The next task comes from Khaled, with its criteria written in LOGBOOK.md first.

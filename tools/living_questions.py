@@ -73,6 +73,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from living_bench import CITIES, DEBUG_SEEDS, KINDS_V2, NAMES, USED_SEEDS, WorldV2          # noqa: E402
 import living_llm as B                                                                      # noqa: E402
 from living_lab_language import reading, sign_test, surfaces                                # noqa: E402
+from grandnexus.cognition.living import read_question as _read_question                    # noqa: E402
 
 WRITER_MODEL, JUDGE_MODEL, READER_MODEL = "claude-opus-5-5", "claude-haiku-5-5", "claude-sonnet-5-5"
 GENERATION_VERSION = "g1"            # writer prompt, checks and judge prompt below; recorded in the frozen set
@@ -456,22 +457,7 @@ def audit_text(audit) -> str:
 
 
 # ----------------------------------------------------------------------------- reading a question, the jobs
-def read_question(tr, question: str, block: str) -> dict:
-    """The translator reads a question asked alone. Its program is the question line; anything else it writes is
-    ignored. One more round when no valid question line came back."""
-    import grandnexus.llm_interface.translator_v5 as T
-    from grandnexus.nexus_logic import parse
-    user = block + T._user(B.QUESTION_TEXT, question)
-    program = T.extract_program(tr._call(T.SYSTEM_TRANSLATE, user, "question"))
-    prog, rounds = parse(program), 0
-    if not prog.questions and tr.corrective_rounds > 0:
-        rounds = 1
-        msg = (user + "\n\nYOUR PROGRAM:\n```nx\n" + program.strip() + "\n```\n\nThe checker found no valid question line"
-               + (":\n" + "\n".join(str(r) for r in prog.rejections) if prog.rejections else ".")
-               + "\n\nReturn the program again in the same format: exactly one line starting with \"?\" and ending with "
-                 "\".\", and nothing else.")
-        program = T.extract_program(tr._call(T.SYSTEM_TRANSLATE, msg, "correct"))
-    return {"program": program, "rounds": rounds}
+read_question = _read_question       # moved to grandnexus/cognition/living.py (logbook 102), unchanged
 
 
 def fact_chain(tr, sess: list, ontology: int, note: int = 1) -> list:

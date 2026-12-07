@@ -1,6 +1,6 @@
 # GrandNexus — module status
 
-Generated from `grandnexus/module_status.py` (v7.3.0, logbook 64-65). core: the demonstrated pathway, loaded by `boot(profile="minimal")`; supported: tested, used by the benches or kept for comparison; experimental: the 2025 ground, runs, not demonstrated; archive: superseded duplicates kept for history. A module moves up only with a measurement.
+Generated from `grandnexus/module_status.py` (v7.3.0, logbook 64-65). core: the demonstrated pathway, loaded by `boot(profile="minimal")` (and, for the living memory, `boot(profile="living")`, logbook 102); supported: tested, used by the benches or kept for comparison; experimental: the 2025 ground, runs, not demonstrated; archive: superseded duplicates kept for history. A module moves up only with a measurement.
 
 | Module | Tag | Why |
 |---|---|---|
@@ -8,6 +8,7 @@ Generated from `grandnexus/module_status.py` (v7.3.0, logbook 64-65). core: the 
 | `grandnexus.boot` | core | assembly; profile='minimal' is the core, profile='full' adds the experimental ground |
 | `grandnexus.cognition` | core | package of the cognitive modules |
 | `grandnexus.cognition.contracts` | core | shared result types of the reasoning pathway |
+| `grandnexus.cognition.living` | core | profile='living': tell / ask over the structured memory (logbook 102) |
 | `grandnexus.cognition.perception` | core | package of the premise extractor |
 | `grandnexus.cognition.perception.premise_extractor` | core | grammar pathway: text -> premises |
 | `grandnexus.cognition.reasoning` | core | package of the text reasoner |
@@ -18,6 +19,8 @@ Generated from `grandnexus/module_status.py` (v7.3.0, logbook 64-65). core: the 
 | `grandnexus.core.nexus_core` | core | NexusCore: the orchestrator (registers, starts, stops the modules) |
 | `grandnexus.llm_interface` | core | package of the translators (lazy exports since v7.3.0) |
 | `grandnexus.llm_interface.translator_v5` | core | Claude as anchored translator into the nexus_logic language |
+| `grandnexus.memory` | core | package of the memories (empty __init__); its own modules keep their tags |
+| `grandnexus.memory.living` | core | the living bench's structured memories, moved from the tools (logbook 79-102) |
 | `grandnexus.nexus_logic` | core | language spec and reference engine (package) |
 | `grandnexus.nexus_logic.asp` | core | clingo export (differential check, 1,218/1,218) |
 | `grandnexus.nexus_logic.bridge` | core | atoms of the grammar pathway -> nexus_logic program |
@@ -91,7 +94,6 @@ Generated from `grandnexus/module_status.py` (v7.3.0, logbook 64-65). core: the 
 | `grandnexus.io.external_connector_hub` | experimental | 2025 ground: runs, not demonstrated |
 | `grandnexus.kernel` | experimental | 2025 ground: runs, not demonstrated |
 | `grandnexus.kernel.kernel_bridge` | experimental | 2025 ground: runs, not demonstrated |
-| `grandnexus.memory` | experimental | 2025 ground: runs, not demonstrated |
 | `grandnexus.memory.memory_manager` | experimental | not loaded by any profile |
 | `grandnexus.memory.semantic_v2` | experimental | variant of semantic, not loaded by any profile |
 | `grandnexus.memory.working` | experimental | 2025 ground: runs, not demonstrated |

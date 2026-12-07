@@ -21,11 +21,8 @@ import argparse
 import json
 import logging
 import pathlib
-import re
 import sys
 import time
-import uuid
-from collections import defaultdict
 from math import comb
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -35,7 +32,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 from living_bench import KINDS_V2, WorldV2, words                                         # noqa: E402
 
 PIPELINES = ("concat", "overlap", "bfs+script", "graph+episodic", "semantic+episodic")
-ATOM = re.compile(r"^(not )?(\w+)\((\w+),(\w+)\)$")
+from grandnexus.memory.living import ATOM, Structured, verdict                         # noqa: E402,F401
+# (moved to grandnexus/memory/living.py in logbook 102, unchanged; re-exported here for the tools and tests)
 
 
 def node(x: str) -> str:
@@ -61,131 +59,6 @@ def expected_structure(meta) -> tuple:
         return ("fact", f"live({t(a)},in_{t(b)})")
     return ("univ", t(a), t(b), not pol)                 # is_a / has_property: category, object, negated
 
-
-def verdict(items: list, goal: str) -> str:
-    """Atoms and universal rules -> the reference engine's strict verdict, grounding the rules on the individuals as
-    the premise extractor does."""
-    from grandnexus.nexus_logic.bridge import verdict_from_atoms
-    facts = [it[1] for it in items if it[0] == "fact"]
-    univs = [it for it in items if it[0] == "univ"]
-    inds = []
-    for a in facts + [goal]:
-        m = ATOM.match(a)
-        if m and m.group(3) not in inds:
-            inds.append(m.group(3))
-    rules = [{"if": f"is({i},{u[1]})", "then": u[3].proposition(i)} for i in inds for u in univs]
-    return verdict_from_atoms(facts, rules, [goal], use_knowledge=False).answer
-
-
-class Structured:
-    """The three structured pipelines, fed with the same extracted items."""
-
-    def __init__(self) -> None:
-        from grandnexus.graph.graph_engine import InMemoryGraphEngine
-        from grandnexus.memory import semantic as S
-        from grandnexus.memory.episodic import EpisodicMemory, EpisodicMemoryConfig
-        self.S = S
-        self.items: list = []                                   # every extracted item, by index
-        self.adj: dict = defaultdict(list)                      # trivial: node -> [(next node, item index)]
-        self.live_log: list = []                                # trivial: (subject, value) in order
-        self.graph = InMemoryGraphEngine()
-        self.sem = S.SemanticMemory(S.SemanticMemoryConfig())
-        self.epi = EpisodicMemory(EpisodicMemoryConfig(single_valued_relations={"live": "not live({subject},{value})"}))
-        self.episode = None
-
-    def new_session(self) -> None:
-        if self.episode is not None:
-            self.epi.close_episode(self.episode)
-        self.episode = self.epi.create_episode("session").episode_id
-
-    def _node(self, x: str) -> None:
-        try:
-            self.graph.get_node(x)
-        except Exception:  # noqa: BLE001  (NodeNotFoundError)
-            self.graph.add_node(node_id=x, label="Concept")
-        if self.sem.get_concept(x) is None:
-            self.sem.add_concept(self.S.Concept(concept_id=x, name=x))
-
-    def add(self, item: tuple) -> None:
-        i = len(self.items)
-        self.items.append(item)
-        if item[0] == "fact":
-            m = ATOM.match(item[1])
-            if not m:
-                return
-            neg, rel, a, b = m.groups()
-            if rel == "live" and not neg:
-                self.live_log.append((a, b))
-                self.epi.add_event(self.episode, item[1], metadata={"subject": a, "relation": "live", "value": b})
-                return
-            src, dst = a, b
-        else:
-            src, dst = item[1], item[2]
-        self.adj[src].append((dst, i))
-        self._node(src)
-        self._node(dst)
-        self.graph.add_edge(src, dst, "rel", properties={"idx": i})
-        self.sem.add_relation(self.S.Relation(relation_id=str(uuid.uuid4()), source_concept_id=src,
-                                              relation_type=self.S.RelationType.RELATED_TO, target_concept_id=dst, properties={"idx": i}))
-
-    # ---- "is" questions: items on a path from the person to the asked concept
-    def path_trivial(self, a: str, b: str) -> list:
-        parent, frontier = {a: None}, [a]
-        for _ in range(3):
-            nxt = []
-            for x in frontier:
-                for y, i in self.adj.get(x, []):
-                    if y not in parent:
-                        parent[y] = (x, i)
-                        nxt.append(y)
-            frontier = nxt
-        out, cur = [], b if b in parent else None
-        while cur is not None and parent[cur] is not None:
-            cur, i = parent[cur]
-            out.insert(0, self.items[i])
-        return out
-
-    def path_graph(self, a: str, b: str) -> list:
-        try:
-            paths = self.graph.find_paths(a, b, max_depth=3)
-        except Exception:  # noqa: BLE001
-            return []
-        idx = []
-        for p in paths:
-            for x, y in zip(p, p[1:]):
-                for nb, eid, _t in self.graph.get_node_neighbors(x):
-                    if nb == y:
-                        i = (getattr(self.graph.get_edge(eid), "properties", None) or {}).get("idx")
-                        if i is not None and i not in idx:
-                            idx.append(i)
-        return [self.items[i] for i in idx]
-
-    def path_semantic(self, a: str, b: str) -> list:
-        parent, frontier = {a: None}, [a]
-        for _ in range(3):
-            nxt = []
-            for x in frontier:
-                for rel in self.sem.get_relations_by_source(x):
-                    if rel.target_concept_id not in parent:
-                        parent[rel.target_concept_id] = (x, rel.properties.get("idx"))
-                        nxt.append(rel.target_concept_id)
-            frontier = nxt
-        out, cur = [], b if b in parent else None
-        while cur is not None and parent[cur] is not None:
-            cur, i = parent[cur]
-            out.insert(0, self.items[i])
-        return out
-
-    # ---- "live" questions
-    def live_trivial(self, a: str) -> list:
-        vals = [v for s, v in self.live_log if s == a]
-        if not vals:
-            return []
-        cur = vals[-1]
-        return [("fact", f"live({a},{cur})")] + [("fact", f"not live({a},{v})") for v in dict.fromkeys(vals) if v != cur]
-
-    def live_episodic(self, goal: str) -> list:
-        return [("fact", e.content) for e in self.epi.retrieve_events(text=goal, max_results=4)]
 
 
 def run_world(world: WorldV2, extractor, reasoner, surface=None) -> tuple:

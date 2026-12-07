@@ -11,6 +11,8 @@ translator_v5 whose client returns fixed programs), shutdown time, threads left.
                  no core module (boot.py excepted) imports an experimental or archive module (PEP 562 lazy exports
                  are reported apart, logbook 65)
   no regression  the full profile still boots with every step OK
+  living profile (logbook 102) boot < 0.5 s, no thread left, every step OK, the minimal profile's answers, and tell / ask
+                 on 2 debug worlds (seed 5) equal to tools/living_lab.py's graph+episodic, unchanged after a restart
 Writes tests_lab/resultats/boot/boot_profiles_<date>.json.
 
   python tools/boot_profiles.py
@@ -72,13 +74,20 @@ for i, (text, _) in enumerate(SCRIPTED):
     r = tr.answer(text, mode="nx")
     answers[f"scripted_nx#{i}"] = r.get("answer") if isinstance(r, dict) else str(r)
 mods_run = sorted(m for m in sys.modules if m.startswith("grandnexus"))
+living = None
+if profile == "living":            # logbook 102: tell / ask on 2 debug worlds against the bench, and a restart
+    sys.path.insert(0, ROOT + "/tools")
+    import living_profile
+    A = living_profile.check_a(5, 2, 12, log=None)
+    living = {"n": len(A["rows"]), "agree": sum(r["structured"] == r["reference"] for r in A["rows"]),
+              "restart_n": A["restart"]["n"], "restart_same": A["restart"]["same"]}
 steps_ok, steps = sum(s.ok for s in gn.report), len(gn.report)
 t2 = time.time(); gn.shutdown(); t3 = time.time()
 time.sleep(0.5)
 left = [t.name for t in threading.enumerate() if t is not threading.main_thread() and t.is_alive()]
 print("@@" + json.dumps({"boot_s": round(t1 - t0, 3), "modules": len(mods_run), "modules_at_boot": len(mods_boot),
       "module_list": mods_run, "threads_after_boot": threads_boot, "shutdown_s": round(t3 - t2, 3), "threads_left": len(left),
-      "threads_left_names": left, "steps_ok": steps_ok, "steps": steps, "answers": answers}))
+      "threads_left_names": left, "steps_ok": steps_ok, "steps": steps, "answers": answers, "living": living}))
 '''
 
 
@@ -101,7 +110,7 @@ def main(argv=None) -> dict:
     sys.path.insert(0, str(ROOT))
     from grandnexus import module_status as M
     res = {}
-    for profile in ("full", "minimal"):
+    for profile in ("full", "minimal", "living"):
         for live in (False, True):
             key = f"{profile}/{'live' if live else 'lab'}"
             res[key] = run_worker(profile, live)
@@ -135,6 +144,21 @@ def main(argv=None) -> dict:
     # no regression of the full profile
     out["criteria"]["full profile unchanged"] = {"pass": all(res[f"full/{m}"]["steps_ok"] == res[f"full/{m}"]["steps"] for m in ("lab", "live")),
                                                  "steps": {m: f"{res[f'full/{m}']['steps_ok']}/{res[f'full/{m}']['steps']}" for m in ("lab", "live")}}
+    # the living profile (logbook 102, L3)
+    bad = []
+    for mode in ("lab", "live"):
+        r = res[f"living/{mode}"]
+        lv = r["living"] or {}
+        if r["boot_s"] >= 0.5:
+            bad.append(f"{mode}: boot_s = {r['boot_s']} (limit 0.5)")
+        if r["threads_left"]:
+            bad.append(f"{mode}: threads_left = {r['threads_left']}")
+        if r["steps_ok"] != r["steps"]:
+            bad.append(f"{mode}: steps {r['steps_ok']}/{r['steps']}")
+        bad += [f"{mode}:{k}" for k, v in res[f"minimal/{mode}"]["answers"].items() if r["answers"].get(k) != v]
+        if not lv or lv["agree"] != lv["n"] or lv["restart_same"] != lv["restart_n"]:
+            bad.append(f"{mode}: tell/ask {lv}")
+    out["criteria"]["living profile"] = {"pass": not bad, "failures": bad}
     print()
     for name, c in out["criteria"].items():
         detail = {k: v for k, v in c.items() if k != "pass" and v not in ([], {}, "")}

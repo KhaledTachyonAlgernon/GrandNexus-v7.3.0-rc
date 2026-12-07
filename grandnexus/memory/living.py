@@ -1,0 +1,379 @@
+"""
+The structured memory of the living bench, moved out of the tools into GrandNexus (logbook 102, track L), logic unchanged:
+  Structured  the lab memory of tools/living_lab.py (logbook 79-80): fed with the items of the premise extractor
+              (atoms such as is(bob,chess_player), live(alice,in_lyon), universal rules); 2025 graph engine and semantic
+              memory for chains, repaired episodic memory for "live" (succession), and the trivial structures
+  Memory      the memory of tools/living_llm.py (logbook 82-101): fed with the nx programs of the anchored translator
+              (ontology names, lives_in single-valued); decide() for canonical questions, decide_goal() for a question
+              line read by the translator
+plus the ontology, lexicon and question blocks the translator receives. The tools import them from here (one code path);
+grandnexus/cognition/living.py wires them into boot(profile="living") as gn.tell / gn.ask.
+"""
+from __future__ import annotations
+
+import re
+import uuid
+from collections import defaultdict
+
+ATOM = re.compile(r"^(not )?(\w+)\((\w+),(\w+)\)$")
+
+
+def verdict(items: list, goal: str) -> str:
+    """Atoms and universal rules -> the reference engine's strict verdict, grounding the rules on the individuals as
+    the premise extractor does."""
+    from grandnexus.nexus_logic.bridge import verdict_from_atoms
+    facts = [it[1] for it in items if it[0] == "fact"]
+    univs = [it for it in items if it[0] == "univ"]
+    inds = []
+    for a in facts + [goal]:
+        m = ATOM.match(a)
+        if m and m.group(3) not in inds:
+            inds.append(m.group(3))
+    rules = [{"if": f"is({i},{u[1]})", "then": u[3].proposition(i)} for i in inds for u in univs]
+    return verdict_from_atoms(facts, rules, [goal], use_knowledge=False).answer
+
+
+class Structured:
+    """The three structured pipelines, fed with the same extracted items."""
+
+    def __init__(self) -> None:
+        from grandnexus.graph.graph_engine import InMemoryGraphEngine
+        from grandnexus.memory import semantic as S
+        from grandnexus.memory.episodic import EpisodicMemory, EpisodicMemoryConfig
+        self.S = S
+        self.items: list = []                                   # every extracted item, by index
+        self.adj: dict = defaultdict(list)                      # trivial: node -> [(next node, item index)]
+        self.live_log: list = []                                # trivial: (subject, value) in order
+        self.graph = InMemoryGraphEngine()
+        self.sem = S.SemanticMemory(S.SemanticMemoryConfig())
+        self.epi = EpisodicMemory(EpisodicMemoryConfig(single_valued_relations={"live": "not live({subject},{value})"}))
+        self.episode = None
+
+    def new_session(self) -> None:
+        if self.episode is not None:
+            self.epi.close_episode(self.episode)
+        self.episode = self.epi.create_episode("session").episode_id
+
+    def _node(self, x: str) -> None:
+        try:
+            self.graph.get_node(x)
+        except Exception:  # noqa: BLE001  (NodeNotFoundError)
+            self.graph.add_node(node_id=x, label="Concept")
+        if self.sem.get_concept(x) is None:
+            self.sem.add_concept(self.S.Concept(concept_id=x, name=x))
+
+    def add(self, item: tuple) -> None:
+        i = len(self.items)
+        self.items.append(item)
+        if item[0] == "fact":
+            m = ATOM.match(item[1])
+            if not m:
+                return
+            neg, rel, a, b = m.groups()
+            if rel == "live" and not neg:
+                self.live_log.append((a, b))
+                self.epi.add_event(self.episode, item[1], metadata={"subject": a, "relation": "live", "value": b})
+                return
+            src, dst = a, b
+        else:
+            src, dst = item[1], item[2]
+        self.adj[src].append((dst, i))
+        self._node(src)
+        self._node(dst)
+        self.graph.add_edge(src, dst, "rel", properties={"idx": i})
+        self.sem.add_relation(self.S.Relation(relation_id=str(uuid.uuid4()), source_concept_id=src,
+                                              relation_type=self.S.RelationType.RELATED_TO, target_concept_id=dst, properties={"idx": i}))
+
+    # ---- "is" questions: items on a path from the person to the asked concept
+    def path_trivial(self, a: str, b: str) -> list:
+        parent, frontier = {a: None}, [a]
+        for _ in range(3):
+            nxt = []
+            for x in frontier:
+                for y, i in self.adj.get(x, []):
+                    if y not in parent:
+                        parent[y] = (x, i)
+                        nxt.append(y)
+            frontier = nxt
+        out, cur = [], b if b in parent else None
+        while cur is not None and parent[cur] is not None:
+            cur, i = parent[cur]
+            out.insert(0, self.items[i])
+        return out
+
+    def path_graph(self, a: str, b: str) -> list:
+        try:
+            paths = self.graph.find_paths(a, b, max_depth=3)
+        except Exception:  # noqa: BLE001
+            return []
+        idx = []
+        for p in paths:
+            for x, y in zip(p, p[1:]):
+                for nb, eid, _t in self.graph.get_node_neighbors(x):
+                    if nb == y:
+                        i = (getattr(self.graph.get_edge(eid), "properties", None) or {}).get("idx")
+                        if i is not None and i not in idx:
+                            idx.append(i)
+        return [self.items[i] for i in idx]
+
+    def path_semantic(self, a: str, b: str) -> list:
+        parent, frontier = {a: None}, [a]
+        for _ in range(3):
+            nxt = []
+            for x in frontier:
+                for rel in self.sem.get_relations_by_source(x):
+                    if rel.target_concept_id not in parent:
+                        parent[rel.target_concept_id] = (x, rel.properties.get("idx"))
+                        nxt.append(rel.target_concept_id)
+            frontier = nxt
+        out, cur = [], b if b in parent else None
+        while cur is not None and parent[cur] is not None:
+            cur, i = parent[cur]
+            out.insert(0, self.items[i])
+        return out
+
+    # ---- "live" questions
+    def live_trivial(self, a: str) -> list:
+        vals = [v for s, v in self.live_log if s == a]
+        if not vals:
+            return []
+        cur = vals[-1]
+        return [("fact", f"live({a},{cur})")] + [("fact", f"not live({a},{v})") for v in dict.fromkeys(vals) if v != cur]
+
+    def live_episodic(self, goal: str) -> list:
+        return [("fact", e.content) for e in self.epi.retrieve_events(text=goal, max_results=4)]
+
+
+READ_QUERY = "(none: write the statements of the text only, no question line)"
+ONTOLOGY = """ONTOLOGY OF THE MEMORY YOU WRITE INTO (follow it; it is shared by every reading):
+- People, places and things are lowercase constants (bob, alice, lyon).
+- A role, a class or a property is a unary predicate named by its singular noun or its adjective, lowercase with
+  underscores: chess_player(bob). thinker(bob). calm(bob). A general statement about a role or class is a rule:
+  chess_player(V) => thinker(V).   chess_player(V) => not calm(V).
+- Residence is lives_in(person, city), and a person lives in one city at a time: whatever words the text uses for
+  living somewhere or moving there, write lives_in(person, city).
+- Prefer a name already in memory when the text says the same thing in other words (an activity and the role of the
+  people who do it, a plural, a synonym); create a new name only for something new."""
+ONTOLOGY_V1 = ONTOLOGY
+ONTOLOGY_V2 = ONTOLOGY_V1 + """
+- A person described by what they do belongs to the role named by the noun for the people who do it: someone who sings
+  is a singer(..), someone who runs marathons is a marathon_runner(..). A broader category is not that role: a singer
+  is not written performer(..) unless the text says performer."""
+ONTOLOGIES = {1: ONTOLOGY_V1, 2: ONTOLOGY_V2}
+
+
+def node(x: str) -> str:
+    return x.lower().replace(" ", "_")
+
+
+def goal_of(question: str) -> tuple | None:
+    """Canonical question -> (goal literal, start constant, end name)."""
+    m = re.match(r"Does (\w+) live in (\w+)\?$", question)
+    if m:
+        p, c = node(m.group(1)), node(m.group(2))
+        return f"lives_in({p}, {c})", p, "lives_in"
+    m = re.match(r"Is (\w+) (?:an? )?(.+)\?$", question)
+    if m:
+        p, x = node(m.group(1)), node(m.group(2))
+        return f"{x}({p})", p, x
+    return None
+
+
+def lexicon_block(mem: "Memory", with_lexicon: bool, ontology: int = 1) -> str:
+    """ontology 1: logbook 82-87 (default, reproduces them); 2: logbook 88 (practitioner-noun convention)."""
+    if not with_lexicon:
+        return ""
+    preds = sorted(f"{p}/{n}" for p, n in mem.preds)
+    consts = sorted(mem.consts)
+    return (ONTOLOGIES[ontology] + "\nNAMES ALREADY IN MEMORY: predicates " + (", ".join(preds) or "(none yet)")
+            + "; constants " + (", ".join(consts) or "(none yet)") + ".\n\n")
+
+
+# ---- questions asked alone, in free language (logbook 91) ---------------------------------------------------------
+QUESTION_TEXT = "(none: there is no text here, only a question asked to the memory; write its question line and nothing else)"
+QUESTION_NOTE = "A QUESTION IS ASKED TO THIS MEMORY: write its question line with the conventions above"
+QUESTION_NOTES_NAMES = {
+    # logbook 91
+    1: QUESTION_NOTE + ", and when the question says in other words what a name already in memory says, use that name",
+    # logbook 94: n°93 saw the reader replace a quality absent from memory by a neighbouring one present in it
+    2: QUESTION_NOTE + ". Use a name already in memory only when the question asks exactly what that name says, in other "
+       "words (a synonym, or a role named by what the person does). When the question asks about something that no name "
+       "in memory says, keep the question's own word, even if a name in memory is close to it: a related but different "
+       "quality is a different name (quiet is not shy, polite is not kind). The memory will then answer that it does not "
+       "know, which is right",
+}
+QUESTION_NOTE_NAMES = QUESTION_NOTES_NAMES[1]
+
+
+def question_block(mem: "Memory", with_names: bool, ontology: int = 2, note: int = 1) -> str:
+    """The block the translator receives before a question asked alone: the ontology's conventions, the names in memory
+    (with_names) and the question note (note 1: logbook 91; note 2: logbook 94). Without names: the control free_nonames."""
+    if with_names:
+        return lexicon_block(mem, True, ontology).rstrip("\n") + "\n" + QUESTION_NOTES_NAMES[note] + ".\n\n"
+    return ONTOLOGIES[ontology] + "\n" + QUESTION_NOTE + ".\n\n"
+
+
+def _formula_text(f) -> str:
+    if not isinstance(f, tuple):
+        return str(f)
+    if f[0] == "not":
+        return "not (" + _formula_text(f[1]) + ")"
+    return "(" + _formula_text(f[1]) + (" & " if f[0] == "and" else " | ") + _formula_text(f[2]) + ")"
+
+
+def _formula_literals(f) -> list:
+    return [f] if not isinstance(f, tuple) else [l for x in f[1:] for l in _formula_literals(x)]
+
+
+def goal_of_program(prog) -> tuple | None:
+    """First question of a parsed program -> (its text without the '?', its literals, is it universal), or None."""
+    if not prog.questions:
+        return None
+    q = prog.questions[0]
+    if q and q[0] == "universal":
+        r = prog.universal_questions[q[1]]
+        return str(r), list(r.body) + [r.head], True
+    if q and q[0] == "formula":
+        return _formula_text(q[1]), _formula_literals(q[1]), False
+    return " & ".join(str(l) for l in q), list(q), False
+
+
+class Memory:
+    """Structured memory fed by nx programs: graph engine for categories and rules, repaired episodic memory for
+    residence (succession), and the plain structures of the trivial control."""
+
+    def __init__(self) -> None:
+        from grandnexus.graph.graph_engine import InMemoryGraphEngine
+        from grandnexus.memory.episodic import EpisodicMemory, EpisodicMemoryConfig
+        self.graph = InMemoryGraphEngine()
+        self.epi = EpisodicMemory(EpisodicMemoryConfig(single_valued_relations={"lives_in": "not lives_in({subject}, {value})"}))
+        self.episode = None
+        self.items: list = []
+        self.adj: dict = defaultdict(list)
+        self.live_log: list = []
+        self.global_rules: list = []
+        self.preds: set = set()
+        self.consts: set = set()
+
+    def new_session(self) -> None:
+        if self.episode is not None:
+            self.epi.close_episode(self.episode)
+        self.episode = self.epi.create_episode("session").episode_id
+
+    def _edge(self, a: str, b: str, line: str) -> None:
+        i = len(self.items)
+        self.items.append(line)
+        self.adj[a].append((b, i))
+        for x in (a, b):
+            try:
+                self.graph.get_node(x)
+            except Exception:  # noqa: BLE001  (NodeNotFoundError)
+                self.graph.add_node(node_id=x, label="Concept")
+        self.graph.add_edge(a, b, "rel", properties={"idx": i})
+
+    def add_program(self, prog) -> None:
+        for lit, _sid, knowledge in prog.facts:
+            if knowledge:
+                continue
+            a = lit.atom
+            self.preds.add((a.pred, len(a.args)))
+            self.consts.update(x for x in a.args if not x[:1].isupper())
+            if a.pred == "lives_in" and len(a.args) == 2 and not lit.neg:
+                self.live_log.append((a.args[0], a.args[1]))
+                self.epi.add_event(self.episode, str(lit), metadata={"subject": a.args[0], "relation": "lives_in", "value": a.args[1]})
+            elif len(a.args) == 1:
+                self._edge(a.args[0], a.pred, str(lit))
+            elif len(a.args) == 2:
+                self._edge(a.args[0], a.args[1], str(lit))
+        for r in prog.rules:
+            if r.knowledge:
+                continue
+            for x in list(r.body) + [r.head]:
+                self.preds.add((x.atom.pred, len(x.atom.args)))
+            if len(r.body) == 1 and len(r.body[0].atom.args) == 1 and len(r.head.atom.args) == 1 and not r.body[0].neg:
+                self._edge(r.body[0].atom.pred, r.head.atom.pred, str(r))
+            else:
+                self.global_rules.append(str(r))
+
+    def path(self, a: str, b: str, trivial: bool) -> list:
+        if trivial:
+            parent, frontier = {a: None}, [a]
+            for _ in range(3):
+                nxt = []
+                for x in frontier:
+                    for y, i in self.adj.get(x, []):
+                        if y not in parent:
+                            parent[y] = (x, i)
+                            nxt.append(y)
+                frontier = nxt
+            out, cur = [], b if b in parent else None
+            while cur is not None and parent[cur] is not None:
+                cur, i = parent[cur]
+                out.insert(0, self.items[i])
+            return out
+        try:
+            paths = self.graph.find_paths(a, b, max_depth=3)
+        except Exception:  # noqa: BLE001
+            return []
+        idx = []
+        for p in paths:
+            for x, y in zip(p, p[1:]):
+                for nb, eid, _t in self.graph.get_node_neighbors(x):
+                    if nb == y:
+                        i = (getattr(self.graph.get_edge(eid), "properties", None) or {}).get("idx")
+                        if i is not None and i not in idx:
+                            idx.append(i)
+        return [self.items[i] for i in idx]
+
+    def residence(self, goal: str, subject: str, trivial: bool) -> list:
+        if trivial:
+            vals = [v for s, v in self.live_log if s == subject]
+            if not vals:
+                return []
+            return [f"lives_in({subject}, {vals[-1]})"] + [f"not lives_in({subject}, {v})" for v in dict.fromkeys(vals) if v != vals[-1]]
+        return [e.content for e in self.epi.retrieve_events(text=goal, max_results=4)]
+
+    def decide(self, question: str, trivial: bool = False, detail: bool = False) -> tuple:
+        """(strict verdict, number of statements used); with detail=True also the goal and the statements (logbook 86)."""
+        from grandnexus.nexus_logic import decide, parse
+        g = goal_of(question)
+        if g is None:
+            return ("unknown", 0, "", []) if detail else ("unknown", 0)
+        goal, start, end = g
+        items = self.residence(goal, start, trivial) if end == "lives_in" else self.path(start, end, trivial)
+        lines = [x if x.rstrip().endswith(".") else x + "." for x in items + self.global_rules]
+        prog = parse("\n".join(lines + [f"? {goal}."]), require_anchor=False)
+        ans = decide(prog, use_knowledge=False).answer
+        return (ans, len(items), goal, lines) if detail else (ans, len(items))
+
+    def decide_goal(self, prog, trivial: bool = False, detail: bool = False) -> tuple:
+        """Strict verdict for the question line of a parsed program: a question read by the translator instead of the
+        template (logbook 91). Same retrieval as decide(), for each literal of the question: residence through the
+        episodic memory, anything else through the paths of the graph from the constant asked about to what is asked
+        of it (for a universal question, from the condition's name to the conclusion's). The program's other
+        statements are ignored: a question never writes into the memory."""
+        from grandnexus.nexus_logic import decide, parse
+        g = goal_of_program(prog)
+        if g is None:
+            return ("unknown", 0, "", []) if detail else ("unknown", 0)
+        goal, lits, universal = g
+        items: list = []
+        if universal:
+            found = self.path(lits[0].atom.pred, lits[-1].atom.pred, trivial)
+            items += [x for x in found if x not in items]
+        else:
+            for l in lits:
+                a = l.atom
+                args = [str(x) for x in a.args]
+                if a.pred == "lives_in" and len(args) == 2:
+                    found = self.residence(str(a), args[0], trivial)
+                elif len(args) == 1:
+                    found = self.path(args[0], a.pred, trivial)
+                elif len(args) == 2:
+                    found = self.path(args[0], args[1], trivial)
+                else:
+                    found = []
+                items += [x for x in found if x not in items]
+        lines = [x if x.rstrip().endswith(".") else x + "." for x in items + self.global_rules]
+        ans = decide(parse("\n".join(lines + [f"? {goal}."]), require_anchor=False), use_knowledge=False).answer
+        return (ans, len(items), goal, lines) if detail else (ans, len(items))

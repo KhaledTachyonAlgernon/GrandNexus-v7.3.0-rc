@@ -73,6 +73,30 @@ class GrandNexusSystem:
         out.update(self.core_modules)
         return out
 
+    # ---- profile="living" (logbook 102): the structured memory of the living bench, as tell / ask
+    def _living(self):
+        lm = self.core_modules.get("living_memory")
+        if lm is None:
+            raise RuntimeError("tell / ask need boot(profile='living')")
+        return lm
+
+    def tell(self, text: str, session: Optional[int] = None) -> int:
+        """Read a text into the living memory; returns the number of statements stored."""
+        return self._living().tell(text, session)
+
+    def ask(self, question: str, pipeline: str = "structured", detail: bool = False):
+        """Strict verdict of a question from the living memory (pipeline: structured, concat, latest, always_unknown)."""
+        return self._living().ask(question, pipeline=pipeline, detail=detail)
+
+    def new_session(self) -> int:
+        return self._living().new_session()
+
+    def save(self, path) -> Any:
+        return self._living().save(path)
+
+    def load(self, path) -> int:
+        return self._living().load(path)
+
     def start(self) -> bool:
         """LIVE mode: starts NexusCore, which in turn starts every registered module
         (background loops, asynchronous messaging, orchestrator)."""
@@ -164,21 +188,26 @@ def boot(db_file: Optional[str] = None, start_threads: bool = False,
          start_core: bool = False,
          llm: str = "auto", llm_model: str = "claude-sonnet-5-5",
          api_key: Optional[str] = None, reasoner_mode: Optional[str] = None,
-         profile: str = "full", nx_translator: Any = None) -> GrandNexusSystem:
+         profile: str = "full", nx_translator: Any = None, living_reader: str = "grammar") -> GrandNexusSystem:
     """Assemble GrandNexus.
     Default: LABORATORY mode - everything is created and wired, but NexusCore is not
     started (no background loop: deterministic results, ideal for measuring).
     start_core=True (or gn.start() later): LIVE mode - NexusCore starts and launches
     every registered module.
     profile="minimal": NexusCore as orchestrator only + the demonstrated core (logbook 64).
+    profile="living": the minimal profile + the living memory as a core module, gn.tell / gn.ask / gn.save / gn.load
+    (logbook 102); living_reader "grammar" (premise extractor, 0 call) or "translator" (the nx translator).
     nx_translator: a translator_v5.Translator to use instead of creating one (tests, scripted readings)."""
     logging.basicConfig(level=log_level, format="%(asctime)s %(name)s %(levelname)s: %(message)s")
     logging.getLogger().setLevel(log_level)
     logging.getLogger("NexusCore").setLevel(log_level)
     if profile == "minimal":
         return _boot_minimal(db_file, verbose, start_core, llm, llm_model, api_key, reasoner_mode, nx_translator)
+    if profile == "living":
+        return _boot_minimal(db_file, verbose, start_core, llm, llm_model, api_key, reasoner_mode, nx_translator,
+                             living_reader=living_reader)
     if profile != "full":
-        raise ValueError(f"unknown profile {profile!r} (full or minimal)")
+        raise ValueError(f"unknown profile {profile!r} (full, minimal or living)")
 
     from grandnexus.core.nexus_core import NexusCore
     from grandnexus.memory.working import WorkingMemory, WorkingMemoryConfig
@@ -341,7 +370,8 @@ def _nx_translator(llm: str, llm_model: str, api_key: Optional[str]):
     return Translator(client=anthropic.Anthropic(api_key=key), model=llm_model), f"{llm_model} (key: {why}) | pathway: nexus_logic"
 
 
-def _boot_minimal(db_file, verbose, start_core, llm, llm_model, api_key, reasoner_mode, nx_translator) -> GrandNexusSystem:
+def _boot_minimal(db_file, verbose, start_core, llm, llm_model, api_key, reasoner_mode, nx_translator,
+                  living_reader: Optional[str] = None) -> GrandNexusSystem:
     """Minimal profile (logbook 64): NexusCore is the orchestrator only (it registers, starts and stops the modules);
     the modules are the demonstrated core: premise extractor, text reasoner (grammar and nx pathways), nexus_logic,
     translator_v5. Nothing of the 2025 ground is imported (no memories, graph, CognitionManager, 15/05 orchestrator,
@@ -350,7 +380,7 @@ def _boot_minimal(db_file, verbose, start_core, llm, llm_model, api_key, reasone
     from grandnexus.cognition.perception.premise_extractor import PremiseExtractor
     from grandnexus.cognition.reasoning.text_reasoner import TextReasoner
 
-    gn = GrandNexusSystem(profile="minimal")
+    gn = GrandNexusSystem(profile="minimal" if living_reader is None else "living")
     db_file = db_file or tempfile.mktemp(prefix="nexuscore_", suffix=".db")
     gn.core = _step(gn, "NexusCore (orchestrator only)", lambda: NexusCore(db_file=db_file), verbose)
     lg = logging.getLogger("NexusCore")
@@ -369,11 +399,15 @@ def _boot_minimal(db_file, verbose, start_core, llm, llm_model, api_key, reasone
         extractor = PremiseExtractor(nexus_core=gn.core)
         reasoner = TextReasoner(extractor=extractor, nexus_core=gn.core, mode=reasoner_mode, nx_translator=gn.nx_translator)
         gn.core_modules = {"premise_extractor": extractor, "text_reasoner": reasoner}
+        if living_reader is not None:            # profile="living" (logbook 102): the structured memory, tell / ask
+            from grandnexus.cognition.living import LivingMemory
+            gn.core_modules["living_memory"] = LivingMemory(extractor=extractor, reasoner=reasoner,
+                                                            translator=gn.nx_translator, reader=living_reader)
         if gn.core is not None:
             for name, mod in gn.core_modules.items():
                 gn.core.register_module(name, mod)
         return f"{len(gn.core_modules)} core modules registered in NexusCore"
-    _step(gn, "core pathway (extractor, text reasoner)", _core, verbose)
+    _step(gn, "core pathway (extractor, text reasoner)" + (", living memory" if living_reader else ""), _core, verbose)
     if start_core:
         _step(gn, "NexusCore.start() (live mode)", gn.start, verbose)
     return gn
