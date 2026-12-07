@@ -3,12 +3,12 @@
 Written 2026-12-07, after phase D'' (logbook 101). Nothing here is measured or pre-registered. When Khaled picks a
 track, its proposal is copied into a new LOGBOOK entry marked "(pre-registered)", amended there if needed, and only
 then is the tool built and the run made (the rule of n°98: criteria fixed BEFORE building the tool).
-Seeds: used 1, 3, 5, 7, 11, 13, 17, 19, 23, 29, 37 (track L); debug 5, 11. Proposed: 31 for phase E.
+Seeds: used 1, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31 (track E), 37 (track L); debug 5, 11. Next free: 41, 43.
 Every number below "expected" or "cost" is an estimate, not a criterion.
 
 ## Track E — facts in free language (the heaviest crutch left; API, about $3)
 
-**Pre-registered in logbook 109** (2026-12-07), with Khaled's amendment VR: at most 5% of the facts replaced by the
+**Done: ESTABLISHED (logbook 113, seed 31: 98.83%, 0 asserted, 0 replacement; gate n°112, repair f2 n°111).** Pre-registered in logbook 109 (2026-12-07), with Khaled's amendment VR: at most 5% of the facts replaced by the
 seeded paraphraser, on seed 11 and on seed 31, published per kind (first residences and moves apart). The text below
 is the proposal; the logbook entry is the reference.
 
@@ -105,29 +105,50 @@ Later (not in this proposal): `tell` with the translator on real text, which is 
 **Done (logbook 102-108): claim ESTABLISHED.** L1, L2, L4, L5 PASS on seed 37 (n°105); L3 failed on boot time (about 1 s on
 Windows), repaired by L' (memories built on first use) and passed on Khaled's PC (n°108: 0.23 / 0.25 s).
 
-## Track F — Khaled's own small world (API, under $0.5; after E, needs L)
+## Track F — Khaled's own small world (API, under $1; after E and L, both established)
 
-**Question.** Facts and questions written by a person, not generated: does the system decide without inventing?
+**DRAFT of logbook 114 (2026-12-07), NOT pre-registered.** Khaled reviews it; once he agrees (amended if needed), it
+is copied into the LOGBOOK as n°114 "(pre-registered)" BEFORE the tool and the guide are built.
 
-**Protocol.** Khaled writes, alone, a small world in English inside the ontology's scope (people, roles, general rules
-on roles and classes, residences and moves; yes/no questions with his expected answer yes / no / unknown), following a
-one-page guide written before (what is in scope; one question asked at a given session; an "unknown" must really be
-unsupported). About 3 worlds x 10 sessions, at least 100 questions. The file stays on his PC; the tool computes its
-content sha and prints only tallies. **Claude never reads the items** (they would become seen and Claude knows the
-ontology's weak spots, the bias of n°15); Khaled's expected answers are the gold, a disputed item is reported, never
-silently fixed.
-**System:** the living profile of Track L with the translator (`tell` on Khaled's facts, `ask` on his questions:
-question note 2, no substitution check, as established in n°101).
-**Criteria (to copy as written).**
-- **F1 (main): >= 90% right and 0 asserted error on Khaled's questions** (90 and not 95: human wording reaches outside
-  the templates; the 0 asserted error is the part that must not move).
-- F2: the living profile beats reading everything at once (`concat` with the same reader and ontology) on asserted
-  errors, paired sign test on the questions where they differ, p < 0.05 if there are enough discordant questions
-  (reported otherwise).
-- **Dumb control:** `always_unknown` and the grammar pathway on the same facts and questions (0 call).
-**Cost:** about 30 fact readings + 100 question readings + 100 concat readings, synchronous: about $0.4-0.6.
-**Order:** after E (if facts in free language fail on generated text, they will fail on Khaled's) and with L's `tell`
-using the translator; it is the first set written by someone else since FOLIO.
+**Question.** Facts and questions written by a person, not generated from templates: does the living memory still
+decide without inventing?
+
+**Material, written by Khaled alone.**
+- A one-page writing guide comes first (built after n°114, before Khaled writes anything): what is in scope (people;
+  roles; general rules on roles: "every/no X is Y", classes and properties; residences and moves; yes/no questions),
+  what is out of scope (time, numbers, "most", opinions, open questions), one question = one session, an expected
+  "unknown" must be truly unsupported by the facts told so far, and a word on the file format.
+- 3 worlds x about 10 sessions, at least 100 questions in all, each with Khaled's expected answer yes / no / unknown,
+  wording entirely his own. One plain-text file on his PC, e.g.
+  `world 1` / `session 1` / `fact: ...` / `ask: ... -> yes`.
+- **Claude never reads the items** (they would become seen, and Claude knows the ontology's weak spots: the bias of
+  n°15). The tool computes the file's content sha and prints only tallies; Khaled freezes the sha before the run.
+- Khaled's expected answers are the gold. A question Khaled later judges ambiguous is reported apart and stays counted
+  (F1 is computed on every question; a second figure without the disputed ones is only reported).
+
+**System under test (`living_translator`).** `boot(profile="living", living_reader="translator")`: `tell` on each of
+Khaled's facts session by session, `ask` on his questions (claude-sonnet-5-5, prompt v5.4, ontology 2, question note 2,
+no substitution check, as established in n°101 and n°113). A failed reading counts as an empty reading.
+
+**Criteria (proposed).**
+- **F1 (main): >= 90% right and 0 asserted error** on Khaled's questions (90 and not 95: human wording reaches outside
+  the templates; the 0 asserted error is the part that must not move). An "asserted error" = yes/no/contradictory where
+  the gold differs.
+- F2: the living memory beats reading everything at once (`concat`: all facts told so far and the question in one
+  reading, same reader and ontology) on asserted errors; paired sign test on the questions where they differ,
+  p < 0.05 if there are enough discordant questions, reported otherwise.
+- FV (validity, reported): the share of Khaled's facts the reader turns into no statement at all (a fact out of reach
+  is a finding about scope, not a failure of the run); share of "unknown" golds (if > 60%, always_unknown is too strong
+  a floor: reported).
+- **Dumb controls:** `always_unknown` and the grammar pathway (`living_reader="grammar"`, 0 call) on the same facts and
+  questions.
+
+**Steps.** 0 build the guide and `tools/living_world.py` offline (scripted test on a small world Claude writes itself,
+never Khaled's); 1 Khaled writes the file, `--check` prints counts and sha only (0 call); 2 `--dry-run`; 3 the run,
+after Khaled's go. A trial run on a separate small "warm-up" world of Khaled's (5 sessions) may be done first; it is
+then seen, and excluded from F1.
+**Cost (estimate, not a criterion):** about 30 fact readings + 100 question readings + 100 concat readings, Batch
+possible: about $0.3-0.6.
 
 ## Suggested order
-L now (0 cost, in parallel), E next (gate then seed 31), F once L has the translator `tell` and E has passed.
+L done (n°108), E done (n°113); F next, after Khaled reviews its draft.
