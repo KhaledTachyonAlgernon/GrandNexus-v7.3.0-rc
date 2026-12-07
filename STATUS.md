@@ -1,7 +1,7 @@
 # GrandNexus — status (2026-12-07, v7.9.0 + track L)
 
 **An anchored translator and a reference engine that decide without inventing, and a laboratory to measure whether a loop learns.**
-Read this file first; `ROADMAP.md` holds the proposals for the next steps; `LOGBOOK.md` holds every hypothesis -> result -> decision (106 entries); `MODULES.md` gives the status of every module.
+Read this file first; `ROADMAP.md` holds the proposals for the next steps; `LOGBOOK.md` holds every hypothesis -> result -> decision (107 entries); `MODULES.md` gives the status of every module.
 
 ## The core (what is demonstrated)
 | Part | File |
@@ -49,7 +49,7 @@ Module status (`MODULES.md`, generated from `grandnexus/module_status.py`): core
 
 ## Measured: the living boot profile, track L (logbook 102-105)
 - `boot(profile="living")`: the minimal profile + the living bench's structured memory as a core module (`grandnexus/cognition/living.py`, `grandnexus/memory/living.py`, logic moved unchanged from the tools): `gn.tell`, `gn.ask`, `gn.new_session`, `gn.save`, `gn.load`.
-- Pre-registered (n°102), run offline on Khaled's PC (n°105), seed 37, 40 never-used worlds, 1,027 questions: L1 PASS (same verdicts as the bench on 1,027/1,027, 100% right, 0 asserted), L2 PASS (707/707 after a restart), L4 PASS (translator path, scripted, 247/247), L5 PASS (concat 144 asserted errors, the profile 0, p = 9e-44; latest 85.98% / 0, always_unknown 24.44%). **L3 FAIL on boot time only** (0.985 s lab, 1.135 s live on Windows, limit 0.5 s): the claim is not established as pre-registered. Cause: the graph engine imports networkx and numpy at boot. Proposed L': build the memories on first use, re-run L3 alone.
+- Pre-registered (n°102), run offline on Khaled's PC (n°105), seed 37, 40 never-used worlds, 1,027 questions: L1 PASS (same verdicts as the bench on 1,027/1,027, 100% right, 0 asserted), L2 PASS (707/707 after a restart), L4 PASS (translator path, scripted, 247/247), L5 PASS (concat 144 asserted errors, the profile 0, p = 9e-44; latest 85.98% / 0, always_unknown 24.44%). **L3 FAIL on boot time only** (0.985 s lab, 1.135 s live on Windows, limit 0.5 s): the claim is not established as pre-registered. Cause: the graph engine imports networkx and numpy at boot. L' (n°106 pre-registered, n°107 built): the memories are built on first use (living boot 0.05 s in the cloud); L3 to re-run alone on Khaled's PC.
 
 ## Handover (read this first in a new conversation)
 - State: v7.9.0 = v7.8.4-rc + logbook 100 (Khaled's Windows PC, set up by his local Claude Code: requirements.txt and CLAUDE.md now name numpy and pyyaml) + the phase D'' session (f7b5d21) + logbook 101 (phase D'' as executed: claim established) + seed 29 marked used + tools/run_all.sh executable again. No measurement pending. GitHub main is the reference (Claude Code on the web can push branches and open PRs, not tags; the release zip carries the tags). Tag v7.9.0 = bf3af33 (merge of PR #3, which holds logbook 101's printed output): annotated tag created on 2026-12-07 in the cloud copy but refused by GitHub from there (HTTP 403, tags cannot be pushed by Claude Code on the web); to be pushed from Khaled's PC (`git fetch origin` then `git tag -a v7.9.0 bf3af33 -m "v7.9.0"` and `git push origin v7.9.0`). GitHub had tags up to v7.7.2 only.
