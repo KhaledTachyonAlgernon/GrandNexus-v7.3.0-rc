@@ -65,4 +65,29 @@ try:
     raise AssertionError("a wrong sha was accepted")
 except SystemExit as e:
     assert "not the expected" in str(e)
+
+# ---- 3. logbook 104: a restart run that loses a question is never paired by position
+real = LP.profile_world
+def short_restart(world, pipelines=LP.PIPELINES, restart_after=None, boot_kw=None, gn=None):
+    out = real(world, pipelines, restart_after, boot_kw, gn)
+    return out[:-1] if restart_after is not None else out
+LP.profile_world = short_restart
+A = LP.check_a(5, 1, 12, log=None)
+assert A["restart"]["worlds_not_paired"] == 1 and A["restart"]["same"] == 0 and A["restart"]["n"] > 0
+gl = boot(profile="living", llm="off", log_level=logging.CRITICAL)
+ci = LP.check_instance(gl, 5, 1, 12, boot_kw={})
+assert ci["not_paired"] == 1 and ci["restart_same"] == 0 and ci["agree"] == ci["n"] > 0
+LP.profile_world = real
+ci = LP.check_instance(gl, 5, 1, 12, boot_kw={})
+assert ci["not_paired"] == 0 and ci["agree"] == ci["n"] and ci["restart_same"] == ci["restart_n"] > 0
+gl.shutdown()
+# the instance asked is the booted one, in live mode too
+gv = boot(profile="living", llm="off", log_level=logging.CRITICAL, start_core=True)
+seen = []
+lm = gv.core_modules["living_memory"]
+orig_ask = lm.ask
+lm.ask = lambda *a, **k: seen.append(1) or orig_ask(*a, **k)
+ci = LP.check_instance(gv, 5, 1, 12, boot_kw={"start_core": True})
+assert seen and ci["agree"] == ci["n"] and ci["restart_same"] == ci["restart_n"] and not ci["not_paired"]
+gv.shutdown()
 print("ALL OK")
