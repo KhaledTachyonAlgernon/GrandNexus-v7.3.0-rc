@@ -39,6 +39,9 @@ _CORE = {
     "grandnexus.nexus_logic.core": "parser and reference engine (ref-2.3)",
     "grandnexus.nexus_logic.bridge": "atoms of the grammar pathway -> nexus_logic program",
     "grandnexus.nexus_logic.asp": "clingo export (differential check, 1,218/1,218)",
+    "grandnexus.cognition.living": "profile='living': tell / ask over the structured memory (logbook 102)",
+    "grandnexus.memory": "package of the memories (empty __init__); its own modules keep their tags",
+    "grandnexus.memory.living": "the living bench's structured memories, moved from the tools (logbook 79-102)",
 }
 _SUPPORTED = {
     "grandnexus.module_status": "this file: the tags and their checks",
