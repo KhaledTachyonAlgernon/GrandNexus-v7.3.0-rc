@@ -107,8 +107,9 @@ Windows), repaired by L' (memories built on first use) and passed on Khaled's PC
 
 ## Track F — Khaled's own small world (API, under $1; after E and L, both established)
 
-**DRAFT of logbook 114 (2026-12-07), NOT pre-registered.** Khaled reviews it; once he agrees (amended if needed), it
-is copied into the LOGBOOK as n°114 "(pre-registered)" BEFORE the tool and the guide are built.
+**Pre-registered in logbook 114** (2026-12-07) with Khaled's amendments (mandatory debug world, >= 25% unknown and >= 15%
+former-residence questions, F1 and F2 concluded separately, a failed question reading counts as incorrect). The
+logbook entry is the reference; the draft below is kept as it was.
 
 **Question.** Facts and questions written by a person, not generated from templates: does the living memory still
 decide without inventing?
