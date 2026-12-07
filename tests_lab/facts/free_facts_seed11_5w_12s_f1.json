@@ -1,0 +1,5971 @@
+{
+ "args": {
+  "seed": 11,
+  "worlds": 5,
+  "sessions": 12,
+  "writer": "claude-opus-5-5",
+  "judge": "claude-haiku-5-5",
+  "generation": "f1"
+ },
+ "sha": "e4ae3e44526f536e79d18c62a7f7d7a77851b9b633305a37d398a6162910d594",
+ "stats": {
+  "facts": 271,
+  "rewritten_first_try": 118,
+  "refusals": {
+   "form": 8,
+   "hedge": 1,
+   "judge": 46,
+   "negation": 21,
+   "seeded wording": 135
+  },
+  "replacements": {
+   "replaced": 23,
+   "facts": 271,
+   "rate": 0.0849,
+   "per_kind": {
+    "role": [
+     10,
+     87
+    ],
+    "class_rule": [
+     4,
+     30
+    ],
+    "property_rule": [
+     9,
+     60
+    ],
+    "first_residence": [
+     0,
+     43
+    ],
+    "move": [
+     0,
+     51
+    ]
+   }
+  }
+ },
+ "cost": {
+  "claude-opus-5-5": {
+   "usd": 1.4018,
+   "usd_without_cache": 1.4018,
+   "calls": 193,
+   "batch": false,
+   "cache_hit_share": 0.0
+  },
+  "claude-haiku-5-5": {
+   "usd": 0.0082,
+   "usd_without_cache": 0.0082,
+   "calls": 294,
+   "batch": false,
+   "cache_hit_share": 0.0
+  },
+  "usd": 1.41
+ },
+ "retries": 0,
+ "written": "2026-12-07 12:43:03",
+ "items": [
+  {
+   "world": 0,
+   "session": 0,
+   "index": 0,
+   "kind": "property_rule",
+   "canonical": "No swimmer is strong.",
+   "person": null,
+   "city": null,
+   "negated": true,
+   "fallback_text": "Anyone who is a swimmer is not strong.",
+   "free": "Not one swimmer is strong.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Not one swimmer is strong.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 0,
+   "index": 1,
+   "kind": "property_rule",
+   "canonical": "Every farmer is careful.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a farmer is careful.",
+   "free": "Each and every farmer takes care in what they do.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "All farmers are careful.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Each and every farmer takes care in what they do.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 0,
+   "index": 2,
+   "kind": "property_rule",
+   "canonical": "No athlete is strong.",
+   "person": null,
+   "city": null,
+   "negated": true,
+   "fallback_text": "Anyone who is an athlete is not strong.",
+   "free": "Anyone who is an athlete is not strong.",
+   "fallback": true,
+   "attempts": [
+    {
+     "text": "None of the athletes is strong.",
+     "refused": "judge"
+    },
+    {
+     "text": "There is no such thing as a strong athlete.",
+     "refused": "judge"
+    },
+    {
+     "text": "Among athletes, not a single one is strong.",
+     "refused": "judge"
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 0,
+   "index": 3,
+   "kind": "first_residence",
+   "canonical": "Judy lives in Nice.",
+   "person": "Judy",
+   "city": "Nice",
+   "negated": false,
+   "fallback_text": "Judy settled in Nice a while ago.",
+   "free": "Judy makes her home in Nice.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Judy makes her home in Nice.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 0,
+   "index": 4,
+   "kind": "first_residence",
+   "canonical": "Paula lives in Caen.",
+   "person": "Paula",
+   "city": "Caen",
+   "negated": false,
+   "fallback_text": "Paula settled in Caen a while ago.",
+   "free": "Caen is where Paula currently has her home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Paula resides in Caen.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Caen is where Paula currently has her home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 1,
+   "index": 0,
+   "kind": "property_rule",
+   "canonical": "Every teacher is generous.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "If someone is a teacher, they are generous.",
+   "free": "Each and every teacher is a generous person.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Teachers, without exception, are generous.",
+     "refused": "negation"
+    },
+    {
+     "text": "Each and every teacher is a generous person.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 1,
+   "index": 1,
+   "kind": "first_residence",
+   "canonical": "Erin lives in Nice.",
+   "person": "Erin",
+   "city": "Nice",
+   "negated": false,
+   "fallback_text": "Erin settled in Nice a while ago.",
+   "free": "Erin's current address is in Nice.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Erin's home is in Nice.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Erin's current address is in Nice.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 1,
+   "index": 2,
+   "kind": "property_rule",
+   "canonical": "Every musician is honest.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a musician is honest.",
+   "free": "Honesty is a trait shared by all musicians.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "All musicians are honest.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Honesty belongs to each musician without exception.",
+     "refused": "negation"
+    },
+    {
+     "text": "Honesty is a trait shared by all musicians.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 1,
+   "index": 3,
+   "kind": "property_rule",
+   "canonical": "Every chess player is brave.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a chess player is brave.",
+   "free": "Each chess player is brave.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Each chess player is brave.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 1,
+   "index": 4,
+   "kind": "role",
+   "canonical": "Rita is a farmer.",
+   "person": "Rita",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Rita runs a farm.",
+   "free": "Farming is Rita's occupation.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Rita works as a farmer.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Farming is Rita's occupation.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 2,
+   "index": 0,
+   "kind": "role",
+   "canonical": "Erin is a chess player.",
+   "person": "Erin",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Erin plays chess.",
+   "free": "These days, Erin plays chess.",
+   "fallback": true,
+   "attempts": [
+    {
+     "text": "Erin is one of the chess players.",
+     "refused": "judge"
+    },
+    {
+     "text": "Erin plays chess.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Chess is a game that Erin takes part in.",
+     "refused": "judge"
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 2,
+   "index": 1,
+   "kind": "role",
+   "canonical": "Wendy is a teacher.",
+   "person": "Wendy",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Wendy teaches.",
+   "free": "Teaching is Wendy's profession.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Wendy works as a teacher.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Teaching is Wendy's profession.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 2,
+   "index": 2,
+   "kind": "first_residence",
+   "canonical": "Mike lives in Brest.",
+   "person": "Mike",
+   "city": "Brest",
+   "negated": false,
+   "fallback_text": "Mike settled in Brest a while ago.",
+   "free": "Brest is home to Mike.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Mike resides in Brest.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Brest is home to Mike.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 2,
+   "index": 3,
+   "kind": "role",
+   "canonical": "Erin is a nurse.",
+   "person": "Erin",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Erin has been a nurse for years.",
+   "free": "Nursing is Erin's profession.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Erin works as a nurse.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Nursing is Erin's profession.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 2,
+   "index": 4,
+   "kind": "property_rule",
+   "canonical": "Every teacher is careful.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "If someone is a teacher, they are careful.",
+   "free": "Teachers are all careful.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Teachers are all careful.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 3,
+   "index": 0,
+   "kind": "class_rule",
+   "canonical": "Every pilot is an artist.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a pilot is an artist.",
+   "free": "Each pilot counts as an artist.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "All pilots are artists.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Pilots, without exception, belong among the artists.",
+     "refused": "negation"
+    },
+    {
+     "text": "Each pilot counts as an artist.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 3,
+   "index": 1,
+   "kind": "first_residence",
+   "canonical": "Quinn lives in Tours.",
+   "person": "Quinn",
+   "city": "Tours",
+   "negated": false,
+   "fallback_text": "Quinn settled in Tours a while ago.",
+   "free": "Tours is the city where Quinn resides.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Quinn's home is in Tours.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Tours is the city where Quinn resides.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 3,
+   "index": 2,
+   "kind": "first_residence",
+   "canonical": "Bob lives in Metz.",
+   "person": "Bob",
+   "city": "Metz",
+   "negated": false,
+   "fallback_text": "Bob settled in Metz a while ago.",
+   "free": "Bob makes his home in Metz.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Bob makes his home in Metz.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 3,
+   "index": 3,
+   "kind": "role",
+   "canonical": "Alice is a baker.",
+   "person": "Alice",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Alice has been a baker for years.",
+   "free": "Baking is Alice's trade.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Alice works as a baker.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Baking is Alice's trade.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 4,
+   "index": 0,
+   "kind": "role",
+   "canonical": "Rita is a pilot.",
+   "person": "Rita",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Rita flies planes.",
+   "free": "Rita's profession is flying aircraft.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Rita is one of the pilots.",
+     "refused": "judge"
+    },
+    {
+     "text": "Rita works as a pilot.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Rita's profession is flying aircraft.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 4,
+   "index": 1,
+   "kind": "first_residence",
+   "canonical": "Wendy lives in Rennes.",
+   "person": "Wendy",
+   "city": "Rennes",
+   "negated": false,
+   "fallback_text": "Wendy settled in Rennes a while ago.",
+   "free": "Wendy's current address is in Rennes.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Wendy resides in Rennes.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Wendy's current address is in Rennes.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 4,
+   "index": 2,
+   "kind": "move",
+   "canonical": "Paula lives in Tours.",
+   "person": "Paula",
+   "city": "Tours",
+   "negated": false,
+   "fallback_text": "Paula left for Tours.",
+   "free": "Paula is a resident of Tours.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Paula's home is in Tours.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Paula is a resident of Tours.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 4,
+   "index": 3,
+   "kind": "class_rule",
+   "canonical": "Every musician is a traveler.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Being a musician makes you a traveler.",
+   "free": "Musicians are all travelers.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Musicians are all travelers.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 5,
+   "index": 0,
+   "kind": "role",
+   "canonical": "Paula is a baker.",
+   "person": "Paula",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Paula has been a baker for years.",
+   "free": "Paula bakes for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Paula is one of the bakers.",
+     "refused": "judge"
+    },
+    {
+     "text": "Paula bakes for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 5,
+   "index": 1,
+   "kind": "first_residence",
+   "canonical": "Rita lives in Lyon.",
+   "person": "Rita",
+   "city": "Lyon",
+   "negated": false,
+   "fallback_text": "Rita settled in Lyon a while ago.",
+   "free": "Rita makes her home in Lyon.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Rita makes her home in Lyon.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 5,
+   "index": 2,
+   "kind": "role",
+   "canonical": "Alice is a teacher.",
+   "person": "Alice",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Alice has been a teacher for years.",
+   "free": "Teaching is Alice's profession.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Alice works as a teacher.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Teaching is Alice's profession.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 5,
+   "index": 3,
+   "kind": "role",
+   "canonical": "Judy is a nurse.",
+   "person": "Judy",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Judy has been a nurse for years.",
+   "free": "Nursing is Judy's profession.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Judy works as a nurse.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Nursing is Judy's profession.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 5,
+   "index": 4,
+   "kind": "move",
+   "canonical": "Rita lives in Lille.",
+   "person": "Rita",
+   "city": "Lille",
+   "negated": false,
+   "fallback_text": "Rita recently relocated to Lille.",
+   "free": "Lille is the city Rita calls home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Rita resides in Lille.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Lille is the city Rita calls home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 6,
+   "index": 0,
+   "kind": "role",
+   "canonical": "Alice is a farmer.",
+   "person": "Alice",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Alice runs a farm.",
+   "free": "Alice makes her living from farming.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Alice works as a farmer.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Alice makes her living from farming.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 6,
+   "index": 1,
+   "kind": "role",
+   "canonical": "Erin is a teacher.",
+   "person": "Erin",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Erin teaches.",
+   "free": "Erin teaches for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Erin is one of the teachers.",
+     "refused": "judge"
+    },
+    {
+     "text": "Erin teaches for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 6,
+   "index": 2,
+   "kind": "property_rule",
+   "canonical": "No artist is curious.",
+   "person": null,
+   "city": null,
+   "negated": true,
+   "fallback_text": "Anyone who is an artist is not curious.",
+   "free": "There is not a single artist who is curious.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "There is no curious artist.",
+     "refused": "judge"
+    },
+    {
+     "text": null,
+     "refused": "form"
+    },
+    {
+     "text": "There is not a single artist who is curious.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 6,
+   "index": 3,
+   "kind": "move",
+   "canonical": "Mike lives in Rouen.",
+   "person": "Mike",
+   "city": "Rouen",
+   "negated": false,
+   "fallback_text": "Mike recently relocated to Rouen.",
+   "free": "Mike is a resident of Rouen.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Mike's home is in Rouen.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Mike is a resident of Rouen.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 6,
+   "index": 4,
+   "kind": "move",
+   "canonical": "Judy lives in Lille.",
+   "person": "Judy",
+   "city": "Lille",
+   "negated": false,
+   "fallback_text": "Judy left for Lille.",
+   "free": "Lille is where Judy makes her home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Judy resides in Lille.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Lille is where Judy makes her home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 7,
+   "index": 0,
+   "kind": "class_rule",
+   "canonical": "Every teacher is an athlete.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a teacher is an athlete.",
+   "free": "Anyone who is a teacher is an athlete.",
+   "fallback": true,
+   "attempts": [
+    {
+     "text": "All teachers are athletes.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Whoever teaches counts among the athletes.",
+     "refused": "judge"
+    },
+    {
+     "text": "Teachers, without exception, are athletes.",
+     "refused": "negation"
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 7,
+   "index": 1,
+   "kind": "role",
+   "canonical": "Uma is a chess player.",
+   "person": "Uma",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Uma has been a chess player for years.",
+   "free": "Uma has been a chess player for years.",
+   "fallback": true,
+   "attempts": [
+    {
+     "text": "Uma is one of the chess players.",
+     "refused": "judge"
+    },
+    {
+     "text": "Uma plays chess.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": null,
+     "refused": "form"
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 7,
+   "index": 2,
+   "kind": "role",
+   "canonical": "Erin is a baker.",
+   "person": "Erin",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Erin bakes bread.",
+   "free": "Erin's trade is baking.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Erin works as a baker.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Erin's trade is baking.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 7,
+   "index": 3,
+   "kind": "role",
+   "canonical": "Rita is a swimmer.",
+   "person": "Rita",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Rita has been a swimmer for years.",
+   "free": "Rita is someone who swims.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Rita is one of the swimmers.",
+     "refused": "judge"
+    },
+    {
+     "text": "Rita is someone who swims.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 7,
+   "index": 4,
+   "kind": "role",
+   "canonical": "Alice is a chess player.",
+   "person": "Alice",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Alice has been a chess player for years.",
+   "free": "Alice counts among the chess players.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Alice counts among the chess players.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 8,
+   "index": 0,
+   "kind": "move",
+   "canonical": "Erin lives in Brest.",
+   "person": "Erin",
+   "city": "Brest",
+   "negated": false,
+   "fallback_text": "Erin recently relocated to Brest.",
+   "free": "Brest is home to Erin.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Erin resides in Brest.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Brest is home to Erin.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 8,
+   "index": 1,
+   "kind": "role",
+   "canonical": "Erin is a farmer.",
+   "person": "Erin",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Erin runs a farm.",
+   "free": "Farming is Erin's trade.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Erin works as a farmer.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Farming is Erin's trade.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 8,
+   "index": 2,
+   "kind": "property_rule",
+   "canonical": "Every musician is calm.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "If someone is a musician, they are calm.",
+   "free": "Each musician is calm.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Each musician is calm.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 8,
+   "index": 3,
+   "kind": "role",
+   "canonical": "Quinn is a swimmer.",
+   "person": "Quinn",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Quinn has been a swimmer for years.",
+   "free": "Quinn counts among the swimmers.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Quinn counts among the swimmers.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 9,
+   "index": 0,
+   "kind": "role",
+   "canonical": "Mike is a swimmer.",
+   "person": "Mike",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Mike swims.",
+   "free": "Mike is someone who swims.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Mike is one of the swimmers.",
+     "refused": "judge"
+    },
+    {
+     "text": "Mike is someone who swims.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 9,
+   "index": 1,
+   "kind": "class_rule",
+   "canonical": "Every gardener is a thinker.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Being a gardener makes you a thinker.",
+   "free": "Gardeners are thinkers, all of them.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Gardeners are thinkers, all of them.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 9,
+   "index": 2,
+   "kind": "property_rule",
+   "canonical": "Every swimmer is calm.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a swimmer is calm.",
+   "free": "Swimmers, one and all, are composed people.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "All swimmers are calm.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Swimmers, one and all, are composed people.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 9,
+   "index": 3,
+   "kind": "move",
+   "canonical": "Erin lives in Lille.",
+   "person": "Erin",
+   "city": "Lille",
+   "negated": false,
+   "fallback_text": "Erin recently relocated to Lille.",
+   "free": "Lille is where Erin makes a home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Lille is where Erin makes a home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 9,
+   "index": 4,
+   "kind": "role",
+   "canonical": "Judy is a musician.",
+   "person": "Judy",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Judy has been a musician for years.",
+   "free": "Music is Judy's profession.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Judy works as a musician.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Music is Judy's profession.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 10,
+   "index": 0,
+   "kind": "move",
+   "canonical": "Rita lives in Rennes.",
+   "person": "Rita",
+   "city": "Rennes",
+   "negated": false,
+   "fallback_text": "Rita left for Rennes.",
+   "free": "Rennes is where Rita makes her home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Rennes is where Rita makes her home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 10,
+   "index": 1,
+   "kind": "role",
+   "canonical": "Bob is a pilot.",
+   "person": "Bob",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Bob flies planes.",
+   "free": "Bob flies aircraft for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Bob works as a pilot.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Bob flies aircraft for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 10,
+   "index": 2,
+   "kind": "move",
+   "canonical": "Judy lives in Brest.",
+   "person": "Judy",
+   "city": "Brest",
+   "negated": false,
+   "fallback_text": "Judy left for Brest.",
+   "free": "Judy makes her home in Brest.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Judy makes her home in Brest.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 10,
+   "index": 3,
+   "kind": "move",
+   "canonical": "Quinn lives in Rennes.",
+   "person": "Quinn",
+   "city": "Rennes",
+   "negated": false,
+   "fallback_text": "Quinn recently relocated to Rennes.",
+   "free": "Rennes is the city where Quinn has a home today.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Quinn resides in Rennes.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Rennes is the city where Quinn has a home today.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 10,
+   "index": 4,
+   "kind": "property_rule",
+   "canonical": "Every swimmer is careful.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a swimmer is careful.",
+   "free": "Each swimmer is careful.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Each swimmer is careful.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 11,
+   "index": 0,
+   "kind": "move",
+   "canonical": "Bob lives in Brest.",
+   "person": "Bob",
+   "city": "Brest",
+   "negated": false,
+   "fallback_text": "Bob left for Brest.",
+   "free": "Brest is the city where Bob currently resides.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Bob's home is in Brest.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Brest is the city where Bob currently resides.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 11,
+   "index": 1,
+   "kind": "first_residence",
+   "canonical": "Alice lives in Paris.",
+   "person": "Alice",
+   "city": "Paris",
+   "negated": false,
+   "fallback_text": "Alice settled in Paris a while ago.",
+   "free": "Alice's current address is in Paris.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Alice resides in Paris.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Alice's current address is in Paris.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 11,
+   "index": 2,
+   "kind": "class_rule",
+   "canonical": "Every baker is an artist.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a baker is an artist.",
+   "free": "Bakers are all artists.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Bakers are all artists.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 0,
+   "session": 11,
+   "index": 3,
+   "kind": "role",
+   "canonical": "Uma is a pilot.",
+   "person": "Uma",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Uma has been a pilot for years.",
+   "free": "Uma flies aircraft for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Uma works as a pilot.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Uma flies aircraft for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 0,
+   "index": 0,
+   "kind": "first_residence",
+   "canonical": "Paula lives in Nice.",
+   "person": "Paula",
+   "city": "Nice",
+   "negated": false,
+   "fallback_text": "Paula settled in Nice a while ago.",
+   "free": "The city where Paula currently dwells is Nice.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Paula's home is in Nice.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "The city where Paula currently dwells is Nice.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 0,
+   "index": 1,
+   "kind": "property_rule",
+   "canonical": "Every traveler is curious.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "If someone is a traveler, they are curious.",
+   "free": "Anyone who travels is curious.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Anyone who travels is curious.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 0,
+   "index": 2,
+   "kind": "first_residence",
+   "canonical": "Zack lives in Nantes.",
+   "person": "Zack",
+   "city": "Nantes",
+   "negated": false,
+   "fallback_text": "Zack settled in Nantes a while ago.",
+   "free": "Nantes is the city where Zack currently has his home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Zack resides in Nantes.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Nantes is the city where Zack currently has his home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 0,
+   "index": 3,
+   "kind": "move",
+   "canonical": "Zack lives in Rennes.",
+   "person": "Zack",
+   "city": "Rennes",
+   "negated": false,
+   "fallback_text": "Zack recently relocated to Rennes.",
+   "free": "Rennes is Zack's home city.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Rennes is Zack's home city.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 0,
+   "index": 4,
+   "kind": "property_rule",
+   "canonical": "No thinker is generous.",
+   "person": null,
+   "city": null,
+   "negated": true,
+   "fallback_text": "If someone is a thinker, they are not generous.",
+   "free": "There is no thinker who is generous.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "There is no thinker who is generous.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 1,
+   "index": 0,
+   "kind": "first_residence",
+   "canonical": "Judy lives in Lille.",
+   "person": "Judy",
+   "city": "Lille",
+   "negated": false,
+   "fallback_text": "Judy settled in Lille a while ago.",
+   "free": "Judy's residence is in Lille.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Judy's residence is in Lille.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 1,
+   "index": 1,
+   "kind": "role",
+   "canonical": "Laura is a musician.",
+   "person": "Laura",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Laura plays music.",
+   "free": "Laura makes music.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Laura makes music.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 1,
+   "index": 2,
+   "kind": "role",
+   "canonical": "Uma is a chess player.",
+   "person": "Uma",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Uma plays chess.",
+   "free": "These days, Uma plays chess.",
+   "fallback": true,
+   "attempts": [
+    {
+     "text": "Uma plays chess.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": null,
+     "refused": "form"
+    },
+    {
+     "text": "Uma plays chess.",
+     "refused": "seeded wording"
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 1,
+   "index": 3,
+   "kind": "role",
+   "canonical": "Heidi is a swimmer.",
+   "person": "Heidi",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Heidi swims.",
+   "free": "Heidi counts among the swimmers.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Heidi swims.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Swimming is an activity that Heidi takes part in.",
+     "refused": "judge"
+    },
+    {
+     "text": "Heidi counts among the swimmers.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 1,
+   "index": 4,
+   "kind": "class_rule",
+   "canonical": "Every baker is a traveler.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a baker is a traveler.",
+   "free": "Each baker belongs among the travelers.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Each baker belongs among the travelers.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 2,
+   "index": 0,
+   "kind": "role",
+   "canonical": "Dave is a baker.",
+   "person": "Dave",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Dave has been a baker for years.",
+   "free": "Baking is Dave's trade.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Dave works as a baker.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Baking is Dave's trade.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 2,
+   "index": 1,
+   "kind": "class_rule",
+   "canonical": "Every nurse is a worker.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a nurse is a worker.",
+   "free": "Nurses are all workers.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Nurses are all workers.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 2,
+   "index": 2,
+   "kind": "move",
+   "canonical": "Zack lives in Brest.",
+   "person": "Zack",
+   "city": "Brest",
+   "negated": false,
+   "fallback_text": "Zack recently relocated to Brest.",
+   "free": "Zack is a resident of Brest.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Zack is a resident of Brest.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 2,
+   "index": 3,
+   "kind": "role",
+   "canonical": "Heidi is a gardener.",
+   "person": "Heidi",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Heidi gardens.",
+   "free": "Heidi's trade is tending gardens.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Heidi works as a gardener.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Heidi's trade is tending gardens.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 2,
+   "index": 4,
+   "kind": "role",
+   "canonical": "Dave is a musician.",
+   "person": "Dave",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Dave has been a musician for years.",
+   "free": "Making music is Dave's profession.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Dave works as a musician.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Making music is Dave's profession.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 3,
+   "index": 0,
+   "kind": "class_rule",
+   "canonical": "Every musician is a traveler.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a musician is a traveler.",
+   "free": "Any musician is also a traveler.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Any musician is also a traveler.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 3,
+   "index": 1,
+   "kind": "first_residence",
+   "canonical": "Rita lives in Caen.",
+   "person": "Rita",
+   "city": "Caen",
+   "negated": false,
+   "fallback_text": "Rita settled in Caen a while ago.",
+   "free": "Caen is where Rita lives now.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Caen is where Rita lives now.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 3,
+   "index": 2,
+   "kind": "first_residence",
+   "canonical": "Laura lives in Dijon.",
+   "person": "Laura",
+   "city": "Dijon",
+   "negated": false,
+   "fallback_text": "Laura settled in Dijon a while ago.",
+   "free": "Dijon is the city where Laura has her home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Laura resides in Dijon.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Dijon is the city where Laura has her home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 3,
+   "index": 3,
+   "kind": "property_rule",
+   "canonical": "Every artist is strong.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is an artist is strong.",
+   "free": "Anyone who is an artist is strong.",
+   "fallback": true,
+   "attempts": [
+    {
+     "text": "Artists, without exception, are strong.",
+     "refused": "negation"
+    },
+    {
+     "text": "Strength belongs to each and every artist.",
+     "refused": "judge"
+    },
+    {
+     "text": "Artists, without exception, are strong.",
+     "refused": "negation"
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 3,
+   "index": 4,
+   "kind": "first_residence",
+   "canonical": "Quinn lives in Lille.",
+   "person": "Quinn",
+   "city": "Lille",
+   "negated": false,
+   "fallback_text": "Quinn settled in Lille a while ago.",
+   "free": "Lille is the city Quinn calls home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Quinn resides in Lille.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Lille is the city Quinn calls home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 4,
+   "index": 0,
+   "kind": "first_residence",
+   "canonical": "Uma lives in Rennes.",
+   "person": "Uma",
+   "city": "Rennes",
+   "negated": false,
+   "fallback_text": "Uma settled in Rennes a while ago.",
+   "free": "Rennes is the city where Uma presently resides.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Uma's home is in Rennes.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Rennes is the city where Uma presently resides.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 4,
+   "index": 1,
+   "kind": "move",
+   "canonical": "Quinn lives in Nantes.",
+   "person": "Quinn",
+   "city": "Nantes",
+   "negated": false,
+   "fallback_text": "Quinn recently relocated to Nantes.",
+   "free": "Nantes is where Quinn makes a home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Nantes is where Quinn makes a home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 4,
+   "index": 2,
+   "kind": "role",
+   "canonical": "Paula is a chess player.",
+   "person": "Paula",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Paula has been a chess player for years.",
+   "free": "Paula counts among the people who take part in games of chess.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Paula plays chess.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Paula counts among the people who take part in games of chess.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 4,
+   "index": 3,
+   "kind": "move",
+   "canonical": "Paula lives in Brest.",
+   "person": "Paula",
+   "city": "Brest",
+   "negated": false,
+   "fallback_text": "Paula left for Brest.",
+   "free": "Paula is a resident of Brest.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Paula is a resident of Brest.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 4,
+   "index": 4,
+   "kind": "property_rule",
+   "canonical": "No swimmer is generous.",
+   "person": null,
+   "city": null,
+   "negated": true,
+   "fallback_text": "If someone is a swimmer, they are not generous.",
+   "free": "Not a single swimmer is generous.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Not a single swimmer is generous.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 5,
+   "index": 0,
+   "kind": "role",
+   "canonical": "Erin is a musician.",
+   "person": "Erin",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Erin plays music.",
+   "free": "Erin makes music.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Erin makes music.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 5,
+   "index": 1,
+   "kind": "move",
+   "canonical": "Zack lives in Nantes.",
+   "person": "Zack",
+   "city": "Nantes",
+   "negated": false,
+   "fallback_text": "Zack left for Nantes.",
+   "free": "Zack is a resident of Nantes.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Zack is a resident of Nantes.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 5,
+   "index": 2,
+   "kind": "class_rule",
+   "canonical": "Every painter is a worker.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Being a painter makes you a worker.",
+   "free": "Painters are all workers.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Painters are all workers.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 6,
+   "index": 0,
+   "kind": "move",
+   "canonical": "Quinn lives in Dijon.",
+   "person": "Quinn",
+   "city": "Dijon",
+   "negated": false,
+   "fallback_text": "Quinn recently relocated to Dijon.",
+   "free": "Quinn is a resident of Dijon.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Dijon is Quinn's home.",
+     "refused": "judge"
+    },
+    {
+     "text": "Quinn is a resident of Dijon.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 6,
+   "index": 1,
+   "kind": "role",
+   "canonical": "Laura is a teacher.",
+   "person": "Laura",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Laura has been a teacher for years.",
+   "free": "Teaching is Laura's profession.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Laura works as a teacher.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Teaching is Laura's profession.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 6,
+   "index": 2,
+   "kind": "role",
+   "canonical": "Heidi is a farmer.",
+   "person": "Heidi",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Heidi has been a farmer for years.",
+   "free": "Farming is Heidi's trade.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Heidi works as a farmer.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Farming is Heidi's trade.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 7,
+   "index": 0,
+   "kind": "role",
+   "canonical": "Laura is a swimmer.",
+   "person": "Laura",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Laura swims.",
+   "free": "Laura belongs among the people who swim.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Laura swims.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Laura belongs among the people who swim.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 7,
+   "index": 1,
+   "kind": "class_rule",
+   "canonical": "Every gardener is a traveler.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Being a gardener makes you a traveler.",
+   "free": "Each gardener is a traveler.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Each gardener is a traveler.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 7,
+   "index": 2,
+   "kind": "move",
+   "canonical": "Zack lives in Lille.",
+   "person": "Zack",
+   "city": "Lille",
+   "negated": false,
+   "fallback_text": "Zack recently relocated to Lille.",
+   "free": "Lille is the city where Zack currently dwells.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Zack's home is in Lille.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Lille is the city where Zack currently dwells.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 7,
+   "index": 3,
+   "kind": "property_rule",
+   "canonical": "Every nurse is careful.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a nurse is careful.",
+   "free": "All nurses are careful people.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Nurses, without exception, are careful.",
+     "refused": "negation"
+    },
+    {
+     "text": "All nurses are careful people.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 7,
+   "index": 4,
+   "kind": "move",
+   "canonical": "Paula lives in Metz.",
+   "person": "Paula",
+   "city": "Metz",
+   "negated": false,
+   "fallback_text": "Paula left for Metz.",
+   "free": "Metz is the city where Paula has her home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Paula resides in Metz.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Metz is the city where Paula has her home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 8,
+   "index": 0,
+   "kind": "move",
+   "canonical": "Zack lives in Rouen.",
+   "person": "Zack",
+   "city": "Rouen",
+   "negated": false,
+   "fallback_text": "Zack recently relocated to Rouen.",
+   "free": "Zack has his home in Rouen.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Zack has his home in Rouen.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 8,
+   "index": 1,
+   "kind": "move",
+   "canonical": "Laura lives in Paris.",
+   "person": "Laura",
+   "city": "Paris",
+   "negated": false,
+   "fallback_text": "Laura left for Paris.",
+   "free": "Paris is where Laura makes a home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Paris is where Laura makes a home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 8,
+   "index": 2,
+   "kind": "property_rule",
+   "canonical": "No nurse is generous.",
+   "person": null,
+   "city": null,
+   "negated": true,
+   "fallback_text": "Anyone who is a nurse is not generous.",
+   "free": "There is no generous nurse.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "There is no generous nurse.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 8,
+   "index": 3,
+   "kind": "class_rule",
+   "canonical": "Every swimmer is a thinker.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Being a swimmer makes you a thinker.",
+   "free": "Each person who swims counts as a thinker.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "All swimmers are thinkers.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Each person who swims counts as a thinker.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 9,
+   "index": 0,
+   "kind": "move",
+   "canonical": "Zack lives in Lille.",
+   "person": "Zack",
+   "city": "Lille",
+   "negated": false,
+   "fallback_text": "Zack recently relocated to Lille.",
+   "free": "Lille is the city where Zack currently has his home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Zack resides in Lille.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Lille is the city where Zack currently has his home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 9,
+   "index": 1,
+   "kind": "role",
+   "canonical": "Quinn is a pilot.",
+   "person": "Quinn",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Quinn has been a pilot for years.",
+   "free": "Quinn flies aircraft for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Quinn works as a pilot.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Quinn flies aircraft for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 9,
+   "index": 2,
+   "kind": "role",
+   "canonical": "Heidi is a musician.",
+   "person": "Heidi",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Heidi has been a musician for years.",
+   "free": "Heidi makes music for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Heidi is one of the musicians.",
+     "refused": "judge"
+    },
+    {
+     "text": "Heidi makes music for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 9,
+   "index": 3,
+   "kind": "first_residence",
+   "canonical": "Heidi lives in Lyon.",
+   "person": "Heidi",
+   "city": "Lyon",
+   "negated": false,
+   "fallback_text": "Heidi settled in Lyon a while ago.",
+   "free": "Lyon is the city where Heidi currently resides.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Heidi's home is in Lyon.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Lyon is the city where Heidi currently resides.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 10,
+   "index": 0,
+   "kind": "property_rule",
+   "canonical": "Every pilot is strong.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a pilot is strong.",
+   "free": "Pilots are all strong.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Pilots are all strong.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 10,
+   "index": 1,
+   "kind": "move",
+   "canonical": "Uma lives in Nice.",
+   "person": "Uma",
+   "city": "Nice",
+   "negated": false,
+   "fallback_text": "Uma recently relocated to Nice.",
+   "free": "Nice is the city Uma calls home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Uma resides in Nice.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Nice is the city Uma calls home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 10,
+   "index": 2,
+   "kind": "move",
+   "canonical": "Paula lives in Lille.",
+   "person": "Paula",
+   "city": "Lille",
+   "negated": false,
+   "fallback_text": "Paula recently relocated to Lille.",
+   "free": "Paula is a resident of Lille.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Lille is Paula's home.",
+     "refused": "judge"
+    },
+    {
+     "text": "Paula is a resident of Lille.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 10,
+   "index": 3,
+   "kind": "property_rule",
+   "canonical": "Every baker is patient.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a baker is patient.",
+   "free": "Any baker is patient.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Any baker is patient.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 10,
+   "index": 4,
+   "kind": "move",
+   "canonical": "Paula lives in Paris.",
+   "person": "Paula",
+   "city": "Paris",
+   "negated": false,
+   "fallback_text": "Paula recently relocated to Paris.",
+   "free": "Paula is a resident of Paris.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Paula is a resident of Paris.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 11,
+   "index": 0,
+   "kind": "role",
+   "canonical": "Quinn is a baker.",
+   "person": "Quinn",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Quinn bakes bread.",
+   "free": "Quinn's trade is baking.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Quinn works as a baker.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Quinn's trade is baking.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "session": 11,
+   "index": 1,
+   "kind": "role",
+   "canonical": "Dave is a pilot.",
+   "person": "Dave",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Dave has been a pilot for years.",
+   "free": "Dave flies aircraft for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Dave works as a pilot.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Dave flies aircraft for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 0,
+   "index": 0,
+   "kind": "role",
+   "canonical": "Karl is a swimmer.",
+   "person": "Karl",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Karl has been a swimmer for years.",
+   "free": "Karl swims for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Karl swims for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 0,
+   "index": 1,
+   "kind": "class_rule",
+   "canonical": "Every musician is a traveler.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Being a musician makes you a traveler.",
+   "free": "All musicians count among the travelers.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "There is no musician who is not a traveler.",
+     "refused": "negation"
+    },
+    {
+     "text": "All musicians count among the travelers.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 0,
+   "index": 2,
+   "kind": "first_residence",
+   "canonical": "Oscar lives in Caen.",
+   "person": "Oscar",
+   "city": "Caen",
+   "negated": false,
+   "fallback_text": "Oscar settled in Caen a while ago.",
+   "free": "Oscar makes his home in Caen.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Oscar makes his home in Caen.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 0,
+   "index": 3,
+   "kind": "property_rule",
+   "canonical": "No athlete is brave.",
+   "person": null,
+   "city": null,
+   "negated": true,
+   "fallback_text": "If someone is an athlete, they are not brave.",
+   "free": "Not a single athlete is brave.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Not a single athlete is brave.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 0,
+   "index": 4,
+   "kind": "role",
+   "canonical": "Wendy is a swimmer.",
+   "person": "Wendy",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Wendy swims.",
+   "free": "Wendy counts among the swimmers.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Wendy works as a swimmer.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Wendy is one of those who swim.",
+     "refused": "judge"
+    },
+    {
+     "text": "Wendy counts among the swimmers.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 1,
+   "index": 0,
+   "kind": "first_residence",
+   "canonical": "Quinn lives in Tours.",
+   "person": "Quinn",
+   "city": "Tours",
+   "negated": false,
+   "fallback_text": "Quinn settled in Tours a while ago.",
+   "free": "Tours is the city Quinn currently calls home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Quinn resides in Tours.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Tours is the city Quinn currently calls home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 1,
+   "index": 1,
+   "kind": "class_rule",
+   "canonical": "Every swimmer is an artist.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Being a swimmer makes you an artist.",
+   "free": "Swimmers, all of them, are artists.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Swimmers, all of them, are artists.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 1,
+   "index": 2,
+   "kind": "role",
+   "canonical": "Judy is a chess player.",
+   "person": "Judy",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Judy has been a chess player for years.",
+   "free": "Judy belongs among the people who take part in the game of chess.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Judy plays chess.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Judy belongs among the people who take part in the game of chess.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 1,
+   "index": 3,
+   "kind": "role",
+   "canonical": "Quinn is a pilot.",
+   "person": "Quinn",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Quinn has been a pilot for years.",
+   "free": "Quinn flies aircraft for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Quinn works as a pilot.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Quinn flies aircraft for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 1,
+   "index": 4,
+   "kind": "first_residence",
+   "canonical": "Xavier lives in Rouen.",
+   "person": "Xavier",
+   "city": "Rouen",
+   "negated": false,
+   "fallback_text": "Xavier settled in Rouen a while ago.",
+   "free": "Rouen is the city where Xavier currently resides.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Xavier's home is in Rouen.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Rouen is the city where Xavier currently resides.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 2,
+   "index": 0,
+   "kind": "property_rule",
+   "canonical": "Every pilot is strong.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "If someone is a pilot, they are strong.",
+   "free": "Strength belongs to each and every pilot.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "All pilots are strong.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Strength belongs to each and every pilot.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 2,
+   "index": 1,
+   "kind": "role",
+   "canonical": "Karl is a baker.",
+   "person": "Karl",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Karl has been a baker for years.",
+   "free": "Karl bakes for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Karl bakes for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 2,
+   "index": 2,
+   "kind": "first_residence",
+   "canonical": "Ivan lives in Nantes.",
+   "person": "Ivan",
+   "city": "Nantes",
+   "negated": false,
+   "fallback_text": "Ivan settled in Nantes a while ago.",
+   "free": "Nantes is the city where Ivan currently has his home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Ivan resides in Nantes.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Nantes is the city where Ivan currently has his home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 2,
+   "index": 3,
+   "kind": "move",
+   "canonical": "Ivan lives in Brest.",
+   "person": "Ivan",
+   "city": "Brest",
+   "negated": false,
+   "fallback_text": "Ivan recently relocated to Brest.",
+   "free": "Ivan makes his home in Brest.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Ivan makes his home in Brest.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 2,
+   "index": 4,
+   "kind": "move",
+   "canonical": "Ivan lives in Lille.",
+   "person": "Ivan",
+   "city": "Lille",
+   "negated": false,
+   "fallback_text": "Ivan left for Lille.",
+   "free": "Ivan is a resident of Lille.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Ivan is a resident of Lille.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 3,
+   "index": 0,
+   "kind": "first_residence",
+   "canonical": "Karl lives in Nice.",
+   "person": "Karl",
+   "city": "Nice",
+   "negated": false,
+   "fallback_text": "Karl settled in Nice a while ago.",
+   "free": "Karl has his home in Nice.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Karl has his home in Nice.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 3,
+   "index": 1,
+   "kind": "first_residence",
+   "canonical": "Yara lives in Paris.",
+   "person": "Yara",
+   "city": "Paris",
+   "negated": false,
+   "fallback_text": "Yara settled in Paris a while ago.",
+   "free": "Paris is the city Yara calls home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Yara resides in Paris.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Paris is the city Yara calls home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 3,
+   "index": 2,
+   "kind": "role",
+   "canonical": "Laura is a swimmer.",
+   "person": "Laura",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Laura swims.",
+   "free": "Swimming is what Laura does.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Laura works as a swimmer.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Swimming is what Laura does.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 3,
+   "index": 3,
+   "kind": "role",
+   "canonical": "Oscar is a chess player.",
+   "person": "Oscar",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Oscar plays chess.",
+   "free": "These days, Oscar plays chess.",
+   "fallback": true,
+   "attempts": [
+    {
+     "text": "Oscar plays chess.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Oscar is among those who engage in the game of chess.",
+     "refused": "judge"
+    },
+    {
+     "text": "Oscar plays chess.",
+     "refused": "seeded wording"
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 3,
+   "index": 4,
+   "kind": "property_rule",
+   "canonical": "No nurse is generous.",
+   "person": null,
+   "city": null,
+   "negated": true,
+   "fallback_text": "Anyone who is a nurse is not generous.",
+   "free": "Anyone who is a nurse is not generous.",
+   "fallback": true,
+   "attempts": [
+    {
+     "text": "You will not find a generous nurse.",
+     "refused": "judge"
+    },
+    {
+     "text": null,
+     "refused": "form"
+    },
+    {
+     "text": "Generosity is a trait that no nurse possesses.",
+     "refused": "judge"
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 4,
+   "index": 0,
+   "kind": "first_residence",
+   "canonical": "Judy lives in Lille.",
+   "person": "Judy",
+   "city": "Lille",
+   "negated": false,
+   "fallback_text": "Judy settled in Lille a while ago.",
+   "free": "Judy makes her home in Lille.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Judy makes her home in Lille.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 4,
+   "index": 1,
+   "kind": "property_rule",
+   "canonical": "No nurse is brave.",
+   "person": null,
+   "city": null,
+   "negated": true,
+   "fallback_text": "If someone is a nurse, they are not brave.",
+   "free": "Not a single nurse is brave.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "There is no brave nurse.",
+     "refused": "judge"
+    },
+    {
+     "text": "Not a single nurse is brave.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 4,
+   "index": 2,
+   "kind": "property_rule",
+   "canonical": "No thinker is generous.",
+   "person": null,
+   "city": null,
+   "negated": true,
+   "fallback_text": "Anyone who is a thinker is not generous.",
+   "free": "Not one thinker is generous.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Not one thinker is generous.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 4,
+   "index": 3,
+   "kind": "property_rule",
+   "canonical": "Every thinker is strong.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "If someone is a thinker, they are strong.",
+   "free": "Strength belongs to all thinkers.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Thinkers are strong without exception.",
+     "refused": "negation"
+    },
+    {
+     "text": "Strength belongs to all thinkers.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 5,
+   "index": 0,
+   "kind": "role",
+   "canonical": "Karl is a teacher.",
+   "person": "Karl",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Karl teaches.",
+   "free": "Karl teaches for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Karl teaches for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 5,
+   "index": 1,
+   "kind": "property_rule",
+   "canonical": "No traveler is brave.",
+   "person": null,
+   "city": null,
+   "negated": true,
+   "fallback_text": "If someone is a traveler, they are not brave.",
+   "free": "There exists no brave traveler.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "There exists no brave traveler.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 5,
+   "index": 2,
+   "kind": "move",
+   "canonical": "Yara lives in Nice.",
+   "person": "Yara",
+   "city": "Nice",
+   "negated": false,
+   "fallback_text": "Yara recently relocated to Nice.",
+   "free": "Yara is a resident of Nice.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Yara's home is in Nice.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Yara is a resident of Nice.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 5,
+   "index": 3,
+   "kind": "move",
+   "canonical": "Karl lives in Rouen.",
+   "person": "Karl",
+   "city": "Rouen",
+   "negated": false,
+   "fallback_text": "Karl left for Rouen.",
+   "free": "Rouen is the city Karl calls home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Karl resides in Rouen.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Rouen is the city Karl calls home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 5,
+   "index": 4,
+   "kind": "move",
+   "canonical": "Judy lives in Nantes.",
+   "person": "Judy",
+   "city": "Nantes",
+   "negated": false,
+   "fallback_text": "Judy left for Nantes.",
+   "free": "Judy is a resident of Nantes.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Judy is a resident of Nantes.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 6,
+   "index": 0,
+   "kind": "role",
+   "canonical": "Quinn is a musician.",
+   "person": "Quinn",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Quinn has been a musician for years.",
+   "free": "Making music is what Quinn does for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Quinn works as a musician.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Making music is what Quinn does for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 6,
+   "index": 1,
+   "kind": "move",
+   "canonical": "Karl lives in Caen.",
+   "person": "Karl",
+   "city": "Caen",
+   "negated": false,
+   "fallback_text": "Karl recently relocated to Caen.",
+   "free": "Karl makes his home in Caen.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Karl makes his home in Caen.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 6,
+   "index": 2,
+   "kind": "role",
+   "canonical": "Victor is a chess player.",
+   "person": "Victor",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Victor has been a chess player for years.",
+   "free": "Victor has been a chess player for years.",
+   "fallback": true,
+   "attempts": [
+    {
+     "text": "Victor plays chess.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Victor belongs among those who sit down at the board for a game of chess.",
+     "refused": "judge"
+    },
+    {
+     "text": "Victor plays chess.",
+     "refused": "seeded wording"
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 6,
+   "index": 3,
+   "kind": "property_rule",
+   "canonical": "No gardener is curious.",
+   "person": null,
+   "city": null,
+   "negated": true,
+   "fallback_text": "If someone is a gardener, they are not curious.",
+   "free": "If someone is a gardener, they are not curious.",
+   "fallback": true,
+   "attempts": [
+    {
+     "text": "You will not find a curious gardener.",
+     "refused": "judge"
+    },
+    {
+     "text": "Every gardener lacks curiosity.",
+     "refused": "negation"
+    },
+    {
+     "text": "Not one gardener has any curiosity.",
+     "refused": "judge"
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 7,
+   "index": 0,
+   "kind": "move",
+   "canonical": "Judy lives in Caen.",
+   "person": "Judy",
+   "city": "Caen",
+   "negated": false,
+   "fallback_text": "Judy recently relocated to Caen.",
+   "free": "Caen is the city that Judy currently calls home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Judy resides in Caen.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Caen is the city that Judy currently calls home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 7,
+   "index": 1,
+   "kind": "role",
+   "canonical": "Quinn is a gardener.",
+   "person": "Quinn",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Quinn gardens.",
+   "free": "Quinn earns a living tending gardens.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Quinn works as a gardener.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Quinn earns a living tending gardens.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 7,
+   "index": 2,
+   "kind": "property_rule",
+   "canonical": "Every worker is strong.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a worker is strong.",
+   "free": "Each worker is strong.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Each worker is strong.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 7,
+   "index": 3,
+   "kind": "role",
+   "canonical": "Judy is a teacher.",
+   "person": "Judy",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Judy has been a teacher for years.",
+   "free": "Judy's profession is teaching.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Judy works as a teacher.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Judy's profession is teaching.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 7,
+   "index": 4,
+   "kind": "first_residence",
+   "canonical": "Victor lives in Lille.",
+   "person": "Victor",
+   "city": "Lille",
+   "negated": false,
+   "fallback_text": "Victor settled in Lille a while ago.",
+   "free": "Victor makes his home in Lille.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Victor makes his home in Lille.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 8,
+   "index": 0,
+   "kind": "property_rule",
+   "canonical": "No worker is careful.",
+   "person": null,
+   "city": null,
+   "negated": true,
+   "fallback_text": "Anyone who is a worker is not careful.",
+   "free": "Not a single worker is careful.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Not a single worker is careful.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 8,
+   "index": 1,
+   "kind": "move",
+   "canonical": "Karl lives in Nantes.",
+   "person": "Karl",
+   "city": "Nantes",
+   "negated": false,
+   "fallback_text": "Karl recently relocated to Nantes.",
+   "free": "Karl is a resident of Nantes.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Karl is a resident of Nantes.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 8,
+   "index": 2,
+   "kind": "role",
+   "canonical": "Judy is a painter.",
+   "person": "Judy",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Judy paints.",
+   "free": "Judy paints for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Judy paints for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 8,
+   "index": 3,
+   "kind": "role",
+   "canonical": "Karl is a pilot.",
+   "person": "Karl",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Karl has been a pilot for years.",
+   "free": "Karl flies planes for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Karl flies planes for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 9,
+   "index": 0,
+   "kind": "class_rule",
+   "canonical": "Every baker is a thinker.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Being a baker makes you a thinker.",
+   "free": "All bakers belong among the thinkers.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Bakers, without exception, are thinkers.",
+     "refused": "negation"
+    },
+    {
+     "text": "All bakers belong among the thinkers.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 9,
+   "index": 1,
+   "kind": "first_residence",
+   "canonical": "Laura lives in Brest.",
+   "person": "Laura",
+   "city": "Brest",
+   "negated": false,
+   "fallback_text": "Laura settled in Brest a while ago.",
+   "free": "Brest is the city Laura calls home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Laura resides in Brest.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Brest is the city Laura calls home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 9,
+   "index": 2,
+   "kind": "role",
+   "canonical": "Yara is a gardener.",
+   "person": "Yara",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Yara gardens.",
+   "free": "Tending gardens is Yara's trade.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Yara works as a gardener.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Tending gardens is Yara's trade.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 9,
+   "index": 3,
+   "kind": "role",
+   "canonical": "Karl is a musician.",
+   "person": "Karl",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Karl has been a musician for years.",
+   "free": "Karl makes music for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Karl makes music for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 9,
+   "index": 4,
+   "kind": "move",
+   "canonical": "Quinn lives in Caen.",
+   "person": "Quinn",
+   "city": "Caen",
+   "negated": false,
+   "fallback_text": "Quinn recently relocated to Caen.",
+   "free": "Quinn is a resident of Caen.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Quinn is a resident of Caen.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 10,
+   "index": 0,
+   "kind": "property_rule",
+   "canonical": "No thinker is honest.",
+   "person": null,
+   "city": null,
+   "negated": true,
+   "fallback_text": "If someone is a thinker, they are not honest.",
+   "free": "There is no honest thinker.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "There is no honest thinker.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 10,
+   "index": 1,
+   "kind": "property_rule",
+   "canonical": "No worker is brave.",
+   "person": null,
+   "city": null,
+   "negated": true,
+   "fallback_text": "Anyone who is a worker is not brave.",
+   "free": "There is not a single brave worker.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "You will not find a brave worker.",
+     "refused": "judge"
+    },
+    {
+     "text": "Bravery is found in no worker at all.",
+     "refused": "judge"
+    },
+    {
+     "text": "There is not a single brave worker.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 10,
+   "index": 2,
+   "kind": "move",
+   "canonical": "Quinn lives in Lyon.",
+   "person": "Quinn",
+   "city": "Lyon",
+   "negated": false,
+   "fallback_text": "Quinn left for Lyon.",
+   "free": "Lyon is the city where Quinn currently resides.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Quinn's home is in Lyon.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Lyon is the city where Quinn currently resides.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 11,
+   "index": 0,
+   "kind": "role",
+   "canonical": "Ivan is a farmer.",
+   "person": "Ivan",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Ivan runs a farm.",
+   "free": "Ivan farms for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Ivan farms for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 11,
+   "index": 1,
+   "kind": "class_rule",
+   "canonical": "Every pilot is an artist.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Being a pilot makes you an artist.",
+   "free": "Being a pilot makes you an artist.",
+   "fallback": true,
+   "attempts": [
+    {
+     "text": "All pilots are artists.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Whoever flies as a pilot is also an artist.",
+     "refused": "judge"
+    },
+    {
+     "text": "Pilots, without exception, are artists.",
+     "refused": "negation"
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 11,
+   "index": 2,
+   "kind": "property_rule",
+   "canonical": "No athlete is honest.",
+   "person": null,
+   "city": null,
+   "negated": true,
+   "fallback_text": "Anyone who is an athlete is not honest.",
+   "free": "Not a single athlete is honest.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Not a single athlete is honest.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 11,
+   "index": 3,
+   "kind": "move",
+   "canonical": "Karl lives in Rouen.",
+   "person": "Karl",
+   "city": "Rouen",
+   "negated": false,
+   "fallback_text": "Karl recently relocated to Rouen.",
+   "free": "Karl is a resident of Rouen.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Karl's home is in Rouen.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Karl is a resident of Rouen.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "session": 11,
+   "index": 4,
+   "kind": "move",
+   "canonical": "Yara lives in Caen.",
+   "person": "Yara",
+   "city": "Caen",
+   "negated": false,
+   "fallback_text": "Yara recently relocated to Caen.",
+   "free": "Yara makes her home in Caen.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Yara makes her home in Caen.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 0,
+   "index": 0,
+   "kind": "role",
+   "canonical": "Grace is a teacher.",
+   "person": "Grace",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Grace teaches.",
+   "free": "Grace teaches for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Grace teaches for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 0,
+   "index": 1,
+   "kind": "class_rule",
+   "canonical": "Every teacher is a worker.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a teacher is a worker.",
+   "free": "Anyone who teaches is counted among those who work.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "All teachers are workers.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Anyone who teaches is counted among those who work.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 0,
+   "index": 2,
+   "kind": "property_rule",
+   "canonical": "Every pilot is strong.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a pilot is strong.",
+   "free": "Anyone who is a pilot is strong.",
+   "fallback": true,
+   "attempts": [
+    {
+     "text": "Pilots, without exception, are strong.",
+     "refused": "negation"
+    },
+    {
+     "text": "Each and every pilot has strength.",
+     "refused": "judge"
+    },
+    {
+     "text": "Pilots, without exception, are strong people.",
+     "refused": "negation"
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 0,
+   "index": 3,
+   "kind": "role",
+   "canonical": "Grace is a chess player.",
+   "person": "Grace",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Grace has been a chess player for years.",
+   "free": "Grace has been a chess player for years.",
+   "fallback": true,
+   "attempts": [
+    {
+     "text": "Grace plays chess.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Chess is a game that Grace takes up at the board.",
+     "refused": "judge"
+    },
+    {
+     "text": "Grace plays chess.",
+     "refused": "seeded wording"
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 0,
+   "index": 4,
+   "kind": "role",
+   "canonical": "Uma is a farmer.",
+   "person": "Uma",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Uma has been a farmer for years.",
+   "free": "Uma earns her living by farming.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Uma earns her living by farming.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 1,
+   "index": 0,
+   "kind": "class_rule",
+   "canonical": "Every pilot is a traveler.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a pilot is a traveler.",
+   "free": "Any pilot is a traveler.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Any pilot is a traveler.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 1,
+   "index": 1,
+   "kind": "role",
+   "canonical": "Dave is a painter.",
+   "person": "Dave",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Dave has been a painter for years.",
+   "free": "Dave paints for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Dave paints for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 1,
+   "index": 2,
+   "kind": "first_residence",
+   "canonical": "Rita lives in Lille.",
+   "person": "Rita",
+   "city": "Lille",
+   "negated": false,
+   "fallback_text": "Rita settled in Lille a while ago.",
+   "free": "Lille is the city Rita calls home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Rita resides in Lille.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Lille is the city Rita calls home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 1,
+   "index": 3,
+   "kind": "role",
+   "canonical": "Quinn is a chess player.",
+   "person": "Quinn",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Quinn has been a chess player for years.",
+   "free": "Quinn counts among the people who take part in games of chess.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Quinn plays chess.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Quinn counts among the people who take part in games of chess.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 1,
+   "index": 4,
+   "kind": "property_rule",
+   "canonical": "Every pilot is brave.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "If someone is a pilot, they are brave.",
+   "free": "Courage is a trait shared by each and every pilot.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "All pilots are brave.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Courage is a trait shared by each and every pilot.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 2,
+   "index": 0,
+   "kind": "first_residence",
+   "canonical": "Uma lives in Rennes.",
+   "person": "Uma",
+   "city": "Rennes",
+   "negated": false,
+   "fallback_text": "Uma settled in Rennes a while ago.",
+   "free": "Uma makes her home in Rennes.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Uma makes her home in Rennes.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 2,
+   "index": 1,
+   "kind": "first_residence",
+   "canonical": "Heidi lives in Metz.",
+   "person": "Heidi",
+   "city": "Metz",
+   "negated": false,
+   "fallback_text": "Heidi settled in Metz a while ago.",
+   "free": "Heidi is a resident of Metz.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Heidi's home is in Metz.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Heidi is a resident of Metz.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 2,
+   "index": 2,
+   "kind": "role",
+   "canonical": "Quinn is a pilot.",
+   "person": "Quinn",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Quinn has been a pilot for years.",
+   "free": "Quinn flies aircraft for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Quinn flies aircraft for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 2,
+   "index": 3,
+   "kind": "property_rule",
+   "canonical": "Every teacher is curious.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "If someone is a teacher, they are curious.",
+   "free": "Each teacher is curious.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Each teacher is curious.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 2,
+   "index": 4,
+   "kind": "first_residence",
+   "canonical": "Quinn lives in Brest.",
+   "person": "Quinn",
+   "city": "Brest",
+   "negated": false,
+   "fallback_text": "Quinn settled in Brest a while ago.",
+   "free": "Brest is the city where Quinn currently has a home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Quinn resides in Brest.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Brest is the city where Quinn currently has a home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 3,
+   "index": 0,
+   "kind": "first_residence",
+   "canonical": "Grace lives in Nice.",
+   "person": "Grace",
+   "city": "Nice",
+   "negated": false,
+   "fallback_text": "Grace settled in Nice a while ago.",
+   "free": "Grace calls Nice home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Grace calls Nice home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 3,
+   "index": 1,
+   "kind": "first_residence",
+   "canonical": "Paula lives in Rennes.",
+   "person": "Paula",
+   "city": "Rennes",
+   "negated": false,
+   "fallback_text": "Paula settled in Rennes a while ago.",
+   "free": "Paula is a resident of Rennes.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Paula is a resident of Rennes.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 3,
+   "index": 2,
+   "kind": "first_residence",
+   "canonical": "Dave lives in Tours.",
+   "person": "Dave",
+   "city": "Tours",
+   "negated": false,
+   "fallback_text": "Dave settled in Tours a while ago.",
+   "free": "Dave makes his home in Tours.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Dave makes his home in Tours.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 3,
+   "index": 3,
+   "kind": "role",
+   "canonical": "Rita is a musician.",
+   "person": "Rita",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Rita plays music.",
+   "free": "Rita makes music for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Rita makes music for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 3,
+   "index": 4,
+   "kind": "role",
+   "canonical": "Laura is a swimmer.",
+   "person": "Laura",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Laura swims.",
+   "free": "Swimming is something Laura does.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Laura swims.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Swimming is something Laura does.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 4,
+   "index": 0,
+   "kind": "class_rule",
+   "canonical": "Every baker is a thinker.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Being a baker makes you a thinker.",
+   "free": "Bakers are all thinkers.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Bakers are all thinkers.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 4,
+   "index": 1,
+   "kind": "property_rule",
+   "canonical": "Every farmer is brave.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "If someone is a farmer, they are brave.",
+   "free": "All farmers are courageous.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "All farmers are brave.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Anyone who works the land as a farmer has courage.",
+     "refused": "judge"
+    },
+    {
+     "text": "All farmers are courageous.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 4,
+   "index": 2,
+   "kind": "move",
+   "canonical": "Paula lives in Caen.",
+   "person": "Paula",
+   "city": "Caen",
+   "negated": false,
+   "fallback_text": "Paula left for Caen.",
+   "free": "Caen is the city Paula calls home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Paula resides in Caen.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Caen is the city Paula calls home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 4,
+   "index": 3,
+   "kind": "role",
+   "canonical": "Grace is a swimmer.",
+   "person": "Grace",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Grace has been a swimmer for years.",
+   "free": "Grace is someone who swims.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Grace swims.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Among the people who swim, you will find Grace.",
+     "refused": "judge"
+    },
+    {
+     "text": "Grace is someone who swims.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 5,
+   "index": 0,
+   "kind": "property_rule",
+   "canonical": "No teacher is generous.",
+   "person": null,
+   "city": null,
+   "negated": true,
+   "fallback_text": "If someone is a teacher, they are not generous.",
+   "free": "Not a single teacher is generous.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Not a single teacher is generous.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 5,
+   "index": 1,
+   "kind": "class_rule",
+   "canonical": "Every swimmer is a traveler.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Being a swimmer makes you a traveler.",
+   "free": "Anyone who swims counts as a traveler.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "All swimmers are travelers.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Anyone who swims counts as a traveler.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 5,
+   "index": 2,
+   "kind": "first_residence",
+   "canonical": "Laura lives in Nice.",
+   "person": "Laura",
+   "city": "Nice",
+   "negated": false,
+   "fallback_text": "Laura settled in Nice a while ago.",
+   "free": "Nice is the city Laura calls home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Laura's home is in Nice.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Nice is the city Laura calls home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 5,
+   "index": 3,
+   "kind": "move",
+   "canonical": "Quinn lives in Nice.",
+   "person": "Quinn",
+   "city": "Nice",
+   "negated": false,
+   "fallback_text": "Quinn recently relocated to Nice.",
+   "free": "Quinn calls Nice home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Quinn calls Nice home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 5,
+   "index": 4,
+   "kind": "property_rule",
+   "canonical": "No swimmer is calm.",
+   "person": null,
+   "city": null,
+   "negated": true,
+   "fallback_text": "Anyone who is a swimmer is not calm.",
+   "free": "Not a single swimmer is calm.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "You will not find a calm swimmer.",
+     "refused": "judge"
+    },
+    {
+     "text": "Not a single swimmer is calm.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 6,
+   "index": 0,
+   "kind": "class_rule",
+   "canonical": "Every painter is a worker.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Being a painter makes you a worker.",
+   "free": "Painters are all workers.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Painters are all workers.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 6,
+   "index": 1,
+   "kind": "property_rule",
+   "canonical": "Every artist is curious.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "If someone is an artist, they are curious.",
+   "free": "Curiosity is a trait shared by all artists.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Any artist is curious.",
+     "refused": "judge"
+    },
+    {
+     "text": "Curiosity is a trait shared by all artists.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 6,
+   "index": 2,
+   "kind": "move",
+   "canonical": "Rita lives in Nice.",
+   "person": "Rita",
+   "city": "Nice",
+   "negated": false,
+   "fallback_text": "Rita recently relocated to Nice.",
+   "free": "Rita makes her home in Nice.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Rita makes her home in Nice.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 6,
+   "index": 3,
+   "kind": "move",
+   "canonical": "Laura lives in Lille.",
+   "person": "Laura",
+   "city": "Lille",
+   "negated": false,
+   "fallback_text": "Laura recently relocated to Lille.",
+   "free": "Laura is a resident of Lille.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Laura is a resident of Lille.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 7,
+   "index": 0,
+   "kind": "class_rule",
+   "canonical": "Every gardener is an artist.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Being a gardener makes you an artist.",
+   "free": "Being a gardener makes you an artist.",
+   "fallback": true,
+   "attempts": [
+    {
+     "text": "All gardeners are artists.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Each person who gardens counts among the artists.",
+     "refused": "judge"
+    },
+    {
+     "text": "Gardeners, without exception, are artists.",
+     "refused": "negation"
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 7,
+   "index": 1,
+   "kind": "move",
+   "canonical": "Rita lives in Metz.",
+   "person": "Rita",
+   "city": "Metz",
+   "negated": false,
+   "fallback_text": "Rita left for Metz.",
+   "free": "Metz is where Rita has her home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Rita resides in Metz.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Metz is where Rita has her home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 7,
+   "index": 2,
+   "kind": "role",
+   "canonical": "Victor is a swimmer.",
+   "person": "Victor",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Victor swims.",
+   "free": "These days, Victor swims.",
+   "fallback": true,
+   "attempts": [
+    {
+     "text": "Victor swims.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Victor counts himself among those who swim.",
+     "refused": "judge"
+    },
+    {
+     "text": "Among the swimmers, you will find Victor.",
+     "refused": "judge"
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 7,
+   "index": 3,
+   "kind": "role",
+   "canonical": "Victor is a farmer.",
+   "person": "Victor",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Victor has been a farmer for years.",
+   "free": "Victor farms for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Victor farms for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 8,
+   "index": 0,
+   "kind": "property_rule",
+   "canonical": "No farmer is calm.",
+   "person": null,
+   "city": null,
+   "negated": true,
+   "fallback_text": "If someone is a farmer, they are not calm.",
+   "free": "Not one farmer is calm.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Not one farmer is calm.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 8,
+   "index": 1,
+   "kind": "class_rule",
+   "canonical": "Every nurse is a traveler.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Being a nurse makes you a traveler.",
+   "free": "Nurses are all travelers.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Nurses are all travelers.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 8,
+   "index": 2,
+   "kind": "first_residence",
+   "canonical": "Yara lives in Brest.",
+   "person": "Yara",
+   "city": "Brest",
+   "negated": false,
+   "fallback_text": "Yara settled in Brest a while ago.",
+   "free": "Yara calls Brest home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Yara calls Brest home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 8,
+   "index": 3,
+   "kind": "class_rule",
+   "canonical": "Every musician is an artist.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a musician is an artist.",
+   "free": "Musicians, every one of them, are artists.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Musicians, every one of them, are artists.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 8,
+   "index": 4,
+   "kind": "role",
+   "canonical": "Victor is a painter.",
+   "person": "Victor",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Victor has been a painter for years.",
+   "free": "Victor paints for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Victor paints for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 9,
+   "index": 0,
+   "kind": "property_rule",
+   "canonical": "Every thinker is strong.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a thinker is strong.",
+   "free": "Anyone who is a thinker possesses strength.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "All thinkers are strong.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Anyone who is a thinker possesses strength.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 9,
+   "index": 1,
+   "kind": "role",
+   "canonical": "Victor is a teacher.",
+   "person": "Victor",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Victor teaches.",
+   "free": "Victor teaches for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Victor teaches for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 9,
+   "index": 2,
+   "kind": "move",
+   "canonical": "Yara lives in Nantes.",
+   "person": "Yara",
+   "city": "Nantes",
+   "negated": false,
+   "fallback_text": "Yara recently relocated to Nantes.",
+   "free": "Yara makes her home in Nantes.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Yara makes her home in Nantes.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 9,
+   "index": 3,
+   "kind": "move",
+   "canonical": "Yara lives in Caen.",
+   "person": "Yara",
+   "city": "Caen",
+   "negated": false,
+   "fallback_text": "Yara recently relocated to Caen.",
+   "free": "Yara is a resident of Caen.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Yara is a resident of Caen.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 9,
+   "index": 4,
+   "kind": "move",
+   "canonical": "Paula lives in Tours.",
+   "person": "Paula",
+   "city": "Tours",
+   "negated": false,
+   "fallback_text": "Paula recently relocated to Tours.",
+   "free": "Paula is currently a resident of Tours.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Paula's home is in Tours.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Paula is currently a resident of Tours.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 10,
+   "index": 0,
+   "kind": "role",
+   "canonical": "Yara is a swimmer.",
+   "person": "Yara",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Yara swims.",
+   "free": "Yara swims as an athlete.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Yara swims.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": null,
+     "refused": "form"
+    },
+    {
+     "text": "Yara swims as an athlete.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 10,
+   "index": 1,
+   "kind": "property_rule",
+   "canonical": "Every teacher is patient.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "If someone is a teacher, they are patient.",
+   "free": "Patience is a quality possessed by each person who works as a teacher.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "All teachers are patient.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Patience is a quality possessed by each person who works as a teacher.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 10,
+   "index": 2,
+   "kind": "property_rule",
+   "canonical": "Every worker is curious.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a worker is curious.",
+   "free": "Each worker is curious.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Each worker is curious.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 11,
+   "index": 0,
+   "kind": "property_rule",
+   "canonical": "No traveler is generous.",
+   "person": null,
+   "city": null,
+   "negated": true,
+   "fallback_text": "Anyone who is a traveler is not generous.",
+   "free": "There is no generous traveler.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "There is no generous traveler.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 11,
+   "index": 1,
+   "kind": "role",
+   "canonical": "Uma is a pilot.",
+   "person": "Uma",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Uma has been a pilot for years.",
+   "free": "Uma flies planes for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Uma flies planes for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 11,
+   "index": 2,
+   "kind": "move",
+   "canonical": "Quinn lives in Tours.",
+   "person": "Quinn",
+   "city": "Tours",
+   "negated": false,
+   "fallback_text": "Quinn recently relocated to Tours.",
+   "free": "Tours is the city Quinn calls home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Quinn resides in Tours.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Tours is the city Quinn calls home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 11,
+   "index": 3,
+   "kind": "move",
+   "canonical": "Rita lives in Lille.",
+   "person": "Rita",
+   "city": "Lille",
+   "negated": false,
+   "fallback_text": "Rita left for Lille.",
+   "free": "Lille is the city where Rita currently resides.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Rita's home is in Lille.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Lille is the city where Rita currently resides.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "session": 11,
+   "index": 4,
+   "kind": "role",
+   "canonical": "Heidi is a musician.",
+   "person": "Heidi",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Heidi plays music.",
+   "free": "Heidi makes music for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Heidi makes music for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 0,
+   "index": 0,
+   "kind": "class_rule",
+   "canonical": "Every nurse is a worker.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Being a nurse makes you a worker.",
+   "free": "Whoever practises nursing is counted among the workers.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "All nurses are workers.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Whoever practises nursing is counted among the workers.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 0,
+   "index": 1,
+   "kind": "property_rule",
+   "canonical": "Every thinker is curious.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a thinker is curious.",
+   "free": "All thinkers have an inquisitive mind.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Anyone who is a thinker is curious.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "All thinkers have an inquisitive mind.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 0,
+   "index": 2,
+   "kind": "property_rule",
+   "canonical": "No worker is patient.",
+   "person": null,
+   "city": null,
+   "negated": true,
+   "fallback_text": "Anyone who is a worker is not patient.",
+   "free": "Not one worker has patience.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Not one worker has patience.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 0,
+   "index": 3,
+   "kind": "role",
+   "canonical": "Frank is a musician.",
+   "person": "Frank",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Frank has been a musician for years.",
+   "free": "Frank earns his living by making music.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Frank works as a musician.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Frank earns his living by making music.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 0,
+   "index": 4,
+   "kind": "first_residence",
+   "canonical": "Heidi lives in Lyon.",
+   "person": "Heidi",
+   "city": "Lyon",
+   "negated": false,
+   "fallback_text": "Heidi settled in Lyon a while ago.",
+   "free": "Lyon is the city Heidi calls home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Heidi resides in Lyon.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Lyon is the city Heidi calls home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 1,
+   "index": 0,
+   "kind": "class_rule",
+   "canonical": "Every baker is an artist.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Being a baker makes you an artist.",
+   "free": "Bakers are all artists.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Bakers are all artists.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 1,
+   "index": 1,
+   "kind": "class_rule",
+   "canonical": "Every pilot is an artist.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Being a pilot makes you an artist.",
+   "free": "Pilots are all artists.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Any pilot is also an artist.",
+     "refused": "judge"
+    },
+    {
+     "text": "All pilots, without exception, are artists.",
+     "refused": "negation"
+    },
+    {
+     "text": "Pilots are all artists.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 1,
+   "index": 2,
+   "kind": "class_rule",
+   "canonical": "Every teacher is an artist.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a teacher is an artist.",
+   "free": "Each teacher counts as an artist.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Each teacher counts as an artist.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 1,
+   "index": 3,
+   "kind": "property_rule",
+   "canonical": "Every thinker is brave.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "If someone is a thinker, they are brave.",
+   "free": "Whoever is a thinker is brave.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Every thinker has courage.",
+     "refused": "judge"
+    },
+    {
+     "text": "Whoever is a thinker is brave.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 2,
+   "index": 0,
+   "kind": "role",
+   "canonical": "Carol is a baker.",
+   "person": "Carol",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Carol bakes bread.",
+   "free": "Carol bakes for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Carol bakes for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 2,
+   "index": 1,
+   "kind": "first_residence",
+   "canonical": "Uma lives in Lille.",
+   "person": "Uma",
+   "city": "Lille",
+   "negated": false,
+   "fallback_text": "Uma settled in Lille a while ago.",
+   "free": "Lille is the city where Uma currently resides.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Uma's home is in Lille.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Lille is the city where Uma currently resides.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 2,
+   "index": 2,
+   "kind": "first_residence",
+   "canonical": "Oscar lives in Brest.",
+   "person": "Oscar",
+   "city": "Brest",
+   "negated": false,
+   "fallback_text": "Oscar settled in Brest a while ago.",
+   "free": "Oscar is a resident of Brest.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Oscar is a resident of Brest.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 2,
+   "index": 3,
+   "kind": "move",
+   "canonical": "Oscar lives in Paris.",
+   "person": "Oscar",
+   "city": "Paris",
+   "negated": false,
+   "fallback_text": "Oscar recently relocated to Paris.",
+   "free": "Paris is where Oscar lives.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Paris is where Oscar lives.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 2,
+   "index": 4,
+   "kind": "property_rule",
+   "canonical": "Every chess player is brave.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a chess player is brave.",
+   "free": "Chess players are all brave.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Chess players are all brave.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 3,
+   "index": 0,
+   "kind": "role",
+   "canonical": "Heidi is a gardener.",
+   "person": "Heidi",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Heidi has been a gardener for years.",
+   "free": "Heidi earns her living by gardening.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Heidi works as a gardener.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Heidi tends gardens for her living.",
+     "refused": "hedge"
+    },
+    {
+     "text": "Heidi earns her living by gardening.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 3,
+   "index": 1,
+   "kind": "role",
+   "canonical": "Yara is a pilot.",
+   "person": "Yara",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Yara flies planes.",
+   "free": "Yara earns her living flying aircraft.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Yara works as a pilot.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Yara earns her living flying aircraft.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 3,
+   "index": 2,
+   "kind": "role",
+   "canonical": "Quinn is a farmer.",
+   "person": "Quinn",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Quinn has been a farmer for years.",
+   "free": "Quinn farms for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Quinn farms for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 3,
+   "index": 3,
+   "kind": "first_residence",
+   "canonical": "Quinn lives in Rennes.",
+   "person": "Quinn",
+   "city": "Rennes",
+   "negated": false,
+   "fallback_text": "Quinn settled in Rennes a while ago.",
+   "free": "Rennes is the city Quinn currently calls home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Quinn resides in Rennes.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Rennes is the city Quinn currently calls home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 3,
+   "index": 4,
+   "kind": "first_residence",
+   "canonical": "Frank lives in Nantes.",
+   "person": "Frank",
+   "city": "Nantes",
+   "negated": false,
+   "fallback_text": "Frank settled in Nantes a while ago.",
+   "free": "Nantes counts Frank among its residents.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Frank's home is in Nantes.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Nantes counts Frank among its residents.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 4,
+   "index": 0,
+   "kind": "role",
+   "canonical": "Carol is a farmer.",
+   "person": "Carol",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Carol has been a farmer for years.",
+   "free": "Carol makes her living by farming.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Carol works as a farmer.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Carol makes her living by farming.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 4,
+   "index": 1,
+   "kind": "role",
+   "canonical": "Bob is a chess player.",
+   "person": "Bob",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Bob plays chess.",
+   "free": "These days, Bob plays chess.",
+   "fallback": true,
+   "attempts": [
+    {
+     "text": "Bob plays chess.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Chess is a game that Bob takes part in as a player.",
+     "refused": "judge"
+    },
+    {
+     "text": "Bob plays chess.",
+     "refused": "seeded wording"
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 4,
+   "index": 2,
+   "kind": "property_rule",
+   "canonical": "Every athlete is generous.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is an athlete is generous.",
+   "free": "Anyone who is an athlete is generous.",
+   "fallback": true,
+   "attempts": [
+    {
+     "text": "All athletes are generous.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": null,
+     "refused": "form"
+    },
+    {
+     "text": "Athletes, without exception, are generous people.",
+     "refused": "negation"
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 4,
+   "index": 3,
+   "kind": "property_rule",
+   "canonical": "Every musician is careful.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a musician is careful.",
+   "free": "Musicians are all careful.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Musicians are all careful.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 4,
+   "index": 4,
+   "kind": "property_rule",
+   "canonical": "Every athlete is calm.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "If someone is an athlete, they are calm.",
+   "free": "Each athlete is calm.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Each athlete is calm.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 5,
+   "index": 0,
+   "kind": "first_residence",
+   "canonical": "Yara lives in Paris.",
+   "person": "Yara",
+   "city": "Paris",
+   "negated": false,
+   "fallback_text": "Yara settled in Paris a while ago.",
+   "free": "Yara is a resident of Paris.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Yara is a resident of Paris.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 5,
+   "index": 1,
+   "kind": "role",
+   "canonical": "Yara is a baker.",
+   "person": "Yara",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Yara has been a baker for years.",
+   "free": "Baking is Yara's trade.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Yara works as a baker.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Baking is Yara's trade.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 5,
+   "index": 2,
+   "kind": "role",
+   "canonical": "Oscar is a swimmer.",
+   "person": "Oscar",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Oscar has been a swimmer for years.",
+   "free": "Oscar is someone who swims.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Oscar is someone who swims.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 5,
+   "index": 3,
+   "kind": "property_rule",
+   "canonical": "Every artist is generous.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is an artist is generous.",
+   "free": "Artists are all generous.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Artists are all generous.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 6,
+   "index": 0,
+   "kind": "role",
+   "canonical": "Frank is a gardener.",
+   "person": "Frank",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Frank has been a gardener for years.",
+   "free": "Frank earns his living by tending gardens.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Frank works as a gardener.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Frank earns his living by tending gardens.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 6,
+   "index": 1,
+   "kind": "move",
+   "canonical": "Frank lives in Lille.",
+   "person": "Frank",
+   "city": "Lille",
+   "negated": false,
+   "fallback_text": "Frank left for Lille.",
+   "free": "Lille is where Frank lives.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Lille is where Frank lives.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 6,
+   "index": 2,
+   "kind": "class_rule",
+   "canonical": "Every gardener is a traveler.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a gardener is a traveler.",
+   "free": "Anyone who is a gardener is a traveler.",
+   "fallback": true,
+   "attempts": [
+    {
+     "text": "All gardeners are travelers.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Anyone who gardens is also someone who travels.",
+     "refused": "judge"
+    },
+    {
+     "text": "Gardeners, without exception, belong among the travelers.",
+     "refused": "negation"
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 6,
+   "index": 3,
+   "kind": "first_residence",
+   "canonical": "Carol lives in Caen.",
+   "person": "Carol",
+   "city": "Caen",
+   "negated": false,
+   "fallback_text": "Carol settled in Caen a while ago.",
+   "free": "Caen is the city Carol calls home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Carol resides in Caen.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Caen is the city Carol calls home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 6,
+   "index": 4,
+   "kind": "class_rule",
+   "canonical": "Every chess player is a traveler.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Being a chess player makes you a traveler.",
+   "free": "Any chess player is also a traveler.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Any chess player is also a traveler.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 7,
+   "index": 0,
+   "kind": "role",
+   "canonical": "Bob is a baker.",
+   "person": "Bob",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Bob has been a baker for years.",
+   "free": "Bob's trade is baking.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Bob works as a baker.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Bob's trade is baking.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 7,
+   "index": 1,
+   "kind": "class_rule",
+   "canonical": "Every swimmer is a traveler.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Being a swimmer makes you a traveler.",
+   "free": "Swimmers are all travelers.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Swimmers are all travelers.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 7,
+   "index": 2,
+   "kind": "property_rule",
+   "canonical": "Every teacher is strong.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "If someone is a teacher, they are strong.",
+   "free": "If someone is a teacher, they are strong.",
+   "fallback": true,
+   "attempts": [
+    {
+     "text": "All teachers are strong.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Anyone who teaches has strength.",
+     "refused": "judge"
+    },
+    {
+     "text": "Each teacher, without exception, is a strong person.",
+     "refused": "negation"
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 7,
+   "index": 3,
+   "kind": "property_rule",
+   "canonical": "Every traveler is generous.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a traveler is generous.",
+   "free": "Travelers are all generous.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Travelers are all generous.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 8,
+   "index": 0,
+   "kind": "role",
+   "canonical": "Quinn is a nurse.",
+   "person": "Quinn",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Quinn has been a nurse for years.",
+   "free": "Quinn belongs to the nursing profession.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Quinn works as a nurse.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Quinn belongs to the nursing profession.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 8,
+   "index": 1,
+   "kind": "move",
+   "canonical": "Oscar lives in Metz.",
+   "person": "Oscar",
+   "city": "Metz",
+   "negated": false,
+   "fallback_text": "Oscar recently relocated to Metz.",
+   "free": "Oscar is a resident of the city of Metz.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Oscar's home is in Metz.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Oscar is a resident of the city of Metz.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 8,
+   "index": 2,
+   "kind": "property_rule",
+   "canonical": "Every baker is strong.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a baker is strong.",
+   "free": "Bakers are all strong.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Bakers are all strong.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 8,
+   "index": 3,
+   "kind": "role",
+   "canonical": "Heidi is a musician.",
+   "person": "Heidi",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Heidi has been a musician for years.",
+   "free": "Heidi plays music professionally.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Heidi plays music professionally.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 8,
+   "index": 4,
+   "kind": "role",
+   "canonical": "Frank is a chess player.",
+   "person": "Frank",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Frank has been a chess player for years.",
+   "free": "Frank has been a chess player for years.",
+   "fallback": true,
+   "attempts": [
+    {
+     "text": "Frank plays chess.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": null,
+     "refused": "form"
+    },
+    {
+     "text": "Frank plays chess.",
+     "refused": "seeded wording"
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 9,
+   "index": 0,
+   "kind": "role",
+   "canonical": "Paula is a farmer.",
+   "person": "Paula",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Paula has been a farmer for years.",
+   "free": "Paula makes her living from farming.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Paula works as a farmer.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Paula makes her living from farming.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 9,
+   "index": 1,
+   "kind": "move",
+   "canonical": "Heidi lives in Caen.",
+   "person": "Heidi",
+   "city": "Caen",
+   "negated": false,
+   "fallback_text": "Heidi left for Caen.",
+   "free": "Heidi is a resident of Caen.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Heidi is a resident of Caen.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 9,
+   "index": 2,
+   "kind": "move",
+   "canonical": "Quinn lives in Brest.",
+   "person": "Quinn",
+   "city": "Brest",
+   "negated": false,
+   "fallback_text": "Quinn recently relocated to Brest.",
+   "free": "Brest is where Quinn lives.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Brest is where Quinn lives.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 9,
+   "index": 3,
+   "kind": "property_rule",
+   "canonical": "No musician is patient.",
+   "person": null,
+   "city": null,
+   "negated": true,
+   "fallback_text": "If someone is a musician, they are not patient.",
+   "free": "If someone is a musician, they are not patient.",
+   "fallback": true,
+   "attempts": [
+    {
+     "text": "There is no musician with patience.",
+     "refused": "judge"
+    },
+    {
+     "text": "You will not find a single patient musician.",
+     "refused": "judge"
+    },
+    {
+     "text": "Every musician lacks patience.",
+     "refused": "negation"
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 10,
+   "index": 0,
+   "kind": "role",
+   "canonical": "Oscar is a chess player.",
+   "person": "Oscar",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Oscar plays chess.",
+   "free": "These days, Oscar plays chess.",
+   "fallback": true,
+   "attempts": [
+    {
+     "text": "Oscar plays chess.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": null,
+     "refused": "form"
+    },
+    {
+     "text": "Oscar plays chess.",
+     "refused": "seeded wording"
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 10,
+   "index": 1,
+   "kind": "property_rule",
+   "canonical": "Every thinker is careful.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "If someone is a thinker, they are careful.",
+   "free": "Each and every thinker shows caution.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "All thinkers are careful.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Each and every thinker shows caution.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 10,
+   "index": 2,
+   "kind": "property_rule",
+   "canonical": "Every pilot is careful.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "If someone is a pilot, they are careful.",
+   "free": "Pilots are all careful.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Pilots are all careful.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 10,
+   "index": 3,
+   "kind": "role",
+   "canonical": "Mike is a nurse.",
+   "person": "Mike",
+   "city": null,
+   "negated": false,
+   "fallback_text": "Mike has been a nurse for years.",
+   "free": "Mike nurses patients for a living.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Mike works as a nurse.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Mike nurses patients for a living.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 10,
+   "index": 4,
+   "kind": "first_residence",
+   "canonical": "Paula lives in Nantes.",
+   "person": "Paula",
+   "city": "Nantes",
+   "negated": false,
+   "fallback_text": "Paula settled in Nantes a while ago.",
+   "free": "Nantes is the city where Paula has her home.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Paula resides in Nantes.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Nantes is the city where Paula has her home.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 11,
+   "index": 0,
+   "kind": "property_rule",
+   "canonical": "Every swimmer is careful.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a swimmer is careful.",
+   "free": "Each swimmer is careful.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Each swimmer is careful.",
+     "refused": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 11,
+   "index": 1,
+   "kind": "property_rule",
+   "canonical": "Every painter is strong.",
+   "person": null,
+   "city": null,
+   "negated": false,
+   "fallback_text": "Anyone who is a painter is strong.",
+   "free": "Anyone who is a painter is strong.",
+   "fallback": true,
+   "attempts": [
+    {
+     "text": "All painters are strong.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Anyone who paints for a living is a person of strength.",
+     "refused": "judge"
+    },
+    {
+     "text": "Painters, without exception, are strong.",
+     "refused": "negation"
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "session": 11,
+   "index": 2,
+   "kind": "role",
+   "canonical": "Yara is a gardener.",
+   "person": "Yara",
+   "city": null,
+   "negated": false,
+   "fallback_text": "These days, Yara gardens.",
+   "free": "Yara's trade is looking after gardens.",
+   "fallback": false,
+   "attempts": [
+    {
+     "text": "Yara works as a gardener.",
+     "refused": "seeded wording"
+    },
+    {
+     "text": "Yara's trade is looking after gardens.",
+     "refused": null
+    }
+   ]
+  }
+ ]
+}

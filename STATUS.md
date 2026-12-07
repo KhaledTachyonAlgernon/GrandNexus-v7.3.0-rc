@@ -1,7 +1,7 @@
 # GrandNexus — status (2026-12-07, v7.9.0 + track L established)
 
 **An anchored translator and a reference engine that decide without inventing, and a laboratory to measure whether a loop learns.**
-Read this file first; `ROADMAP.md` holds the proposals for the next steps; `LOGBOOK.md` holds every hypothesis -> result -> decision (110 entries); `MODULES.md` gives the status of every module.
+Read this file first; `ROADMAP.md` holds the proposals for the next steps; `LOGBOOK.md` holds every hypothesis -> result -> decision (111 entries); `MODULES.md` gives the status of every module.
 
 ## The core (what is demonstrated)
 | Part | File |
@@ -53,7 +53,7 @@ Module status (`MODULES.md`, generated from `grandnexus/module_status.py`): core
 
 ## Handover (read this first in a new conversation)
 - State: v7.9.0 = v7.8.4-rc + logbook 100 (Khaled's Windows PC, set up by his local Claude Code: requirements.txt and CLAUDE.md now name numpy and pyyaml) + the phase D'' session (f7b5d21) + logbook 101 (phase D'' as executed: claim established) + seed 29 marked used + tools/run_all.sh executable again. No measurement pending. GitHub main is the reference (Claude Code on the web can push branches and open PRs, not tags; the release zip carries the tags). Tag v7.9.0 = bf3af33 (merge of PR #3, which holds logbook 101's printed output): annotated tag created on 2026-12-07 in the cloud copy but refused by GitHub from there (HTTP 403, tags cannot be pushed by Claude Code on the web); to be pushed from Khaled's PC (`git fetch origin` then `git tag -a v7.9.0 bf3af33 -m "v7.9.0"` and `git push origin v7.9.0`). GitHub had tags up to v7.7.2 only.
-- Seeds already used (never measure on them again): 1, 3, 5, 7, 11, 13, 17, 19, 23, 29, 37. Debug seeds: 5, 11. Next free seeds: 31 (track E measurement, pre-registered in n°109), 41. Registry in tools/living_bench.py (MEASURED_SEEDS, DEBUG_SEEDS, USED_SEEDS). Item 6|11|1 of seed 19 is seen (n°93).
+- Seeds already used (never measure on them again): 1, 3, 5, 7, 11, 13, 17, 19, 23, 29, 37. Debug seeds: 5, 11. Next free seeds: 31 (track E measurement, pre-registered in n°109; generation f2 after the seed-11 VR failure of f1, n°111), 41. Registry in tools/living_bench.py (MEASURED_SEEDS, DEBUG_SEEDS, USED_SEEDS). Item 6|11|1 of seed 19 is seen (n°93).
 - Repaired in v7.7.3 (logbook 90): the translator retries transient API errors with growing waits (about 8 minutes in all) for every synchronous bench; tools/living_diag.py counts the facts of failed readings as not read, takes moves from the world, and `--regate` recomputes the gate of an archived run with 0 API call. Rule for every future gate: its denominator is every item the bench gave, failed calls included.
 - Tools default to paraphraser 1 / ontology 1 (the commands of logbook 81-87 reproduce); phase C' passed 2 / 2 explicitly.
 - Circuit: GitHub (KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc) is the reference; versions arrive as git bundles imported by Claude Code on the web (it cannot push tags); API runs go through Colab (Khaled's key) unless a dedicated key is set in the Claude Code environment as GRANDNEXUS_API_KEY (CLAUDE.md). Check the sha256 of every zip sent back: the wrong zip has been sent several times.
