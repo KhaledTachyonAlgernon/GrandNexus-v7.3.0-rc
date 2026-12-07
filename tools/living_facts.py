@@ -5,14 +5,17 @@ another model, read by the anchored translator into the structured memory; the Q
 call), so a failure points at the fact readings only. The machinery of phase D (tools/living_questions.py) is reused.
 
 1. The free facts (frozen before any reading)
-   writer   claude-opus-5-5, one call per world: the canonical facts (level 0) as a numbered list, one sentence per fact
+   writer   claude-opus-5-5, one call per world: the canonical facts (level 0) as a numbered list, one sentence per fact,
+            each fact with the stock wordings to avoid (generation f2, logbook 111)
    checks   mechanical: the person's name (role, residence) and the city (residence) are there; no other person or city;
             a negation marker if and only if the canonical fact has one; no hedge; one sentence of at most 25 words
             ending with "."; not the canonical wording nor any wording the seeded paraphraser can write
    judge    claude-haiku-5-5, one call per pair: SAME or DIFFERENT
-   a rewrite that fails is rewritten alone, twice at most; then the fact falls back to the seeded paraphraser's level-2
-   sentence (version 2): a REPLACEMENT, counted by kind (VR)
-   frozen   tests_lab/facts/free_facts_seed<seed>_<worlds>w_<sessions>s.json with a content sha; never regenerated; the
+   the refused rewrites of a world are rewritten together in one call (f2), twice at most, each with its refused
+   attempts and their reasons; then the fact falls back to the seeded paraphraser's level-2 sentence (version 2): a
+   REPLACEMENT, counted by kind (VR)
+   frozen   tests_lab/facts/free_facts_seed<seed>_<worlds>w_<sessions>s_<generation>.json with a content sha; never
+            regenerated (generation f1, logbook 110-111, is archived as executed: VR failed on seed 11); the
             texts of a non-debug seed are never printed
 2. Pipelines, same worlds, same canonical questions
    free_facts      each session's free sentences read by claude-sonnet-5-5 (prompt v5.4, shared lexicon, ontology v2)
@@ -59,7 +62,7 @@ from living_lab_language import sign_test, surfaces                             
 import living_questions as LQ                                                               # noqa: E402
 
 WRITER_MODEL, JUDGE_MODEL, READER_MODEL = LQ.WRITER_MODEL, LQ.JUDGE_MODEL, LQ.READER_MODEL
-GENERATION_VERSION = "f1"
+GENERATION_VERSION = "f2"                    # logbook 111: f1 failed VR on debug seed 11
 MAX_WORDS, MAX_REWRITES, AUDIT_N, MAX_REPLACED = 25, 2, 30, 0.05
 FACT_KINDS = ("role", "class_rule", "property_rule", "first_residence", "move")
 PIPELINES = ("free_facts", "seeded", "free_facts_bfs", "grammar_free", "always_unknown")
@@ -77,6 +80,8 @@ Rules
 5. Keep the polarity: a negative statement stays negative, a positive one stays positive, and add no opposite word.
 6. Add nothing: no detail, no reason. Each statement is rewritten on its own; take nothing from the others.
 7. Do not repeat the original wording: change the words or the turn of the sentence, and vary your turns. You may name a role by what the person does.
+   Under a statement, "avoid:" lists stock wordings that are already in use: your sentence must differ from each of them, not only from the original.
+   Under a statement, "refused:" gives your earlier rewrites of it and why each was refused: write a new one that does not repeat them.
 8. One sentence of at most 25 words, ending with a full stop.
 
 Examples (other people, other words)
@@ -90,10 +95,14 @@ A JSON array with one object per statement, in the same order, and nothing else:
 [{"n": 1, "s": "..."}, {"n": 2, "s": "..."}]"""
 
 SYSTEM_JUDGE = """You compare two statements about people and their world. Reply SAME if the second only says the first in other words: whatever else is true, both are true together and false together. Naming a role by what the person does ("Mona is a singer." / "Mona sings for a living.") or a close synonym is SAME; saying that someone moved to a city is SAME as saying they live there.
+These are SAME too: "Mona is a singer." / "Mona is one of the singers."; "Every cook is calm." / "Any cook is calm." / "Each cook has calm."; "Every cook is a worker." / "Whoever cooks counts among the workers."; "No cook is lazy." / "There is no lazy cook." / "You will not find a lazy cook." / "Every cook lacks laziness."; "Lea lives in Oslo." / "Oslo is Lea's home."
 Reply DIFFERENT if the second says something else: the opposite or a negated statement, a past, planned or occasional state instead of the present one (a visit, a trip), a general statement made weaker or stronger (most, often, usually, sometimes), another person or place, or added information.
 Reply with one word: SAME or DIFFERENT."""
 
-NEGATION = re.compile(r"\b(not|no|never|neither|nor|none|nobody|without|cannot|anymore|false|untrue)\b|n't\b|\bno longer\b|"
+# f2 (logbook 111): "without exception" is not a negation (19 of the 21 negation refusals of f1 were positive rules said
+# "X, without exception, are Y"), and "lack" is one (2 were negative rules said "Every X lacks Y").
+NOT_NEGATION = re.compile(r"\bwithout (any )?exception\b")
+NEGATION = re.compile(r"\b(lack|lacks|lacking)\b|\b(not|no|never|neither|nor|none|nobody|without|cannot|anymore|false|untrue)\b|n't\b|\bno longer\b|"
                       r"\bnot a single\b|\bnot one\b|\bnever\b")
 HEDGE = re.compile(r"\b(usually|often|generally|tend|tends|mostly|most|might|may|probably|likely|sometimes|typically|"
                    r"frequently|rarely|seldom|almost|nearly|mainly|largely)\b")
@@ -183,7 +192,7 @@ def check(it: dict, free, wordings: set) -> str | None:
         return "city"
     if any(has(n) for n in NAMES if n != it["person"]) or any(has(c) for c in CITIES if c != it["city"]):
         return "other name"
-    if bool(NEGATION.search(t.lower())) != it["negated"]:
+    if bool(NEGATION.search(NOT_NEGATION.sub(" ", t.lower()))) != it["negated"]:
         return "negation"
     if HEDGE.search(t.lower()):
         return "hedge"
@@ -212,8 +221,19 @@ def _parse_list(reply: str, n: int) -> list | None:
     return out
 
 
-def write_list(client, ledger, model: str, facts: list) -> list:
-    user = "Statements:\n" + "\n".join(f"{i + 1}. {f}" for i, f in enumerate(facts))
+def write_list(client, ledger, model: str, facts: list, avoid=None, refused=None) -> list:
+    """One call for a list of statements; under each, the stock wordings to avoid and the refused attempts (f2)."""
+    lines = []
+    for k, f in enumerate(facts):
+        lines.append(f"{k + 1}. {f}")
+        if avoid and avoid[k]:
+            lines.append("   avoid: " + " | ".join(sorted(avoid[k])))
+        for prev, why in (refused[k] if refused else []):
+            lines.append(f'   refused: "{prev}" was refused: {REASONS[why]}' if isinstance(prev, str)
+                         else f"   refused: an earlier answer was refused: {REASONS[why]}")
+    user = "Statements:\n" + "\n".join(lines)
+    if refused:
+        user += "\n\nYour earlier rewrites of these statements were refused. Write a new one for each."
     for _ in range(2):
         got = _parse_list(LQ._ask(client, ledger, model, SYSTEM_WRITER, user, 300 + 60 * len(facts)), len(facts))
         if got is not None:
@@ -221,22 +241,15 @@ def write_list(client, ledger, model: str, facts: list) -> list:
     return [None] * len(facts)
 
 
-def write_one(client, ledger, model: str, canonical: str, previous, reason) -> str | None:
-    user = f"Statements:\n1. {canonical}"
-    if reason:
-        user += (f"\n\nYour previous rewrite of this statement was refused: {REASONS[reason]}."
-                 + (f' It was: "{previous}"' if isinstance(previous, str) else "") + "\nWrite another one.")
-    got = _parse_list(LQ._ask(client, ledger, model, SYSTEM_WRITER, user, 300), 1)
-    return got[0] if got else None
-
-
-def judge_same(client, ledger, model: str, canonical: str, free: str) -> bool:
+def judge_same(client, ledger, model: str, canonical: str, free: str) -> tuple:
+    """(same, reply): the first SAME or DIFFERENT word of the reply decides (f2: markup around it is tolerated)."""
     reply = LQ._ask(client, ledger, model, SYSTEM_JUDGE, f"First: {canonical}\nSecond: {free}", 8)
-    return reply.strip().upper().startswith("SAME")
+    m = re.search(r"\b(SAME|DIFFERENT)\b", reply.upper())
+    return (m is not None and m.group(1) == "SAME"), reply.strip()[:40]
 
 
 def frozen_path(seed: int, worlds: int, sessions: int, directory=None) -> pathlib.Path:
-    return pathlib.Path(directory or FACTS_DIR) / f"free_facts_seed{seed}_{worlds}w_{sessions}s.json"
+    return pathlib.Path(directory or FACTS_DIR) / f"free_facts_seed{seed}_{worlds}w_{sessions}s_{GENERATION_VERSION}.json"
 
 
 def load_frozen(path: pathlib.Path) -> dict:
@@ -261,6 +274,8 @@ def generate(a, client) -> dict:
         print(f"frozen set loaded: {path.name}, {len(d['items'])} facts, sha {d['sha'][:16]} (0 call)")
         return d
     items = canonical_facts(a.seed, a.worlds, a.sessions)
+    if getattr(a, "max_gen_usd", None) is None:
+        a.max_gen_usd = round(1.5 * generation_estimate(len(items), a.worlds), 2)
     partial = path.with_suffix(".partial.json")
     done = json.loads(partial.read_text(encoding="utf-8")) if partial.exists() else {}
     ledger = LQ.Ledger()
@@ -271,23 +286,37 @@ def generate(a, client) -> dict:
                 it.update(saved)
             continue
         world = WorldV2(a.seed * 1000 + w, a.sessions, 5, 3)
-        first = write_list(client, ledger, a.writer, [it["canonical"] for it in mine]) if mine else []
-        for it, cand in zip(mine, first):
-            wordings = seeded_wordings(world.meta[it["canonical"]], it["canonical"])
-            attempts, reason = [], "form"
-            for k in range(1 + MAX_REWRITES):
-                if k > 0 or cand is None:
-                    cand = write_one(client, ledger, a.writer, it["canonical"], attempts[-1]["text"] if attempts else None,
-                                     attempts[-1]["refused"] if attempts else None)
-                reason = check(it, cand, wordings)
-                if reason is None and not judge_same(client, ledger, a.judge, it["canonical"], cand):
-                    reason = "judge"
-                attempts.append({"text": cand, "refused": reason})
+        avoid = [seeded_wordings(world.meta[it["canonical"]], it["canonical"]) for it in mine]
+        for it in mine:
+            it["attempts"] = []
+        todo = list(range(len(mine)))
+        for k in range(1 + MAX_REWRITES):                   # f2: one writer call per world and round, not per fact
+            if not todo:
+                break
+            cands = write_list(client, ledger, a.writer, [mine[x]["canonical"] for x in todo], [avoid[x] for x in todo],
+                               [[(p["text"], p["refused"]) for p in mine[x]["attempts"]] for x in todo] if k else None)
+            left = []
+            for x, cand in zip(todo, cands):
+                it = mine[x]
+                reason, said = check(it, cand, avoid[x]), None
                 if reason is None:
-                    break
-            it["free"] = cand.strip() if reason is None else it["fallback_text"]
-            it["fallback"] = reason is not None
-            it["attempts"] = attempts
+                    same, said = judge_same(client, ledger, a.judge, it["canonical"], cand)
+                    reason = None if same else "judge"
+                it["attempts"].append({"text": cand, "refused": reason, **({"judge": said} if said is not None else {})})
+                if reason is not None:
+                    left.append(x)
+            todo = left
+        for it in mine:
+            ok = it["attempts"][-1]["refused"] is None
+            it["free"] = it["attempts"][-1]["text"].strip() if ok else it["fallback_text"]
+            it["fallback"] = not ok
+        spent = ledger.cost()["usd"]
+        if a.max_gen_usd is not None and spent > a.max_gen_usd and w + 1 < a.worlds:
+            done[str(w)] = [{k: it[k] for k in ("free", "fallback", "attempts")} for it in mine]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            partial.write_text(json.dumps(done, ensure_ascii=False), encoding="utf-8")
+            raise SystemExit(f"STOP: generation spent ${spent:.2f} > --max-gen-usd {a.max_gen_usd}; the worlds done are kept "
+                             f"in {partial.name} (the same command resumes)")
         done[str(w)] = [{k: it[k] for k in ("free", "fallback", "attempts")} for it in mine]
         path.parent.mkdir(parents=True, exist_ok=True)
         partial.write_text(json.dumps(done, ensure_ascii=False), encoding="utf-8")
@@ -545,7 +574,7 @@ def preflight(a, client=None) -> dict:
     if not got or not got[0]:
         warn.append("writer")
     for first, second, same in PROBES:
-        v = judge_same(raw, ledger, a.judge, first, second)
+        v, _ = judge_same(raw, ledger, a.judge, first, second)
         okp = v == same
         print(f"judge {a.judge}: probe {'SAME' if same else 'DIFFERENT'} expected -> {'SAME' if v else 'DIFFERENT'}  {'ok' if okp else 'WARNING'}")
         if not okp:
@@ -560,6 +589,18 @@ def preflight(a, client=None) -> dict:
     return {"warnings": warn, "cost": ledger.cost()}
 
 
+def generation_estimate(n_facts: int, n_worlds: int) -> float:
+    """Writer and judge, generation f2 (logbook 111): one Opus call per world and round (rounds 2-3 assumed to carry 40%
+    and 15% of the facts), about 900 prompt tokens + 70 per fact (statement and stock wordings) in, 22 per fact out, at
+    $4 / $20 per million; one Haiku judge call per mechanically accepted rewrite. Doubled: f1 cost 2.4 times what its
+    token count suggested, and the f1 estimate (logbook 110) ignored the rewrites entirely ($1.41 spent, about $0.15
+    announced)."""
+    rounds = 1.55
+    writer = n_worlds * rounds * 900 * 4e-6 + n_facts * rounds * (70 * 4e-6 + 22 * 20e-6)
+    judge = n_facts * 1.6 * 4e-5
+    return 2 * (writer + judge)
+
+
 def dry_run(a) -> dict:
     worlds = [WorldV2(a.seed * 1000 + w, a.sessions, 5, 3) for w in range(a.worlds)]
     n_facts = sum(len(f) for w in worlds for f, _ in w.sessions)
@@ -567,12 +608,13 @@ def dry_run(a) -> dict:
     n_q = sum(len(q) for w in worlds for _, q in w.sessions)
     exists = frozen_path(a.seed, a.worlds, a.sessions, a.facts_dir).exists()
     half = 0.5 if a.batch else 1.0
-    gen = 0.0 if exists else a.worlds * 0.015 + n_facts * 1.2 * 0.0003
+    gen = 0.0 if exists else generation_estimate(n_facts, a.worlds)
     usd = gen + n_read * 1.15 * 0.0076 * half
-    print(f"phase E, seed {a.seed}, {a.worlds} worlds: {n_facts} facts ({'already frozen, 0 call' if exists else f'{a.worlds} writer calls + about {n_facts} judge calls + rewrites'}); "
+    print(f"phase E, seed {a.seed}, {a.worlds} worlds: {n_facts} facts ({'already frozen, 0 call' if exists else f'about {a.worlds * 3} writer calls + {int(n_facts * 1.6)} judge calls, about ${gen:.2f}, not in Batch'}); "
           f"{n_read} fact readings (free + seeded, + corrective rounds about 15%); {n_q} canonical questions (0 call); "
           f"estimated ${usd:.2f}" + (" with the Batch API" if a.batch else " at the standard rate"))
-    return {"facts": n_facts, "fact_readings": n_read, "questions": n_q, "estimated_usd": round(usd, 2)}
+    return {"facts": n_facts, "fact_readings": n_read, "questions": n_q, "estimated_usd": round(usd, 2),
+            "generation_usd": round(gen, 2)}
 
 
 def main(argv=None, client=None) -> dict:
@@ -593,6 +635,7 @@ def main(argv=None, client=None) -> dict:
     ap.add_argument("--state-dir")
     ap.add_argument("--facts-dir", help="where the frozen sets and the audit live (default tests_lab/facts; copied there too)")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--max-gen-usd", type=float, help="stop the generation above this spend (default: 1.5 times the estimate)")
     ap.add_argument("--no-write", action="store_true")
     a = ap.parse_args(argv)
     LQ.ARCHIVE = not a.no_write

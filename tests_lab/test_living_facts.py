@@ -46,6 +46,23 @@ assert F.check(pos, F_ := "Each " + pos["canonical"][6:].replace(" is ", " is us
 assert F.check(neg, neg["canonical"].replace("No ", "Every ", 1), W(neg)) == "negation"         # the polarity must be kept
 assert F.check(neg, "Not a single " + neg["canonical"][3:], W(neg)) is None
 assert F.check(role, role["canonical"], W(role)) == "seeded wording"
+# f2 (logbook 111): "without exception" is no negation, "lacks" is one; the judge reply is read through markup
+grp, prop = pos["canonical"][6:].split(" is ", 1)
+assert F.check(pos, f"{grp.capitalize()}s, without exception, are {prop}", W(pos)) is None
+assert F.check(neg, "Every " + neg["canonical"][3:].replace(" is ", " lacks being ", 1), W(neg)) is None
+
+
+class _Judge:
+    def __init__(self, reply):
+        self.reply = reply
+
+
+import living_questions as LQ
+_ask = LQ._ask
+for reply, want in (("**SAME**", True), ("Answer: SAME", True), ("DIFFERENT", False), ("same.", True), ("hmm", False)):
+    LQ._ask = lambda *x, r=reply, **k: r
+    assert F.judge_same(None, None, "m", "a", "b")[0] is want, reply
+LQ._ask = _ask
 
 # ---- 2. generation with planted defects, frozen set, VR per kind
 tmp = pathlib.Path(tempfile.mkdtemp())
@@ -65,6 +82,9 @@ rep = frozen["stats"]["replacements"]
 assert rep["per_kind"]["move"][0] >= 1 and rep["replaced"] == sum(it["fallback"] for it in frozen["items"])
 assert frozen["sha"] == F.content_sha(frozen["items"])
 calls = sc.calls
+assert sc.by["fact_writer"] <= 2 * (1 + F.MAX_REWRITES)                       # f2: one call per world and round
+assert all("judge" in x for it in frozen["items"] for x in it["attempts"] if x["refused"] in (None, "judge"))
+assert F.frozen_path(5, 2, 12, tmp).name.endswith("_f2.json")
 again, log2 = quiet(ARGS + ["--generate-only"], client=Scripted())
 assert again["sha"] == frozen["sha"] and "frozen set loaded" in log2                 # never regenerated
 path = F.frozen_path(5, 2, 12, tmp)
