@@ -8,6 +8,10 @@ Every number below "expected" or "cost" is an estimate, not a criterion.
 
 ## Track E — facts in free language (the heaviest crutch left; API, about $3)
 
+**Pre-registered in logbook 109** (2026-12-07), with Khaled's amendment VR: at most 5% of the facts replaced by the
+seeded paraphraser, on seed 11 and on seed 31, published per kind (first residences and moves apart). The text below
+is the proposal; the logbook entry is the reference.
+
 **Question.** In phases C-D'' the facts were paraphrased by a seeded generator (`tools/living_language.py`, a few
 hand-written forms per kind). Does the structured memory still answer as well when the facts are rewritten freely by
 another model, as the questions were in phase D?
@@ -98,9 +102,8 @@ seed 37, 40 worlds x 12 sessions, frozen by sha before any run.**
 boot in one process. **Cost:** 0 API call; offline tests added to `tests_lab/`.
 Later (not in this proposal): `tell` with the translator on real text, which is what Track F needs on Khaled's PC.
 
-**Done (logbook 102-105):** L1, L2, L4, L5 PASS on seed 37; L3 FAIL on boot time only (about 1 s on Windows, limit
-0.5 s). **L' (proposed):** build the memories on first use instead of at boot (networkx and numpy then load at the
-first tell), re-run `tools/boot_profiles.py` alone on Khaled's PC: five PASS with the living boot < 0.5 s; no new seed.
+**Done (logbook 102-108): claim ESTABLISHED.** L1, L2, L4, L5 PASS on seed 37 (n°105); L3 failed on boot time (about 1 s on
+Windows), repaired by L' (memories built on first use) and passed on Khaled's PC (n°108: 0.23 / 0.25 s).
 
 ## Track F — Khaled's own small world (API, under $0.5; after E, needs L)
 
