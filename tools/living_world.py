@@ -130,10 +130,11 @@ def minima(c: dict) -> list:
     out = []
     if c["questions"] < MIN_QUESTIONS:
         out.append(f"{c['questions']} questions < {MIN_QUESTIONS}")
-    if c["unknown_share"] < MIN_UNKNOWN:
-        out.append(f"expected unknown {100 * c['unknown_share']:.1f}% < {100 * MIN_UNKNOWN:.0f}%")
-    if c["former_share"] < MIN_FORMER:
-        out.append(f"ask[former] {100 * c['former_share']:.1f}% < {100 * MIN_FORMER:.0f}%")
+    n = max(1, c["questions"])                       # exact counts, not the rounded shares (review of PR 12)
+    if c["gold"]["unknown"] < MIN_UNKNOWN * n:
+        out.append(f"expected unknown {100 * c['gold']['unknown'] / n:.2f}% < {100 * MIN_UNKNOWN:.0f}%")
+    if c["former"] < MIN_FORMER * n:
+        out.append(f"ask[former] {100 * c['former'] / n:.2f}% < {100 * MIN_FORMER:.0f}%")
     if any(not s["facts"] and not s["asks"] for w in worlds_of(c) for s in w["sessions"]):
         out.append("an empty session")
     return out
@@ -213,7 +214,7 @@ def score(rows: list) -> dict:
 
 def criteria(rows: list, sc: dict) -> dict:
     L = sc["living"]
-    f1 = L["pct"] >= F1_PCT and L["asserted_errors"] == 0
+    f1 = 100 * L["right"] >= F1_PCT * L["n"] and L["asserted_errors"] == 0      # exact, not the rounded pct
     only_concat = sum(asserted(r, "concat") and not asserted(r, "living") for r in rows)
     only_living = sum(asserted(r, "living") and not asserted(r, "concat") for r in rows)
     p = sign_test(only_concat, only_living)

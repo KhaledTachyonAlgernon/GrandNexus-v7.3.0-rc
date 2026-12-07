@@ -128,4 +128,9 @@ assert zed["failed"]["living"] and zed["gold"] == "unknown" and not W.right(zed,
 assert out5["pipelines"]["living"]["failed_question_readings"] == 1 and out5["debug_ok"] is False
 out6, log6 = quiet(["--file", str(dbg), "--debug", "--results-dir", str(res)], client=Scripted())
 assert out6["debug_ok"] and "DEBUG WORLD: ok" in log6, log6
+# ---- 6. exact thresholds, not rounded shares (review of PR 12)
+near = {"questions": 40001, "gold": {"yes": 0, "no": 0, "unknown": 10000}, "former": 6001, "_worlds": []}
+assert any("unknown" in x for x in W.minima(near))                    # 24.998% rounds to 25.00% but is below
+sc4 = {"living": {"right": 224999, "n": 250000, "pct": 90.0, "asserted_errors": 0}, "concat": {"asserted_errors": 0}}
+assert not W.criteria([], sc4)["F1"]                                   # 89.9996% shows as 90.00 but is below 90%
 print("ALL OK")
