@@ -50,7 +50,7 @@ assert c["L1"] and c["L2"] and c["L4"] and c["L5"] and c["L3"] is None and not o
 assert out["summary"]["concat"]["asserted_errors"] > 0 and out["summary"]["latest"]["asserted_errors"] == 0
 assert out["restart"]["n"] > 0 and out["translator"]["n"] > 0
 assert LP.content_sha(5, 3, 12) == LP.content_sha(5, 3, 12) and LP.content_sha(5, 3, 12)[0] != LP.content_sha(5, 4, 12)[0]
-for seed in (29, 23):
+for seed in (29, 23, 37):
     try:
         LP.main(["--seed", str(seed), "--worlds", "1", "--dry-run"])
         raise AssertionError("a used seed was accepted")
@@ -58,7 +58,7 @@ for seed in (29, 23):
         assert "already used" in str(e)
 buf = io.StringIO()
 with contextlib.redirect_stdout(buf):
-    d = LP.main(["--seed", "37", "--worlds", "40", "--sessions", "12", "--dry-run"])
+    d = LP.main(["--seed", "41", "--worlds", "40", "--sessions", "12", "--dry-run"])
 assert set(d) == {"sha", "facts", "questions"} and buf.getvalue().count("\n") == 1 and "?" not in buf.getvalue()
 try:
     LP.main(["--seed", "5", "--worlds", "1", "--expect-sha", "0000", "--skip-boot-profiles", "--no-write"])

@@ -6,3 +6,6 @@ __pycache__/
 
 # run artifacts of 2025 modules (memory_manager storage file)
 nexus_memory.dat
+
+# temporary run folders (logbook 105: a local run left SQLite / memory files there)
+tests_lab/resultats/**/temp_*/

@@ -37,6 +37,7 @@ import json
 import logging
 import pathlib
 import sys
+import shutil
 import tempfile
 import time
 
@@ -94,6 +95,7 @@ def profile_world(world, pipelines=PIPELINES, restart_after: int | None = None, 
             out.append((s, kind, q, gold, {p: gn.ask(q, pipeline=p) for p in pipelines}))
     if own:
         gn.shutdown()
+    shutil.rmtree(tmp, ignore_errors=True)          # logbook 105: no temporary folder left behind
     return out
 
 
