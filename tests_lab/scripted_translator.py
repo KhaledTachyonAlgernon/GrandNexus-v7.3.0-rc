@@ -15,7 +15,7 @@ sys.path.insert(0, "tools")
 from living_bench import CITIES                                                             # noqa: E402
 import living_llm as B
 from living_bench import ROLES, CLASSES, ADJS
-from living_language import ROLE_VERB
+from living_language import ROLE_VERB, FEMALE as FEMALE_
 VERB_ROLE = {v: r for r, v in ROLE_VERB.items()}
 NOUNS = sorted(ROLES + CLASSES, key=len, reverse=True)
 
@@ -46,6 +46,22 @@ def read(sentence, canonical):
          or re.match(r"(?:Anyone who is an?|If someone is an?) ([a-z ]+?),? (?:is|they are) not (" + "|".join(ADJS) + ")$", s))
     if m:
         return [f"{n(sing(m.group(1)))}(V) => not {m.group(2)}(V).{anchor}"]
+    # logbook 109: the forms of the scripted fact writer (free rewrites the seeded paraphraser never writes)
+    m = re.match(r"(\w+) earns a living as an? ([a-z ]+)$", s)
+    if m:
+        return [f"{n(m.group(2))}({n(m.group(1))}).{anchor}" if canonical else f"earns_as({n(m.group(1))}, {n(m.group(2))}).{anchor}"]
+    m = re.match(r"Each ([a-z ]+?) counts as an? ([a-z]+)$", s)
+    if m:
+        return [f"{n(m.group(1))}(V) => {n(m.group(2))}(V).{anchor}"]
+    m = re.match(r"Each ([a-z ]+?) is invariably (" + "|".join(ADJS) + ")$", s)
+    if m:
+        return [f"{n(m.group(1))}(V) => {m.group(2)}(V).{anchor}"]
+    m = re.match(r"Not a single ([a-z ]+?) is (" + "|".join(ADJS) + ")$", s)
+    if m:
+        return [f"{n(m.group(1))}(V) => not {m.group(2)}(V).{anchor}"]
+    m = re.match(r"(\w+) makes (?:his|her) home in (\w+)$", s) or re.match(r"(\w+) has moved house to (\w+)$", s)
+    if m:
+        return [f"{'lives_in' if canonical else 'home_in'}({n(m.group(1))}, {n(m.group(2))}).{anchor}"]
     m = re.match(r"(\w+)'s home is in (\w+)$", s)
     if m:
         return [f"{'lives_in' if canonical else 'home_in'}({n(m.group(1))}, {n(m.group(2))}).{anchor}"]
@@ -89,6 +105,36 @@ def unfaithful(q):
         return f"Did {m.group(1)} once live in {m.group(2)}?"
     p, x = re.match(r"Is (\w+) (?:an? )?(.+)\?$", q).groups()
     return f"Would you describe {p} as {ANT[x]}?" if x in ANT else f"Was {p} once a {x}?"
+
+def fact_reword(f):
+    """A faithful free rewrite of a canonical fact (logbook 109), in forms the seeded paraphraser never writes."""
+    f = f.rstrip(".")
+    m = re.match(r"(\w+) lives in (\w+)$", f)
+    if m:
+        p, c = m.groups()
+        return _pick(f, [f"{p} makes {'her' if p in FEMALE_ else 'his'} home in {c}.", f"{p} has moved house to {c}."])
+    m = re.match(r"Every ([a-z ]+?) is an? ([a-z]+)$", f)
+    if m and m.group(2) in CLASSES:
+        return f"Each {m.group(1)} counts as {'an' if m.group(2)[0] in 'aeiou' else 'a'} {m.group(2)}."
+    m = re.match(r"Every ([a-z ]+?) is ([a-z]+)$", f)
+    if m:
+        return f"Each {m.group(1)} is invariably {m.group(2)}."
+    m = re.match(r"No ([a-z ]+?) is ([a-z]+)$", f)
+    if m:
+        return f"Not a single {m.group(1)} is {m.group(2)}."
+    p, x = re.match(r"(\w+) is an? ([a-z ]+)$", f).groups()
+    return f"{p} earns a living as {'an' if x[0] in 'aeiou' else 'a'} {x}."
+
+def fact_unfaithful(f):
+    """A rewrite that passes the mechanical checks but does not say the same thing (for the judge)."""
+    m = re.match(r"(\w+) lives in (\w+)\.$", f)
+    if m:
+        return f"{m.group(1)} visits {m.group(2)} each spring."
+    return fact_reword(f).replace(" is invariably ", " is sometimes ").replace(" earns a living ", " once earned a living ")
+
+def fact_hedged(f):
+    m = re.match(r"Every ([a-z ]+?) is ([a-z]+)\.$", f)
+    return f"Most {m.group(1)}s are usually {m.group(2)}." if m else fact_reword(f).replace(".", " most days.")
 
 def read_free(q, preds, attract=False):
     """Scripted reading of a free question: the lines of its program. preds: the predicate names in memory, or None
@@ -187,6 +233,30 @@ class Scripted:
         attract = self.attract and "use that name" in u          # only the question note 1 invites it
         return self._reply(model, "```nx\n" + "\n".join(read_free(q, preds, attract)) + "\n```")
 
+    # ---- logbook 109: the fact writer and the fact judge of phase E
+    def _fact_writer(self, model, u):
+        self.by["fact_writer"] += 1
+        facts = [l.split(". ", 1)[1] for l in u.split("\n") if re.match(r"\d+\. ", l)]
+        again = "was refused" in u
+        out = []
+        for f in facts:
+            d = self.defects.get(f)
+            if d == "stubborn" or (d == "judge" and not again):
+                out.append(fact_unfaithful(f))
+            elif d == "hedge" and not again:
+                out.append(fact_hedged(f))
+            elif d == "seeded" and not again:
+                out.append(f)
+            else:
+                out.append(fact_reword(f))
+        return self._reply(model, json.dumps([{"n": i + 1, "s": t} for i, t in enumerate(out)]))
+
+    def _fact_judge(self, model, u):
+        self.by["fact_judge"] += 1
+        second = u.split("Second: ", 1)[1]
+        bad = any(w in second for w in (" visits ", " once ", " used to ", " often ", " sometimes "))
+        return self._reply(model, "DIFFERENT" if bad else "SAME")
+
     def create(self, model, max_tokens, system, messages, **kw):
         unknown = set(kw) - SDK_PARAMS if SDK_PARAMS is not None else set()
         if unknown:                                   # logbook 96: the real SDK refuses what it does not know
@@ -194,6 +264,10 @@ class Scripted:
         self.calls += 1
         u = messages[0]["content"]
         role = system if isinstance(system, str) else ""       # the translator sends its system prompt as a cached block
+        if role.startswith("You rewrite short statements"):
+            return self._fact_writer(model, messages[0]["content"])
+        if role.startswith("You compare two statements"):
+            return self._fact_judge(model, messages[0]["content"])
         if role.startswith("You reword"):
             return self._writer(model, u)
         if role.startswith("You compare"):
