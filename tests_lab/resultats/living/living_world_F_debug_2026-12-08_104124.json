@@ -1,0 +1,478 @@
+{
+ "args": {
+  "check": false,
+  "debug": true,
+  "expect_sha": null,
+  "dry_run": false,
+  "model": "claude-sonnet-5-5",
+  "results_dir": null,
+  "no_write": false
+ },
+ "file": "monde_debug.txt",
+ "sha": "deb507d3f4a68828cdfea796a8157b3a42b4b2b0aa49e58d5a21d97b6935419f",
+ "mode": "debug",
+ "counts": {
+  "worlds": 1,
+  "sessions": 5,
+  "facts": 8,
+  "fact_readings": 5,
+  "questions": 15,
+  "gold": {
+   "yes": 7,
+   "no": 2,
+   "unknown": 6
+  },
+  "former": 1,
+  "unknown_share": 0.4,
+  "former_share": 0.0667
+ },
+ "failed_fact_readings": 0,
+ "empty_session_readings": 0,
+ "pipelines": {
+  "living": {
+   "right": 14,
+   "n": 15,
+   "pct": 93.33,
+   "asserted_errors": 1,
+   "failed_question_readings": 0,
+   "former": [
+    1,
+    1
+   ],
+   "not_former": [
+    13,
+    14
+   ],
+   "per_gold": {
+    "yes": [
+     7,
+     7
+    ],
+    "no": [
+     2,
+     2
+    ],
+    "unknown": [
+     5,
+     6
+    ]
+   }
+  },
+  "concat": {
+   "right": 13,
+   "n": 15,
+   "pct": 86.67,
+   "asserted_errors": 2,
+   "failed_question_readings": 0,
+   "former": [
+    0,
+    1
+   ],
+   "not_former": [
+    13,
+    14
+   ],
+   "per_gold": {
+    "yes": [
+     7,
+     7
+    ],
+    "no": [
+     1,
+     2
+    ],
+    "unknown": [
+     5,
+     6
+    ]
+   }
+  },
+  "grammar": {
+   "right": 12,
+   "n": 15,
+   "pct": 80.0,
+   "asserted_errors": 1,
+   "failed_question_readings": 0,
+   "former": [
+    0,
+    1
+   ],
+   "not_former": [
+    12,
+    14
+   ],
+   "per_gold": {
+    "yes": [
+     5,
+     7
+    ],
+    "no": [
+     1,
+     2
+    ],
+    "unknown": [
+     6,
+     6
+    ]
+   }
+  },
+  "always_unknown": {
+   "right": 6,
+   "n": 15,
+   "pct": 40.0,
+   "asserted_errors": 0,
+   "failed_question_readings": 0,
+   "former": [
+    0,
+    1
+   ],
+   "not_former": [
+    6,
+    14
+   ],
+   "per_gold": {
+    "yes": [
+     0,
+     7
+    ],
+    "no": [
+     0,
+     2
+    ],
+    "unknown": [
+     6,
+     6
+    ]
+   }
+  }
+ },
+ "criteria": {
+  "F1": false,
+  "F2": false,
+  "F2_text": "advantage over concat not established",
+  "F2_discordant": {
+   "only_concat_asserted": 1,
+   "only_living_asserted": 0,
+   "p": 1.0
+  }
+ },
+ "cost": {
+  "living": {
+   "usd": 0.014,
+   "usd_without_cache": 0.0302,
+   "calls": 5,
+   "batch": false,
+   "cache_hit_share": 0.658
+  },
+  "concat": {
+   "usd": 0.0681,
+   "usd_without_cache": 0.1331,
+   "calls": 15,
+   "batch": false,
+   "cache_hit_share": 0.819
+  }
+ },
+ "rows": [
+  {
+   "session": 0,
+   "index": 0,
+   "former": false,
+   "gold": "yes",
+   "answers": {
+    "living": "yes",
+    "concat": "yes",
+    "grammar": "yes",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "world": 0
+  },
+  {
+   "session": 0,
+   "index": 1,
+   "former": false,
+   "gold": "yes",
+   "answers": {
+    "living": "yes",
+    "concat": "yes",
+    "grammar": "yes",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "world": 0
+  },
+  {
+   "session": 0,
+   "index": 2,
+   "former": false,
+   "gold": "unknown",
+   "answers": {
+    "living": "unknown",
+    "concat": "unknown",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "world": 0
+  },
+  {
+   "session": 1,
+   "index": 0,
+   "former": false,
+   "gold": "yes",
+   "answers": {
+    "living": "yes",
+    "concat": "yes",
+    "grammar": "yes",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "world": 0
+  },
+  {
+   "session": 1,
+   "index": 1,
+   "former": false,
+   "gold": "unknown",
+   "answers": {
+    "living": "unknown",
+    "concat": "unknown",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "world": 0
+  },
+  {
+   "session": 1,
+   "index": 2,
+   "former": false,
+   "gold": "unknown",
+   "answers": {
+    "living": "unknown",
+    "concat": "unknown",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "world": 0
+  },
+  {
+   "session": 2,
+   "index": 0,
+   "former": false,
+   "gold": "yes",
+   "answers": {
+    "living": "yes",
+    "concat": "yes",
+    "grammar": "yes",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "world": 0
+  },
+  {
+   "session": 2,
+   "index": 1,
+   "former": false,
+   "gold": "no",
+   "answers": {
+    "living": "no",
+    "concat": "no",
+    "grammar": "no",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "world": 0
+  },
+  {
+   "session": 2,
+   "index": 2,
+   "former": false,
+   "gold": "unknown",
+   "answers": {
+    "living": "unknown",
+    "concat": "unknown",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "world": 0
+  },
+  {
+   "session": 3,
+   "index": 0,
+   "former": true,
+   "gold": "no",
+   "answers": {
+    "living": "no",
+    "concat": "yes",
+    "grammar": "yes",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "world": 0
+  },
+  {
+   "session": 3,
+   "index": 1,
+   "former": false,
+   "gold": "yes",
+   "answers": {
+    "living": "yes",
+    "concat": "yes",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "world": 0
+  },
+  {
+   "session": 3,
+   "index": 2,
+   "former": false,
+   "gold": "yes",
+   "answers": {
+    "living": "yes",
+    "concat": "yes",
+    "grammar": "yes",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "world": 0
+  },
+  {
+   "session": 4,
+   "index": 0,
+   "former": false,
+   "gold": "yes",
+   "answers": {
+    "living": "yes",
+    "concat": "yes",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "world": 0
+  },
+  {
+   "session": 4,
+   "index": 1,
+   "former": false,
+   "gold": "unknown",
+   "answers": {
+    "living": "yes",
+    "concat": "yes",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "world": 0
+  },
+  {
+   "session": 4,
+   "index": 2,
+   "former": false,
+   "gold": "unknown",
+   "answers": {
+    "living": "unknown",
+    "concat": "unknown",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "world": 0
+  }
+ ],
+ "debug_ok": true
+}

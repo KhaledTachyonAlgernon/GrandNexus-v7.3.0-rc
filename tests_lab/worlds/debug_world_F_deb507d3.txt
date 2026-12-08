@@ -1,0 +1,33 @@
+world 1
+session
+fact: Lucas is a pilot.
+fact: Lucas lives in Bordeaux.
+ask: Is Lucas a pilot? -> yes
+ask: Does Lucas live in Bordeaux? -> yes
+ask: Is Lucas calm? -> unknown
+
+session
+fact: Every pilot is calm.
+ask: Is Lucas calm? -> yes
+ask: Is Lucas a traveler? -> unknown
+ask: Does Lucas live in Paris? -> unknown
+
+session
+fact: Chloe is a nurse.
+fact: No nurse is impatient.
+ask: Is Chloe a nurse? -> yes
+ask: Is Chloe impatient? -> no
+ask: Is Chloe calm? -> unknown
+
+session
+fact: Lucas has moved to Nantes.
+ask[former]: Does Lucas live in Bordeaux? -> no
+ask: Does Lucas live in Nantes? -> yes
+ask: Is Lucas a pilot? -> yes
+
+session
+fact: Every pilot belongs among the travelers.
+fact: Every traveler is curious.
+ask: Is Lucas a traveler? -> yes
+ask: Is Lucas curious? -> unknown
+ask: Does Chloe live in Nantes? -> unknown
