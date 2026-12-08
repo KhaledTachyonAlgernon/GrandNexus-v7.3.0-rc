@@ -1,0 +1,56 @@
+# Debug world for the diagnosis of the track F abstentions (logbook 119). Written by Claude; seen; never measured.
+# Each hard question is paired with its template form ("Does X live in C?", "Is X a Y?"), which skips the
+# question reading: if the template form is right and the free form is unknown, the loss is in the question reading.
+world residences
+session
+fact: Marc lives in Lille.
+fact: Sofia has a flat in Brest.
+fact: Nina lives in Metz.
+fact: Omar lives in Dijon.
+ask: Does Marc live in Lille? -> yes
+ask: Is Sofia living in Brest? -> yes
+session
+fact: Marc has moved to Rennes.
+fact: Sofia left Brest and settled in Nice.
+ask[former]: Does Marc live in Lille? -> no
+ask[former]: Does Marc still live in Lille? -> no
+ask[former]: Is Lille where Marc lives now? -> no
+ask: Does Marc live in Rennes? -> yes
+ask[former]: Does Sofia live in Brest? -> no
+ask[former]: Is Sofia still living in Brest? -> no
+ask: Does Sofia live in Nice? -> yes
+session
+fact: Nina now lives in Toulouse.
+fact: Omar relocated to Lyon.
+ask[former]: Does Nina live in Metz? -> no
+ask[former]: Is Nina a resident of Metz? -> no
+ask[former]: Does Omar live in Dijon? -> no
+ask[former]: Does Omar still have his home in Dijon? -> no
+ask: Does Omar live in Lyon? -> yes
+session
+fact: Marc moved again, to Caen.
+ask[former]: Does Marc live in Rennes? -> no
+ask[former]: Does Marc live in Lille? -> no
+ask: Does Marc live in Caen? -> yes
+world chains
+session
+fact: Lucas flies planes for a living.
+fact: Every pilot is a traveler.
+ask: Is Lucas a pilot? -> yes
+ask: Is Lucas a traveler? -> yes
+ask: Would you say Lucas travels? -> yes
+session
+fact: Travelers are always curious.
+fact: Nobody who is curious is lazy.
+ask: Is Lucas curious? -> yes
+ask: Would you call Lucas a curious person? -> yes
+ask: Is Lucas lazy? -> no
+ask: Can Lucas be described as lazy? -> no
+session
+fact: Emma teaches at a school.
+fact: All teachers are patient people.
+fact: A patient person is never rude.
+ask: Is Emma a teacher? -> yes
+ask: Is Emma patient? -> yes
+ask: Is Emma rude? -> no
+ask: Is Emma curious? -> unknown

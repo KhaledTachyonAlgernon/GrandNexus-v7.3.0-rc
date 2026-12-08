@@ -31,6 +31,7 @@ Criteria, concluded separately
 Measurement file: >= 100 questions, >= 25% expected unknown, >= 15% tagged former; never printed (only counts and sha).
 
   python tools/living_world.py --file my_debug_world.txt --debug                 (API; the debug world, printed in full)
+  python tools/living_world.py --file my_debug_world.txt --debug --trace         (+ where each answer comes from, n°119)
   python tools/living_world.py --file my_world.txt --check                       (0 call: counts, shares, sha)
   python tools/living_world.py --file my_world.txt --expect-sha <16 hex> --dry-run
   python tools/living_world.py --file my_world.txt --expect-sha <16 hex>         (the measurement, once)
@@ -150,7 +151,7 @@ def _boot(**kw):
     return boot(log_level=logging.CRITICAL, llm="off", profile="living", **kw)
 
 
-def run_world(world: dict, tr_living, tr_concat, log=None) -> list:
+def run_world(world: dict, tr_living, tr_concat, log=None, trace=False) -> list:
     """One world through the four pipelines; one row per question (no text: the indices, the tag, the gold, the answers)."""
     from grandnexus.memory.living import Memory, lexicon_block
     gl = _boot(living_reader="translator", nx_translator=tr_living)
@@ -168,12 +169,18 @@ def run_world(world: dict, tr_living, tr_concat, log=None) -> list:
                 before = lm.failed_readings
                 n_stored = gl.tell(text)
                 gg.tell(text)
+                if trace:
+                    last = lm.journal[-1]
+                    print(f"  s{s + 1} fact reading ({n_stored} statements):")
+                    for line in (last[2].strip().splitlines() if last[0] == "program" else ["(failed reading)"]):
+                        print(f"      {line}")
                 told += sess["facts"]
                 empty = lm.failed_readings > before or n_stored == 0
             for i, q in enumerate(sess["asks"]):
                 ans, failed = {}, {}
                 d = gl.ask(q["text"], detail=True)
                 ans["living"], failed["living"] = d["answer"], bool(d.get("failed"))
+                where = stage(lm.mem, d, q["gold"]) if trace else None
                 try:
                     r = tr_concat.answer(" ".join(told), q["text"], concat_block)
                     ans["concat"], failed["concat"] = r["verdict_strict"], False
@@ -185,10 +192,58 @@ def run_world(world: dict, tr_living, tr_concat, log=None) -> list:
                              "failed": failed, "session_reading_empty": empty})
                 if log:
                     log(s, i, q, ans, failed)
+                if trace:
+                    prog = " ".join(l.strip() for l in (d.get("program") or "").splitlines() if l.strip().startswith("?"))
+                    print(f"      route {d.get('route')}, question line {prog or '(template)'}, goal {d.get('goal')}")
+                    print(f"      statements used: {'; '.join(x.rstrip('.') for x in d.get('lines', [])) or '(none)'}")
+                    print(f"      -> {where}")
+                    rows[-1]["trace"] = {"route": d.get("route"), "goal": d.get("goal"), "stage": where,
+                                         "lines": d.get("lines", [])}
         return rows, {"failed_fact_readings": lm.failed_readings}
     finally:
         gl.shutdown()
         gg.shutdown()
+
+
+# ----------------------------------------------------------------------------- tracing (debug worlds only, logbook 119)
+LIT = re.compile(r"(not\s+)?(\w+)\(([^()]*)\)")
+
+
+def stage(mem, d: dict, gold: str) -> str:
+    """Where a living answer comes from, or where the expected answer is lost: fact reading, memory (update or
+    retrieval), question reading, or deduction. A heuristic read off the memory's own structures, never a criterion."""
+    if d.get("failed"):
+        return "question reading: the call failed"
+    goal = d.get("goal")
+    if not goal:
+        return "question reading: no question line"
+    lits = LIT.findall(goal)
+    if not lits:
+        return f"question reading: a question line the memory cannot use ({goal})"
+    preds = {p for p, _n in mem.preds}
+    notes = []
+    for _neg, pred, args in lits:
+        consts = [a.strip() for a in args.split(",") if a.strip()]
+        if pred not in preds:
+            notes.append(f"the predicate {pred} was never written by a fact reading")
+        for c in consts:
+            if c[:1].islower() and c not in mem.consts:
+                notes.append(f"the constant {c} was never written by a fact reading")
+    if d["answer"] == gold:
+        return "ok" + (f" ({'; '.join(notes)})" if notes else "")
+    if notes:
+        return "naming (fact reading or question reading): " + "; ".join(notes)
+    if d["answer"] != "unknown":
+        return "deduction or memory: an asserted answer from the statements retrieved"
+    if d.get("facts", 0) == 0:
+        _neg, pred, args = lits[0]
+        consts = [a.strip() for a in args.split(",")]
+        if pred == "lives_in":
+            told = [v for s_, v in mem.live_log if s_ == consts[0]]
+            return ("memory (update or retrieval): residences of " + consts[0] + " stored in order " + " -> ".join(told)
+                    + ", none retrieved for the question") if told else f"fact reading: no residence of {consts[0]} stored"
+        return f"memory: no path in the graph from {consts[0]} to {pred} (a missing fact or rule reading, or a link not stored)"
+    return "deduction: statements retrieved but they do not settle the question"
 
 
 def right(r: dict, p: str) -> bool:
@@ -260,6 +315,8 @@ def main(argv=None, client=None) -> dict:
     ap.add_argument("--file", required=True)
     ap.add_argument("--check", action="store_true", help="0 call: counts, shares and sha of a measurement file")
     ap.add_argument("--debug", action="store_true", help="the debug world (logbook 114): run and print everything")
+    ap.add_argument("--trace", action="store_true", help="with --debug: each fact reading, question line, statements "
+                    "used and where the expected answer is lost (logbook 119)")
     ap.add_argument("--expect-sha", help="the 16 first hex of the sha written in the LOGBOOK (measurement)")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--model", default=READER_MODEL)
@@ -279,6 +336,8 @@ def main(argv=None, client=None) -> dict:
           + ("" if a.debug else ("; minima ok" if not lacks else "; NOT FIT: " + "; ".join(lacks))))
     if a.check:
         return {"counts": public, "sha": sha, "fit": not lacks}
+    if a.trace and not a.debug:
+        raise SystemExit("STOP: --trace prints the items: debug worlds only (--debug)")
     if a.debug and a.expect_sha:
         raise SystemExit("STOP: --debug and --expect-sha together: the debug world is never the measured file")
     if not a.debug:
@@ -308,7 +367,7 @@ def main(argv=None, client=None) -> dict:
     for k, w in enumerate(worlds):
         if a.debug:
             print(f"world {w['name']}")
-        r, info = run_world(w, tr_living, tr_concat, show if a.debug else None)
+        r, info = run_world(w, tr_living, tr_concat, show if a.debug else None, trace=a.trace)
         for x in r:
             x["world"] = k
         rows += r

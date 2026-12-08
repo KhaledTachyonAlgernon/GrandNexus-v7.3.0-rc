@@ -128,6 +128,22 @@ assert zed["failed"]["living"] and zed["gold"] == "unknown" and not W.right(zed,
 assert out5["pipelines"]["living"]["failed_question_readings"] == 1 and out5["debug_ok"] is False
 out6, log6 = quiet(["--file", str(dbg), "--debug", "--results-dir", str(res)], client=Scripted())
 assert out6["debug_ok"] and "DEBUG WORLD: ok" in log6, log6
+# ---- 5b. --trace (debug only, logbook 119): fact readings, question line, statements used, stage of the loss
+out7, log7 = quiet(["--file", str(dbg), "--debug", "--trace", "--results-dir", str(res)], client=Failing())
+assert "fact reading (" in log7 and "statements used:" in log7 and "-> ok" in log7, log7
+assert out7["rows"][-1]["trace"]["stage"] == "question reading: the call failed"
+assert all("stage" in r["trace"] for r in out7["rows"])
+try:
+    quiet(["--file", str(meas), "--trace", "--expect-sha", chk["sha"][:16], "--results-dir", str(tmp / "r2")], client=Scripted())
+    raise AssertionError("trace on a measurement")
+except SystemExit as e:
+    assert "debug worlds only" in str(e)
+mem = type("M", (), {"preds": {("lives_in", 2)}, "consts": {"ann", "lyon", "oslo"}, "live_log": [("ann", "lyon"), ("ann", "oslo")]})()
+assert W.stage(mem, {"answer": "unknown", "facts": 0, "goal": "lives_in(ann, lyon)"}, "no").startswith("memory (update or retrieval)")
+assert W.stage(mem, {"answer": "unknown", "facts": 0, "goal": "lived_in(ann, lyon)"}, "no").startswith("naming")
+assert W.stage(mem, {"answer": "unknown", "facts": 0, "goal": None}, "no") == "question reading: no question line"
+assert W.stage(mem, {"answer": "unknown", "facts": 2, "goal": "lives_in(ann, lyon)"}, "no").startswith("deduction")
+
 # ---- 6. exact thresholds, not rounded shares (review of PR 12)
 near = {"questions": 40001, "gold": {"yes": 0, "no": 0, "unknown": 10000}, "former": 6001, "_worlds": []}
 assert any("unknown" in x for x in W.minima(near))                    # 24.998% rounds to 25.00% but is below
