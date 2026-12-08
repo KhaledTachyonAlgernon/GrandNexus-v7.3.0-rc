@@ -175,16 +175,17 @@ class LivingMemory:
 
     def _ask_translator(self, question: str) -> dict:
         if goal_of(question) is not None:                     # a canonical question: the template, 0 call
-            ans, n, goal, _lines = self.mem.decide(question, detail=True)
-            return {"answer": ans, "facts": n, "goal": goal}
+            ans, n, goal, lines = self.mem.decide(question, detail=True)
+            return {"answer": ans, "facts": n, "goal": goal, "route": "template", "lines": lines}
         from grandnexus.nexus_logic import parse
         try:
             r = read_question(self.translator, question, question_block(self.mem, True, self.ontology, self.question_note))
         except Exception:  # noqa: BLE001  (a failed question reading counts as unknown, logbook 91)
-            return {"answer": "unknown", "facts": 0, "goal": None, "failed": True}
+            return {"answer": "unknown", "facts": 0, "goal": None, "failed": True, "route": "translator"}
         prog = parse(r["program"])
-        ans, n, goal, _lines = self.mem.decide_goal(prog, detail=True)
-        return {"answer": ans, "facts": n, "goal": goal or (goal_of_program(prog) or (None,))[0]}
+        ans, n, goal, lines = self.mem.decide_goal(prog, detail=True)
+        return {"answer": ans, "facts": n, "goal": goal or (goal_of_program(prog) or (None,))[0], "route": "translator",
+                "program": r["program"], "lines": lines}       # route, program, lines: for tracing (logbook 119)
 
     # ---- persistence
     def save(self, path) -> pathlib.Path:
