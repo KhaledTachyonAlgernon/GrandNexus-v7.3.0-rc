@@ -181,6 +181,8 @@ class LivingMemory:
             out = self._ask_text(question, pipeline)
         elif self.reader == "grammar":
             out = self._ask_grammar(question)
+            if detail and out["answer"] == "unknown":
+                out["missing"] = self.missing(question)
         else:
             out = self._ask_translator(question)
         return out if detail else out["answer"]
@@ -265,6 +267,95 @@ class LivingMemory:
                         nxt.append(y)
             frontier = nxt
         return seen[1:]
+
+    # ---- the missing statement (logbook 139, track B): grammar reader, "is" questions that come out unknown
+    MISSING_CAP = 5                               # requests per case (logbook 140, fixed before the measurement)
+
+    @staticmethod
+    def _words(n: str) -> str:
+        return n.replace("_", " ")
+
+    def _upstream(self, q: str, people: set) -> dict:
+        """name -> number of links from it to q, for every name with a path to q (at most 3 links), people left out."""
+        rev = {}
+        for a, outs in self.lab.adj.items():
+            for b, _i in outs:
+                rev.setdefault(b, []).append(a)
+        dist, frontier = {q: 0}, [q]
+        for d in range(1, 4):
+            nxt = []
+            for x in frontier:
+                for y in rev.get(x, []):
+                    if y not in dist and y not in people:
+                        dist[y] = d
+                        nxt.append(y)
+            frontier = nxt
+        return dist
+
+    def _missing_candidates(self, goal: str) -> list:
+        """The one-statement completions of an "is" goal, before verification: (kind, names, sentences, question, order).
+        (F) "X is a u" for every name u with a path to the quality asked; (L) "Every a is b" from a name X reaches to the
+        quality asked (both polarities) or to a name with a path to it. Never the question itself or its negation."""
+        m = ATOM.match(goal)
+        if not m or m.group(2) != "is":
+            return []
+        _neg, _rel, p, q = m.groups()
+        people = set(self._people())
+        up = self._upstream(q, people)
+        told = {(a, b) for a, outs in self.lab.adj.items() for b, _i in outs}
+        P = p.capitalize()
+        out = []
+        for u, d in up.items():                   # the completed chain must be retrievable: at most 3 links
+            if u == q or (p, u) in told or 1 + d > 3:
+                continue
+            w = self._words(u)
+            out.append(("fact", (p, u), [f"{P} is {'an' if w[0] in 'aeiou' else 'a'} {w}."],
+                        f"Is {P} {'an' if w[0] in 'aeiou' else 'a'} {w}?", (0, d, u)))
+        dist_p, frontier = {p: 0}, [p]
+        for k in range(1, 3):
+            nxt = []
+            for x in frontier:
+                for y, _i in self.lab.adj.get(x, []):
+                    if y not in dist_p:
+                        dist_p[y] = k
+                        nxt.append(y)
+            frontier = nxt
+        reach = [x for x in dist_p if x not in people and x != q]
+        for a in reach:
+            for b, d in up.items():
+                if a == b or (a, b) in told or dist_p[a] + 1 + d > 3:
+                    continue
+                wa, wb = self._words(a), self._words(b)
+                if b == q:
+                    sents = [f"Every {wa} is {wb}.", f"No {wa} is {wb}."]
+                    qtext = f"Is every {wa} {wb}, or is no {wa} {wb}?"
+                else:
+                    sents = [f"Every {wa} is {'an' if wb[0] in 'aeiou' else 'a'} {wb}."]
+                    qtext = f"Is every {wa} {'an' if wb[0] in 'aeiou' else 'a'} {wb}?"
+                out.append(("link", (a, b), sents, qtext, (1, dist_p[a] + d, a + " " + b)))
+        out.sort(key=lambda c: c[4])
+        return out
+
+    def _items_of(self, sentence: str) -> list:
+        ex = self.extractor.extract(sentence)
+        return [("fact", a) for a in ex.facts] + [("univ", u["category"], u["clause"].obj, u["clause"]) for u in ex.universals]
+
+    def missing(self, question: str, cap: Optional[int] = None) -> list:
+        """Requests for an "is" question that the strict engine leaves unknown: each one statement that, added alone to
+        what was told, makes the engine decide it. Nothing is written into the memory. [] if the question is decided,
+        not an "is" question, or no single statement would decide it."""
+        goals = self.extractor.extract(question).goals
+        g0 = goals[0] if goals else ""
+        if self.reader != "grammar" or not ATOM.match(g0) or self._decide_grammar(g0)["answer"] != "unknown":
+            return []
+        base = list(self.lab.items)
+        out = []
+        for kind, names, sents, qtext, _o in self._missing_candidates(g0):
+            if any(verdict(base + self._items_of(s), g0) in ("yes", "no") for s in sents):
+                out.append({"kind": kind, "names": list(names), "statements": sents, "question": qtext})
+            if len(out) >= (self.MISSING_CAP if cap is None else cap):
+                break
+        return out
 
     def _ask_open_grammar(self, question: str) -> dict:
         """An open question -> every element the strict engine settles, each with its support. The memory is an open
