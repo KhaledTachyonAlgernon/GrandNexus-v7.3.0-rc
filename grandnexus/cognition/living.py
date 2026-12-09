@@ -28,7 +28,7 @@ import pathlib
 from typing import Any, Dict, List, Optional
 
 from grandnexus.memory.living import (ATOM, QUESTION_TEXT, READ_QUERY, Memory, Structured, goal_of, goal_of_program,
-                                      lexicon_block, question_block, verdict)
+                                      lexicon_block, question_block, template_fits, verdict)
 
 PIPELINES = ("structured", "concat", "latest", "always_unknown")
 READERS = ("grammar", "translator")
@@ -56,8 +56,10 @@ def read_question(tr, question: str, block: str) -> dict:
 class LivingMemory:
     """tell / ask over the structured memory of the living bench. Registered in NexusCore as "living_memory"."""
 
-    def __init__(self, extractor=None, reasoner=None, translator=None, reader: str = "grammar", ontology: int = 2,
-                 question_note: int = 2) -> None:
+    def __init__(self, extractor=None, reasoner=None, translator=None, reader: str = "grammar", ontology: int = 3,
+                 question_note: int = 2, repair: int = 1) -> None:
+        """repair 1 (logbook 120, default): ontology 3, the template only for names the memory can know
+        (template_fits), retrieval by reach. repair 0 with ontology 2: the living memory of logbook 102-119."""
         if reader not in READERS:
             raise ValueError(f"unknown reader {reader!r} ({', '.join(READERS)})")
         if reader == "translator" and translator is None:
@@ -66,7 +68,7 @@ class LivingMemory:
             from grandnexus.cognition.perception.premise_extractor import PremiseExtractor
             extractor = PremiseExtractor()
         self.extractor, self.reasoner, self.translator = extractor, reasoner, translator
-        self.reader, self.ontology, self.question_note = reader, ontology, question_note
+        self.reader, self.ontology, self.question_note, self.repair = reader, ontology, question_note, repair
         self.reset()
 
     # ---- state
@@ -89,7 +91,7 @@ class LivingMemory:
     @property
     def mem(self) -> Memory:
         if self._mem is None:
-            self._mem = Memory()
+            self._mem = Memory(reach=self.repair >= 1)
         return self._mem
 
     def new_session(self) -> int:
@@ -174,7 +176,7 @@ class LivingMemory:
         return {"answer": r.get("answer") if isinstance(r, dict) else str(r), "facts": len(ctx), "goal": None}
 
     def _ask_translator(self, question: str) -> dict:
-        if goal_of(question) is not None:                     # a canonical question: the template, 0 call
+        if goal_of(question) is not None and (self.repair < 1 or template_fits(self.mem, question)):  # template, 0 call
             ans, n, goal, lines = self.mem.decide(question, detail=True)
             return {"answer": ans, "facts": n, "goal": goal, "route": "template", "lines": lines}
         from grandnexus.nexus_logic import parse
@@ -191,7 +193,7 @@ class LivingMemory:
     def save(self, path) -> pathlib.Path:
         path = pathlib.Path(path)
         path.write_text(json.dumps({"format": "grandnexus-living-1", "reader": self.reader, "ontology": self.ontology,
-                                    "question_note": self.question_note, "journal": self.journal}, ensure_ascii=False),
+                                    "question_note": self.question_note, "repair": self.repair, "journal": self.journal}, ensure_ascii=False),
                         encoding="utf-8")
         return path
 
@@ -202,6 +204,7 @@ class LivingMemory:
         if d.get("format") != "grandnexus-living-1" or d.get("reader") != self.reader:
             raise ValueError(f"{path}: not a living memory saved with the {self.reader!r} reader")
         self.ontology, self.question_note = d["ontology"], d["question_note"]
+        self.repair = d.get("repair", 0)                  # a memory saved before logbook 120: its own retrieval
         self.reset()
         anchor = getattr(self.translator, "require_anchor", True)
         for e in d["journal"]:

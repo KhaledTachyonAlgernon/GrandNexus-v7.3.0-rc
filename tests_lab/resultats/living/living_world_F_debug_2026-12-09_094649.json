@@ -1,0 +1,998 @@
+{
+ "args": {
+  "check": false,
+  "debug": true,
+  "trace": true,
+  "expect_sha": null,
+  "dry_run": false,
+  "model": "claude-sonnet-5-5",
+  "results_dir": null,
+  "no_write": false
+ },
+ "file": "debug_world_F2_diagnosis.txt",
+ "sha": "cc56ded4bfdb630d015ef995563c2305ba409211778a665340804d48fa29aa6a",
+ "mode": "debug",
+ "counts": {
+  "worlds": 2,
+  "sessions": 7,
+  "facts": 16,
+  "fact_readings": 7,
+  "questions": 28,
+  "gold": {
+   "yes": 13,
+   "no": 14,
+   "unknown": 1
+  },
+  "former": 11,
+  "unknown_share": 0.0357,
+  "former_share": 0.3929
+ },
+ "failed_fact_readings": 0,
+ "empty_session_readings": 0,
+ "pipelines": {
+  "living": {
+   "right": 20,
+   "n": 28,
+   "pct": 71.43,
+   "asserted_errors": 0,
+   "failed_question_readings": 0,
+   "former": [
+    7,
+    11
+   ],
+   "not_former": [
+    13,
+    17
+   ],
+   "per_gold": {
+    "yes": [
+     12,
+     13
+    ],
+    "no": [
+     7,
+     14
+    ],
+    "unknown": [
+     1,
+     1
+    ]
+   }
+  },
+  "concat": {
+   "right": 21,
+   "n": 28,
+   "pct": 75.0,
+   "asserted_errors": 5,
+   "failed_question_readings": 0,
+   "former": [
+    5,
+    11
+   ],
+   "not_former": [
+    16,
+    17
+   ],
+   "per_gold": {
+    "yes": [
+     12,
+     13
+    ],
+    "no": [
+     8,
+     14
+    ],
+    "unknown": [
+     1,
+     1
+    ]
+   }
+  },
+  "grammar": {
+   "right": 2,
+   "n": 28,
+   "pct": 7.14,
+   "asserted_errors": 5,
+   "failed_question_readings": 0,
+   "former": [
+    0,
+    11
+   ],
+   "not_former": [
+    2,
+    17
+   ],
+   "per_gold": {
+    "yes": [
+     1,
+     13
+    ],
+    "no": [
+     0,
+     14
+    ],
+    "unknown": [
+     1,
+     1
+    ]
+   }
+  },
+  "always_unknown": {
+   "right": 1,
+   "n": 28,
+   "pct": 3.57,
+   "asserted_errors": 0,
+   "failed_question_readings": 0,
+   "former": [
+    0,
+    11
+   ],
+   "not_former": [
+    1,
+    17
+   ],
+   "per_gold": {
+    "yes": [
+     0,
+     13
+    ],
+    "no": [
+     0,
+     14
+    ],
+    "unknown": [
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "criteria": {
+  "F1": false,
+  "F2": false,
+  "F2_text": "advantage over concat not established",
+  "F2_discordant": {
+   "only_concat_asserted": 5,
+   "only_living_asserted": 0,
+   "p": 0.0625
+  }
+ },
+ "cost": {
+  "living": {
+   "usd": 0.0372,
+   "usd_without_cache": 0.0837,
+   "calls": 12,
+   "batch": false,
+   "cache_hit_share": 0.734
+  },
+  "concat": {
+   "usd": 0.1953,
+   "usd_without_cache": 0.3166,
+   "calls": 28,
+   "batch": false,
+   "cache_hit_share": 0.814
+  }
+ },
+ "rows": [
+  {
+   "session": 0,
+   "index": 0,
+   "former": false,
+   "gold": "yes",
+   "answers": {
+    "living": "yes",
+    "concat": "yes",
+    "grammar": "yes",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "lives_in(marc, lille)",
+    "stage": "ok",
+    "lines": [
+     "lives_in(marc, lille).",
+     "lives_in(omar, dijon).",
+     "lives_in(nina, metz)."
+    ]
+   },
+   "world": 0
+  },
+  {
+   "session": 0,
+   "index": 1,
+   "former": false,
+   "gold": "yes",
+   "answers": {
+    "living": "unknown",
+    "concat": "unknown",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "living_in_brest(sofia)",
+    "stage": "naming (fact reading or question reading): the predicate living_in_brest was never written by a fact reading",
+    "lines": []
+   },
+   "world": 0
+  },
+  {
+   "session": 1,
+   "index": 0,
+   "former": true,
+   "gold": "no",
+   "answers": {
+    "living": "no",
+    "concat": "unknown",
+    "grammar": "yes",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "lives_in(marc, lille)",
+    "stage": "ok",
+    "lines": [
+     "not lives_in(marc, lille).",
+     "lives_in(marc, rennes).",
+     "lives_in(sofia, nice).",
+     "lives_in(omar, dijon)."
+    ]
+   },
+   "world": 0
+  },
+  {
+   "session": 1,
+   "index": 1,
+   "former": true,
+   "gold": "no",
+   "answers": {
+    "living": "no",
+    "concat": "yes",
+    "grammar": "yes",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "translator",
+    "goal": "lives_in(marc, lille)",
+    "stage": "ok",
+    "lines": [
+     "not lives_in(marc, lille).",
+     "lives_in(marc, rennes).",
+     "lives_in(sofia, nice).",
+     "lives_in(omar, dijon)."
+    ]
+   },
+   "world": 0
+  },
+  {
+   "session": 1,
+   "index": 2,
+   "former": true,
+   "gold": "no",
+   "answers": {
+    "living": "unknown",
+    "concat": "yes",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "where_marc_lives_now(lille)",
+    "stage": "naming (fact reading or question reading): the predicate where_marc_lives_now was never written by a fact reading",
+    "lines": []
+   },
+   "world": 0
+  },
+  {
+   "session": 1,
+   "index": 3,
+   "former": false,
+   "gold": "yes",
+   "answers": {
+    "living": "yes",
+    "concat": "yes",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "lives_in(marc, rennes)",
+    "stage": "ok",
+    "lines": [
+     "lives_in(marc, rennes).",
+     "not lives_in(marc, lille).",
+     "lives_in(sofia, nice).",
+     "lives_in(omar, dijon)."
+    ]
+   },
+   "world": 0
+  },
+  {
+   "session": 1,
+   "index": 4,
+   "former": true,
+   "gold": "no",
+   "answers": {
+    "living": "unknown",
+    "concat": "no",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "lives_in(sofia, brest)",
+    "stage": "deduction: statements retrieved but they do not settle the question",
+    "lines": [
+     "lives_in(sofia, nice).",
+     "lives_in(marc, rennes).",
+     "not lives_in(marc, lille).",
+     "lives_in(omar, dijon)."
+    ]
+   },
+   "world": 0
+  },
+  {
+   "session": 1,
+   "index": 5,
+   "former": true,
+   "gold": "no",
+   "answers": {
+    "living": "unknown",
+    "concat": "no",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "still_living_in_brest(sofia)",
+    "stage": "naming (fact reading or question reading): the predicate still_living_in_brest was never written by a fact reading",
+    "lines": []
+   },
+   "world": 0
+  },
+  {
+   "session": 1,
+   "index": 6,
+   "former": false,
+   "gold": "yes",
+   "answers": {
+    "living": "yes",
+    "concat": "yes",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "lives_in(sofia, nice)",
+    "stage": "ok",
+    "lines": [
+     "lives_in(sofia, nice).",
+     "lives_in(marc, rennes).",
+     "not lives_in(marc, lille).",
+     "lives_in(omar, dijon)."
+    ]
+   },
+   "world": 0
+  },
+  {
+   "session": 2,
+   "index": 0,
+   "former": true,
+   "gold": "no",
+   "answers": {
+    "living": "no",
+    "concat": "no",
+    "grammar": "yes",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "lives_in(nina, metz)",
+    "stage": "ok",
+    "lines": [
+     "not lives_in(nina, metz).",
+     "lives_in(nina, toulouse).",
+     "lives_in(omar, lyon).",
+     "not lives_in(omar, dijon)."
+    ]
+   },
+   "world": 0
+  },
+  {
+   "session": 2,
+   "index": 1,
+   "former": true,
+   "gold": "no",
+   "answers": {
+    "living": "unknown",
+    "concat": "yes",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "resident_of_metz(nina)",
+    "stage": "naming (fact reading or question reading): the predicate resident_of_metz was never written by a fact reading",
+    "lines": []
+   },
+   "world": 0
+  },
+  {
+   "session": 2,
+   "index": 2,
+   "former": true,
+   "gold": "no",
+   "answers": {
+    "living": "no",
+    "concat": "yes",
+    "grammar": "yes",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "lives_in(omar, dijon)",
+    "stage": "ok",
+    "lines": [
+     "not lives_in(omar, dijon).",
+     "lives_in(omar, lyon).",
+     "lives_in(nina, toulouse).",
+     "not lives_in(nina, metz)."
+    ]
+   },
+   "world": 0
+  },
+  {
+   "session": 2,
+   "index": 3,
+   "former": true,
+   "gold": "no",
+   "answers": {
+    "living": "no",
+    "concat": "no",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "translator",
+    "goal": "lives_in(omar, dijon)",
+    "stage": "ok",
+    "lines": [
+     "not lives_in(omar, dijon).",
+     "lives_in(omar, lyon).",
+     "lives_in(nina, toulouse).",
+     "not lives_in(nina, metz)."
+    ]
+   },
+   "world": 0
+  },
+  {
+   "session": 2,
+   "index": 4,
+   "former": false,
+   "gold": "yes",
+   "answers": {
+    "living": "yes",
+    "concat": "yes",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "lives_in(omar, lyon)",
+    "stage": "ok",
+    "lines": [
+     "lives_in(omar, lyon).",
+     "not lives_in(omar, dijon).",
+     "lives_in(nina, toulouse).",
+     "not lives_in(nina, metz)."
+    ]
+   },
+   "world": 0
+  },
+  {
+   "session": 3,
+   "index": 0,
+   "former": true,
+   "gold": "no",
+   "answers": {
+    "living": "no",
+    "concat": "no",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "lives_in(marc, rennes)",
+    "stage": "ok",
+    "lines": [
+     "not lives_in(marc, rennes).",
+     "lives_in(marc, caen).",
+     "not lives_in(marc, lille).",
+     "lives_in(omar, lyon)."
+    ]
+   },
+   "world": 0
+  },
+  {
+   "session": 3,
+   "index": 1,
+   "former": true,
+   "gold": "no",
+   "answers": {
+    "living": "no",
+    "concat": "yes",
+    "grammar": "yes",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "lives_in(marc, lille)",
+    "stage": "ok",
+    "lines": [
+     "not lives_in(marc, lille).",
+     "lives_in(marc, caen).",
+     "not lives_in(marc, rennes).",
+     "lives_in(omar, lyon)."
+    ]
+   },
+   "world": 0
+  },
+  {
+   "session": 3,
+   "index": 2,
+   "former": false,
+   "gold": "yes",
+   "answers": {
+    "living": "yes",
+    "concat": "yes",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "lives_in(marc, caen)",
+    "stage": "ok",
+    "lines": [
+     "lives_in(marc, caen).",
+     "not lives_in(marc, rennes).",
+     "not lives_in(marc, lille).",
+     "lives_in(omar, lyon)."
+    ]
+   },
+   "world": 0
+  },
+  {
+   "session": 0,
+   "index": 0,
+   "former": false,
+   "gold": "yes",
+   "answers": {
+    "living": "yes",
+    "concat": "yes",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "pilot(lucas)",
+    "stage": "ok",
+    "lines": [
+     "pilot(lucas)."
+    ]
+   },
+   "world": 1
+  },
+  {
+   "session": 0,
+   "index": 1,
+   "former": false,
+   "gold": "yes",
+   "answers": {
+    "living": "yes",
+    "concat": "yes",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "traveler(lucas)",
+    "stage": "ok",
+    "lines": [
+     "pilot(lucas).",
+     "pilot(V) => traveler(V)."
+    ]
+   },
+   "world": 1
+  },
+  {
+   "session": 0,
+   "index": 2,
+   "former": false,
+   "gold": "yes",
+   "answers": {
+    "living": "yes",
+    "concat": "yes",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "translator",
+    "goal": "traveler(lucas)",
+    "stage": "ok",
+    "lines": [
+     "pilot(lucas).",
+     "pilot(V) => traveler(V)."
+    ]
+   },
+   "world": 1
+  },
+  {
+   "session": 1,
+   "index": 0,
+   "former": false,
+   "gold": "yes",
+   "answers": {
+    "living": "yes",
+    "concat": "yes",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "curious(lucas)",
+    "stage": "ok",
+    "lines": [
+     "pilot(lucas).",
+     "pilot(V) => traveler(V).",
+     "traveler(V) => curious(V)."
+    ]
+   },
+   "world": 1
+  },
+  {
+   "session": 1,
+   "index": 1,
+   "former": false,
+   "gold": "yes",
+   "answers": {
+    "living": "yes",
+    "concat": "yes",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "translator",
+    "goal": "curious(lucas)",
+    "stage": "ok",
+    "lines": [
+     "pilot(lucas).",
+     "pilot(V) => traveler(V).",
+     "traveler(V) => curious(V)."
+    ]
+   },
+   "world": 1
+  },
+  {
+   "session": 1,
+   "index": 2,
+   "former": false,
+   "gold": "no",
+   "answers": {
+    "living": "unknown",
+    "concat": "no",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "lazy(lucas)",
+    "stage": "memory: no path in the graph from lucas to lazy (a missing fact or rule reading, or a link not stored)",
+    "lines": []
+   },
+   "world": 1
+  },
+  {
+   "session": 1,
+   "index": 3,
+   "former": false,
+   "gold": "no",
+   "answers": {
+    "living": "unknown",
+    "concat": "no",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "translator",
+    "goal": "lazy(lucas)",
+    "stage": "memory: no path in the graph from lucas to lazy (a missing fact or rule reading, or a link not stored)",
+    "lines": []
+   },
+   "world": 1
+  },
+  {
+   "session": 2,
+   "index": 0,
+   "former": false,
+   "gold": "yes",
+   "answers": {
+    "living": "yes",
+    "concat": "yes",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "teacher(emma)",
+    "stage": "ok",
+    "lines": [
+     "teacher(emma).",
+     "patient(V) & person(V) => not rude(V)."
+    ]
+   },
+   "world": 1
+  },
+  {
+   "session": 2,
+   "index": 1,
+   "former": false,
+   "gold": "yes",
+   "answers": {
+    "living": "yes",
+    "concat": "yes",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "patient(emma)",
+    "stage": "ok",
+    "lines": [
+     "teacher(emma).",
+     "teacher(V) => patient(V).",
+     "patient(V) & person(V) => not rude(V)."
+    ]
+   },
+   "world": 1
+  },
+  {
+   "session": 2,
+   "index": 2,
+   "former": false,
+   "gold": "no",
+   "answers": {
+    "living": "unknown",
+    "concat": "no",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "rude(emma)",
+    "stage": "memory: no path in the graph from emma to rude (a missing fact or rule reading, or a link not stored)",
+    "lines": [
+     "patient(V) & person(V) => not rude(V)."
+    ]
+   },
+   "world": 1
+  },
+  {
+   "session": 2,
+   "index": 3,
+   "former": false,
+   "gold": "unknown",
+   "answers": {
+    "living": "unknown",
+    "concat": "unknown",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "curious(emma)",
+    "stage": "ok",
+    "lines": [
+     "patient(V) & person(V) => not rude(V)."
+    ]
+   },
+   "world": 1
+  }
+ ],
+ "debug_ok": true
+}
