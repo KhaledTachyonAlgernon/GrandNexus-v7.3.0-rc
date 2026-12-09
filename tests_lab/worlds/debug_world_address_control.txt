@@ -1,0 +1,29 @@
+# Control of ontology 3 (logbook 122), proposed by Khaled in his review of PR 17: an address is not a residence.
+# Written by Claude from Khaled's two cases; seen; never measured. Only the move changes where Maya lives.
+world maya_move
+session
+fact: Maya lives in Lille.
+ask: Does Maya live in Lille? -> yes
+session
+fact: Maya moved to Paris.
+ask: Does Maya live in Paris? -> yes
+ask[former]: Does Maya live in Lille? -> no
+ask[former]: Does Maya still live in Lille? -> no
+world maya_postal
+session
+fact: Maya lives in Lille.
+ask: Does Maya live in Lille? -> yes
+session
+fact: Maya took a postal address in Paris for her work.
+ask: Does Maya live in Lille? -> yes
+ask: Does Maya still live in Lille? -> yes
+ask: Does Maya live in Paris? -> no
+world maya_work_address
+session
+fact: Maya lives in Lille.
+ask: Does Maya live in Lille? -> yes
+session
+fact: Maya now has a work address in Paris.
+ask: Does Maya live in Lille? -> yes
+ask: Is Maya living in Paris? -> no
+ask: Does Maya live in Paris? -> no

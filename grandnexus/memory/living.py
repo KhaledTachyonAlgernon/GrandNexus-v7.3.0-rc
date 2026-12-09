@@ -160,8 +160,10 @@ ONTOLOGY_V2 = ONTOLOGY_V1 + """
   is a singer(..), someone who runs marathons is a marathon_runner(..). A broader category is not that role: a singer
   is not written performer(..) unless the text says performer."""
 ONTOLOGY_V3 = ONTOLOGY_V2 + """
-- Having a home, a house, a flat or an address in a city, or being a resident of it, is residence too: lives_in(person,
-  city). A question about residence (still, now, any wording) is asked with lives_in(person, city)."""
+- Having a home, a house or a flat where the person lives in a city, or being a resident of it, is residence too:
+  lives_in(person, city). A postal, mailing, work or business address is not residence and does not change where the
+  person lives: never write lives_in for it (use another name, such as has_address_in(person, city)). A question
+  about residence (still, now, any wording) is asked with lives_in(person, city)."""
 ONTOLOGIES = {1: ONTOLOGY_V1, 2: ONTOLOGY_V2, 3: ONTOLOGY_V3}   # 3: logbook 120 (the n°119 diagnosis)
 
 
