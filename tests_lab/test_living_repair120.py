@@ -39,6 +39,21 @@ for q, fits in (("Is Lucas a pilot?", True), ("Is Lucas a curious person?", Fals
                 ("Is Sofia living in Brest?", False), ("Is Nina a resident of Metz?", False)):
     if template_fits(m, q) != fits:
         bad.append(f"template_fits({q}) != {fits}")
+# logbook 123: one city at a time (programs of the n°122 trace, work address world; and the move world)
+for reach, prog2, want in ((True, "has_address_in(maya, paris).", {"Does Maya live in Lille?": "yes", "Does Maya live in Paris?": "no"}),
+                           (False, "has_address_in(maya, paris).", {"Does Maya live in Lille?": "yes", "Does Maya live in Paris?": "unknown"}),
+                           (True, "lives_in(maya, paris).", {"Does Maya live in Lille?": "no", "Does Maya live in Paris?": "yes",
+                                                             "Does Maya live in Rome?": "no"}),
+                           (True, "has_address_in(bob, paris).", {"Does Maya live in Lille?": "yes", "Does Bob live in Paris?": "unknown"})):
+    m = Memory(reach=reach)
+    m.new_session()
+    m.add_program(parse("lives_in(maya, lille).", require_anchor=False))
+    m.new_session()
+    m.add_program(parse(prog2, require_anchor=False))
+    for q, g in want.items():
+        got = m.decide(q)[0]
+        if got != g:
+            bad.append(f"maya reach={reach} [{prog2}] {q} -> {got}, expected {g}")
 lm = LivingMemory()
 if (lm.ontology, lm.repair) != (3, 1):
     bad.append(f"LivingMemory defaults {(lm.ontology, lm.repair)} != (3, 1)")

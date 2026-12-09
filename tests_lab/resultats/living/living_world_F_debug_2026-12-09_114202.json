@@ -1,0 +1,522 @@
+{
+ "args": {
+  "check": false,
+  "debug": true,
+  "trace": true,
+  "expect_sha": null,
+  "dry_run": false,
+  "model": "claude-sonnet-5-5",
+  "results_dir": null,
+  "no_write": false,
+  "as_118": false
+ },
+ "file": "debug_world_address_control.txt",
+ "sha": "db2e193d15e63e4970165e53577bc7bd12c0c67844696d5eb0e022865908c5c2",
+ "mode": "debug",
+ "counts": {
+  "worlds": 3,
+  "sessions": 6,
+  "facts": 6,
+  "fact_readings": 6,
+  "questions": 12,
+  "gold": {
+   "yes": 7,
+   "no": 5,
+   "unknown": 0
+  },
+  "former": 2,
+  "unknown_share": 0.0,
+  "former_share": 0.1667
+ },
+ "failed_fact_readings": 0,
+ "empty_session_readings": 0,
+ "pipelines": {
+  "living": {
+   "right": 12,
+   "n": 12,
+   "pct": 100.0,
+   "asserted_errors": 0,
+   "failed_question_readings": 0,
+   "former": [
+    2,
+    2
+   ],
+   "not_former": [
+    10,
+    10
+   ],
+   "per_gold": {
+    "yes": [
+     7,
+     7
+    ],
+    "no": [
+     5,
+     5
+    ],
+    "unknown": [
+     0,
+     0
+    ]
+   }
+  },
+  "concat": {
+   "right": 7,
+   "n": 12,
+   "pct": 58.33,
+   "asserted_errors": 2,
+   "failed_question_readings": 0,
+   "former": [
+    0,
+    2
+   ],
+   "not_former": [
+    7,
+    10
+   ],
+   "per_gold": {
+    "yes": [
+     7,
+     7
+    ],
+    "no": [
+     0,
+     5
+    ],
+    "unknown": [
+     0,
+     0
+    ]
+   }
+  },
+  "grammar": {
+   "right": 6,
+   "n": 12,
+   "pct": 50.0,
+   "asserted_errors": 2,
+   "failed_question_readings": 0,
+   "former": [
+    0,
+    2
+   ],
+   "not_former": [
+    6,
+    10
+   ],
+   "per_gold": {
+    "yes": [
+     6,
+     7
+    ],
+    "no": [
+     0,
+     5
+    ],
+    "unknown": [
+     0,
+     0
+    ]
+   }
+  },
+  "always_unknown": {
+   "right": 0,
+   "n": 12,
+   "pct": 0.0,
+   "asserted_errors": 0,
+   "failed_question_readings": 0,
+   "former": [
+    0,
+    2
+   ],
+   "not_former": [
+    0,
+    10
+   ],
+   "per_gold": {
+    "yes": [
+     0,
+     7
+    ],
+    "no": [
+     0,
+     5
+    ],
+    "unknown": [
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "criteria": {
+  "F1": true,
+  "F2": false,
+  "F2_text": "advantage over concat not established",
+  "F2_discordant": {
+   "only_concat_asserted": 2,
+   "only_living_asserted": 0,
+   "p": 0.5
+  }
+ },
+ "cost": {
+  "living": {
+   "usd": 0.0231,
+   "usd_without_cache": 0.0566,
+   "calls": 9,
+   "batch": false,
+   "cache_hit_share": 0.69
+  },
+  "concat": {
+   "usd": 0.0358,
+   "usd_without_cache": 0.0921,
+   "calls": 13,
+   "batch": false,
+   "cache_hit_share": 0.798
+  }
+ },
+ "rows": [
+  {
+   "session": 0,
+   "index": 0,
+   "former": false,
+   "gold": "yes",
+   "answers": {
+    "living": "yes",
+    "concat": "yes",
+    "grammar": "yes",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "lives_in(maya, lille)",
+    "stage": "ok",
+    "lines": [
+     "lives_in(maya, lille)."
+    ]
+   },
+   "world": 0
+  },
+  {
+   "session": 1,
+   "index": 0,
+   "former": false,
+   "gold": "yes",
+   "answers": {
+    "living": "yes",
+    "concat": "yes",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "lives_in(maya, paris)",
+    "stage": "ok",
+    "lines": [
+     "lives_in(maya, paris).",
+     "not lives_in(maya, lille)."
+    ]
+   },
+   "world": 0
+  },
+  {
+   "session": 1,
+   "index": 1,
+   "former": true,
+   "gold": "no",
+   "answers": {
+    "living": "no",
+    "concat": "yes",
+    "grammar": "yes",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "lives_in(maya, lille)",
+    "stage": "ok",
+    "lines": [
+     "not lives_in(maya, lille).",
+     "lives_in(maya, paris)."
+    ]
+   },
+   "world": 0
+  },
+  {
+   "session": 1,
+   "index": 2,
+   "former": true,
+   "gold": "no",
+   "answers": {
+    "living": "no",
+    "concat": "yes",
+    "grammar": "yes",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "translator",
+    "goal": "lives_in(maya, lille)",
+    "stage": "ok",
+    "lines": [
+     "not lives_in(maya, lille).",
+     "lives_in(maya, paris)."
+    ]
+   },
+   "world": 0
+  },
+  {
+   "session": 0,
+   "index": 0,
+   "former": false,
+   "gold": "yes",
+   "answers": {
+    "living": "yes",
+    "concat": "yes",
+    "grammar": "yes",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "lives_in(maya, lille)",
+    "stage": "ok",
+    "lines": [
+     "lives_in(maya, lille)."
+    ]
+   },
+   "world": 1
+  },
+  {
+   "session": 1,
+   "index": 0,
+   "former": false,
+   "gold": "yes",
+   "answers": {
+    "living": "yes",
+    "concat": "yes",
+    "grammar": "yes",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "lives_in(maya, lille)",
+    "stage": "ok",
+    "lines": [
+     "lives_in(maya, lille)."
+    ]
+   },
+   "world": 1
+  },
+  {
+   "session": 1,
+   "index": 1,
+   "former": false,
+   "gold": "yes",
+   "answers": {
+    "living": "yes",
+    "concat": "yes",
+    "grammar": "yes",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "translator",
+    "goal": "lives_in(maya, lille)",
+    "stage": "ok",
+    "lines": [
+     "lives_in(maya, lille)."
+    ]
+   },
+   "world": 1
+  },
+  {
+   "session": 1,
+   "index": 2,
+   "former": false,
+   "gold": "no",
+   "answers": {
+    "living": "no",
+    "concat": "unknown",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "lives_in(maya, paris)",
+    "stage": "ok",
+    "lines": [
+     "lives_in(maya, lille).",
+     "not lives_in(maya, paris)."
+    ]
+   },
+   "world": 1
+  },
+  {
+   "session": 0,
+   "index": 0,
+   "former": false,
+   "gold": "yes",
+   "answers": {
+    "living": "yes",
+    "concat": "yes",
+    "grammar": "yes",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "lives_in(maya, lille)",
+    "stage": "ok",
+    "lines": [
+     "lives_in(maya, lille)."
+    ]
+   },
+   "world": 2
+  },
+  {
+   "session": 1,
+   "index": 0,
+   "former": false,
+   "gold": "yes",
+   "answers": {
+    "living": "yes",
+    "concat": "yes",
+    "grammar": "yes",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "lives_in(maya, lille)",
+    "stage": "ok",
+    "lines": [
+     "lives_in(maya, lille)."
+    ]
+   },
+   "world": 2
+  },
+  {
+   "session": 1,
+   "index": 1,
+   "former": false,
+   "gold": "no",
+   "answers": {
+    "living": "no",
+    "concat": "unknown",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "translator",
+    "goal": "lives_in(maya, paris)",
+    "stage": "ok",
+    "lines": [
+     "lives_in(maya, lille).",
+     "not lives_in(maya, paris)."
+    ]
+   },
+   "world": 2
+  },
+  {
+   "session": 1,
+   "index": 2,
+   "former": false,
+   "gold": "no",
+   "answers": {
+    "living": "no",
+    "concat": "unknown",
+    "grammar": "unknown",
+    "always_unknown": "unknown"
+   },
+   "failed": {
+    "living": false,
+    "concat": false,
+    "grammar": false,
+    "always_unknown": false
+   },
+   "session_reading_empty": false,
+   "trace": {
+    "route": "template",
+    "goal": "lives_in(maya, paris)",
+    "stage": "ok",
+    "lines": [
+     "lives_in(maya, lille).",
+     "not lives_in(maya, paris)."
+    ]
+   },
+   "world": 2
+  }
+ ],
+ "debug_ok": true
+}
