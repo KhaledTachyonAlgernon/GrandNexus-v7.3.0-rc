@@ -1,0 +1,30 @@
+# Sandbox world for tools/living_dialogue.py (written by Claude, not a test set)
+Ann is a swimmer.
+Ann is calm.
+Bob is a swimmer.
+Bob is calm.
+Cid is a swimmer.
+Cid is calm.
+Dan is a pilot.
+Dan is not calm.
+Eve is a pilot.
+Eve is not calm.
+Fay is a pilot.
+Fay is not calm.
+Ann lives in Lyon.
+Bob lives in Lyon.
+Every pilot is a traveler.
+session
+Bob lives in Paris.
+Zoe is a swimmer.
+Max is a pilot.
+hypotheses
+Is Ann calm?
+Is Zoe calm?
+Is Max calm?
+Is Kim calm?
+Who lives in Lyon?
+Where does Bob live?
+Where did Bob live before?
+What is Max?
+Who is calm?

@@ -1,0 +1,113 @@
+#!/usr/bin/env python
+"""
+Sandbox dialogue with the living profile (grammar reader, 0 API call): tell sentences, ask questions, see what
+GrandNexus can justify (strict answers with their sources, open questions, logbook 135-138) and what it only proposes
+(hypotheses and conjectures, kept apart, logbook 142-145; requests for a missing statement, logbook 139-141).
+Sandbox only: nothing here is a measurement.
+
+  python -W ignore tools/living_dialogue.py                       # empty memory
+  python -W ignore tools/living_dialogue.py --file my_world.txt   # tell a file first (one sentence per line,
+                                                                  # "session" alone on a line opens the next session)
+Commands at the prompt:
+  a sentence ending with "."      tell it (e.g. Ann is a swimmer.  /  Ann lives in Lyon.  /  Every swimmer is calm.)
+  a question ending with "?"      ask it (Is Ann calm?  Where does Ann live?  Who lives in Lyon?  What is Ann?  Who is calm?)
+  session                         open the next session (a later residence then replaces the earlier one)
+  hypotheses                      list the general statements the told cases suggest (never used as facts)
+  save FILE / load FILE           save or reload the memory
+  quit
+"""
+from __future__ import annotations
+
+import argparse
+import logging
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+
+def show_support(sup: list, indent: str = "      ") -> None:
+    for u in sup:
+        print(f"{indent}<- session {u['session']}: {u['sentence']}")
+
+
+def handle(gn, line: str) -> bool:
+    lm = gn.core_modules["living_memory"]
+    low = line.lower()
+    if not line:
+        return True
+    if low in ("quit", "exit", "q"):
+        return False
+    if low == "session":
+        print(f"  session {gn.new_session()} opened")
+        return True
+    if low == "hypotheses":
+        hs = lm.hypotheses()
+        if not hs:
+            print("  no hypothesis yet (a general statement needs at least 3 agreeing cases)")
+        for h in hs:
+            print(f"  HYPOTHESIS {'Every' if h['polarity'] else 'No'} {h['kind'].replace('_', ' ')} is "
+                  f"{h['quality'].replace('_', ' ')}  (support {h['support']}: {', '.join(h['people'])}; "
+                  f"counter {h['counter']}{': ' + ', '.join(h['counter_people']) if h['counter'] else ''})")
+        return True
+    if low.startswith("save "):
+        print(f"  saved to {gn.save(line[5:].strip())}")
+        return True
+    if low.startswith("load "):
+        print(f"  {gn.load(line[5:].strip())} journal entries reloaded")
+        return True
+    if line.endswith("?"):
+        d = gn.ask(line, detail=True)
+        if "open" in d:
+            if not d["answers"]:
+                print("  FACT: I don't know (nothing told settles it)")
+            for e in d["answers"]:
+                print(f"  FACT: {'' if e['polarity'] == 'yes' or d['open'] == 'where_before' else 'not '}{e['value']}"
+                      f"{' (before)' if d['open'] == 'where_before' else ''}")
+                show_support(e["support"])
+            return True
+        print(f"  FACT: {d['answer']}")
+        show_support(d.get("support", []))
+        if d["answer"] == "unknown":
+            c = d.get("conjecture")
+            if c:
+                print(f"  HYPOTHESIS ONLY (not a fact): probably {c['answer']}, because " + "; ".join(c["hypotheses"]))
+            for r in d.get("missing", []):
+                print(f"  TO DECIDE, TELL ME: {r['question']}")
+        return True
+    n = gn.tell(line)
+    print(f"  told ({n} statement{'s' if n != 1 else ''} read)" if n else "  read nothing from this sentence "
+          "(the grammar reader knows templated sentences only)")
+    return True
+
+
+def main(argv=None) -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--file", help="sentences to tell first")
+    a = ap.parse_args(argv)
+    logging.disable(logging.INFO)
+    from grandnexus.boot import boot
+    gn = boot(log_level=logging.CRITICAL, llm="off", profile="living")
+    gn.new_session()
+    try:
+        if a.file:
+            for line in pathlib.Path(a.file).read_text(encoding="utf-8").splitlines():
+                line = line.strip()
+                if line and not line.startswith("#"):
+                    print(f"> {line}")
+                    handle(gn, line)
+        print("GrandNexus sandbox dialogue (type 'quit' to leave)")
+        while True:
+            try:
+                line = input("> ").strip()
+            except EOFError:
+                break
+            if not handle(gn, line):
+                break
+    finally:
+        gn.shutdown()
+
+
+if __name__ == "__main__":
+    main()
