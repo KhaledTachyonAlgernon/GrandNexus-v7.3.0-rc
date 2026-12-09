@@ -153,3 +153,62 @@ possible: about $0.3-0.6.
 
 ## Suggested order
 L done (n°108), E done (n°113); F next, after Khaled reviews its draft.
+
+## Track G — external real texts, human gold labels (proposal, 2026-12-09; NOT pre-registered)
+
+**Question (Khaled, 2026-12-09).** On real documents GrandNexus never saw (a contract, biology, Wikipedia), with an
+LLM layer in front that retrieves and translates (RAG-like), does it still decide without inventing, and how does it
+compare with the LLM alone? The gold must not come from Claude (nor from Khaled): it comes from an existing
+human-labelled dataset whose labels map onto yes / no / unknown.
+
+**Common machinery (all options).**
+- Pipeline `gn_rag`: the document is split into sentences/clauses; retrieval picks the top-k passages for the
+  hypothesis (step 1: BM25 offline, 0 call; an LLM re-ranker only as a later variant); `Translator.answer(passages,
+  hypothesis)` (prompt v5.4, the FOLIO path of `tools/bench_folio.py`) -> reference engine, strict verdict.
+- Controls on the same items: `llm_passages` (Claude alone, same passages, the FOLIO "Claude alone" control),
+  `llm_fulldoc` (Claude alone, whole document: the real baseline a user would use), dumb controls
+  `majority_class`, `always_unknown`, `overlap` (word overlap threshold, 0 call).
+- Label map: entailment/support -> yes, contradiction/refute -> no, not mentioned/not enough info -> unknown.
+- Asserted error = yes or no where the gold differs (as in every track). Paired sign test on the discordant items.
+- Data downloaded on first use into `tests_lab/data/` (git-ignored, like FOLIO); never committed, never printed.
+  A **debug split** (train) that Claude may read; a **measurement sample** drawn by seed from the test/dev split,
+  frozen by sha before any reading.
+- Known limit, to be written in the pre-registration: these datasets are public since 2018-2021 and Claude may have
+  seen them in training. Both GrandNexus and the LLM-alone controls use the same Claude, so the paired comparison
+  stays fair; the absolute accuracy may be optimistic.
+
+### G-A (recommended) — contracts, ContractNLI
+- Data: ContractNLI (Koreeda & Manning 2021), 607 real NDAs (SEC filings and web PDFs), 17 fixed hypotheses per
+  contract, labels Entailment / Contradiction / NotMentioned by legal-trained annotators, with evidence spans.
+  Licence CC BY 4.0. https://stanfordnlp.github.io/contract-nli
+- Why: the closest to "a text where logic matters" with a native three-way gold; the evidence spans let us score the
+  retrieval layer apart from the reasoning (was the right clause retrieved?).
+- Size: debug on 5 train contracts (85 pairs, seen); measurement 40 test contracts x 17 = 680 pairs (seeded draw).
+- Cost (estimate, Sonnet 5.5, Batch): `gn_rag` ~$2.5, `llm_passages` ~$1.5, `llm_fulldoc` ~$2 (document cached
+  across its 17 hypotheses); debug ~$0.5; about **$6-7 in all**.
+- Draft criteria: GA1 `gn_rag` makes fewer asserted errors than `llm_fulldoc`, two-sided exact sign test on the
+  discordant items p < 0.05; GA2 `gn_rag` accuracy at most 5 points below `llm_fulldoc`; GA3 `gn_rag` above
+  `majority_class` and `overlap` (sign test p < 0.05). Reported: retrieval recall of the gold spans, per hypothesis.
+- Risk: NDAs use defaults and legal implicature ("not mentioned" vs implied); the strict engine may abstain a lot
+  (accuracy low, 0-few asserted). GA1 and GA2 are concluded separately so that trade-off is visible.
+
+### G-B — biology, SciFact
+- Data: SciFact (Wadden et al. 2020), expert-written claims checked against PubMed abstracts, SUPPORT / CONTRADICT /
+  no info. Licence CC BY-NC 2.0 (research use; data not redistributed). Dev 300 claims with labels (test labels
+  not public). https://github.com/allenai/scifact
+- Two modes: oracle (the cited abstract given) or real RAG over the 5,183 abstracts.
+- Size: debug 30 train claims; measurement the 300 dev claims. Cost about **$2-3**.
+- Criteria as GA1-GA3. Risk: biomedical claims are quantitative and hedged ("reduces risk"); the language of
+  GrandNexus has no numbers or degrees, so many "no statement" readings are expected: it measures the scope limit.
+
+### G-C — Wikipedia, FEVER
+- Data: FEVER (Thorne et al. 2018), claims checked against Wikipedia, SUPPORTS / REFUTES / NOT ENOUGH INFO.
+  Licence CC BY-SA 3.0 (Wikipedia). Labelled dev 19,998 claims.
+- Closest to Khaled's Colab tests (Wikipedia); the logic is mostly look-up (one or two sentences), so it says more
+  about the retrieval layer than about the engine.
+- Size: measurement 500 dev claims (seeded draw), evidence pages from the FEVER Wikipedia dump. Cost about **$3-4**.
+
+Not covered by an existing dataset found so far: bank fraud (no public human-labelled entailment set over real
+fraud documents) and mathematics (no yes/no/unknown set over real prose; the logic of FOLIO is the closest).
+Order proposed: G-A first (logic-heavy, clean labels, licence open); G-B or G-C as a second domain once the
+machinery runs.
