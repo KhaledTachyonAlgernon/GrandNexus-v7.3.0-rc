@@ -1,0 +1,111 @@
+{
+ "track": "Q",
+ "logbook": 135,
+ "args": {
+  "seed": 43,
+  "worlds": 20,
+  "sessions": 12,
+  "expect_sha": "0d8865fb133775f0",
+  "dry_run": false,
+  "debug": false,
+  "no_baseline": false
+ },
+ "content_sha": "0d8865fb133775f0",
+ "facts": 1074,
+ "kinds": {
+  "who_lives": 90,
+  "who_is": 77,
+  "what_is": 80,
+  "where_before": 75,
+  "where_now": 78
+ },
+ "result": {
+  "open_questions": 400,
+  "O1_exact": [
+   400,
+   400,
+   100.0
+  ],
+  "O2_asserted_errors": 0,
+  "O3_elements": [
+   530,
+   530
+  ],
+  "support_incomplete": 0,
+  "O4_yes_no_same": [
+   523,
+   523
+  ],
+  "O5_sign_test_vs_C_words": {
+   "system_only": 100,
+   "C_words_only": 0,
+   "p": 1.5777218104420236e-30
+  },
+  "C_words_exact": 300,
+  "C_words_asserted": 0,
+  "C_empty_exact": 136,
+  "empty_gold": 136,
+  "elements_returned": 530,
+  "facts_per_question": 2.23,
+  "per_kind": {
+   "where_now": {
+    "n": 78,
+    "exact": 78,
+    "wrong": 0,
+    "missing": 0,
+    "empty_gold": 19,
+    "C_words": 78,
+    "C_words_wrong": 0,
+    "C_empty": 19
+   },
+   "where_before": {
+    "n": 75,
+    "exact": 75,
+    "wrong": 0,
+    "missing": 0,
+    "empty_gold": 52,
+    "C_words": 75,
+    "C_words_wrong": 0,
+    "C_empty": 52
+   },
+   "who_lives": {
+    "n": 90,
+    "exact": 90,
+    "wrong": 0,
+    "missing": 0,
+    "empty_gold": 23,
+    "C_words": 90,
+    "C_words_wrong": 0,
+    "C_empty": 23
+   },
+   "what_is": {
+    "n": 80,
+    "exact": 80,
+    "wrong": 0,
+    "missing": 0,
+    "empty_gold": 22,
+    "C_words": 37,
+    "C_words_wrong": 0,
+    "C_empty": 22
+   },
+   "who_is": {
+    "n": 77,
+    "exact": 77,
+    "wrong": 0,
+    "missing": 0,
+    "empty_gold": 20,
+    "C_words": 20,
+    "C_words_wrong": 0,
+    "C_empty": 20
+   }
+  },
+  "pass": {
+   "O1": true,
+   "O2": true,
+   "O3": true,
+   "O4": true,
+   "O5": true
+  }
+ },
+ "seconds": 5.5
+}

@@ -24,17 +24,36 @@ Provenance (logbook 130): ask(question, detail=True) on the structured pipeline 
 sentences (with the translator, the anchored quotes) and their sessions behind the statements the reference engine
 actually used; a former residence cites the old residence and the residence that superseded it. Sources are rebuilt
 by load() from the journal, so a reloaded memory cites the same sentences and sessions.
+Open questions (logbook 135, grammar reader, canonical wording): "Where does X live?", "Where did X live before?",
+"Who lives in C?", "What is X?", "Who is q?". ask() returns the list of what the strict engine settles (["lyon"],
+["chess_player", "not calm"]; [] = I don't know), never a claim that nothing else holds; detail=True adds "answers",
+each element with its own support.
 """
 from __future__ import annotations
 
 import json
 import pathlib
+import re
 from typing import Any, Dict, List, Optional
 
 from grandnexus.memory.living import (ATOM, QUESTION_TEXT, READ_QUERY, Memory, Structured, goal_of, goal_of_program,
                                       lexicon_block, question_block, template_fits, verdict, verdict_support)
 
 PIPELINES = ("structured", "concat", "latest", "always_unknown")
+# Logbook 135 (track Q): open questions, canonical wording, grammar reader. An answer is a list (empty: "I don't know").
+OPEN_TEMPLATES = (("where_now", r"Where does (\w+) live\?$"), ("where_before", r"Where did (\w+) live before\?$"),
+                  ("who_lives", r"Who lives in (\w+)\?$"), ("what_is", r"What is (\w+)\?$"),
+                  ("who_is", r"Who is (?:an? )?([\w ]+)\?$"))
+
+
+def open_kind(question: str):
+    """(kind, argument) of an open question in canonical wording, or None."""
+    import re
+    for kind, pat in OPEN_TEMPLATES:
+        m = re.match(pat, question.strip())
+        if m:
+            return kind, m.group(1)
+    return None
 READERS = ("grammar", "translator")
 
 
@@ -153,6 +172,9 @@ class LivingMemory:
         {"session", "journal", "sentence"} in telling order, [] when the engine used nothing."""
         if pipeline not in PIPELINES:
             raise ValueError(f"unknown pipeline {pipeline!r} ({', '.join(PIPELINES)})")
+        if pipeline == "structured" and self.reader == "grammar" and open_kind(question) is not None:
+            out = self._ask_open_grammar(question)
+            return out if detail else out["answer"]
         if pipeline == "always_unknown":
             out = {"answer": "unknown", "facts": 0, "goal": None}
         elif pipeline in ("concat", "latest"):
@@ -165,7 +187,11 @@ class LivingMemory:
 
     def _ask_grammar(self, question: str) -> dict:
         goals = self.extractor.extract(question).goals
-        g0 = goals[0] if goals else ""
+        return self._decide_grammar(goals[0] if goals else "")
+
+    def _decide_grammar(self, g0: str) -> dict:
+        """The strict verdict of one goal atom on the lab memory, with its support (logbook 130); the body of
+        _ask_grammar, unchanged, so that open questions (logbook 135) decide each candidate exactly as a yes/no question."""
         m = ATOM.match(g0)
         if not m:
             return {"answer": "unknown", "facts": 0, "goal": g0 or None}
@@ -183,6 +209,97 @@ class LivingMemory:
         srcs = [self.lab.src[i] for k in used for i in expl[k]]
         return {"answer": ans, "facts": len(items), "goal": g0, "support": self._support(srcs),
                 "support_complete": all(expl[k] for k in used) and _ans == ans}
+
+    # ---- open questions (logbook 135, track Q): grammar reader, canonical wording
+    def _decide_items(self, items: list, expl: list, g0: str) -> dict:
+        """Strict verdict of g0 on the given items (no retrieval), with the support of the statements the engine used."""
+        ans = verdict(items, g0)
+        _ans, used = verdict_support(items, g0)
+        srcs = [self.lab.src[i] for k in used for i in expl[k]]
+        return {"answer": ans, "support": self._support(srcs), "support_complete": all(expl[k] for k in used) and _ans == ans}
+
+    def _residence(self, person: str) -> tuple:
+        """(current told value or None, former values, items, explanations) of one person, read from the stored
+        residence events (told and derived), never through a retrieval: an open question changes no activation, so the
+        yes/no verdicts that follow are the same as without it (criterion O4)."""
+        evs = [e for e in self.lab.epi.events.values()
+               if (e.metadata or {}).get("relation") == "live" and (e.metadata or {}).get("subject") == person]
+        told = [e for e in evs if not e.metadata.get("derived")]
+        cur = [e for e in told if not e.metadata.get("superseded_by")]
+        neg = [e for e in evs if e.metadata.get("derived") and not e.metadata.get("superseded_by")]
+        live = cur[-1:] + neg
+        items = [("fact", e.content) for e in live]
+        expl = [self.lab.event_items(e) for e in live]
+        former = list(dict.fromkeys(e.metadata["value"] for e in neg if not cur or e.metadata["value"] != cur[-1].metadata["value"]))
+        return (cur[-1].metadata["value"] if cur else None), former, items, expl
+
+    @staticmethod
+    def _city_word(value: str, support: list) -> str:
+        """A residence value (in_tour) -> the city as the told sentences write it (tours), lowercase."""
+        v = value[3:] if value.startswith("in_") else value
+        for u in support:
+            for t in re.findall(r"\w+", u["sentence"]):
+                if t.lower().startswith(v) and len(t) - len(v) <= 2:
+                    return t.lower()
+        return v
+
+    def _people(self) -> list:
+        """Every individual a told fact is about (is / live facts), in order of first mention."""
+        out = []
+        for it in self.lab.items:
+            m = ATOM.match(it[1]) if it[0] == "fact" else None
+            if m and m.group(3) not in out:
+                out.append(m.group(3))
+        return out
+
+    def _reachable(self, a: str) -> list:
+        """The names reachable from a through the stored links, at most 3 links (the depth of path_graph_idx)."""
+        seen, frontier = [a], [a]
+        for _ in range(3):
+            nxt = []
+            for x in frontier:
+                for y, _i in self.lab.adj.get(x, []):
+                    if y not in seen:
+                        seen.append(y)
+                        nxt.append(y)
+            frontier = nxt
+        return seen[1:]
+
+    def _ask_open_grammar(self, question: str) -> dict:
+        """An open question -> every element the strict engine settles, each with its support. The memory is an open
+        world: the answer is what is known, never a claim that nothing else holds. Elements: {"value", "polarity"
+        ("yes" for "is / lives there", "no" for "is not / no longer lives there"), "support", "support_complete"}."""
+        kind, arg = open_kind(question)
+        x = arg.lower().replace(" ", "_")
+        if kind == "who_lives":                   # the city as the reader names it (the extractor writes in_tour for Tours)
+            g = ATOM.match((self.extractor.extract(f"Does Somebody live in {arg}?").goals or [""])[0])
+            x = g.group(4)[3:] if g and g.group(4).startswith("in_") else x
+        elems = []
+        if kind in ("where_now", "where_before", "who_lives"):
+            people = [x] if kind != "who_lives" else self._people()
+            for p in people:
+                cur, former, items, expl = self._residence(p)
+                if kind == "where_before":
+                    cands = [(p, v, "no") for v in former]
+                elif cur is not None and (kind == "where_now" or cur == f"in_{x}"):
+                    cands = [(p, cur, "yes")]
+                else:
+                    cands = []
+                for person, v, pol in cands:
+                    d = self._decide_items(items, expl, f"live({person},{v})")
+                    if d["answer"] == pol:
+                        elems.append({"value": person if kind == "who_lives" else self._city_word(v, d["support"]),
+                                      "polarity": pol, "support": d["support"], "support_complete": d["support_complete"]})
+        else:
+            pairs = [(x, c) for c in self._reachable(x)] if kind == "what_is" else [(p, x) for p in self._people()]
+            for p, c in pairs:
+                d = self._decide_grammar(f"is({p},{c})")
+                if d["answer"] in ("yes", "no"):
+                    elems.append({"value": c if kind == "what_is" else p, "polarity": d["answer"], "support": d["support"],
+                                  "support_complete": d["support_complete"]})
+        elems.sort(key=lambda e: (e["polarity"] != "yes", e["value"]))
+        answer = [e["value"] if e["polarity"] == "yes" or kind == "where_before" else "not " + e["value"] for e in elems]
+        return {"answer": answer, "open": kind, "answers": elems, "facts": sum(len(e["support"]) for e in elems)}
 
     def _support(self, srcs: list) -> list:
         """Sources -> [{"session", "journal", "sentence"}], deduplicated, in telling order (logbook 130)."""
