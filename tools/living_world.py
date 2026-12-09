@@ -15,7 +15,7 @@ the expected answer stay on the evaluation side: only the text of a question is 
 
 Pipelines (logbook 114)
     living          boot(profile="living", living_reader="translator"): each session's facts are told at once (one
-                    reading), then each question is asked (claude-sonnet-5-5, prompt v5.4, ontology 2, question note 2,
+                    reading), then each question is asked (claude-sonnet-5-5, prompt v5.4, ontology 3, question note 2, logbook 120 repairs,
                     no substitution check)
     concat          the same reader and the same ontology receive the facts available at the time of the question and
                     the question, read at once (one call per question)
@@ -54,7 +54,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from living_lab_language import sign_test                                                   # noqa: E402
 
 READER_MODEL = "claude-sonnet-5-5"
-ONTOLOGY, QUESTION_NOTE = 2, 2
+ONTOLOGY, QUESTION_NOTE, REPAIR = 3, 2, 1        # logbook 120; --as-118: ontology 2, repair 0 (the n°118 system)
 MIN_QUESTIONS, MIN_UNKNOWN, MIN_FORMER = 100, 0.25, 0.15
 F1_PCT = 90.0
 GOLDS = ("yes", "no", "unknown")
@@ -151,13 +151,14 @@ def _boot(**kw):
     return boot(log_level=logging.CRITICAL, llm="off", profile="living", **kw)
 
 
-def run_world(world: dict, tr_living, tr_concat, log=None, trace=False) -> list:
+def run_world(world: dict, tr_living, tr_concat, log=None, trace=False, ontology=ONTOLOGY, repair=REPAIR) -> list:
     """One world through the four pipelines; one row per question (no text: the indices, the tag, the gold, the answers)."""
     from grandnexus.memory.living import Memory, lexicon_block
     gl = _boot(living_reader="translator", nx_translator=tr_living)
     gg = _boot(living_reader="grammar")
     lm = gl.core_modules["living_memory"]
-    concat_block = lexicon_block(Memory(), True, ONTOLOGY)       # the same ontology, nothing in memory: all is in the text
+    lm.ontology, lm.repair = ontology, repair                    # before the memory is built (first session)
+    concat_block = lexicon_block(Memory(), True, ontology)       # the same ontology, nothing in memory: all is in the text
     told, rows = [], []
     try:
         for s, sess in enumerate(world["sessions"]):
@@ -322,6 +323,8 @@ def main(argv=None, client=None) -> dict:
     ap.add_argument("--model", default=READER_MODEL)
     ap.add_argument("--results-dir")
     ap.add_argument("--no-write", action="store_true")
+    ap.add_argument("--as-118", action="store_true", help="the living memory as measured in logbook 118 (ontology 2, "
+                    "repair 0), for a before / after on a debug world")
     a = ap.parse_args(argv)
     path = pathlib.Path(a.file)
     worlds = parse_world_file(path.read_text(encoding="utf-8"))
@@ -367,7 +370,8 @@ def main(argv=None, client=None) -> dict:
     for k, w in enumerate(worlds):
         if a.debug:
             print(f"world {w['name']}")
-        r, info = run_world(w, tr_living, tr_concat, show if a.debug else None, trace=a.trace)
+        r, info = run_world(w, tr_living, tr_concat, show if a.debug else None, trace=a.trace,
+                            **({"ontology": 2, "repair": 0} if a.as_118 else {}))
         for x in r:
             x["world"] = k
         rows += r

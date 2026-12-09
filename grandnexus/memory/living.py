@@ -159,7 +159,10 @@ ONTOLOGY_V2 = ONTOLOGY_V1 + """
 - A person described by what they do belongs to the role named by the noun for the people who do it: someone who sings
   is a singer(..), someone who runs marathons is a marathon_runner(..). A broader category is not that role: a singer
   is not written performer(..) unless the text says performer."""
-ONTOLOGIES = {1: ONTOLOGY_V1, 2: ONTOLOGY_V2}
+ONTOLOGY_V3 = ONTOLOGY_V2 + """
+- Having a home, a house, a flat or an address in a city, or being a resident of it, is residence too: lives_in(person,
+  city). A question about residence (still, now, any wording) is asked with lives_in(person, city)."""
+ONTOLOGIES = {1: ONTOLOGY_V1, 2: ONTOLOGY_V2, 3: ONTOLOGY_V3}   # 3: logbook 120 (the n°119 diagnosis)
 
 
 def node(x: str) -> str:
@@ -177,6 +180,21 @@ def goal_of(question: str) -> tuple | None:
         p, x = node(m.group(1)), node(m.group(2))
         return f"{x}({p})", p, x
     return None
+
+
+def template_fits(mem: "Memory", question: str) -> bool:
+    """Logbook 120: the template takes a question only when the name it builds is one the memory can know. "Is X a
+    <words>?" made one predicate of every word after the person (living_in_brest, resident_of_metz,
+    where_marc_lives_now: n°119), a name no fact reading writes, so the memory abstained; such a question now goes to
+    the translator's question line. A one-word name, or a several-word name already in memory, stays on the template."""
+    g = goal_of(question)
+    if g is None:
+        return False
+    if g[2] == "lives_in":
+        return True
+    m = re.match(r"Is (\w+) (?:an? )?(.+)\?$", question)
+    words = m.group(2).split() if m else []
+    return len(words) <= 1 or (g[2], 1) in mem.preds
 
 
 def lexicon_block(mem: "Memory", with_lexicon: bool, ontology: int = 1) -> str:
@@ -242,9 +260,15 @@ class Memory:
     """Structured memory fed by nx programs: graph engine for categories and rules, repaired episodic memory for
     residence (succession), and the plain structures of the trivial control."""
 
-    def __init__(self) -> None:
+    def __init__(self, reach: bool = False) -> None:
+        """reach (logbook 120): a rule with several conditions also links each condition's name to its conclusion's,
+        and a question about a person retrieves everything reachable from that person in the graph (up to REACH_DEPTH
+        links) instead of the paths of at most 3 links to the name asked. n°119: a chain of 4 links (lucas, pilot,
+        traveler, curious, not lazy) and a rule with two conditions (patient & person => not rude) were never
+        retrieved. False: the retrieval of logbook 82-119, unchanged."""
         from grandnexus.graph.graph_engine import InMemoryGraphEngine
         from grandnexus.memory.episodic import EpisodicMemory, EpisodicMemoryConfig
+        self.reach = reach
         self.graph = InMemoryGraphEngine()
         self.epi = EpisodicMemory(EpisodicMemoryConfig(single_valued_relations={"lives_in": "not lives_in({subject}, {value})"}))
         self.episode = None
@@ -294,6 +318,10 @@ class Memory:
                 self._edge(r.body[0].atom.pred, r.head.atom.pred, str(r))
             else:
                 self.global_rules.append(str(r))
+                if (self.reach and len(r.head.atom.args) == 1
+                        and all(len(b.atom.args) == 1 and not b.neg for b in r.body)):
+                    for b in dict.fromkeys(b.atom.pred for b in r.body):
+                        self._edge(b, r.head.atom.pred, str(r))
 
     def path(self, a: str, b: str, trivial: bool) -> list:
         if trivial:
@@ -311,6 +339,8 @@ class Memory:
                 cur, i = parent[cur]
                 out.insert(0, self.items[i])
             return out
+        if self.reach:
+            return self.reachable(a)
         try:
             paths = self.graph.find_paths(a, b, max_depth=3)
         except Exception:  # noqa: BLE001
@@ -324,6 +354,28 @@ class Memory:
                         if i is not None and i not in idx:
                             idx.append(i)
         return [self.items[i] for i in idx]
+
+    REACH_DEPTH = 6
+
+    def reachable(self, a: str) -> list:
+        """The statements on every outgoing link reachable from a, breadth first, through the graph engine (logbook 120)."""
+        seen, frontier, idx = {a}, [a], []
+        for _ in range(self.REACH_DEPTH):
+            nxt = []
+            for x in frontier:
+                try:
+                    nbs = self.graph.get_node_neighbors(x, direction="outgoing")
+                except Exception:  # noqa: BLE001  (NodeNotFoundError: a name never stored)
+                    continue
+                for nb, eid, _t in nbs:
+                    i = (getattr(self.graph.get_edge(eid), "properties", None) or {}).get("idx")
+                    if i is not None and i not in idx:
+                        idx.append(i)
+                    if nb not in seen:
+                        seen.add(nb)
+                        nxt.append(nb)
+            frontier = nxt
+        return list(dict.fromkeys(self.items[i] for i in idx))
 
     def residence(self, goal: str, subject: str, trivial: bool) -> list:
         if trivial:
@@ -341,7 +393,7 @@ class Memory:
             return ("unknown", 0, "", []) if detail else ("unknown", 0)
         goal, start, end = g
         items = self.residence(goal, start, trivial) if end == "lives_in" else self.path(start, end, trivial)
-        lines = [x if x.rstrip().endswith(".") else x + "." for x in items + self.global_rules]
+        lines = list(dict.fromkeys(x if x.rstrip().endswith(".") else x + "." for x in items + self.global_rules))
         prog = parse("\n".join(lines + [f"? {goal}."]), require_anchor=False)
         ans = decide(prog, use_knowledge=False).answer
         return (ans, len(items), goal, lines) if detail else (ans, len(items))
@@ -374,6 +426,6 @@ class Memory:
                 else:
                     found = []
                 items += [x for x in found if x not in items]
-        lines = [x if x.rstrip().endswith(".") else x + "." for x in items + self.global_rules]
+        lines = list(dict.fromkeys(x if x.rstrip().endswith(".") else x + "." for x in items + self.global_rules))
         ans = decide(parse("\n".join(lines + [f"? {goal}."]), require_anchor=False), use_knowledge=False).answer
         return (ans, len(items), goal, lines) if detail else (ans, len(items))
