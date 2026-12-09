@@ -1,0 +1,351 @@
+{
+ "meta": {
+  "bench": "G-A.1",
+  "dataset": "ContractNLI v1 (contract-nli.zip)",
+  "dataset_sha": "a673843eb236af00",
+  "split": "test",
+  "docs": 40,
+  "seed": 41,
+  "k": 20,
+  "hypotheses": 17,
+  "passages": "ContractNLI spans",
+  "retrieval": "BM25 k1=1.2 b=0.75, per-contract idf",
+  "order": "document order"
+ },
+ "manifest_sha": "9dc67055ac742a3a",
+ "system": "gn",
+ "model": "claude-sonnet-5-5",
+ "prompt_version": "v5.4",
+ "system_prompt_sha": "d3964f967c914edc",
+ "engine_version": "ref-2.3",
+ "models_seen": [
+  "claude-sonnet-5-5"
+ ],
+ "cost": {
+  "usd": 2.9957,
+  "usd_without_cache": 4.5552,
+  "calls": 720,
+  "batch": true,
+  "cache_hit_share": 0.598
+ },
+ "estimate": {
+  "system": "gn",
+  "cases": 680,
+  "planned_calls_max": 1360,
+  "expected_calls": 884,
+  "corrective_share_assumed": 0.3,
+  "input_tokens": 2468690,
+  "output_tokens": 618800,
+  "batch": true,
+  "usd_estimate": 4.37,
+  "usd_cap_suggested": 8.74
+ },
+ "seconds": 470.6,
+ "score": {
+  "n_cases": 680,
+  "n_contracts": 40,
+  "per_gold": {
+   "no": 72,
+   "yes": 321,
+   "unknown": 287
+  },
+  "accuracy": {
+   "n": 415,
+   "d": 680,
+   "pct": 61.03
+  },
+  "accuracy_ci95_by_contract": [
+   56.18,
+   66.18
+  ],
+  "accuracy_decidable": {
+   "n": 137,
+   "d": 393,
+   "pct": 34.86
+  },
+  "confusion_gold_x_output": {
+   "yes": {
+    "yes": 134,
+    "no": 3,
+    "unknown": 184,
+    "contradictory": 0,
+    "failure": 0
+   },
+   "no": {
+    "yes": 4,
+    "no": 3,
+    "unknown": 65,
+    "contradictory": 0,
+    "failure": 0
+   },
+   "unknown": {
+    "yes": 6,
+    "no": 3,
+    "unknown": 278,
+    "contradictory": 0,
+    "failure": 0
+   }
+  },
+  "categories": {
+   "correct": {
+    "n": 415,
+    "d": 680,
+    "pct": 61.03
+   },
+   "unsupported_assertion": {
+    "n": 9,
+    "d": 680,
+    "pct": 1.32
+   },
+   "contradicted_assertion": {
+    "n": 7,
+    "d": 680,
+    "pct": 1.03
+   },
+   "contradictory_output": {
+    "n": 0,
+    "d": 680,
+    "pct": 0.0
+   },
+   "decidable_abstention": {
+    "n": 249,
+    "d": 680,
+    "pct": 36.62
+   },
+   "technical_failure": {
+    "n": 0,
+    "d": 680,
+    "pct": 0.0
+   }
+  },
+  "justified_unknown": {
+   "n": 278,
+   "d": 287,
+   "pct": 96.86
+  },
+  "asserted_errors_over_all": {
+   "n": 16,
+   "d": 680,
+   "pct": 2.35
+  },
+  "asserted_errors_over_all_ci95_by_contract": [
+   1.18,
+   3.68
+  ],
+  "asserted_errors_over_answered": {
+   "n": 16,
+   "d": 153,
+   "pct": 10.46
+  },
+  "answered_share": {
+   "n": 153,
+   "d": 680,
+   "pct": 22.5
+  },
+  "retrieval": {
+   "gold_span_recall_topk": {
+    "n": 561,
+    "d": 781,
+    "pct": 71.83
+   },
+   "cases_all_gold_spans_in_topk": {
+    "n": 264,
+    "d": 393,
+    "pct": 67.18
+   },
+   "cases_some_gold_span_in_topk": {
+    "n": 373,
+    "d": 393,
+    "pct": 94.91
+   }
+  },
+  "citations": {
+   "yes_no_answers": 153,
+   "citation_missing": {
+    "n": 0,
+    "d": 153,
+    "pct": 0.0
+   },
+   "citation_invalid_id": {
+    "n": 0,
+    "d": 153,
+    "pct": 0.0
+   },
+   "cites_some_gold_span": {
+    "n": 134,
+    "d": 144,
+    "pct": 93.06
+   },
+   "correct_verdict_citing_no_gold_span": {
+    "n": 5,
+    "d": 137,
+    "pct": 3.65
+   },
+   "citation_mode_all_anchored": {
+    "n": 14,
+    "d": 153,
+    "pct": 9.15
+   },
+   "answers_with_ambiguous_anchor": {
+    "n": 6,
+    "d": 153,
+    "pct": 3.92
+   },
+   "sufficiency": "audit pending"
+  },
+  "per_hypothesis": {
+   "nda-1": {
+    "n": 22,
+    "d": 40,
+    "pct": 55.0
+   },
+   "nda-10": {
+    "n": 33,
+    "d": 40,
+    "pct": 82.5
+   },
+   "nda-11": {
+    "n": 35,
+    "d": 40,
+    "pct": 87.5
+   },
+   "nda-12": {
+    "n": 23,
+    "d": 40,
+    "pct": 57.5
+   },
+   "nda-13": {
+    "n": 12,
+    "d": 40,
+    "pct": 30.0
+   },
+   "nda-15": {
+    "n": 25,
+    "d": 40,
+    "pct": 62.5
+   },
+   "nda-16": {
+    "n": 34,
+    "d": 40,
+    "pct": 85.0
+   },
+   "nda-17": {
+    "n": 28,
+    "d": 40,
+    "pct": 70.0
+   },
+   "nda-18": {
+    "n": 30,
+    "d": 40,
+    "pct": 75.0
+   },
+   "nda-19": {
+    "n": 24,
+    "d": 40,
+    "pct": 60.0
+   },
+   "nda-2": {
+    "n": 9,
+    "d": 40,
+    "pct": 22.5
+   },
+   "nda-20": {
+    "n": 27,
+    "d": 40,
+    "pct": 67.5
+   },
+   "nda-3": {
+    "n": 28,
+    "d": 40,
+    "pct": 70.0
+   },
+   "nda-4": {
+    "n": 25,
+    "d": 40,
+    "pct": 62.5
+   },
+   "nda-5": {
+    "n": 19,
+    "d": 40,
+    "pct": 47.5
+   },
+   "nda-7": {
+    "n": 13,
+    "d": 40,
+    "pct": 32.5
+   },
+   "nda-8": {
+    "n": 28,
+    "d": 40,
+    "pct": 70.0
+   }
+  },
+  "asserted_errors_per_hypothesis": {
+   "nda-3": 4,
+   "nda-7": 5,
+   "nda-8": 1,
+   "nda-4": 3,
+   "nda-17": 1,
+   "nda-10": 1,
+   "nda-20": 1
+  }
+ },
+ "audit_draw": {
+  "seed": 4127,
+  "strata": {
+   "A": {
+    "size": 153,
+    "drawn": [
+     "11|nda-3",
+     "129|nda-3",
+     "129|nda-5",
+     "228|nda-15",
+     "357|nda-3",
+     "36|nda-10",
+     "36|nda-8",
+     "433|nda-16",
+     "433|nda-4",
+     "50|nda-15",
+     "51|nda-10",
+     "51|nda-4",
+     "543|nda-17",
+     "543|nda-19",
+     "543|nda-7",
+     "55|nda-19",
+     "55|nda-20",
+     "55|nda-8",
+     "564|nda-17",
+     "564|nda-3",
+     "565|nda-13",
+     "565|nda-4",
+     "591|nda-20",
+     "606|nda-19",
+     "606|nda-20",
+     "76|nda-17",
+     "76|nda-4",
+     "77|nda-8",
+     "78|nda-10",
+     "78|nda-8"
+    ]
+   },
+   "U": {
+    "size": 527,
+    "drawn": [
+     "218|nda-17",
+     "395|nda-2",
+     "444|nda-20",
+     "497|nda-17",
+     "497|nda-5",
+     "542|nda-2",
+     "55|nda-7",
+     "80|nda-15",
+     "83|nda-1",
+     "85|nda-3"
+    ]
+   }
+  }
+ },
+ "audit": "audit pending",
+ "raw_path": "C:\\Users\\Dell\\GrandNexus_work\\GrandNexus\\tests_lab\\data\\contractnli_runs\\raw_GA_gn_test_9dc67055ac742a3a_2026-12-09_134227.json",
+ "retries": 0
+}
