@@ -12,6 +12,8 @@ Commands at the prompt:
   a sentence ending with "."      tell it (e.g. Ann is a swimmer.  /  Ann lives in Lyon.  /  Every swimmer is calm.)
   a question ending with "?"      ask it (Is Ann calm?  Where does Ann live?  Who lives in Lyon?  What is Ann?  Who is calm?)
   session                         open the next session (a later residence then replaces the earlier one)
+  wrong SENTENCE                  declare a told sentence wrong (it stops counting; the journal keeps it and the correction)
+  journal                         list every told sentence by session, retracted ones marked
   why SENTENCE                    show what the reader extracts (facts, rules, logical goal), without telling or asking
   hypotheses                      list the general statements the told cases suggest (never used as facts)
   save FILE / load FILE           save or reload the memory
@@ -53,6 +55,23 @@ def handle(gn, line: str) -> bool:
                   f"{h['quality'].replace('_', ' ')}  (support {h['support']}: {', '.join(h['people'])}; "
                   f"counter {h['counter']}{': ' + ', '.join(h['counter_people']) if h['counter'] else ''})")
             show_support(h.get("stated", []))     # logbook 147: where the user stated it
+        return True
+    if low.startswith("wrong "):                  # logbook 149: retroactive correction of a told statement
+        text = line[6:].strip()
+        n = lm.retract(text)
+        print(f"  retracted ({n} telling{'s' if n != 1 else ''}; the journal keeps it with its correction)" if n
+              else "  nothing told matches this sentence exactly (see 'journal')")
+        return True
+    if low == "journal":                          # logbook 149: every told sentence, retracted ones marked
+        done, ses = lm.retracted(), -1
+        for j, e in enumerate(lm.journal):
+            if e[0] == "session":
+                ses += 1
+            elif e[0] in ("tell", "program", "failed"):
+                mark = f"   [RETRACTED in session {done[j][0]}]" if j in done else ""
+                print(f"  session {ses}: {e[1]}{mark}")
+            elif e[0] == "retract":
+                print(f"  session {ses}: WRONG: {e[1]}")
         return True
     if low.startswith("why "):                    # logbook 148: what the grammar reader extracts, nothing told or asked
         from grandnexus.cognition.living import open_kind
