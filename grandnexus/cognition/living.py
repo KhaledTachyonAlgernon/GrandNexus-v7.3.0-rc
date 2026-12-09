@@ -183,6 +183,7 @@ class LivingMemory:
             out = self._ask_grammar(question)
             if detail and out["answer"] == "unknown":
                 out["missing"] = self.missing(question)
+                out["conjecture"] = self.conjecture(question)      # logbook 142: apart, never the answer
         else:
             out = self._ask_translator(question)
         return out if detail else out["answer"]
@@ -379,6 +380,51 @@ class LivingMemory:
             if len(out) >= (self.MISSING_CAP if cap is None else cap):
                 break
         return out
+
+    # ---- hypotheses (logbook 142, track H): induced from told cases, kept apart from the strict channel
+    HYP_T = 0.5                                   # Wilson lower bound threshold (logbook 143, set on the debug seeds)
+
+    def cases(self) -> dict:
+        """person -> (kinds told with an article, {quality: polarity}) from the told statements (grammar reader)."""
+        kinds_named = set()
+        for src in self.sources:
+            for m in re.finditer(r"\bis (?:not )?an? ([a-z][a-z ]*?)[.?]", src["text"]):
+                kinds_named.add(m.group(1).replace(" ", "_"))
+        out: dict = {}
+        for it in self.lab.items:
+            m = ATOM.match(it[1]) if it[0] == "fact" else None
+            if not m or m.group(2) != "is":
+                continue
+            neg, _rel, p, x = m.groups()
+            kinds, quals = out.setdefault(p, (set(), {}))
+            if x in kinds_named:
+                if not neg:
+                    kinds.add(x)
+            else:
+                quals[x] = not neg
+        return out
+
+    def hypotheses(self, threshold: Optional[float] = None) -> list:
+        """The general statements the told cases suggest, never told and never used by the strict engine, each with its
+        support, its counter-examples, and the people behind them (logbook 142)."""
+        from grandnexus.memory.induction import induce
+        return induce(self.cases(), self.HYP_T if threshold is None else threshold)
+
+    def conjecture(self, question: str, threshold: Optional[float] = None) -> Optional[dict]:
+        """For an "is" question the strict engine leaves unknown: {"answer": "yes"/"no", "hypotheses": [...]}, or None."""
+        from grandnexus.memory.induction import conjecture
+        goals = self.extractor.extract(question).goals
+        m = ATOM.match(goals[0]) if goals else None
+        if self.reader != "grammar" or not m or m.group(2) != "is":
+            return None
+        p, a = m.group(3), m.group(4)
+        kinds = self.cases().get(p, (set(), {}))[0]
+        pol, used = conjecture(self.hypotheses(threshold), kinds, a)
+        if pol is None:
+            return None
+        return {"answer": "yes" if pol else "no",
+                "hypotheses": [("Every " if h["polarity"] else "No ") + h["kind"].replace("_", " ") + " is " + a.replace("_", " ")
+                               + f" (support {h['support']}, counter {h['counter']})" for h in used]}
 
     def _ask_open_grammar(self, question: str) -> dict:
         """An open question -> every element the strict engine settles, each with its support. The memory is an open
