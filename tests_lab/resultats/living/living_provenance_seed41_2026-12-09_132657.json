@@ -1,0 +1,184 @@
+{
+ "track": "M-P",
+ "logbook": 130,
+ "args": {
+  "seed": 41,
+  "worlds": 20,
+  "sessions": 12,
+  "readers": "grammar,translator",
+  "expect_sha": "c7e3873ca5d63344",
+  "dry_run": false,
+  "debug": false
+ },
+ "content_sha": "c7e3873ca5d63344",
+ "facts": 1060,
+ "kinds": {
+  "unknown:unknown": 117,
+  "chain:no": 31,
+  "recall:yes": 119,
+  "update_new:yes": 84,
+  "update_old:no": 60,
+  "chain2:yes": 32,
+  "chain2:no": 18,
+  "chain:yes": 45
+ },
+ "result": {
+  "grammar": {
+   "D": 389,
+   "D_chain": 245,
+   "D_res": 144,
+   "D_move": 60,
+   "right_after_reload": [
+    389,
+    389
+   ],
+   "same_verdict_never_reloaded": 506,
+   "questions": 506,
+   "P1": [
+    389,
+    389
+   ],
+   "P2": [
+    389,
+    389
+   ],
+   "P3_chain": [
+    245,
+    245
+   ],
+   "P3_res": [
+    144,
+    144
+   ],
+   "P4": [
+    389,
+    389
+   ],
+   "P5": [
+    60,
+    60
+   ],
+   "pass": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "sign_test": true
+   },
+   "controls": {
+    "C_all": {
+     "n": 389,
+     "P2": 389,
+     "P3": 389,
+     "P4": 0,
+     "all3": 0
+    },
+    "C_words": {
+     "n": 389,
+     "P2": 272,
+     "P3": 272,
+     "P4": 272,
+     "all3": 272
+    },
+    "C_latest": {
+     "n": 144,
+     "P2": 84,
+     "P3": 84,
+     "P4": 84,
+     "all3": 84
+    }
+   },
+   "sign_test_vs_C_words": {
+    "system_only": 117,
+    "C_words_only": 0,
+    "p": 1.2037062152420224e-35
+   },
+   "gold_unknown": {
+    "n": 117,
+    "answered_unknown": 117,
+    "with_support": 0
+   },
+   "support_incomplete": 0
+  },
+  "translator": {
+   "D": 389,
+   "D_chain": 245,
+   "D_res": 144,
+   "D_move": 60,
+   "right_after_reload": [
+    389,
+    389
+   ],
+   "same_verdict_never_reloaded": 506,
+   "questions": 506,
+   "P1": [
+    389,
+    389
+   ],
+   "P2": [
+    389,
+    389
+   ],
+   "P3_chain": [
+    245,
+    245
+   ],
+   "P3_res": [
+    144,
+    144
+   ],
+   "P4": [
+    389,
+    389
+   ],
+   "P5": [
+    60,
+    60
+   ],
+   "pass": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "sign_test": true
+   },
+   "controls": {
+    "C_all": {
+     "n": 389,
+     "P2": 389,
+     "P3": 389,
+     "P4": 0,
+     "all3": 0
+    },
+    "C_words": {
+     "n": 389,
+     "P2": 138,
+     "P3": 135,
+     "P4": 135,
+     "all3": 135
+    },
+    "C_latest": {
+     "n": 144,
+     "P2": 144,
+     "P3": 84,
+     "P4": 84,
+     "all3": 84
+    }
+   },
+   "sign_test_vs_C_words": {
+    "system_only": 254,
+    "C_words_only": 0,
+    "p": 6.908934844075556e-77
+   },
+   "gold_unknown": {
+    "n": 117,
+    "answered_unknown": 117,
+    "with_support": 0
+   },
+   "support_incomplete": 0
+  }
+ },
+ "seconds": 26.7
+}
