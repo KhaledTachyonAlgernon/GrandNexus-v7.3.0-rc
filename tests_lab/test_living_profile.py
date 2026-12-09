@@ -58,7 +58,7 @@ for seed in (29, 23, 37):
         assert "already used" in str(e)
 buf = io.StringIO()
 with contextlib.redirect_stdout(buf):
-    d = LP.main(["--seed", "41", "--worlds", "40", "--sessions", "12", "--dry-run"])
+    d = LP.main(["--seed", "1009", "--worlds", "40", "--sessions", "12", "--dry-run"])
 assert set(d) == {"sha", "facts", "questions"} and buf.getvalue().count("\n") == 1 and "?" not in buf.getvalue()
 try:
     LP.main(["--seed", "5", "--worlds", "1", "--expect-sha", "0000", "--skip-boot-profiles", "--no-write"])
