@@ -48,6 +48,30 @@ check("told case: strict yes, no conjecture", gn.ask("Is Ann calm?", detail=True
 check("non-detail ask never returns a conjecture", gn.ask("Is Zoe calm?") == "unknown")
 check("missing: a cap of 0 returns nothing, a cap of 1 one request (PR 27 review)",
       lm.missing("Is Zoe brave?", cap=0) == [] and len(lm.missing("Is Zoe brave?", cap=1)) <= 1)
+check("an induced regularity nobody stated is not marked", all(not h["stated"] for h in lm.hypotheses()))
+gn.tell("Every swimmer likes calm.")
+check("a rule with another relation does not mark it (PR 28 review)", all(not h["stated"] for h in lm.hypotheses()))
+gn.tell("Every swimmer is calm.")
+S = {(h["kind"], h["polarity"]): h["stated"] for h in lm.hypotheses()}
+check("rule already stated: marked with its source, other polarity or kind not marked (logbook 147)",
+      [u["sentence"] for u in S[("swimmer", True)]] == ["Every swimmer is calm."] and S[("chess_player", False)] == [])
+import tempfile, os
+f = os.path.join(tempfile.mkdtemp(), "m.json")
+gn.save(f)
+gn2 = boot(log_level=logging.CRITICAL, llm="off", profile="living")
+gn2.load(f)
+S2 = {(h["kind"], h["polarity"]): h["stated"] for h in gn2.core_modules["living_memory"].hypotheses()}
+check("rule already stated survives save/load", S2 == S)
+gn2.shutdown()
+import io, contextlib, importlib.util
+spec = importlib.util.spec_from_file_location("ld", "tools/living_dialogue.py"); LD = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(LD)
+n0, buf = len(lm.lab.items), io.StringIO()
+with contextlib.redirect_stdout(buf):
+    LD.handle(gn, "why Is Hugo calm?"); LD.handle(gn, "why Actually, Ann never lived in Lyon.")
+out = buf.getvalue()
+check("why: shows the goal, says when none is recognised, tells nothing (logbook 148)",
+      "is(hugo,calm)" in out and "no goal recognised" in out and len(lm.lab.items) == n0)
 gn.shutdown()
 w = LI.WorldV3(5000, balanced=True)
 quals = {a for _r, a, _p in w.rules}
