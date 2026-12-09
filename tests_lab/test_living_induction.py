@@ -48,6 +48,19 @@ check("told case: strict yes, no conjecture", gn.ask("Is Ann calm?", detail=True
 check("non-detail ask never returns a conjecture", gn.ask("Is Zoe calm?") == "unknown")
 check("missing: a cap of 0 returns nothing, a cap of 1 one request (PR 27 review)",
       lm.missing("Is Zoe brave?", cap=0) == [] and len(lm.missing("Is Zoe brave?", cap=1)) <= 1)
+check("an induced regularity nobody stated is not marked", all(not h["stated"] for h in lm.hypotheses()))
+gn.tell("Every swimmer is calm.")
+S = {(h["kind"], h["polarity"]): h["stated"] for h in lm.hypotheses()}
+check("rule already stated: marked with its source, other polarity or kind not marked (logbook 147)",
+      [u["sentence"] for u in S[("swimmer", True)]] == ["Every swimmer is calm."] and S[("chess_player", False)] == [])
+import tempfile, os
+f = os.path.join(tempfile.mkdtemp(), "m.json")
+gn.save(f)
+gn2 = boot(log_level=logging.CRITICAL, llm="off", profile="living")
+gn2.load(f)
+S2 = {(h["kind"], h["polarity"]): h["stated"] for h in gn2.core_modules["living_memory"].hypotheses()}
+check("rule already stated survives save/load", S2 == S)
+gn2.shutdown()
 gn.shutdown()
 w = LI.WorldV3(5000, balanced=True)
 quals = {a for _r, a, _p in w.rules}

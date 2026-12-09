@@ -47,9 +47,11 @@ def handle(gn, line: str) -> bool:
         if not hs:
             print("  no hypothesis yet (a general statement needs at least 3 agreeing cases)")
         for h in hs:
-            print(f"  HYPOTHESIS {'Every' if h['polarity'] else 'No'} {h['kind'].replace('_', ' ')} is "
+            tag = "RULE ALREADY STATED" if h.get("stated") else "HYPOTHESIS"
+            print(f"  {tag} {'Every' if h['polarity'] else 'No'} {h['kind'].replace('_', ' ')} is "
                   f"{h['quality'].replace('_', ' ')}  (support {h['support']}: {', '.join(h['people'])}; "
                   f"counter {h['counter']}{': ' + ', '.join(h['counter_people']) if h['counter'] else ''})")
+            show_support(h.get("stated", []))     # logbook 147: where the user stated it
         return True
     if low.startswith("save "):
         print(f"  saved to {gn.save(line[5:].strip())}")
