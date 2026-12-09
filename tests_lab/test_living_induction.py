@@ -46,6 +46,8 @@ check("conjecture cites its hypothesis", "Every swimmer is calm" in d["conjectur
 check("negative conjecture", gn.ask("Is Max calm?", detail=True)["conjecture"]["answer"] == "no")
 check("told case: strict yes, no conjecture", gn.ask("Is Ann calm?", detail=True)["answer"] == "yes")
 check("non-detail ask never returns a conjecture", gn.ask("Is Zoe calm?") == "unknown")
+check("missing: a cap of 0 returns nothing, a cap of 1 one request (PR 27 review)",
+      lm.missing("Is Zoe brave?", cap=0) == [] and len(lm.missing("Is Zoe brave?", cap=1)) <= 1)
 gn.shutdown()
 w = LI.WorldV3(5000, balanced=True)
 quals = {a for _r, a, _p in w.rules}

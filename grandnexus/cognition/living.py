@@ -373,12 +373,13 @@ class LivingMemory:
         cands = self._missing_candidates(g0)
         if order == "regular":                            # sandbox (logbook 140): fewest regularity breaks first
             cands = sorted(cands, key=lambda c: (self._regularity_breaks(c[0], c[1]), c[4]))
+        limit = self.MISSING_CAP if cap is None else cap
         out = []
         for kind, names, sents, qtext, _o in cands:
+            if len(out) >= limit:                 # checked first: a cap of 0 returns nothing (PR 27 review)
+                break
             if any(verdict(base + self._items_of(s), g0) in ("yes", "no") for s in sents):
                 out.append({"kind": kind, "names": list(names), "statements": sents, "question": qtext})
-            if len(out) >= (self.MISSING_CAP if cap is None else cap):
-                break
         return out
 
     # ---- hypotheses (logbook 142, track H): induced from told cases, kept apart from the strict channel
