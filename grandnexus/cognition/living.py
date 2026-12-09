@@ -539,17 +539,29 @@ class LivingMemory:
 
     def load(self, path) -> int:
         """Replace the memory by the one saved at path (replayed without any call). Returns the number of entries."""
-        from grandnexus.nexus_logic import parse
         d = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
         if d.get("format") != "grandnexus-living-1" or d.get("reader") != self.reader:
             raise ValueError(f"{path}: not a living memory saved with the {self.reader!r} reader")
         self.ontology, self.question_note = d["ontology"], d["question_note"]
         self.repair = d.get("repair", 0)                  # a memory saved before logbook 120: its own retrieval
+        self._replay(d["journal"])
+        return len(d["journal"])
+
+    def _replay(self, journal: list) -> None:
+        """Rebuild the memory from a journal, without any call. A told text that a later "retract" entry names is kept
+        in the journal and its sources but stores nothing (logbook 149)."""
+        from grandnexus.nexus_logic import parse
         self.reset()
+        retracted = {j for e in journal if e[0] == "retract" for j in e[2]}
         anchor = getattr(self.translator, "require_anchor", True)
-        for e in d["journal"]:
+        for e in journal:
             if e[0] == "session":
                 self.new_session()
+            elif e[0] == "retract":
+                self.journal.append(e)
+            elif e[0] == "tell" and len(self.journal) in retracted:
+                self._source(e[1])
+                self.journal.append(e)
             elif e[0] == "tell":
                 self._tell_grammar(e[1])
             elif e[0] == "program":
@@ -558,7 +570,35 @@ class LivingMemory:
                 self.failed_readings += 1
                 self.journal.append(e)
                 self.texts.append((self.session, e[1], ()))
-        return len(d["journal"])
+
+    # ---- retroactive correction (logbook 149, sandbox): a told statement declared wrong
+    @staticmethod
+    def _norm(text: str) -> str:
+        return " ".join(text.strip().rstrip(".").split()).lower()
+
+    def retracted(self) -> dict:
+        """journal position of a retracted told text -> (session of the retraction, its journal position)."""
+        out, ses = {}, -1
+        for k, e in enumerate(self.journal):
+            if e[0] == "session":
+                ses += 1
+            elif e[0] == "retract":
+                for j in e[2]:
+                    out[j] = (ses, k)
+        return out
+
+    def retract(self, text: str) -> int:
+        """Declare a told text wrong (grammar reader): every telling of it not yet retracted stops counting, as if it
+        had never been told, while the journal keeps it and records the retraction; the memory is rebuilt from the
+        journal (no call). Returns the number of tellings retracted (0: nothing told matches)."""
+        if self.reader != "grammar":
+            raise ValueError("retract: grammar reader only (sandbox, logbook 149)")
+        done = self.retracted()
+        idx = [j for j, e in enumerate(self.journal) if e[0] == "tell" and j not in done and self._norm(e[1]) == self._norm(text)]
+        if not idx:
+            return 0
+        self._replay(self.journal + [["retract", text, idx]])
+        return len(idx)
 
     def describe(self) -> Dict[str, Any]:
         return {"reader": self.reader, "session": self.session, "texts": len(self.texts),

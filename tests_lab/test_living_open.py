@@ -7,6 +7,7 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "tests_lab"))
 logging.disable(logging.INFO)
 
 from grandnexus.boot import boot                                  # noqa: E402
@@ -91,6 +92,42 @@ check("gold who_lives", LO.gold_of(W, told, "who_lives", "Lyon") == [])
 check("C_words where_before", LO.c_words("where_before", "Bob", told, W.people) == [("lyon", "no")])
 check("C_words what_is misses the class", LO.c_words("what_is", "Bob", told, W.people) == [("chess_player", "yes")])
 check("sign test", LO.sign_test(10, 0) < 0.01 and LO.sign_test(3, 3) == 1.0)
+
+# logbook 149 (sandbox): retroactive correction of a told statement
+g = fresh()
+lmr = g.core_modules["living_memory"]
+g.tell("Ann lives in Lyon.")
+g.tell("Ann is a swimmer.")
+g.new_session()
+g.tell("Ann lives in Marseille.")
+check("retract: before, Lyon is a former residence", g.ask("Where did Ann live before?") == ["lyon"])
+check("retract: an untold sentence retracts nothing", lmr.retract("Ann lives in Nice.") == 0)
+check("retract: one telling retracted", lmr.retract("ann lives in lyon") == 1)
+check("retract: Marseille stays current, Lyon is no former residence",
+      g.ask("Where does Ann live?") == ["marseille"] and g.ask("Where did Ann live before?") == []
+      and g.ask("Does Ann live in Marseille?") == "yes" and g.ask("Is Ann a swimmer?") == "yes")
+check("retract: the journal keeps the told sentence and its correction",
+      ["tell", "Ann lives in Lyon."] in lmr.journal and any(e[0] == "retract" for e in lmr.journal)
+      and list(lmr.retracted()) == [lmr.journal.index(["tell", "Ann lives in Lyon."])])
+check("retract: a second retraction finds nothing", lmr.retract("Ann lives in Lyon.") == 0)
+f = pathlib.Path(tempfile.mkdtemp()) / "r.json"
+g.save(f)
+g2 = fresh()
+g2.load(f)
+check("retract: same answers and journal after save/load",
+      g2.ask("Where did Ann live before?") == [] and g2.ask("Where does Ann live?") == ["marseille"]
+      and g2.core_modules["living_memory"].retracted() == lmr.retracted())
+g.tell("Ann lives in Lyon.")
+check("retract: told again later, it counts again (a new telling)", g.ask("Where does Ann live?") == ["lyon"]
+      and g.ask("Where did Ann live before?") == ["marseille"])
+
+import io, contextlib                                                # noqa: E402
+import reader_compare as RC                                          # noqa: E402
+from scripted_translator import Scripted                             # noqa: E402
+with contextlib.redirect_stdout(io.StringIO()):
+    rc = RC.main([], client=Scripted())
+check("reader_compare: both readers run offline with a scripted client, counts as announced (logbook 149)",
+      rc["readings"] == 5 and rc["questions"] == 6 and 0 < rc["calls"] <= rc["calls_worst"])
 
 print("FAIL: " + ", ".join(FAIL) if FAIL else "ALL OK")
 sys.exit(1 if FAIL else 0)
