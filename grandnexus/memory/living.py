@@ -33,6 +33,42 @@ def verdict(items: list, goal: str) -> str:
     return verdict_from_atoms(facts, rules, [goal], use_knowledge=False).answer
 
 
+def verdict_support(items: list, goal: str) -> tuple:
+    """Logbook 130: the same program as verdict(), decided once, with the positions (in items) of the statements the
+    reference engine actually used (Verdict.used): a grounded rule maps back to its universal item. Returns
+    (answer, sorted positions). The sids are numbered exactly as program_from_atoms numbers them."""
+    from grandnexus.nexus_logic.bridge import lit as _lit, program_from_atoms
+    from grandnexus.nexus_logic.core import decide
+    facts = [(k, it[1]) for k, it in enumerate(items) if it[0] == "fact"]
+    univs = [(k, it) for k, it in enumerate(items) if it[0] == "univ"]
+    inds = []
+    for a in [f for _k, f in facts] + [goal]:
+        m = ATOM.match(a)
+        if m and m.group(3) not in inds:
+            inds.append(m.group(3))
+    rules, owners = [], []
+    for i in inds:
+        for k, u in univs:
+            rules.append({"if": f"is({i},{u[1]})", "then": u[3].proposition(i)})
+            owners.append(k)
+    prog = program_from_atoms([f for _k, f in facts], rules, [goal])
+    owner, n = {}, 0
+    for k, f in facts:                                       # a fact takes a sid when it is a ground literal
+        l = _lit(f)
+        if l is not None and not l.vars():
+            n += 1
+            owner[f"s{n}"] = k
+    for r, k in zip(rules, owners):                          # a rule takes a sid before its safety check
+        body = [_lit(r["if"])]
+        head = _lit(r["then"])
+        if head is None or body[0] is None or head in body:
+            continue
+        n += 1
+        owner[f"s{n}"] = k
+    v = decide(prog, use_knowledge=False)
+    return v.answer, sorted({owner[sid] for sid in v.used if sid in owner})
+
+
 class Structured:
     """The three structured pipelines, fed with the same extracted items."""
 
@@ -42,6 +78,7 @@ class Structured:
         from grandnexus.memory.episodic import EpisodicMemory, EpisodicMemoryConfig
         self.S = S
         self.items: list = []                                   # every extracted item, by index
+        self.src: list = []                                     # logbook 130: the source of each item (or None)
         self.adj: dict = defaultdict(list)                      # trivial: node -> [(next node, item index)]
         self.live_log: list = []                                # trivial: (subject, value) in order
         self.graph = InMemoryGraphEngine()
@@ -62,9 +99,10 @@ class Structured:
         if self.sem.get_concept(x) is None:
             self.sem.add_concept(self.S.Concept(concept_id=x, name=x))
 
-    def add(self, item: tuple) -> None:
+    def add(self, item: tuple, src=None) -> None:
         i = len(self.items)
         self.items.append(item)
+        self.src.append(src)
         if item[0] == "fact":
             m = ATOM.match(item[1])
             if not m:
@@ -72,7 +110,7 @@ class Structured:
             neg, rel, a, b = m.groups()
             if rel == "live" and not neg:
                 self.live_log.append((a, b))
-                self.epi.add_event(self.episode, item[1], metadata={"subject": a, "relation": "live", "value": b})
+                self.epi.add_event(self.episode, item[1], metadata={"subject": a, "relation": "live", "value": b, "idx": i})
                 return
             src, dst = a, b
         else:
@@ -102,6 +140,10 @@ class Structured:
         return out
 
     def path_graph(self, a: str, b: str) -> list:
+        return [self.items[i] for i in self.path_graph_idx(a, b)]
+
+    def path_graph_idx(self, a: str, b: str) -> list:
+        """The indices of the items path_graph returns, in the same order (logbook 130)."""
         try:
             paths = self.graph.find_paths(a, b, max_depth=3)
         except Exception:  # noqa: BLE001
@@ -114,7 +156,7 @@ class Structured:
                         i = (getattr(self.graph.get_edge(eid), "properties", None) or {}).get("idx")
                         if i is not None and i not in idx:
                             idx.append(i)
-        return [self.items[i] for i in idx]
+        return idx
 
     def path_semantic(self, a: str, b: str) -> list:
         parent, frontier = {a: None}, [a]
@@ -141,7 +183,16 @@ class Structured:
         return [("fact", f"live({a},{cur})")] + [("fact", f"not live({a},{v})") for v in dict.fromkeys(vals) if v != cur]
 
     def live_episodic(self, goal: str) -> list:
-        return [("fact", e.content) for e in self.epi.retrieve_events(text=goal, max_results=4)]
+        return [("fact", e.content) for e in self.live_events(goal)]
+
+    def live_events(self, goal: str) -> list:
+        """The events live_episodic reads (one retrieval: it updates activations, so call it once per question)."""
+        return self.epi.retrieve_events(text=goal, max_results=4)
+
+    def event_items(self, e) -> list:
+        """Logbook 130: the item indices that explain an event: its own told fact, or, for the derived negation of a
+        former value, the superseded fact and the fact that superseded it. Read from the stored events, no retrieval."""
+        return explain_event(self.epi, e, "idx")
 
 
 READ_QUERY = "(none: write the statements of the text only, no question line)"
@@ -165,6 +216,24 @@ ONTOLOGY_V3 = ONTOLOGY_V2 + """
   person lives: never write lives_in for it (use another name, such as has_address_in(person, city)). A question
   about residence (still, now, any wording) is asked with lives_in(person, city)."""
 ONTOLOGIES = {1: ONTOLOGY_V1, 2: ONTOLOGY_V2, 3: ONTOLOGY_V3}   # 3: logbook 120 (the n°119 diagnosis)
+
+
+def _line_key(line: str) -> str:
+    """A statement as a key: no spaces, no final dot (logbook 130)."""
+    return line.replace(" ", "").rstrip(".")
+
+
+def explain_event(epi, e, field: str) -> list:
+    """Logbook 130: what explains an episodic event, as the value of metadata[field] (an item index or a source) of
+    the told events: its own for a told event; for the derived negation of a former value, the superseded event's and
+    the superseding event's, in that order. Missing links give []."""
+    md = e.metadata or {}
+    if not md.get("derived"):
+        return [md[field]] if md.get(field) is not None else []
+    old = epi.events.get(md.get("superseded_event"))
+    new = epi.events.get((old.metadata or {}).get("superseded_by")) if old is not None else None
+    out = [x.metadata.get(field) for x in (old, new) if x is not None and (x.metadata or {}).get(field) is not None]
+    return out if len(out) == 2 else []
 
 
 def node(x: str) -> str:
@@ -280,15 +349,18 @@ class Memory:
         self.global_rules: list = []
         self.preds: set = set()
         self.consts: set = set()
+        self.line_src: dict = defaultdict(list)    # logbook 130: normalised statement -> its sources, in telling order
 
     def new_session(self) -> None:
         if self.episode is not None:
             self.epi.close_episode(self.episode)
         self.episode = self.epi.create_episode("session").episode_id
 
-    def _edge(self, a: str, b: str, line: str) -> None:
+    def _edge(self, a: str, b: str, line: str, src=None) -> None:
         i = len(self.items)
         self.items.append(line)
+        if src is not None and src not in self.line_src[_line_key(line)]:
+            self.line_src[_line_key(line)].append(src)
         self.adj[a].append((b, i))
         for x in (a, b):
             try:
@@ -297,8 +369,12 @@ class Memory:
                 self.graph.add_node(node_id=x, label="Concept")
         self.graph.add_edge(a, b, "rel", properties={"idx": i})
 
-    def add_program(self, prog) -> None:
-        for lit, _sid, knowledge in prog.facts:
+    def add_program(self, prog, source=None) -> None:
+        """source (logbook 130): the id of the told text the program was read from; each statement keeps
+        (source, its anchored quote) so that a verdict can cite the sentence and its session. None: no provenance."""
+        def src(sid):
+            return None if source is None else (source, prog.anchors.get(sid))
+        for lit, sid, knowledge in prog.facts:
             if knowledge:
                 continue
             a = lit.atom
@@ -306,24 +382,54 @@ class Memory:
             self.consts.update(x for x in a.args if not x[:1].isupper())
             if a.pred == "lives_in" and len(a.args) == 2 and not lit.neg:
                 self.live_log.append((a.args[0], a.args[1]))
-                self.epi.add_event(self.episode, str(lit), metadata={"subject": a.args[0], "relation": "lives_in", "value": a.args[1]})
+                self.epi.add_event(self.episode, str(lit), metadata={"subject": a.args[0], "relation": "lives_in", "value": a.args[1],
+                                                                     "src": src(sid)})
             elif len(a.args) == 1:
-                self._edge(a.args[0], a.pred, str(lit))
+                self._edge(a.args[0], a.pred, str(lit), src(sid))
             elif len(a.args) == 2:
-                self._edge(a.args[0], a.args[1], str(lit))
+                self._edge(a.args[0], a.args[1], str(lit), src(sid))
         for r in prog.rules:
             if r.knowledge:
                 continue
             for x in list(r.body) + [r.head]:
                 self.preds.add((x.atom.pred, len(x.atom.args)))
             if len(r.body) == 1 and len(r.body[0].atom.args) == 1 and len(r.head.atom.args) == 1 and not r.body[0].neg:
-                self._edge(r.body[0].atom.pred, r.head.atom.pred, str(r))
+                self._edge(r.body[0].atom.pred, r.head.atom.pred, str(r), src(r.sid))
             else:
                 self.global_rules.append(str(r))
+                if src(r.sid) is not None and src(r.sid) not in self.line_src[_line_key(str(r))]:
+                    self.line_src[_line_key(str(r))].append(src(r.sid))
                 if (self.reach and len(r.head.atom.args) == 1
                         and all(len(b.atom.args) == 1 and not b.neg for b in r.body)):
                     for b in dict.fromkeys(b.atom.pred for b in r.body):
                         self._edge(b, r.head.atom.pred, str(r))
+
+    def explain(self, line: str) -> list:
+        """Logbook 130: the sources that explain one statement given to the engine. A told statement: its latest
+        source. The derived negation of a former residence: the superseded residence and the one that superseded it.
+        The "one city at a time" negation (logbook 123): the current residence it comes from. [] if none is known.
+        Read from the stored structures and events, never through a retrieval (retrievals update activations)."""
+        key = _line_key(line)
+        if self.line_src.get(key):
+            return [self.line_src[key][-1]]
+        evs = list(self.epi.events.values())
+        told = [e for e in evs if not (e.metadata or {}).get("derived") and _line_key(e.content) == key
+                and (e.metadata or {}).get("src") is not None]
+        if told:                                   # a told residence: its current event, else its latest
+            cur = [e for e in told if not e.metadata.get("superseded_by")] or told
+            return [cur[-1].metadata["src"]]
+        m = re.fullmatch(r"notlives_in\((\w+),(\w+)\)", key)
+        if not m:
+            return []
+        s, c = m.groups()
+        neg = [e for e in evs if (e.metadata or {}).get("derived") and _line_key(e.content) == key]
+        live = [e for e in neg if not (e.metadata or {}).get("superseded_by")] or neg
+        if live:
+            return explain_event(self.epi, live[-1], "src")
+        cur = [e for e in evs if (e.metadata or {}).get("relation") == "lives_in" and (e.metadata or {}).get("subject") == s
+               and not (e.metadata or {}).get("derived") and not (e.metadata or {}).get("superseded_by")
+               and (e.metadata or {}).get("value") != c]
+        return [cur[-1].metadata.get("src")] if cur and cur[-1].metadata.get("src") is not None else []
 
     def path(self, a: str, b: str, trivial: bool) -> list:
         if trivial:
