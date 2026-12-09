@@ -49,6 +49,8 @@ check("non-detail ask never returns a conjecture", gn.ask("Is Zoe calm?") == "un
 check("missing: a cap of 0 returns nothing, a cap of 1 one request (PR 27 review)",
       lm.missing("Is Zoe brave?", cap=0) == [] and len(lm.missing("Is Zoe brave?", cap=1)) <= 1)
 check("an induced regularity nobody stated is not marked", all(not h["stated"] for h in lm.hypotheses()))
+gn.tell("Every swimmer likes calm.")
+check("a rule with another relation does not mark it (PR 28 review)", all(not h["stated"] for h in lm.hypotheses()))
 gn.tell("Every swimmer is calm.")
 S = {(h["kind"], h["polarity"]): h["stated"] for h in lm.hypotheses()}
 check("rule already stated: marked with its source, other polarity or kind not marked (logbook 147)",

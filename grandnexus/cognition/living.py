@@ -411,7 +411,7 @@ class LivingMemory:
         from grandnexus.memory.induction import induce
         hs = induce(self.cases(), self.HYP_T if threshold is None else threshold)
         for h in hs:                              # logbook 147: a regularity the user already stated is marked, with its source
-            idx = [i for i, it in enumerate(self.lab.items) if it[0] == "univ" and it[1] == h["kind"]
+            idx = [i for i, it in enumerate(self.lab.items) if it[0] == "univ" and it[3].kind == "is" and it[1] == h["kind"]
                    and it[2] == h["quality"] and bool(it[3].negated) != bool(h["polarity"])]
             h["stated"] = self._support([self.lab.src[i] for i in idx]) if idx else []
         return hs
