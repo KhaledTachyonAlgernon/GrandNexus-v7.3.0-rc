@@ -181,6 +181,9 @@ class LivingMemory:
             out = self._ask_text(question, pipeline)
         elif self.reader == "grammar":
             out = self._ask_grammar(question)
+            if detail and out["answer"] == "unknown":
+                out["missing"] = self.missing(question)
+                out["conjecture"] = self.conjecture(question)      # logbook 142: apart, never the answer
         else:
             out = self._ask_translator(question)
         return out if detail else out["answer"]
@@ -265,6 +268,164 @@ class LivingMemory:
                         nxt.append(y)
             frontier = nxt
         return seen[1:]
+
+    # ---- the missing statement (logbook 139, track B): grammar reader, "is" questions that come out unknown
+    MISSING_CAP = 5                               # requests per case (logbook 140, fixed before the measurement)
+
+    @staticmethod
+    def _words(n: str) -> str:
+        return n.replace("_", " ")
+
+    def _upstream(self, q: str, people: set) -> dict:
+        """name -> number of links from it to q, for every name with a path to q (at most 3 links), people left out."""
+        rev = {}
+        for a, outs in self.lab.adj.items():
+            for b, _i in outs:
+                rev.setdefault(b, []).append(a)
+        dist, frontier = {q: 0}, [q]
+        for d in range(1, 4):
+            nxt = []
+            for x in frontier:
+                for y in rev.get(x, []):
+                    if y not in dist and y not in people:
+                        dist[y] = d
+                        nxt.append(y)
+            frontier = nxt
+        return dist
+
+    def _missing_candidates(self, goal: str) -> list:
+        """The one-statement completions of an "is" goal, before verification: (kind, names, sentences, question, order).
+        (F) "X is a u" for every name u with a path to the quality asked; (L) "Every a is b" from a name X reaches to the
+        quality asked (both polarities) or to a name with a path to it. Never the question itself or its negation."""
+        m = ATOM.match(goal)
+        if not m or m.group(2) != "is":
+            return []
+        _neg, _rel, p, q = m.groups()
+        people = set(self._people())
+        up = self._upstream(q, people)
+        told = {(a, b) for a, outs in self.lab.adj.items() for b, _i in outs}
+        P = p.capitalize()
+        out = []
+        for u, d in up.items():                   # the completed chain must be retrievable: at most 3 links
+            if u == q or (p, u) in told or 1 + d > 3:
+                continue
+            w = self._words(u)
+            out.append(("fact", (p, u), [f"{P} is {'an' if w[0] in 'aeiou' else 'a'} {w}."],
+                        f"Is {P} {'an' if w[0] in 'aeiou' else 'a'} {w}?", (0, d, u)))
+        dist_p, frontier = {p: 0}, [p]
+        for k in range(1, 3):
+            nxt = []
+            for x in frontier:
+                for y, _i in self.lab.adj.get(x, []):
+                    if y not in dist_p:
+                        dist_p[y] = k
+                        nxt.append(y)
+            frontier = nxt
+        reach = [x for x in dist_p if x not in people and x != q]
+        for a in reach:
+            for b, d in up.items():
+                if a == b or (a, b) in told or dist_p[a] + 1 + d > 3:
+                    continue
+                wa, wb = self._words(a), self._words(b)
+                if b == q:
+                    sents = [f"Every {wa} is {wb}.", f"No {wa} is {wb}."]
+                    qtext = f"Is every {wa} {wb}, or is no {wa} {wb}?"
+                else:
+                    sents = [f"Every {wa} is {'an' if wb[0] in 'aeiou' else 'a'} {wb}."]
+                    qtext = f"Is every {wa} {'an' if wb[0] in 'aeiou' else 'a'} {wb}?"
+                out.append(("link", (a, b), sents, qtext, (1, dist_p[a] + d, a + " " + b)))
+        out.sort(key=lambda c: c[4])
+        return out
+
+    def _items_of(self, sentence: str) -> list:
+        ex = self.extractor.extract(sentence)
+        return [("fact", a) for a in ex.facts] + [("univ", u["category"], u["clause"].obj, u["clause"]) for u in ex.universals]
+
+    def _regularity_breaks(self, kind: str, names: tuple) -> int:
+        """Sandbox ranking (logbook 140): how many regularities of the memory's own statements a request would break,
+        read from what is told at the time of asking (no world knowledge):
+          r1  people are told names that are told of people ("X is a u": u is the object of some told person fact);
+          r2  a general statement starts from a name that some told general statement or person fact uses as a
+              kind (a name that is only ever a conclusion, a quality, never starts one);
+          r3  a name that already leads to another kind leads to only one ("Every a is a b" when a already has a link
+              to a name that has links of its own)."""
+        people = set(self._people())
+        person_objs = {b for a, outs in self.lab.adj.items() if a in people for b, _i in outs}
+        sources = {a for a, outs in self.lab.adj.items() if a not in people and outs}
+        kinds = person_objs | sources
+        if kind == "fact":
+            return int(names[1] not in person_objs)
+        a, b = names
+        breaks = int(a not in kinds)
+        if b in sources:                                  # a link to a kind (not to a quality)
+            breaks += int(any(y in sources for y, _i in self.lab.adj.get(a, [])))
+        return breaks
+
+    def missing(self, question: str, cap: Optional[int] = None, order: str = "chain") -> list:
+        """Requests for an "is" question that the strict engine leaves unknown: each one statement that, added alone to
+        what was told, makes the engine decide it. Nothing is written into the memory. [] if the question is decided,
+        not an "is" question, or no single statement would decide it."""
+        goals = self.extractor.extract(question).goals
+        g0 = goals[0] if goals else ""
+        if self.reader != "grammar" or not ATOM.match(g0) or self._decide_grammar(g0)["answer"] != "unknown":
+            return []
+        base = list(self.lab.items)
+        cands = self._missing_candidates(g0)
+        if order == "regular":                            # sandbox (logbook 140): fewest regularity breaks first
+            cands = sorted(cands, key=lambda c: (self._regularity_breaks(c[0], c[1]), c[4]))
+        limit = self.MISSING_CAP if cap is None else cap
+        out = []
+        for kind, names, sents, qtext, _o in cands:
+            if len(out) >= limit:                 # checked first: a cap of 0 returns nothing (PR 27 review)
+                break
+            if any(verdict(base + self._items_of(s), g0) in ("yes", "no") for s in sents):
+                out.append({"kind": kind, "names": list(names), "statements": sents, "question": qtext})
+        return out
+
+    # ---- hypotheses (logbook 142, track H): induced from told cases, kept apart from the strict channel
+    HYP_T = 0.3                                   # Wilson lower bound threshold (logbook 144, set on the debug seeds 5 and 11)
+
+    def cases(self) -> dict:
+        """person -> (kinds told with an article, {quality: polarity}) from the told statements (grammar reader)."""
+        kinds_named = set()
+        for src in self.sources:
+            for m in re.finditer(r"\bis (?:not )?an? ([a-z][a-z ]*?)[.?]", src["text"]):
+                kinds_named.add(m.group(1).replace(" ", "_"))
+        out: dict = {}
+        for it in self.lab.items:
+            m = ATOM.match(it[1]) if it[0] == "fact" else None
+            if not m or m.group(2) != "is":
+                continue
+            neg, _rel, p, x = m.groups()
+            kinds, quals = out.setdefault(p, (set(), {}))
+            if x in kinds_named:
+                if not neg:
+                    kinds.add(x)
+            else:
+                quals[x] = not neg
+        return out
+
+    def hypotheses(self, threshold: Optional[float] = None) -> list:
+        """The general statements the told cases suggest, never told and never used by the strict engine, each with its
+        support, its counter-examples, and the people behind them (logbook 142)."""
+        from grandnexus.memory.induction import induce
+        return induce(self.cases(), self.HYP_T if threshold is None else threshold)
+
+    def conjecture(self, question: str, threshold: Optional[float] = None) -> Optional[dict]:
+        """For an "is" question the strict engine leaves unknown: {"answer": "yes"/"no", "hypotheses": [...]}, or None."""
+        from grandnexus.memory.induction import conjecture
+        goals = self.extractor.extract(question).goals
+        m = ATOM.match(goals[0]) if goals else None
+        if self.reader != "grammar" or not m or m.group(2) != "is":
+            return None
+        p, a = m.group(3), m.group(4)
+        kinds = self.cases().get(p, (set(), {}))[0]
+        pol, used = conjecture(self.hypotheses(threshold), kinds, a)
+        if pol is None:
+            return None
+        return {"answer": "yes" if pol else "no",
+                "hypotheses": [("Every " if h["polarity"] else "No ") + h["kind"].replace("_", " ") + " is " + a.replace("_", " ")
+                               + f" (support {h['support']}, counter {h['counter']})" for h in used]}
 
     def _ask_open_grammar(self, question: str) -> dict:
         """An open question -> every element the strict engine settles, each with its support. The memory is an open

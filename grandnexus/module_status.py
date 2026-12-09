@@ -42,6 +42,7 @@ _CORE = {
     "grandnexus.cognition.living": "profile='living': tell / ask over the structured memory (logbook 102)",
     "grandnexus.memory": "package of the memories (empty __init__); its own modules keep their tags",
     "grandnexus.memory.living": "the living bench's structured memories, moved from the tools (logbook 79-102)",
+    "grandnexus.memory.induction": "hypotheses induced from told cases, kept apart from the strict channel (logbook 142-144)",
 }
 _SUPPORTED = {
     "grandnexus.module_status": "this file: the tags and their checks",

@@ -274,11 +274,11 @@ print("VERDICTS " + json.dumps(out))
 """
 
 
-def baseline_verdicts(seed: int, n: int, sessions: int) -> list:
+def baseline_verdicts(seed: int, n: int, sessions: int, base: str = BASELINE) -> list:
     """The yes/no verdicts of the code of logbook 133 (git worktree at BASELINE), without open questions."""
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="base135_"))
     wt = tmp / "base"
-    subprocess.run(["git", "-C", str(ROOT), "worktree", "add", "--detach", str(wt), BASELINE], check=True,
+    subprocess.run(["git", "-C", str(ROOT), "worktree", "add", "--detach", str(wt), base], check=True,
                    capture_output=True)
     try:
         env = dict(os.environ, PYTHONWARNINGS="ignore")

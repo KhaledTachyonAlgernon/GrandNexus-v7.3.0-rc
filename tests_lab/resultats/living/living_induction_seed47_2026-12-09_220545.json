@@ -1,0 +1,83 @@
+{
+ "track": "H",
+ "logbook": 142,
+ "args": {
+  "seed": 47,
+  "worlds": 20,
+  "threshold": null,
+  "expect_sha": "dd6c0828232fa4d5",
+  "dry_run": false,
+  "debug": false,
+  "no_baseline": false
+ },
+ "T": 0.3,
+ "content_sha": "dd6c0828232fa4d5",
+ "kinds": {
+  "ruled": 160,
+  "coin": 160
+ },
+ "result": {
+  "H1": {
+   "hypotheses": 94,
+   "correct": 77,
+   "precision": 81.91,
+   "hidden_rules": 80,
+   "found": 77,
+   "recall": 96.25
+  },
+  "H2": {
+   "C_majority": {
+    "worlds_system_more": 17,
+    "worlds_tied": 3,
+    "worlds_control_more": 0,
+    "p_worlds": 1.52587890625e-05,
+    "questions_system_only": 68,
+    "questions_control_only": 10,
+    "p_questions": 9.70811491825464e-12
+   },
+   "C_shuffled": {
+    "worlds_system_more": 20,
+    "worlds_tied": 0,
+    "worlds_control_more": 0,
+    "p_worlds": 1.9073486328125e-06,
+    "questions_system_only": 134,
+    "questions_control_only": 0,
+    "p_questions": 9.183549615799121e-41
+   }
+  },
+  "by_kind": {
+   "ruled": {
+    "n": 160,
+    "system_right": 142,
+    "coverage": 154,
+    "precision_given": 92.21,
+    "C_majority_right": 84,
+    "C_shuffled_right": 8,
+    "C_shuffled_coverage": 12
+   },
+   "coin": {
+    "n": 160,
+    "system_right": 2,
+    "coverage": 8,
+    "precision_given": 25.0,
+    "C_majority_right": 76,
+    "C_shuffled_right": 4,
+    "C_shuffled_coverage": 6
+   }
+  },
+  "H3_strict_unknown": [
+   320,
+   320
+  ],
+  "H3_v2_same": [
+   516,
+   516
+  ],
+  "pass": {
+   "H1": true,
+   "H2": true,
+   "H3": true
+  }
+ },
+ "seconds": 6.5
+}
