@@ -281,8 +281,10 @@ def run_gn(tr, case: dict, psg_shown: Sequence[Tuple[int, str]]) -> dict:
 
 def parse_direct(reply: str) -> Tuple[str, List[int], bool]:
     """(verdict, cited ids, well_formed). An unreadable reply is a failure, never an unknown."""
-    m = re.search(r"VERDICT:\s*(yes|no|unknown)\b", reply, re.I)
-    p = re.search(r"PASSAGES:\s*(.*)", reply, re.I)
+    vs = re.findall(r"^\s*VERDICT:\s*(.*?)\s*$", reply, re.I | re.M)
+    p = re.search(r"^\s*PASSAGES:\s*(.*)$", reply, re.I | re.M)
+    # exactly one VERDICT line whose value is exactly one verdict (an echoed "yes | no | unknown" is malformed)
+    m = re.fullmatch(r"(yes|no|unknown)\.?", vs[0], re.I) if len(vs) == 1 else None
     if not m:
         return "failure", [], False
     return m.group(1).lower(), sorted({int(x) for x in _PID.findall(p.group(1) if p else "")}), True

@@ -205,7 +205,11 @@ def main():
 
     # control format (prepared, run here only with the fake)
     v, c, ok = G.parse_direct("VERDICT: no\nPASSAGES: P3, P7")
-    check((v, c, ok) == ("no", [3, 7], True) and G.parse_direct("I think yes")[0] == "failure", "control reply parsed; unreadable = failure")
+    check((v, c, ok) == ("no", [3, 7], True) and G.parse_direct("I think yes")[0] == "failure"
+          and G.parse_direct("VERDICT: yes | no | unknown\nPASSAGES: none")[0] == "failure"
+          and G.parse_direct("VERDICT: yes\nVERDICT: no")[0] == "failure"
+          and G.parse_direct("VERDICT: Unknown.\nPASSAGES: none")[:2] == ("unknown", []),
+          "control reply parsed; unreadable, echoed or double verdict = failure")
     rc = G.main(["--split", "train", "--docs", "1", "--k", "3", "--system", "llm_passages", "--controls-requested"], client=Fake(), data=data)
     check(rc["score"]["citations"]["citation_invalid_id"]["n"] > 0, "a cited id that was not shown is counted invalid")
 
