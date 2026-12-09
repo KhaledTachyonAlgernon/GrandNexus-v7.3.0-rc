@@ -20,6 +20,10 @@ Pipelines of ask (grammar reader), all on what was told through the same interfa
   always_unknown  the floor
 Persistence: save() writes a journal (sessions, told texts, and with the translator the programs it wrote); load()
 replays it into an empty memory without any call.
+Provenance (logbook 130): ask(question, detail=True) on the structured pipeline also returns "support": the told
+sentences (with the translator, the anchored quotes) and their sessions behind the statements the reference engine
+actually used; a former residence cites the old residence and the residence that superseded it. Sources are rebuilt
+by load() from the journal, so a reloaded memory cites the same sentences and sessions.
 """
 from __future__ import annotations
 
@@ -28,7 +32,7 @@ import pathlib
 from typing import Any, Dict, List, Optional
 
 from grandnexus.memory.living import (ATOM, QUESTION_TEXT, READ_QUERY, Memory, Structured, goal_of, goal_of_program,
-                                      lexicon_block, question_block, template_fits, verdict)
+                                      lexicon_block, question_block, template_fits, verdict, verdict_support)
 
 PIPELINES = ("structured", "concat", "latest", "always_unknown")
 READERS = ("grammar", "translator")
@@ -78,6 +82,7 @@ class LivingMemory:
         self.session = -1
         self.texts: List[tuple] = []            # (session, text, subjects whose residence it gives): concat / latest
         self.journal: List[list] = []           # what save() writes and load() replays
+        self.sources: List[dict] = []           # logbook 130: each told text: journal position, session, text
         self.failed_readings = 0
 
     # The memories import the 2025 graph engine (networkx, numpy): about 1 s on Windows, so they are built on first use
@@ -118,11 +123,17 @@ class LivingMemory:
             return 0
         return self._store_program(text, out["program"], out["parsed"])
 
+    def _source(self, text: str) -> int:
+        """Record the told text about to be journaled; returns its source id (logbook 130)."""
+        self.sources.append({"journal": len(self.journal), "session": self.session, "text": text})
+        return len(self.sources) - 1
+
     def _tell_grammar(self, text: str) -> int:
         ex = self.extractor.extract(text)
         items = [("fact", a) for a in ex.facts] + [("univ", u["category"], u["clause"].obj, u["clause"]) for u in ex.universals]
+        sid = self._source(text)
         for it in items:
-            self.lab.add(it)
+            self.lab.add(it, src=(sid, None))
         lives = tuple(m.group(3) for m in (ATOM.match(it[1]) for it in items if it[0] == "fact")
                       if m and m.group(2) == "live" and not m.group(1))
         self.texts.append((self.session, text, lives))
@@ -130,7 +141,7 @@ class LivingMemory:
         return len(items)
 
     def _store_program(self, text: str, program: str, prog) -> int:
-        self.mem.add_program(prog)
+        self.mem.add_program(prog, source=self._source(text))
         self.texts.append((self.session, text, ()))
         self.journal.append(["program", text, program])
         return len(prog.facts) + len(prog.rules)
@@ -138,7 +149,8 @@ class LivingMemory:
     # ---- ask
     def ask(self, question: str, pipeline: str = "structured", detail: bool = False):
         """Strict verdict of a question (yes / no / unknown / contradictory); detail=True: a dict with the verdict, the
-        number of statements used and the goal."""
+        number of statements used and the goal, and on the structured pipeline the support (logbook 130): a list of
+        {"session", "journal", "sentence"} in telling order, [] when the engine used nothing."""
         if pipeline not in PIPELINES:
             raise ValueError(f"unknown pipeline {pipeline!r} ({', '.join(PIPELINES)})")
         if pipeline == "always_unknown":
@@ -158,8 +170,42 @@ class LivingMemory:
         if not m:
             return {"answer": "unknown", "facts": 0, "goal": g0 or None}
         _neg, rel, a, b = m.groups()
-        items = self.lab.live_episodic(g0) if rel == "live" else self.lab.path_graph(a, b)
-        return {"answer": verdict(items, g0), "facts": len(items), "goal": g0}
+        if rel == "live":
+            evs = self.lab.live_events(g0)                       # one retrieval, as live_episodic
+            items = [("fact", e.content) for e in evs]
+            expl = [self.lab.event_items(e) for e in evs]
+        else:
+            idx = self.lab.path_graph_idx(a, b)
+            items = [self.lab.items[i] for i in idx]
+            expl = [[i] for i in idx]
+        ans = verdict(items, g0)
+        _ans, used = verdict_support(items, g0)
+        srcs = [self.lab.src[i] for k in used for i in expl[k]]
+        return {"answer": ans, "facts": len(items), "goal": g0, "support": self._support(srcs),
+                "support_complete": all(expl[k] for k in used) and _ans == ans}
+
+    def _support(self, srcs: list) -> list:
+        """Sources -> [{"session", "journal", "sentence"}], deduplicated, in telling order (logbook 130)."""
+        out = {}
+        for s in srcs:
+            if s is None:
+                continue
+            sid, quote = s
+            src = self.sources[sid]
+            sentence = quote if quote else src["text"]
+            pos = src["text"].find(quote) if quote else 0
+            out[(src["journal"], pos if pos >= 0 else 0, sentence)] = {"session": src["session"], "journal": src["journal"],
+                                                                     "sentence": sentence}
+        return [out[k] for k in sorted(out)]
+
+    def _support_of_lines(self, lines: list, goal: str, ans: str) -> tuple:
+        """The engine's used statements among the lines given to it, explained down to their sources (logbook 130).
+        parse numbers one sid per line, s1 for lines[0]."""
+        from grandnexus.nexus_logic import decide, parse
+        v = decide(parse("\n".join(lines + [f"? {goal}."]), require_anchor=False), use_knowledge=False)
+        used = [lines[int(sid[1:]) - 1] for sid in v.used if sid[1:].isdigit() and int(sid[1:]) <= len(lines)]
+        expl = [self.mem.explain(l) for l in used]
+        return self._support([s for e in expl for s in e]), all(expl) and v.answer == ans
 
     def _ask_text(self, question: str, pipeline: str) -> dict:
         if self.reader != "grammar" or self.reasoner is None:
@@ -178,7 +224,9 @@ class LivingMemory:
     def _ask_translator(self, question: str) -> dict:
         if goal_of(question) is not None and (self.repair < 1 or template_fits(self.mem, question)):  # template, 0 call
             ans, n, goal, lines = self.mem.decide(question, detail=True)
-            return {"answer": ans, "facts": n, "goal": goal, "route": "template", "lines": lines}
+            sup, ok = self._support_of_lines(lines, goal, ans) if goal else ([], True)
+            return {"answer": ans, "facts": n, "goal": goal, "route": "template", "lines": lines, "support": sup,
+                    "support_complete": ok}
         from grandnexus.nexus_logic import parse
         try:
             r = read_question(self.translator, question, question_block(self.mem, True, self.ontology, self.question_note))
@@ -186,8 +234,10 @@ class LivingMemory:
             return {"answer": "unknown", "facts": 0, "goal": None, "failed": True, "route": "translator"}
         prog = parse(r["program"])
         ans, n, goal, lines = self.mem.decide_goal(prog, detail=True)
+        sup, ok = self._support_of_lines(lines, goal, ans) if goal else ([], True)
         return {"answer": ans, "facts": n, "goal": goal or (goal_of_program(prog) or (None,))[0], "route": "translator",
-                "program": r["program"], "lines": lines}       # route, program, lines: for tracing (logbook 119)
+                "program": r["program"], "lines": lines,       # route, program, lines: for tracing (logbook 119)
+                "support": sup, "support_complete": ok}
 
     # ---- persistence
     def save(self, path) -> pathlib.Path:
