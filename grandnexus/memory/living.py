@@ -385,7 +385,18 @@ class Memory:
             if not vals:
                 return []
             return [f"lives_in({subject}, {vals[-1]})"] + [f"not lives_in({subject}, {v})" for v in dict.fromkeys(vals) if v != vals[-1]]
-        return [e.content for e in self.epi.retrieve_events(text=goal, max_results=4)]
+        found = [e.content for e in self.epi.retrieve_events(text=goal, max_results=4)]
+        m = re.match(r"lives_in\((\w+),\s*(\w+)\)$", goal.strip())
+        if self.reach and m:
+            # Logbook 123: one city at a time. A current residence elsewhere, and nothing said of the city asked,
+            # settles "no" (n°122: a work address in Paris left "Does Maya live in Paris?" unknown).
+            s, c = m.groups()
+            said = {x.replace(" ", "") for x in found}
+            cur = [x for x in said if re.fullmatch(rf"lives_in\({s},(\w+)\)\.?", x)]
+            if cur and f"lives_in({s},{c})" not in {x.rstrip(".") for x in said} \
+                    and f"notlives_in({s},{c})" not in {x.rstrip(".") for x in said}:
+                found.append(f"not lives_in({s}, {c})")
+        return found
 
     def decide(self, question: str, trivial: bool = False, detail: bool = False) -> tuple:
         """(strict verdict, number of statements used); with detail=True also the goal and the statements (logbook 86)."""
