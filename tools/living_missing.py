@@ -145,8 +145,10 @@ def run_world(seed: int, w: int, world, debug: bool) -> tuple:
                             neg.append(decides(kept, (s, sent), q) == "unknown")
                     # controls: C_random from the same candidate pool, same cap; C_shuffle = system order shuffled
                     pool = [(c[0], tuple(c[1])) for c in lm(ga)._missing_candidates(goal)]
+                    # logbook 140 (Khaled): C_random draws among the same VERIFIED requests (uncapped), same cap
+                    full = [(r["kind"], tuple(r["names"])) for r in lm(ga).missing(q, cap=10 ** 6)]
                     k = len(reqs)
-                    cr = crng.sample(pool, min(k, len(pool)))
+                    cr = crng.sample(full, min(k, len(full)))
                     sh = list(keys)
                     crng.shuffle(sh)
                     row = {"kind": kind, "ablatable": True, "n_req": k, "pool": len(pool), "hit": hit, "rank": rank,

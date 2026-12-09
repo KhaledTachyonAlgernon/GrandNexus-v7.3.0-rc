@@ -340,7 +340,27 @@ class LivingMemory:
         ex = self.extractor.extract(sentence)
         return [("fact", a) for a in ex.facts] + [("univ", u["category"], u["clause"].obj, u["clause"]) for u in ex.universals]
 
-    def missing(self, question: str, cap: Optional[int] = None) -> list:
+    def _regularity_breaks(self, kind: str, names: tuple) -> int:
+        """Sandbox ranking (logbook 140): how many regularities of the memory's own statements a request would break,
+        read from what is told at the time of asking (no world knowledge):
+          r1  people are told names that are told of people ("X is a u": u is the object of some told person fact);
+          r2  a general statement starts from a name that some told general statement or person fact uses as a
+              kind (a name that is only ever a conclusion, a quality, never starts one);
+          r3  a name that already leads to another kind leads to only one ("Every a is a b" when a already has a link
+              to a name that has links of its own)."""
+        people = set(self._people())
+        person_objs = {b for a, outs in self.lab.adj.items() if a in people for b, _i in outs}
+        sources = {a for a, outs in self.lab.adj.items() if a not in people and outs}
+        kinds = person_objs | sources
+        if kind == "fact":
+            return int(names[1] not in person_objs)
+        a, b = names
+        breaks = int(a not in kinds)
+        if b in sources:                                  # a link to a kind (not to a quality)
+            breaks += int(any(y in sources for y, _i in self.lab.adj.get(a, [])))
+        return breaks
+
+    def missing(self, question: str, cap: Optional[int] = None, order: str = "chain") -> list:
         """Requests for an "is" question that the strict engine leaves unknown: each one statement that, added alone to
         what was told, makes the engine decide it. Nothing is written into the memory. [] if the question is decided,
         not an "is" question, or no single statement would decide it."""
@@ -349,8 +369,11 @@ class LivingMemory:
         if self.reader != "grammar" or not ATOM.match(g0) or self._decide_grammar(g0)["answer"] != "unknown":
             return []
         base = list(self.lab.items)
+        cands = self._missing_candidates(g0)
+        if order == "regular":                            # sandbox (logbook 140): fewest regularity breaks first
+            cands = sorted(cands, key=lambda c: (self._regularity_breaks(c[0], c[1]), c[4]))
         out = []
-        for kind, names, sents, qtext, _o in self._missing_candidates(g0):
+        for kind, names, sents, qtext, _o in cands:
             if any(verdict(base + self._items_of(s), g0) in ("yes", "no") for s in sents):
                 out.append({"kind": kind, "names": list(names), "statements": sents, "question": qtext})
             if len(out) >= (self.MISSING_CAP if cap is None else cap):
