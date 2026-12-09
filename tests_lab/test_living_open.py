@@ -61,6 +61,14 @@ check("same open answers and supports after reload",
 gn.shutdown()
 gn2.shutdown()
 
+gn = fresh()                                     # PR 25 review: a name the extractor lemmatises (James -> jame)
+gn.new_session()
+for t in ["James lives in Lyon.", "James is a swimmer.", "Every swimmer is brave."]:
+    gn.tell(t)
+check("a name ending in s", gn.ask("Where does James live?") == ["lyon"] and gn.ask("What is James?") == ["brave", "swimmer"]
+      and gn.ask("Who is brave?") == ["james"] and gn.ask("Who lives in Lyon?") == ["james"])
+gn.shutdown()
+
 # the bench's gold and scorer: gold built from the world's records, not from the memory
 world, oq = LO.world_data(5, 0, 12)
 check("separate generator: the world's yes/no questions are unchanged",

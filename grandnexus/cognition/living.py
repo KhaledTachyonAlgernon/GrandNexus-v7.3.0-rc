@@ -235,7 +235,8 @@ class LivingMemory:
 
     @staticmethod
     def _city_word(value: str, support: list) -> str:
-        """A residence value (in_tour) -> the city as the told sentences write it (tours), lowercase."""
+        """A residence value (in_tour) or a person (jame) -> the word as the told sentences write it (tours, james),
+        lowercase."""
         v = value[3:] if value.startswith("in_") else value
         for u in support:
             for t in re.findall(r"\w+", u["sentence"]):
@@ -274,6 +275,12 @@ class LivingMemory:
         if kind == "who_lives":                   # the city as the reader names it (the extractor writes in_tour for Tours)
             g = ATOM.match((self.extractor.extract(f"Does Somebody live in {arg}?").goals or [""])[0])
             x = g.group(4)[3:] if g and g.group(4).startswith("in_") else x
+        elif kind == "who_is":                    # the quality as the reader names it
+            g = ATOM.match((self.extractor.extract(f"Is Somebody {arg}?").goals or [""])[0])
+            x = g.group(4) if g else x
+        else:                                     # the person as the reader names it (jame for James: Graphify, PR 25)
+            g = ATOM.match((self.extractor.extract(f"Is {arg} calm?").goals or [""])[0])
+            x = g.group(3) if g else x
         elems = []
         if kind in ("where_now", "where_before", "who_lives"):
             people = [x] if kind != "who_lives" else self._people()
@@ -288,14 +295,14 @@ class LivingMemory:
                 for person, v, pol in cands:
                     d = self._decide_items(items, expl, f"live({person},{v})")
                     if d["answer"] == pol:
-                        elems.append({"value": person if kind == "who_lives" else self._city_word(v, d["support"]),
+                        elems.append({"value": self._city_word(person if kind == "who_lives" else v, d["support"]),
                                       "polarity": pol, "support": d["support"], "support_complete": d["support_complete"]})
         else:
             pairs = [(x, c) for c in self._reachable(x)] if kind == "what_is" else [(p, x) for p in self._people()]
             for p, c in pairs:
                 d = self._decide_grammar(f"is({p},{c})")
                 if d["answer"] in ("yes", "no"):
-                    elems.append({"value": c if kind == "what_is" else p, "polarity": d["answer"], "support": d["support"],
+                    elems.append({"value": c if kind == "what_is" else self._city_word(p, d["support"]), "polarity": d["answer"], "support": d["support"],
                                   "support_complete": d["support_complete"]})
         elems.sort(key=lambda e: (e["polarity"] != "yes", e["value"]))
         answer = [e["value"] if e["polarity"] == "yes" or kind == "where_before" else "not " + e["value"] for e in elems]
