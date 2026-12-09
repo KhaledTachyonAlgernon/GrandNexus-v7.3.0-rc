@@ -20,6 +20,7 @@ Generated from `grandnexus/module_status.py` (v7.3.0, logbook 64-65). core: the 
 | `grandnexus.llm_interface` | core | package of the translators (lazy exports since v7.3.0) |
 | `grandnexus.llm_interface.translator_v5` | core | Claude as anchored translator into the nexus_logic language |
 | `grandnexus.memory` | core | package of the memories (empty __init__); its own modules keep their tags |
+| `grandnexus.memory.induction` | core | hypotheses induced from told cases, kept apart from the strict channel (logbook 142-144) |
 | `grandnexus.memory.living` | core | the living bench's structured memories, moved from the tools (logbook 79-102) |
 | `grandnexus.nexus_logic` | core | language spec and reference engine (package) |
 | `grandnexus.nexus_logic.asp` | core | clingo export (differential check, 1,218/1,218) |

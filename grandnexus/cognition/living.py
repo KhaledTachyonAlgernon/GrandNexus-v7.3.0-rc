@@ -382,7 +382,7 @@ class LivingMemory:
         return out
 
     # ---- hypotheses (logbook 142, track H): induced from told cases, kept apart from the strict channel
-    HYP_T = 0.5                                   # Wilson lower bound threshold (logbook 143, set on the debug seeds)
+    HYP_T = 0.3                                   # Wilson lower bound threshold (logbook 144, set on the debug seeds 5 and 11)
 
     def cases(self) -> dict:
         """person -> (kinds told with an article, {quality: polarity}) from the told statements (grammar reader)."""

@@ -4,13 +4,13 @@ Track H (logbook 142, pre-registered, with Khaled's amendments): hypotheses kept
 Nothing of the worlds is printed or written for a measured seed (only counts and the content sha); --debug prints the
 hypotheses and the failures, and is refused outside the debug seeds 5 and 11.
 
-World v3 (seeded seed*1000+w): 24 people, 4 roles, 3 hidden rules (role, quality, polarity) never told, the fourth role
-without a rule. Sessions 0-5: 16 learners (4 per role), each told its role and 3 qualities (the ruled one with the rule's
+World v3 balanced (logbook 144; seeded seed*1000+w): 24 people, 4 roles, 2 qualities each ruled by two roles with
+opposite polarities (4 hidden rules, never told). Sessions 0-5: 16 learners (4 per role), each told its role and 3 qualities (the ruled one with the rule's
 polarity with probability 0.9, the others a fair coin). Sessions 6-11: 8 newcomers (2 per role), told their role only;
-questions on newcomers only: the ruled quality (gold: the rule's polarity with probability 0.9; 6 per world) and one
-quality drawn among the others (gold: a fair coin; 8 per world).
+questions on newcomers only: the ruled quality (gold: the rule's polarity with probability 0.9; 8 per world) and one
+quality drawn among the unruled ones (gold: a fair coin; 8 per world).
 Criteria (logbook 142):
-  H1  hypotheses at the end of session 5: precision >= 80% AND recall >= 50% (>= 30 of 60 rules on 20 worlds)
+  H1  hypotheses at the end of session 5: precision >= 80% AND recall >= 50% (>= 40 of 80 rules on 20 worlds, n°144)
   H2  ruled questions, score 1 right / 0 wrong or absent, paired by world against C_majority and C_shuffled: two-sided
       exact sign test over the worlds whose sums differ, p < 0.05 against each
   H3  every newcomer question's strict answer is unknown; world v2 yes/no verdicts equal the code of main c165642
@@ -92,7 +92,7 @@ class WorldV3:
             self.sessions[s][1].append(("coin", z, r, a, "yes" if rng.random() < 0.5 else "no"))
 
 
-BALANCED = False
+BALANCED = True                         # logbook 144: the balanced generator is the frozen one
 
 
 def world_of(seed: int, w: int) -> WorldV3:
@@ -206,9 +206,10 @@ def summarise(worlds: list, v2_new: list | None, v2_base: list | None) -> dict:
             a, b = sum(right(r, "system") for r in R), sum(right(r, ctl) for r in R)
             wins += a > b
             losses += b > a
+        ties = len(worlds) - wins - losses
         qa = [(right(r, "system"), right(r, ctl)) for x in worlds for r in x["rows"] if r["kind"] == "ruled"]
         qw, ql = sum(a > b for a, b in qa), sum(b > a for a, b in qa)
-        h2[ctl] = {"worlds_system_more": wins, "worlds_control_more": losses, "p_worlds": sign_test(wins, losses),
+        h2[ctl] = {"worlds_system_more": wins, "worlds_tied": ties, "worlds_control_more": losses, "p_worlds": sign_test(wins, losses),
                    "questions_system_only": qw, "questions_control_only": ql, "p_questions": sign_test(qw, ql)}
     rep = {}
     for kind in ("ruled", "coin"):
@@ -246,8 +247,12 @@ def main(argv=None) -> dict:
     from grandnexus.cognition.living import LivingMemory
     T = LivingMemory.HYP_T if a.threshold is None else a.threshold
     sha, kinds = content_sha(a.seed, a.worlds)
-    print(f"track H (logbook 142): seed {a.seed}, {a.worlds} worlds (world v3), questions ruled {kinds['ruled']}, "
-          f"coin {kinds['coin']}, threshold T {T}, content sha {sha}; 0 API call")
+    print(f"track H (logbook 142, 144): seed {a.seed}, {a.worlds} worlds (world v3 {'balanced' if BALANCED else 'n°142'}), "
+          f"H2 questions tied to a rule {kinds['ruled']}, coin questions {kinds['coin']}, threshold T {T}, content sha {sha}; "
+          f"0 API call")
+    need = next((k for k in range(a.worlds // 2 + 1, a.worlds + 1) if sign_test(k, a.worlds - k) < 0.05), None)
+    print(f"  two-sided exact sign test over the worlds: with no tie, at least {need} of {a.worlds} worlds won against "
+          f"each control for p < 0.05 (p({need}, {a.worlds - need}) = {sign_test(need, a.worlds - need):.4f})")
     if a.dry_run:
         return {"sha": sha, "worlds": a.worlds, "kinds": kinds, "T": T}
     if a.expect_sha and a.expect_sha != sha:
