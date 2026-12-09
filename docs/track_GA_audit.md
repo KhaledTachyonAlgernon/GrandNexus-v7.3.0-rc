@@ -9,9 +9,11 @@ then open http://127.0.0.1:8765. The page is in French; contracts, hypotheses, p
   passages cited, the engine's proof and the program's statements with their quotes. A missing trace is said as such
   (no proof recorded, citation rebuilt from every anchored statement, ambiguous anchor, technical failure).
 - Step 1 (Q1-Q3 and a comment) must be saved before the ContractNLI label and its evidence passages are shown;
-  step 2 = Q4, Q5. No option is pre-selected; "incertain" is offered everywhere.
+  step 2 = Q4, Q5. Once Q1-Q3 are saved the label is visible: changing them needs the box "je corrige après avoir
+  vu le label"; the change is marked and counted at the freeze. No option is pre-selected; "incertain" is offered everywhere.
 - Each save is appended with its time to `tests_lab/data/contractnli_runs/audit_GA_<manifest sha>.json`
   (git-ignored); a change keeps the earlier answer in the history. Stop with Ctrl+C, resume with the same command.
+- Every save needs the page's random token and a local origin: another web page cannot write the audit.
 - "Figer" works once the 40 cases are complete, writes the sha of the judgments and locks every form.
 
 ## Phase 2: free discussion after the freeze (NOT built; Khaled decides on sending and budget)

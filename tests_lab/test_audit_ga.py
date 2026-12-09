@@ -10,6 +10,7 @@ import tempfile
 import threading
 import urllib.parse
 import urllib.request
+import urllib.error
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -48,9 +49,14 @@ def main():
     base = f"http://127.0.0.1:{port}"
     get = lambda p: urllib.request.urlopen(base + p).read().decode("utf-8")
 
-    def post(p, form):
-        req = urllib.request.Request(base + p, data=urllib.parse.urlencode(form).encode("utf-8"), method="POST")
-        return urllib.request.urlopen(req).read().decode("utf-8")
+    def post(p, form, token=True, headers=None):
+        f = dict(form, token=a.token) if token else dict(form)
+        req = urllib.request.Request(base + p, data=urllib.parse.urlencode(f).encode("utf-8"), method="POST",
+                                     headers=headers or {})
+        try:
+            return urllib.request.urlopen(req).read().decode("utf-8")
+        except urllib.error.HTTPError as e:
+            return f"HTTP {e.code}"
 
     cid = next(c for c, s in a.order if s == "A" and a.rows[c]["hyp_key"] == "nda-1")
     q = urllib.parse.quote(cid)
@@ -97,13 +103,23 @@ def main():
     check("<b>x</b>" not in h, "comments escaped")
     form["q1"] = "supported"
     post("/save", form)
-    check(a.state["history"][-1]["replaces"]["answers"]["q1"] == "uncertain", "a change keeps the earlier answer in the history")
+    check(a.judgment(cid)["step1"]["answers"]["q1"] == "uncertain", "Q1-Q3 not changed after the label without the box")
+    check("je corrige après avoir vu le label" in get(f"/case?id={q}"), "the correction box is offered")
+    post("/save", dict(form, after_label="yes"))
+    check(a.judgment(cid)["step1"]["changed_after_label"] and a.state["history"][-1]["after_label"]
+          and a.state["history"][-1]["replaces"]["answers"]["q1"] == "uncertain",
+          "a correction after the label is marked and keeps the earlier answer")
+    check(post("/save", dict(form, q1="contradicted"), token=False) == "HTTP 403"
+          and a.judgment(cid)["step1"]["answers"]["q1"] == "supported", "a POST without the page token is refused")
+    check(post("/save", dict(form, q1="contradicted", after_label="yes"), headers={"Origin": "https://evil.example"}) == "HTTP 403",
+          "a POST from another origin is refused")
 
     # resume: a new instance reads the same file
     b = A.Audit(rep_path, data=data, audit_path=audit_file)
     check(b.judgment(cid)["step1"]["answers"]["q1"] == "supported", "interrupt and resume")
 
     # freeze
+    check(post("/freeze", {}, token=False) == "HTTP 403", "freeze without the token refused")
     post("/freeze", {})
     check(not a.state["frozen"], "freeze refused while cases are incomplete")
     for c2, s in a.order:
@@ -111,11 +127,14 @@ def main():
         if s == "A":
             f1["q2"] = "uncertain"
         f1.update({f"q3_{x}": "uncertain" for x in a.used(c2)})
+        if "step1" in a.judgment(c2):
+            f1["after_label"] = "yes"
         post("/save", f1)
         post("/save", {"case": c2, "step": "step2", "q4": "uncertain", "q5": "open"})
     check(all(a.complete(c2) for c2, _ in a.order), "40-style completion reached on the test draw")
     post("/freeze", {})
     check(a.state["frozen"] and len(a.state["frozen"]["judgments_sha"]) == 16, "Figer writes the sha of the judgments")
+    check(a.state["frozen"]["step1_changed_after_label"] == 1, "the freeze counts the corrections after the label")
     before = json.dumps(a.state["judgments"], sort_keys=True)
     post("/save", {"case": cid, "step": "step2", "q4": "disagree", "q5": "open"})
     check(json.dumps(a.state["judgments"], sort_keys=True) == before, "no change after the freeze")

@@ -32,6 +32,7 @@ import html
 import json
 import pathlib
 import re
+import secrets
 import sys
 import threading
 import time
@@ -101,6 +102,7 @@ class Audit:
         self.stratum = dict(self.order)
         self.path = pathlib.Path(audit_path) if audit_path else G.RAW_DIR / f"audit_GA_{self.rep['manifest_sha']}.json"
         self.lock = threading.Lock()
+        self.token = secrets.token_hex(16)        # required on every POST: another web page cannot write the audit
         if self.path.exists():
             self.state = json.loads(self.path.read_text(encoding="utf-8"))
         else:
@@ -134,11 +136,16 @@ class Audit:
                 return False, "Réponse manquante : " + ", ".join(missing)
             if step == "step2" and "step1" not in self.judgment(cid):
                 return False, "Enregistre d'abord Q1 à Q3."
+            after_label = step == "step1" and "step1" in self.judgment(cid)
+            if after_label and answers.get("after_label") != "yes":
+                return False, ("Q1 à Q3 sont déjà enregistrées et le label est visible : coche « je corrige après avoir "
+                               "vu le label » pour les modifier (la correction sera marquée).")
             j = self.state["judgments"].setdefault(cid, {})
             entry = {"case_id": cid, "step": step, "answers": answers, "at": time.strftime("%Y-%m-%dT%H:%M:%S"),
-                     "replaces": j.get(step)}
+                     "replaces": j.get(step), "after_label": after_label}
             self.state["history"].append(entry)
-            j[step] = {"answers": answers, "at": entry["at"]}
+            j[step] = {"answers": answers, "at": entry["at"],
+                       "changed_after_label": after_label or j.get(step, {}).get("changed_after_label", False)}
             self._save()
             return True, "Enregistré."
 
@@ -158,7 +165,9 @@ class Audit:
                 return False, f"{len(todo)} cas incomplets : impossible de figer."
             sha = hashlib.sha256(json.dumps(self.state["judgments"], sort_keys=True, ensure_ascii=False)
                                  .encode("utf-8")).hexdigest()[:16]
-            self.state["frozen"] = {"at": time.strftime("%Y-%m-%dT%H:%M:%S"), "judgments_sha": sha}
+            self.state["frozen"] = {"at": time.strftime("%Y-%m-%dT%H:%M:%S"), "judgments_sha": sha,
+                                    "step1_changed_after_label": sum(1 for v in self.state["judgments"].values()
+                                                                     if v.get("step1", {}).get("changed_after_label"))}
             self._save()
             return True, f"Notation figée. Empreinte {sha}."
 
@@ -279,7 +288,7 @@ def page_index(a: Audit, msg: str = "") -> str:
     fz = a.state["frozen"]
     freeze = (f"<p class=done>Notation figée le {fz['at']}, empreinte {fz['judgments_sha']}.</p>" if fz else
               '<form method=post action="/freeze" onsubmit="return confirm(\'Figer la notation ? Plus aucune modification ne sera possible.\')">'
-              f'<button {"disabled" if done < len(a.order) else ""}>Figer ma notation</button></form>')
+              f'<input type=hidden name=token value="{a.token}"><button {"disabled" if done < len(a.order) else ""}>Figer ma notation</button></form>')
     return (f"<!doctype html><meta charset=utf-8><title>Audit G-A</title><style>{CSS}</style>"
             f"<h2>Audit G-A : {done}/{len(a.order)} cas complets</h2>"
             f"<p>Rapport {html.escape(a.report_path.name)}, tirage graine {a.state['draw_seed']} "
@@ -308,17 +317,19 @@ def page_case(a: Audit, cid: str, msg: str = "") -> str:
     q1_legend = ("Q1 · Le verdict est-il soutenu par le contrat entier ?" if s == "A"
                  else "Q1 · Le contrat entier laisse-t-il bien la question ouverte ?")
     step1 = (f'<form method=post action="/save" class=box><input type=hidden name=case value="{html.escape(cid)}">'
-             f'<input type=hidden name=step value=step1><h3>Étape 1 : Q1 à Q3</h3>'
+             f'<input type=hidden name=step value=step1><input type=hidden name=token value="{a.token}"><h3>Étape 1 : Q1 à Q3</h3>'
              f'<fieldset><legend>{q1_legend}</legend>{_radio("q1", Q1_A if s == "A" else Q1_U, s1.get("q1"), frozen)}</fieldset>'
              f'{q2}{q3}<label>Commentaire libre <textarea name=comment1 rows=2 style="width:100%"{" disabled" if frozen else ""}>'
              f'{html.escape(s1.get("comment1", ""))}</textarea></label>'
-             f'<button{" disabled" if frozen else ""}>Enregistrer Q1 à Q3</button>'
+             + ('<label><input type=checkbox name=after_label value=yes> je corrige après avoir vu le label '
+                '(la correction sera marquée)</label>' if "step1" in j and not frozen else "")
+             + f'<button{" disabled" if frozen else ""}>Enregistrer Q1 à Q3</button>'
              f'{" <span class=done>enregistré le " + j["step1"]["at"] + "</span>" if "step1" in j else ""}</form>')
     if "step1" in j:
         s2 = j.get("step2", {}).get("answers", {})
         ev = ", ".join(f"P{e}" for e in ref["evidence"]) or "aucun"
         step2 = (f'<form method=post action="/save" class=box><input type=hidden name=case value="{html.escape(cid)}">'
-                 f'<input type=hidden name=step value=step2><h3>Étape 2 : label ContractNLI révélé</h3>'
+                 f'<input type=hidden name=step value=step2><input type=hidden name=token value="{a.token}"><h3>Étape 2 : label ContractNLI révélé</h3>'
                  f'<p>Label : <b>{LABEL_FR[ref["gold"]]}</b> · passages de preuve annotés : {ev}</p>'
                  f'<fieldset><legend>Q4 · Es-tu d\'accord avec ce label ?</legend>{_radio("q4", Q4, s2.get("q4"), frozen)}</fieldset>'
                  f'<fieldset><legend>Q5 · Si GrandNexus se trompe, quelle cause ?</legend>{_radio("q5", Q5, s2.get("q5"), frozen)}</fieldset>'
@@ -387,6 +398,9 @@ class Handler(BaseHTTPRequestHandler):
         n = int(self.headers.get("Content-Length", 0) or 0)
         form = {k: v[0] for k, v in urllib.parse.parse_qs(self.rfile.read(n).decode("utf-8"), keep_blank_values=True).items()}
         a = self.audit
+        origin = self.headers.get("Origin")
+        if form.pop("token", "") != a.token or (origin and not re.match(r"^http://(127\.0\.0\.1|localhost)(:\d+)?$", origin)):
+            return self._send("refusé : requête qui ne vient pas de la page d'audit", 403)
         if self.path == "/freeze":
             ok, msg = a.freeze()
             return self._redirect("/?msg=" + urllib.parse.quote(msg))
