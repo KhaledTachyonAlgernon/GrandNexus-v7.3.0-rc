@@ -12,6 +12,7 @@ Commands at the prompt:
   a sentence ending with "."      tell it (e.g. Ann is a swimmer.  /  Ann lives in Lyon.  /  Every swimmer is calm.)
   a question ending with "?"      ask it (Is Ann calm?  Where does Ann live?  Who lives in Lyon?  What is Ann?  Who is calm?)
   session                         open the next session (a later residence then replaces the earlier one)
+  why SENTENCE                    show what the reader extracts (facts, rules, logical goal), without telling or asking
   hypotheses                      list the general statements the told cases suggest (never used as facts)
   save FILE / load FILE           save or reload the memory
   quit
@@ -52,6 +53,16 @@ def handle(gn, line: str) -> bool:
                   f"{h['quality'].replace('_', ' ')}  (support {h['support']}: {', '.join(h['people'])}; "
                   f"counter {h['counter']}{': ' + ', '.join(h['counter_people']) if h['counter'] else ''})")
             show_support(h.get("stated", []))     # logbook 147: where the user stated it
+        return True
+    if low.startswith("why "):                    # logbook 148: what the grammar reader extracts, nothing told or asked
+        from grandnexus.cognition.living import open_kind
+        text = line[4:].strip()
+        e = lm.extractor.extract(text)
+        ok = open_kind(text) if text.endswith("?") else None
+        print(f"  READ facts {list(e.facts) or 'none'}; rules "
+              f"{[('No ' if u['clause'].negated else 'Every ') + u['category'] + ' ' + u['clause'].kind + ' ' + u['clause'].obj for u in e.universals] or 'none'}")
+        print(f"  GOAL {list(e.goals) if e.goals else 'no goal recognised'}"
+              + (f"  (open question: {ok[0]})" if ok else ""))
         return True
     if low.startswith("save "):
         print(f"  saved to {gn.save(line[5:].strip())}")

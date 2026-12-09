@@ -63,6 +63,15 @@ gn2.load(f)
 S2 = {(h["kind"], h["polarity"]): h["stated"] for h in gn2.core_modules["living_memory"].hypotheses()}
 check("rule already stated survives save/load", S2 == S)
 gn2.shutdown()
+import io, contextlib, importlib.util
+spec = importlib.util.spec_from_file_location("ld", "tools/living_dialogue.py"); LD = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(LD)
+n0, buf = len(lm.lab.items), io.StringIO()
+with contextlib.redirect_stdout(buf):
+    LD.handle(gn, "why Is Hugo calm?"); LD.handle(gn, "why Actually, Ann never lived in Lyon.")
+out = buf.getvalue()
+check("why: shows the goal, says when none is recognised, tells nothing (logbook 148)",
+      "is(hugo,calm)" in out and "no goal recognised" in out and len(lm.lab.items) == n0)
 gn.shutdown()
 w = LI.WorldV3(5000, balanced=True)
 quals = {a for _r, a, _p in w.rules}
