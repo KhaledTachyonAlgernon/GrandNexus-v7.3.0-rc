@@ -9,3 +9,6 @@ nexus_memory.dat
 
 # temporary run folders (logbook 105: a local run left SQLite / memory files there)
 tests_lab/resultats/**/temp_*/
+
+# ContractNLI and raw outputs of track G (logbook 127): public data, never committed
+tests_lab/data/
