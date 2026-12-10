@@ -1,0 +1,223 @@
+{
+ "seed": 11,
+ "worlds": 120,
+ "T": 0.3,
+ "cost": 0.25,
+ "cap": 5,
+ "before": {
+  "questions": 0,
+  "per_world": 0.0,
+  "ruled": {
+   "right": 49,
+   "wrong": 7,
+   "abstain": 904
+  },
+  "net_ruled": 42,
+  "net_ruled_coin": 42,
+  "gain_over_before": 0,
+  "gain_per_question": null
+ },
+ "adaptive5": {
+  "questions": 600,
+  "per_world": 5.0,
+  "ruled": {
+   "right": 414,
+   "wrong": 46,
+   "abstain": 500
+  },
+  "net_ruled": 368,
+  "net_ruled_coin": 371,
+  "gain_over_before": 326,
+  "gain_per_question": 0.543
+ },
+ "stop": {
+  "questions": 191,
+  "per_world": 1.59,
+  "ruled": {
+   "right": 276,
+   "wrong": 34,
+   "abstain": 650
+  },
+  "net_ruled": 242,
+  "net_ruled_coin": 244,
+  "gain_over_before": 200,
+  "gain_per_question": 1.047,
+  "count_distribution": {
+   "0": 24,
+   "1": 40,
+   "2": 27,
+   "3": 20,
+   "4": 8,
+   "5": 1
+  }
+ },
+ "stop_free": {
+  "questions": 191,
+  "per_world": 1.59,
+  "ruled": {
+   "right": 276,
+   "wrong": 34,
+   "abstain": 650
+  },
+  "net_ruled": 242,
+  "net_ruled_coin": 244,
+  "gain_over_before": 200,
+  "gain_per_question": 1.047,
+  "count_distribution": {
+   "0": 24,
+   "1": 40,
+   "2": 27,
+   "3": 20,
+   "4": 8,
+   "5": 1
+  }
+ },
+ "dumb": {
+  "questions": 191,
+  "per_world": 1.59,
+  "ruled": {
+   "right": 217,
+   "wrong": 25,
+   "abstain": 718
+  },
+  "net_ruled": 192,
+  "net_ruled_coin": 192,
+  "gain_over_before": 150,
+  "gain_per_question": 0.785
+ },
+ "adaptive_k": {
+  "questions": 191,
+  "per_world": 1.59,
+  "ruled": {
+   "right": 262,
+   "wrong": 30,
+   "abstain": 668
+  },
+  "net_ruled": 232,
+  "net_ruled_coin": 234,
+  "gain_over_before": 190,
+  "gain_per_question": 0.995
+ },
+ "paired_net_ruled_by_world": {
+  "stop_vs_dumb": {
+   "stop": 30,
+   "tied": 79,
+   "dumb": 11,
+   "p": 0.0043
+  },
+  "stop_vs_adaptive_k": {
+   "stop": 5,
+   "tied": 115,
+   "adaptive_k": 0,
+   "p": 0.062
+  },
+  "stop_vs_adaptive5": {
+   "stop": 1,
+   "tied": 61,
+   "adaptive5": 58,
+   "p": 2.1e-16
+  },
+  "stop_free_vs_adaptive5": {
+   "stop_free": 1,
+   "tied": 61,
+   "adaptive5": 58,
+   "p": 2.1e-16
+  }
+ },
+ "calibration": {
+  "adaptive": {
+   "questions": 600,
+   "ev_sum": 232.9,
+   "realised_oracle_sum": 323.2,
+   "realised_heldout_sum": 329,
+   "ev_ge_cost": {
+    "n": 286,
+    "mean_ev": 0.814,
+    "mean_oracle": 1.13,
+    "mean_heldout": 1.15
+   },
+   "ev_lt_cost": {
+    "n": 314,
+    "mean_ev": -0.0,
+    "mean_oracle": 0.0,
+    "mean_heldout": 0.0
+   },
+   "r_ev_oracle": 0.697,
+   "r_ev_heldout": 0.594
+  },
+  "stop": {
+   "questions": 191,
+   "ev_sum": 154.9,
+   "realised_oracle_sum": 203.2,
+   "realised_heldout_sum": 202,
+   "ev_ge_cost": {
+    "n": 191,
+    "mean_ev": 0.811,
+    "mean_oracle": 1.064,
+    "mean_heldout": 1.058
+   },
+   "ev_lt_cost": {
+    "n": 0,
+    "mean_ev": null,
+    "mean_oracle": null,
+    "mean_heldout": null
+   },
+   "r_ev_oracle": -0.04,
+   "r_ev_heldout": -0.001
+  },
+  "bins_both_arms": [
+   {
+    "ev": "[-99, 0.25)",
+    "n": 314,
+    "mean_ev": -0.0,
+    "mean_oracle": 0.0,
+    "mean_heldout": 0.0
+   },
+   {
+    "ev": "[0.25, 1.0)",
+    "n": 477,
+    "mean_ev": 0.813,
+    "mean_oracle": 1.104,
+    "mean_heldout": 1.113
+   },
+   {
+    "ev": "[1.0, 2.0)",
+    "n": 0,
+    "mean_ev": null,
+    "mean_oracle": null,
+    "mean_heldout": null
+   },
+   {
+    "ev": "[2.0, 99)",
+    "n": 0,
+    "mean_ev": null,
+    "mean_oracle": null,
+    "mean_heldout": null
+   }
+  ]
+ },
+ "guard_S_strict_unknown": {
+  "unknown": 5760,
+  "n": 5760,
+  "valid": true
+ },
+ "example": {
+  "world": 0,
+  "steps": [
+   {
+    "question": "Is Quinn patient?",
+    "answer": "yes",
+    "why": "expected gain 0.90 >= 0.25",
+    "ev": 0.9000000000000001,
+    "realised_heldout": 2,
+    "realised_oracle": 1.6
+   }
+  ],
+  "stop": {
+   "after": 1,
+   "best_expected_gain": 0.0,
+   "best_question": "Is Bob honest?",
+   "reason": "your answer would change nothing useful: best expected gain 0.00 < 0.25 net prediction"
+  }
+ }
+}
