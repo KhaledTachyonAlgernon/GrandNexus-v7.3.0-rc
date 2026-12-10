@@ -1,0 +1,239 @@
+{
+ "seed": 5,
+ "worlds": 120,
+ "T": 0.3,
+ "cost": 0.25,
+ "cap": 5,
+ "before": {
+  "questions": 0,
+  "per_world": 0.0,
+  "ruled": {
+   "right": 60,
+   "wrong": 8,
+   "abstain": 892
+  },
+  "net_ruled": 52,
+  "net_ruled_coin": 52,
+  "gain_over_before": 0,
+  "gain_per_question": null
+ },
+ "adaptive5": {
+  "questions": 600,
+  "per_world": 5.0,
+  "ruled": {
+   "right": 397,
+   "wrong": 49,
+   "abstain": 514
+  },
+  "net_ruled": 348,
+  "net_ruled_coin": 345,
+  "gain_over_before": 296,
+  "gain_per_question": 0.493
+ },
+ "stop": {
+  "questions": 175,
+  "per_world": 1.46,
+  "ruled": {
+   "right": 273,
+   "wrong": 35,
+   "abstain": 652
+  },
+  "net_ruled": 238,
+  "net_ruled_coin": 234,
+  "gain_over_before": 186,
+  "gain_per_question": 1.063,
+  "count_distribution": {
+   "0": 24,
+   "1": 42,
+   "2": 34,
+   "3": 16,
+   "4": 3,
+   "5": 1
+  }
+ },
+ "stop_free": {
+  "questions": 175,
+  "per_world": 1.46,
+  "ruled": {
+   "right": 273,
+   "wrong": 35,
+   "abstain": 652
+  },
+  "net_ruled": 238,
+  "net_ruled_coin": 234,
+  "gain_over_before": 186,
+  "gain_per_question": 1.063,
+  "count_distribution": {
+   "0": 24,
+   "1": 42,
+   "2": 34,
+   "3": 16,
+   "4": 3,
+   "5": 1
+  }
+ },
+ "dumb": {
+  "questions": 175,
+  "per_world": 1.46,
+  "ruled": {
+   "right": 200,
+   "wrong": 30,
+   "abstain": 730
+  },
+  "net_ruled": 170,
+  "net_ruled_coin": 166,
+  "gain_over_before": 118,
+  "gain_per_question": 0.674
+ },
+ "adaptive_k": {
+  "questions": 175,
+  "per_world": 1.46,
+  "ruled": {
+   "right": 260,
+   "wrong": 34,
+   "abstain": 666
+  },
+  "net_ruled": 226,
+  "net_ruled_coin": 222,
+  "gain_over_before": 174,
+  "gain_per_question": 0.994
+ },
+ "paired_net_ruled_by_world": {
+  "stop_vs_dumb": {
+   "stop": 32,
+   "tied": 81,
+   "dumb": 7,
+   "p": 7e-05
+  },
+  "stop_vs_adaptive_k": {
+   "stop": 6,
+   "tied": 114,
+   "adaptive_k": 0,
+   "p": 0.031
+  },
+  "stop_vs_adaptive5": {
+   "stop": 0,
+   "tied": 70,
+   "adaptive5": 50,
+   "p": 1.8e-15
+  },
+  "stop_free_vs_adaptive5": {
+   "stop_free": 0,
+   "tied": 70,
+   "adaptive5": 50,
+   "p": 1.8e-15
+  }
+ },
+ "calibration": {
+  "adaptive": {
+   "questions": 600,
+   "ev_sum": 219.5,
+   "realised_oracle_sum": 302.4,
+   "realised_heldout_sum": 293,
+   "ev_ge_cost": {
+    "n": 270,
+    "mean_ev": 0.813,
+    "mean_oracle": 1.12,
+    "mean_heldout": 1.085
+   },
+   "ev_lt_cost": {
+    "n": 330,
+    "mean_ev": -0.0,
+    "mean_oracle": 0.0,
+    "mean_heldout": 0.0
+   },
+   "r_ev_oracle": 0.736,
+   "r_ev_heldout": 0.587
+  },
+  "stop": {
+   "questions": 175,
+   "ev_sum": 142.5,
+   "realised_oracle_sum": 192.0,
+   "realised_heldout_sum": 182,
+   "ev_ge_cost": {
+    "n": 175,
+    "mean_ev": 0.814,
+    "mean_oracle": 1.097,
+    "mean_heldout": 1.04
+   },
+   "ev_lt_cost": {
+    "n": 0,
+    "mean_ev": null,
+    "mean_oracle": null,
+    "mean_heldout": null
+   },
+   "r_ev_oracle": 0.051,
+   "r_ev_heldout": 0.045
+  },
+  "bins_both_arms": [
+   {
+    "ev": "[-99, 0.25)",
+    "n": 330,
+    "mean_ev": -0.0,
+    "mean_oracle": 0.0,
+    "mean_heldout": 0.0
+   },
+   {
+    "ev": "[0.25, 1.0)",
+    "n": 445,
+    "mean_ev": 0.813,
+    "mean_oracle": 1.111,
+    "mean_heldout": 1.067
+   },
+   {
+    "ev": "[1.0, 2.0)",
+    "n": 0,
+    "mean_ev": null,
+    "mean_oracle": null,
+    "mean_heldout": null
+   },
+   {
+    "ev": "[2.0, 99)",
+    "n": 0,
+    "mean_ev": null,
+    "mean_oracle": null,
+    "mean_heldout": null
+   }
+  ]
+ },
+ "guard_S_strict_unknown": {
+  "unknown": 5760,
+  "n": 5760,
+  "valid": true
+ },
+ "example": {
+  "world": 0,
+  "steps": [
+   {
+    "question": "Is Frank curious?",
+    "answer": "no",
+    "why": "expected gain 0.90 >= 0.25",
+    "ev": 0.9000000000000001,
+    "realised_heldout": 0,
+    "realised_oracle": 0.0
+   },
+   {
+    "question": "Is Ivan curious?",
+    "answer": "no",
+    "why": "expected gain 0.40 >= 0.25",
+    "ev": 0.3999999999999999,
+    "realised_heldout": 2,
+    "realised_oracle": 1.6
+   },
+   {
+    "question": "Is Sam curious?",
+    "answer": "yes",
+    "why": "expected gain 0.40 >= 0.25",
+    "ev": 0.3999999999999999,
+    "realised_heldout": 2,
+    "realised_oracle": 1.6
+   }
+  ],
+  "stop": {
+   "after": 3,
+   "best_expected_gain": 0.0,
+   "best_question": "Is Karl calm?",
+   "reason": "your answer would change nothing useful: best expected gain 0.00 < 0.25 net prediction"
+  }
+ }
+}

@@ -1,0 +1,194 @@
+{
+ "seed": 5,
+ "worlds": 120,
+ "T": 0.3,
+ "cost": 1.0,
+ "cap": 5,
+ "before": {
+  "questions": 0,
+  "per_world": 0.0,
+  "ruled": {
+   "right": 60,
+   "wrong": 8,
+   "abstain": 892
+  },
+  "net_ruled": 52,
+  "net_ruled_coin": 52,
+  "gain_over_before": 0,
+  "gain_per_question": null
+ },
+ "adaptive5": {
+  "questions": 600,
+  "per_world": 5.0,
+  "ruled": {
+   "right": 397,
+   "wrong": 49,
+   "abstain": 514
+  },
+  "net_ruled": 348,
+  "net_ruled_coin": 345,
+  "gain_over_before": 296,
+  "gain_per_question": 0.493
+ },
+ "stop": {
+  "questions": 0,
+  "per_world": 0.0,
+  "ruled": {
+   "right": 60,
+   "wrong": 8,
+   "abstain": 892
+  },
+  "net_ruled": 52,
+  "net_ruled_coin": 52,
+  "gain_over_before": 0,
+  "gain_per_question": null,
+  "count_distribution": {
+   "0": 120
+  }
+ },
+ "stop_free": {
+  "questions": 0,
+  "per_world": 0.0,
+  "ruled": {
+   "right": 60,
+   "wrong": 8,
+   "abstain": 892
+  },
+  "net_ruled": 52,
+  "net_ruled_coin": 52,
+  "gain_over_before": 0,
+  "gain_per_question": null,
+  "count_distribution": {
+   "0": 120
+  }
+ },
+ "dumb": {
+  "questions": 0,
+  "per_world": 0.0,
+  "ruled": {
+   "right": 60,
+   "wrong": 8,
+   "abstain": 892
+  },
+  "net_ruled": 52,
+  "net_ruled_coin": 52,
+  "gain_over_before": 0,
+  "gain_per_question": null
+ },
+ "adaptive_k": {
+  "questions": 0,
+  "per_world": 0.0,
+  "ruled": {
+   "right": 60,
+   "wrong": 8,
+   "abstain": 892
+  },
+  "net_ruled": 52,
+  "net_ruled_coin": 52,
+  "gain_over_before": 0,
+  "gain_per_question": null
+ },
+ "paired_net_ruled_by_world": {
+  "stop_vs_dumb": {
+   "stop": 0,
+   "tied": 120,
+   "dumb": 0,
+   "p": 1.0
+  },
+  "stop_vs_adaptive_k": {
+   "stop": 0,
+   "tied": 120,
+   "adaptive_k": 0,
+   "p": 1.0
+  },
+  "stop_vs_adaptive5": {
+   "stop": 1,
+   "tied": 20,
+   "adaptive5": 99,
+   "p": 1.6e-28
+  },
+  "stop_free_vs_adaptive5": {
+   "stop_free": 1,
+   "tied": 20,
+   "adaptive5": 99,
+   "p": 1.6e-28
+  }
+ },
+ "calibration": {
+  "adaptive": {
+   "questions": 600,
+   "ev_sum": 219.5,
+   "realised_oracle_sum": 302.4,
+   "realised_heldout_sum": 293,
+   "ev_ge_cost": {
+    "n": 0,
+    "mean_ev": null,
+    "mean_oracle": null,
+    "mean_heldout": null
+   },
+   "ev_lt_cost": {
+    "n": 600,
+    "mean_ev": 0.366,
+    "mean_oracle": 0.504,
+    "mean_heldout": 0.488
+   },
+   "r_ev_oracle": 0.736,
+   "r_ev_heldout": 0.587
+  },
+  "stop": {
+   "questions": 0,
+   "ev_sum": 0,
+   "realised_oracle_sum": 0,
+   "realised_heldout_sum": 0,
+   "ev_ge_cost": {
+    "n": 0,
+    "mean_ev": null,
+    "mean_oracle": null,
+    "mean_heldout": null
+   },
+   "ev_lt_cost": {
+    "n": 0,
+    "mean_ev": null,
+    "mean_oracle": null,
+    "mean_heldout": null
+   },
+   "r_ev_oracle": null,
+   "r_ev_heldout": null
+  },
+  "bins_both_arms": [
+   {
+    "ev": "[-99, 0.25)",
+    "n": 330,
+    "mean_ev": -0.0,
+    "mean_oracle": 0.0,
+    "mean_heldout": 0.0
+   },
+   {
+    "ev": "[0.25, 1.0)",
+    "n": 270,
+    "mean_ev": 0.813,
+    "mean_oracle": 1.12,
+    "mean_heldout": 1.085
+   },
+   {
+    "ev": "[1.0, 2.0)",
+    "n": 0,
+    "mean_ev": null,
+    "mean_oracle": null,
+    "mean_heldout": null
+   },
+   {
+    "ev": "[2.0, 99)",
+    "n": 0,
+    "mean_ev": null,
+    "mean_oracle": null,
+    "mean_heldout": null
+   }
+  ]
+ },
+ "guard_S_strict_unknown": {
+  "unknown": 5760,
+  "n": 5760,
+  "valid": true
+ }
+}
