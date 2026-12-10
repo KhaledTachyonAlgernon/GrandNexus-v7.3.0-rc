@@ -1,0 +1,71 @@
+{
+ "track": "RL",
+ "logbook": 156,
+ "args": {
+  "seed": 53,
+  "worlds": 20,
+  "sessions": 12,
+  "expect_sha": "f9d73755c79337d4",
+  "dry_run": false,
+  "scripted": false,
+  "debug": false
+ },
+ "content_sha": "f9d73755c79337d4",
+ "result": {
+  "questions": 400,
+  "R1_exact": [
+   400,
+   400,
+   100.0
+  ],
+  "R2_asserted_errors": 0,
+  "R3_elements": [
+   232,
+   232
+  ],
+  "counter_proof_elements": [
+   232,
+   232
+  ],
+  "R4_failed_readings": [
+   0,
+   240,
+   0.0
+  ],
+  "where_before_with_a_city": 68,
+  "where_before_with_a_city_exact": 68,
+  "empty_gold": 195,
+  "C_words_exact": 400,
+  "C_words_asserted": 0,
+  "grammar_reader_exact": 400,
+  "discordant_with_grammar": {
+   "llm_only": 0,
+   "grammar_only": 0
+  },
+  "per_kind": {
+   "where_now": {
+    "n": 189,
+    "exact": 189,
+    "wrong": 0,
+    "missing": 0,
+    "C_words": 189
+   },
+   "where_before": {
+    "n": 211,
+    "exact": 211,
+    "wrong": 0,
+    "missing": 0,
+    "C_words": 211
+   }
+  },
+  "pass": {
+   "R1": true,
+   "R2": true,
+   "R3": true,
+   "R4": true
+  }
+ },
+ "calls": 240,
+ "usd": 0.7771,
+ "seconds": 450.1
+}
