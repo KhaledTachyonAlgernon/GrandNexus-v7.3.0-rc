@@ -30,6 +30,11 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 
+# logbook 151: why names the residence asked, current or former
+OPEN_LABEL = {"where_now": ", current residence", "where_before": ", former residences (never the current one)",
+              "who_lives": ", people whose current residence it is"}
+
+
 def show_support(sup: list, indent: str = "      ") -> None:
     for u in sup:
         print(f"{indent}<- session {u['session']}: {u['sentence']}")
@@ -80,8 +85,10 @@ def handle(gn, line: str) -> bool:
         ok = open_kind(text) if text.endswith("?") else None
         print(f"  READ facts {list(e.facts) or 'none'}; rules "
               f"{[('No ' if u['clause'].negated else 'Every ') + u['category'] + ' ' + u['clause'].kind + ' ' + u['clause'].obj for u in e.universals] or 'none'}")
-        print(f"  GOAL {list(e.goals) if e.goals else 'no goal recognised'}"
-              + (f"  (open question: {ok[0]})" if ok else ""))
+        if ok:                                    # an open question: the memory's own query, not the extractor's atom
+            print(f"  GOAL open question {ok[0]} about {ok[1]}{OPEN_LABEL.get(ok[0], '')}")
+        else:
+            print(f"  GOAL {list(e.goals) if e.goals else 'no goal recognised'}")
         return True
     if low.startswith("save "):
         print(f"  saved to {gn.save(line[5:].strip())}")
@@ -93,13 +100,15 @@ def handle(gn, line: str) -> bool:
         d = gn.ask(line, detail=True)
         if "open" in d:
             if not d["answers"]:
-                print("  FACT: I don't know (nothing told settles it)")
+                print("  FACT: I don't know " + ("(this reader does not handle this kind of open question)"
+                                                 if d.get("unhandled") else "(nothing told settles it)"))
             for e in d["answers"]:
                 print(f"  FACT: {'' if e['polarity'] == 'yes' or d['open'] == 'where_before' else 'not '}{e['value']}"
                       f"{' (before)' if d['open'] == 'where_before' else ''}")
                 show_support(e["support"])
             return True
-        print(f"  FACT: {d['answer']}")
+        print(f"  FACT: {d['answer']}" + ("  (an open question in free wording: not handled, I abstain)"
+                                          if d.get("open_unhandled") else ""))
         show_support(d.get("support", []))
         if d["answer"] == "unknown":
             c = d.get("conjecture")

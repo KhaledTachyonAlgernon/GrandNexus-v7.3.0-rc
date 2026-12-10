@@ -172,8 +172,8 @@ class LivingMemory:
         {"session", "journal", "sentence"} in telling order, [] when the engine used nothing."""
         if pipeline not in PIPELINES:
             raise ValueError(f"unknown pipeline {pipeline!r} ({', '.join(PIPELINES)})")
-        if pipeline == "structured" and self.reader == "grammar" and open_kind(question) is not None:
-            out = self._ask_open_grammar(question)
+        if pipeline == "structured" and open_kind(question) is not None:
+            out = self._ask_open_grammar(question) if self.reader == "grammar" else self._ask_open_translator(question)
             return out if detail else out["answer"]
         if pipeline == "always_unknown":
             out = {"answer": "unknown", "facts": 0, "goal": None}
@@ -474,6 +474,40 @@ class LivingMemory:
         answer = [e["value"] if e["polarity"] == "yes" or kind == "where_before" else "not " + e["value"] for e in elems]
         return {"answer": answer, "open": kind, "answers": elems, "facts": sum(len(e["support"]) for e in elems)}
 
+    def _ask_open_translator(self, question: str) -> dict:
+        """Logbook 151: an open question in canonical wording on the LLM reader, 0 call. Residence (where_now,
+        where_before) is read from the memory's own residence events (succession, logbook 77), each element decided by
+        the strict engine on its statements and cited with its sources; the other kinds are not handled: the answer is
+        "I don't know" ([]), flagged "unhandled"."""
+        from grandnexus.memory.living import explain_event
+        from grandnexus.nexus_logic import decide, parse
+        kind, arg = open_kind(question)
+        if kind not in ("where_now", "where_before"):
+            return {"answer": [], "open": kind, "answers": [], "facts": 0, "unhandled": True}
+        person = arg.lower()
+        evs = [e for e in self.mem.epi.events.values()
+               if (e.metadata or {}).get("relation") == "lives_in" and (e.metadata or {}).get("subject") == person]
+        cur = [e for e in evs if not e.metadata.get("derived") and not e.metadata.get("superseded_by")][-1:]
+        if kind == "where_now":
+            cands = [(e, e.metadata["value"], "yes", [e.metadata.get("src")]) for e in cur]
+        else:
+            now = cur[0].metadata["value"] if cur else None
+            neg = [e for e in evs if e.metadata.get("derived") and not e.metadata.get("superseded_by")
+                   and e.metadata["value"] != now]
+            cands = [(e, e.metadata["value"], "no", explain_event(self.mem.epi, e, "src")) for e in neg]
+        elems, seen = [], set()
+        for e, v, pol, srcs in cands:
+            if v in seen:
+                continue
+            verdict_ = decide(parse(f"{e.content}.\n? lives_in({person}, {v}).", require_anchor=False), use_knowledge=False)
+            if verdict_.answer == pol:                       # the strict engine settles it from that statement alone
+                seen.add(v)
+                sup = self._support([x for x in srcs if x is not None])
+                elems.append({"value": v, "polarity": pol, "support": sup, "support_complete": bool(sup) and None not in srcs})
+        elems.sort(key=lambda e: e["value"])
+        return {"answer": [e["value"] for e in elems], "open": kind, "answers": elems,
+                "facts": sum(len(e["support"]) for e in elems)}
+
     def _support(self, srcs: list) -> list:
         """Sources -> [{"session", "journal", "sentence"}], deduplicated, in telling order (logbook 130)."""
         out = {}
@@ -523,6 +557,10 @@ class LivingMemory:
         except Exception:  # noqa: BLE001  (a failed question reading counts as unknown, logbook 91)
             return {"answer": "unknown", "facts": 0, "goal": None, "failed": True, "route": "translator"}
         prog = parse(r["program"])
+        g = (goal_of_program(prog) or (None,))[0]
+        if g and re.search(r"[(,]\s*[A-Z_]", g):            # logbook 151: an open question in free wording (a variable
+            return {"answer": "unknown", "facts": 0, "goal": g, "route": "translator", "program": r["program"],   # in the
+                    "lines": [], "support": [], "support_complete": True, "open_unhandled": True}             # goal): abstain
         ans, n, goal, lines = self.mem.decide_goal(prog, detail=True)
         sup, ok = self._support_of_lines(lines, goal, ans) if goal else ([], True)
         return {"answer": ans, "facts": n, "goal": goal or (goal_of_program(prog) or (None,))[0], "route": "translator",

@@ -129,5 +129,28 @@ with contextlib.redirect_stdout(io.StringIO()):
 check("reader_compare: both readers run offline with a scripted client, counts as announced (logbook 149)",
       rc["readings"] == 5 and rc["questions"] == 6 and 0 < rc["calls"] <= rc["calls_worst"])
 
+# logbook 151: open questions on the LLM reader (canned readings, 0 call)
+from grandnexus.llm_interface.translator_v5 import FakeClient       # noqa: E402
+canned = ['lives_in(ann, lyon). @ "Ann lives in Lyon"', 'lives_in(ann, marseille). @ "Ann lives in Marseille"',
+          '? lives_in(ann, City).', 'lives_in(ann, lyon). @ "Ann lives in Lyon"']
+gt, trt = RC.boot_reader("translator", FakeClient(canned))
+gt.tell("Ann lives in Lyon.")
+gt.new_session()
+gt.tell("Ann lives in Marseille.")
+now, bef = gt.ask("Where does Ann live?", detail=True), gt.ask("Where did Ann live before?", detail=True)
+check("LLM reader: where now = marseille, cited", now["answer"] == ["marseille"]
+      and [u["sentence"] for u in now["answers"][0]["support"]] == ["Ann lives in Marseille"])
+check("LLM reader: where before = lyon, cited with the move", bef["answer"] == ["lyon"]
+      and [(u["session"], u["sentence"]) for u in bef["answers"][0]["support"]] == [(0, "Ann lives in Lyon"), (1, "Ann lives in Marseille")])
+check("LLM reader: canonical open questions make no call", len(trt.receipts) == 2)
+check("LLM reader: who lives in / what is not handled: I don't know",
+      gt.ask("Who lives in Lyon?", detail=True)["unhandled"] and gt.ask("What is Ann?") == [])
+fw = gt.ask("Where was Ann living?", detail=True)
+check("LLM reader: open question in free wording (variable goal): abstains", fw["answer"] == "unknown" and fw["open_unhandled"])
+gt.new_session()
+gt.tell("Ann lives in Lyon.")
+check("LLM reader: back to Lyon: current lyon, former marseille only (never the current city)",
+      gt.ask("Where does Ann live?") == ["lyon"] and gt.ask("Where did Ann live before?") == ["marseille"])
+
 print("FAIL: " + ", ".join(FAIL) if FAIL else "ALL OK")
 sys.exit(1 if FAIL else 0)
