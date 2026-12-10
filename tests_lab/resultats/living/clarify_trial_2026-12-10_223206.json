@@ -1,0 +1,182 @@
+{
+ "logbook": 165,
+ "order": [
+  "enough_information",
+  "two_readings"
+ ],
+ "situations": [
+  {
+   "id": "enough_information",
+   "context": [
+    "Rita lives in Lille.",
+    "Ivan lives in Lille.",
+    "Rita is a baker."
+   ],
+   "message": "Rita moved to Caen.",
+   "edited": false,
+   "readings": [
+    "move"
+   ],
+   "answers_by_reading": {
+    "move": {
+     "Where does Rita live?": "caen",
+     "Where did Rita live before?": "lille",
+     "Who lives in Lille?": "ivan",
+     "Who lives in Caen?": "rita"
+    }
+   },
+   "questions_that_differ": [],
+   "asked": false,
+   "reply": null,
+   "kept_readings": [
+    "move"
+   ],
+   "free_questions": [
+    [
+     "Where does Rita live?",
+     "caen"
+    ],
+    [
+     "Where did Rita live before?",
+     "lille"
+    ],
+    [
+     "Who lives in Lille?",
+     "ivan"
+    ],
+    [
+     "and ?",
+     "unknown"
+    ]
+   ],
+   "rating": "no opinion",
+   "comment": "Perfect when he did exactly what was needed without asking unnecessary questions"
+  },
+  {
+   "id": "two_readings",
+   "context": [
+    "Zoe lives in Rouen.",
+    "Hugo lives in Rouen.",
+    "Zoe is a pilot."
+   ],
+   "message": "Zoe lives in Lyon.",
+   "edited": false,
+   "readings": [
+    "mistake",
+    "move"
+   ],
+   "answers_by_reading": {
+    "mistake": {
+     "Where does Zoe live?": "lyon",
+     "Where did Zoe live before?": "I don't know",
+     "Who lives in Rouen?": "hugo",
+     "Who lives in Lyon?": "zoe"
+    },
+    "move": {
+     "Where does Zoe live?": "lyon",
+     "Where did Zoe live before?": "rouen",
+     "Who lives in Rouen?": "hugo",
+     "Who lives in Lyon?": "zoe"
+    }
+   },
+   "questions_that_differ": [
+    "Where did Zoe live before?"
+   ],
+   "asked": true,
+   "reply": "moved",
+   "kept_readings": [
+    "move"
+   ],
+   "free_questions": [
+    [
+     "Where does Zoe live?",
+     "lyon"
+    ],
+    [
+     "Where did Zoe live before?",
+     "rouen"
+    ],
+    [
+     "Who lives in Rouen?",
+     "hugo"
+    ]
+   ],
+   "rating": "the follow-up question helped me",
+   "comment": ""
+  }
+ ],
+ "stamp": "2026-12-10_223206",
+ "transcript": [
+  "Blind dialogue trial (sandbox, offline, 0 API call). Two short situations, in a random order.",
+  "\n=== Situation 1 ===",
+  "Earlier you told GrandNexus where Rita lives. Today you learn that Rita is in Caen.",
+  "GrandNexus already knows (session 0):",
+  "   Rita lives in Lille.",
+  "   Ivan lives in Lille.",
+  "   Rita is a baker.",
+  "Your message (press Enter to send it as is, or type your own): Rita moved to Caen.",
+  "> ",
+  "  GrandNexus: noted: Rita lives in Caen; Lille becomes a former residence.",
+  "Ask GrandNexus what you like (questions ending with '?'), e.g. Where does Rita live?  Where did Rita live before?  Who lives in Lille?",
+  "Type 'end' when you are done with this situation.",
+  "? Where does Rita live?",
+  "  GrandNexus: caen",
+  "? Where did Rita live before?",
+  "  GrandNexus: lille",
+  "? Who lives in Lille?",
+  "  GrandNexus: ivan",
+  "? and ?",
+  "  GrandNexus: unknown",
+  "? end",
+  "\nYour opinion, BEFORE any explanation:",
+  "   1  the follow-up question helped me",
+  "   2  it was superfluous",
+  "   3  I would have liked it to ask me for a precision",
+  "   4  no opinion",
+  "> 4",
+  "A comment (optional, Enter to skip): Perfect when he did exactly what was needed without asking unnecessary questions",
+  "\n--- What GrandNexus did and why ---",
+  "  It answered directly: your message has one reading (a move), fixed by the word(s) ['moved'].",
+  "  What it then holds:",
+  "     Where does Rita live?          caen",
+  "     Where did Rita live before?    lille",
+  "     Who lives in Lille?            ivan",
+  "     Who lives in Caen?             rita",
+  "  Controls: 'never ask' would have recorded a move by default (Where does Rita live? caen; Where did Rita live before? lille); 'always ask' would have asked here too, about a reading your message already settles.",
+  "\n=== Situation 2 ===",
+  "Earlier you told GrandNexus where Zoe lives. Today you learn that Zoe is in Lyon.",
+  "GrandNexus already knows (session 0):",
+  "   Zoe lives in Rouen.",
+  "   Hugo lives in Rouen.",
+  "   Zoe is a pilot.",
+  "Your message (press Enter to send it as is, or type your own): Zoe lives in Lyon.",
+  "> ",
+  "  GrandNexus: before I record it: did Zoe move from Rouen to Lyon, or was \"Zoe lives in Rouen.\" a mistake?",
+  "  (answer: moved / mistake / pass)",
+  "> moved",
+  "  GrandNexus: noted: Zoe lives in Lyon; Rouen becomes a former residence.",
+  "Ask GrandNexus what you like (questions ending with '?'), e.g. Where does Zoe live?  Where did Zoe live before?  Who lives in Rouen?",
+  "Type 'end' when you are done with this situation.",
+  "? Where does Zoe live?",
+  "  GrandNexus: lyon",
+  "? Where did Zoe live before?",
+  "  GrandNexus: rouen",
+  "? Who lives in Rouen?",
+  "  GrandNexus: hugo",
+  "? end",
+  "\nYour opinion, BEFORE any explanation:",
+  "   1  the follow-up question helped me",
+  "   2  it was superfluous",
+  "   3  I would have liked it to ask me for a precision",
+  "   4  no opinion",
+  "> 1",
+  "A comment (optional, Enter to skip): ",
+  "\n--- What GrandNexus did and why ---",
+  "  Your message had two readings, a move and a correction of an earlier mistake. It replayed both on copies of",
+  "  its memory; these answers differ, so your answer was worth asking for:",
+  "     Where did Zoe live before?     if moved: rouen          if mistake: I don't know",
+  "  These were the same either way: Where does Zoe live? lyon; Who lives in Rouen? hugo; Who lives in Lyon? zoe",
+  "  Your answer \"moved\" settled them: Where did Zoe live before? rouen",
+  "  Controls: 'never ask' would have recorded a move by default (Where did Zoe live before? rouen); 'always ask' would have asked here too."
+ ]
+}

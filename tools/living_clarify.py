@@ -39,7 +39,8 @@ RESULTS_DIR = ROOT / "tests_lab" / "resultats" / "living"
 NAMES = ["Ann", "Dan", "Eve", "Hugo", "Lea", "Tom", "Max", "Zoe", "Ivan", "Nina", "Paul", "Rita"]
 CITIES = ["Lyon", "Paris", "Lille", "Nice", "Rouen", "Dijon", "Brest", "Metz", "Caen", "Toulon"]
 RATINGS = {"1": "the follow-up question helped me", "2": "it was superfluous",
-           "3": "I would have liked it to ask me for a precision", "4": "no opinion"}
+           "3": "I would have liked it to ask me for a precision", "4": "no opinion",
+           "5": "answering directly was right"}             # logbook 166: missing from the first run
 MOVE_WORDS = {"moved", "move", "moves", "now", "longer", "anymore"}
 FIX_WORDS = {"actually", "fact", "mistake", "wrong", "correction"}
 
@@ -201,7 +202,7 @@ def run_situation(k: int, s: dict, inp, out) -> dict:
             r = inp("> ").strip()
             if r in RATINGS:
                 break
-            out("  (1, 2, 3 or 4)")
+            out("  (1, 2, 3, 4 or 5)")
         rec["rating"] = RATINGS[r]
         rec["comment"] = inp("A comment (optional, Enter to skip): ").strip()
         out("\n--- What GrandNexus did and why ---")
