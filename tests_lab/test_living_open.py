@@ -152,5 +152,24 @@ gt.tell("Ann lives in Lyon.")
 check("LLM reader: back to Lyon: current lyon, former marseille only (never the current city)",
       gt.ask("Where does Ann live?") == ["lyon"] and gt.ask("Where did Ann live before?") == ["marseille"])
 
+# logbook 153 (Codex review): provenance of "where before" by replaying the citations alone
+g = fresh()
+g.tell("Ann lives in Lyon.")
+g.tell("Bob is a swimmer.")
+g.new_session()
+g.tell("Ann lives in Marseille.")
+el = g.ask("Where did Ann live before?", detail=True)["answers"][0]
+check("where before: replaying only the cited sentences gives Lyon back as former residence",
+      LO.replay_open(el["support"], "Where did Ann live before?") == [("lyon", "no")])
+weak = [{"session": 0, "sentence": "Ann does not live in Lyon."}]
+check("where before: a statement that Ann does not live in Lyon is not enough",
+      LO.replay_open(weak, "Where did Ann live before?") == [])
+check("where before: the new residence alone is not enough",
+      LO.replay_open([{"session": 1, "sentence": "Ann lives in Marseille."}], "Where did Ann live before?") == [])
+g.shutdown()
+gw, _trw = RC.boot_reader("translator", FakeClient(['not lives_in(ann, lyon). @ "Ann does not live in Lyon"']))
+gw.tell("Ann does not live in Lyon.")
+check("LLM reader: a told negation alone gives no former residence", gw.ask("Where did Ann live before?") == [])
+
 print("FAIL: " + ", ".join(FAIL) if FAIL else "ALL OK")
 sys.exit(1 if FAIL else 0)
