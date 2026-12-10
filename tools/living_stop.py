@@ -12,7 +12,7 @@ Stop rule by expected value of the answer. Before each question, for every possi
 GrandNexus asks the question of largest EV if EV >= COST (1.0 net prediction, fixed in logbook 164 before any run),
 otherwise it stops and says why.
 
-Draft rules (logbook 167, debug seeds only): stop2 (two-step value) and rate (gain per question of a two-question plan).
+Draft rules (logbook 167-168, debug seeds only): stop2 (two-step value), rate (gain per question of a two-question plan), look3 (best plan of up to 3 questions).
 Arms: adaptive5 (n°163, always 5), stop (cap 5), stop_free (no cap), dumb (adaptive cut after the stop arm's counts
 permuted across worlds), adaptive_k (adaptive cut at the stop arm's own count in the same world).
 Calibration: EV before each question of adaptive5 and stop vs realised change of the held-out net (ruled + coin) and of
@@ -143,6 +143,55 @@ def rate_plan(cases: dict, T: float, p: str, q: str, left: list, r: float) -> fl
     return (val - v0) / nq
 
 
+def plan_value(cases: dict, T: float, left: list, depth: int = 3) -> tuple:
+    """Logbook 168: value of the best plan of up to `depth` questions (expectimax over yes / no, stopping allowed at each
+    step): W_d(c) = max(0, max_q sum_a P(a) [V(c + a) - V(c) + W_{d-1}(c + a)]). Questions on people with the same kinds
+    and the same quality are interchangeable, so one question per class is examined at each level; states are memoised by
+    the answers added. Returns (W_depth, index in `left` of the best first question or None)."""
+    newcomers, quals = grid(cases)
+    vmemo: dict = {}
+    wmemo: dict = {}
+
+    def state(added):
+        c = cases
+        for p, q, v in added:
+            c = with_answer(c, p, q, v)
+        return c
+
+    def V(added):
+        if added not in vmemo:
+            vmemo[added] = value(state(added), T, newcomers, quals)
+        return vmemo[added]
+
+    def W(added, d):
+        if d == 0:
+            return 0.0, None
+        key = (added, d)
+        if key in wmemo:
+            return wmemo[key]
+        c = state(added)
+        asked = {(p, q) for p, q, _ in added}
+        seen, best, arg = set(), 0.0, None
+        for i, (p, q, _v) in enumerate(left):
+            if (p, q) in asked:
+                continue
+            cls = (frozenset(c.get(p.lower(), (set(), {}))[0]), q)
+            if cls in seen:
+                continue
+            seen.add(cls)
+            py = p_yes(c, T, p, q)
+            tot = 0.0
+            for v, pv in ((True, py), (False, 1 - py)):
+                a2 = added | {(p, q, v)}
+                tot += pv * (V(a2) - V(added) + W(a2, d - 1)[0])
+            if tot > best + 1e-12:
+                best, arg = tot, i
+        wmemo[key] = (best, arg)
+        return best, arg
+
+    return W(frozenset(), depth)
+
+
 def net_of(preds: list, kinds=("ruled",)) -> int:
     return sum((x["answer"] == x["gold"]) - (x["answer"] not in (None, x["gold"])) for x in preds if x["kind"] in kinds)
 
@@ -151,7 +200,7 @@ def run_arm(initial: list, pool: list, heldout: list, policy: str, seed: int, w:
     gn = boot_grammar()
     lm = gn.core_modules["living_memory"]
     lm.HYP_T = T
-    cap = BUDGET if policy in ("adaptive", "stop", "stop2", "rate") else len(pool)
+    cap = BUDGET if policy in ("adaptive", "stop", "stop2", "rate", "look3") else len(pool)
     try:
         gn.new_session()
         for f in initial:
@@ -162,7 +211,15 @@ def run_arm(initial: list, pool: list, heldout: list, policy: str, seed: int, w:
         left, steps, stop = list(pool), [], None
         while len(steps) < cap and left:
             cases = lm.cases()
-            if policy == "adaptive":
+            if policy == "look3":                     # logbook 168: best plan of up to 3 questions, stop below COST
+                e, i = plan_value(cases, T, left, 3)
+                if i is None or e < COST:
+                    stop = {"after": len(steps), "best_expected_gain": round(e, 3),
+                            "reason": f"your answers would change nothing useful: the best plan of up to 3 questions "
+                                      f"is expected to bring {e:.2f} < {COST} net prediction"}
+                    break
+                why = f"best plan of up to 3 questions: {e:.2f} >= {COST}"
+            elif policy == "adaptive":
                 i, why = choose(cases, left, T, seed * 1000 + w + 970000)
                 e = ev(cases, T, left[i][0], left[i][1])
             else:
