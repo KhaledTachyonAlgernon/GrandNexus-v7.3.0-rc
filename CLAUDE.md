@@ -14,6 +14,11 @@ Talk with Khaled in French. Code, commits, benches, notebooks, LOGBOOK, STATUS a
 - Repair before replacing: no rewrite, reduction or "simplified version" without Khaled's explicit agreement.
   Everything is committed; a rework is a branch.
 
+## Impact review (Khaled, 2026-12-10)
+- Before merging a change to the reader, the memory or the engine, query Graphify for its impact (callers, linked
+  tests) on the current commit. Report only findings that name a precise code path and a verifiable consequence; tests
+  and measurements decide.
+
 ## API key (cost safety)
 - Claude Code itself must run on Khaled's Claude subscription. NEVER set `ANTHROPIC_API_KEY` for the session, in a
   settings file or in a `.env` file: Claude Code would use it and bill its own work to the API account.
