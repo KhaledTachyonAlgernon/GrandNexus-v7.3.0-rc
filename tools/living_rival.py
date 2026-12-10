@@ -106,7 +106,8 @@ def main(argv=None) -> dict:
         rows.sort(key=lambda r: r[0])
         chosen = rows[0]
         z = cases[HELD_OUT.lower()][0]
-        show(f"\nWHY ASK: on {chosen[1]} the two hypotheses predict opposite answers, so the strict channel says unknown and "
+        show(f"\nWHY ASK: your answer settles {chosen[1]} and may move our conjecture on {HELD_OUT} (Khaled's wording, logbook 160). "
+             f"On {chosen[1]} the two hypotheses predict opposite answers, so the strict channel says unknown and "
              f"the conjecture channel abstains (they disagree). The same holds for anyone told both kinds, e.g. {HELD_OUT} "
              f"({', '.join(sorted(z))}), never asked: strict {gn.ask(f'Is {HELD_OUT} {QUALITY}?')}, conjecture "
              f"{(lm.conjecture(f'Is {HELD_OUT} {QUALITY}?') or {}).get('answer', 'none (the hypotheses disagree)')}.")
