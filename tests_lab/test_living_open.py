@@ -127,7 +127,7 @@ from scripted_translator import Scripted                             # noqa: E40
 with contextlib.redirect_stdout(io.StringIO()):
     rc = RC.main([], client=Scripted())
 check("reader_compare: both readers run offline with a scripted client, counts as announced (logbook 149)",
-      rc["readings"] == 5 and rc["questions"] == 6 and 0 < rc["calls"] <= rc["calls_worst"])
+      rc["readings"] == 5 and rc["questions"] == 9 and 0 < rc["calls"] <= rc["calls_worst"])
 
 # logbook 151: open questions on the LLM reader (canned readings, 0 call)
 from grandnexus.llm_interface.translator_v5 import FakeClient       # noqa: E402
