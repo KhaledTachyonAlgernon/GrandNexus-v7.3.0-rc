@@ -171,5 +171,49 @@ gw, _trw = RC.boot_reader("translator", FakeClient(['not lives_in(ann, lyon). @ 
 gw.tell("Ann does not live in Lyon.")
 check("LLM reader: a told negation alone gives no former residence", gw.ask("Where did Ann live before?") == [])
 
+# logbook 154: retroactive correction on the LLM reader (canned readings, 0 call)
+import correction_trial as CT                                       # noqa: E402
+with contextlib.redirect_stdout(io.StringIO()):
+    ct = CT.main(["--fake"])
+check("correction A: 'no longer lives' keeps Lyon as former residence", ct["A"]["answers"]["Where did Ann live before?"] == ["lyon"])
+check("correction B: 'never lived' retracts it, Marseille still current",
+      ct["B"]["answers"] == {"Where does Ann live?": ["marseille"], "Where did Ann live before?": []} and not ct["B"]["pending"])
+check("correction C: two told texts hold it: asks, memory unchanged", ct["C"]["pending"]
+      and ct["C"]["answers"] == {"Where does Ann live?": ["lyon"], "Where did Ann live before?": ["marseille"]})
+L2 = 'swimmer(ann). @ "Ann is a swimmer"\nlives_in(ann, lyon). @ "lives in Lyon"'
+gc, _ = RC.boot_reader("translator", FakeClient([L2, CT.CANNED["Ann lives in Marseille."], CT.CANNED["Actually, Ann never lived in Lyon."]]))
+lmc = gc.core_modules["living_memory"]
+lmc.corrections = True
+gc.tell("Ann is a swimmer and lives in Lyon.")
+gc.new_session()
+gc.tell("Ann lives in Marseille.")
+gc.tell("Actually, Ann never lived in Lyon.")
+check("correction: only the denied statement of a longer text is retracted",
+      gc.ask("Where did Ann live before?") == [] and gc.ask("Is Ann a swimmer?") == "yes"
+      and lmc.last_correction["retracted"][0]["statements"] == ["lives_in(ann,lyon)"])
+fc = pathlib.Path(tempfile.mkdtemp()) / "c.json"
+gc.save(fc)
+gc2, _ = RC.boot_reader("translator", FakeClient([]))
+gc2.load(fc)
+check("correction: same answers after save/load, no call",
+      gc2.ask("Where did Ann live before?") == [] and gc2.ask("Where does Ann live?") == ["marseille"] and gc2.ask("Is Ann a swimmer?") == "yes")
+gp, _ = RC.boot_reader("translator", FakeClient([CT.CANNED["Ann lives in Lyon."], CT.CANNED["Ann lives in Marseille."],
+                                                CT.CANNED["Ann lives in Lyon."], CT.CANNED["Actually, Ann never lived in Lyon."]]))
+lmp = gp.core_modules["living_memory"]
+lmp.corrections = True
+gp.tell("Ann lives in Lyon."); gp.new_session(); gp.tell("Ann lives in Marseille."); gp.new_session(); gp.tell("Ann lives in Lyon.")
+n0 = len(lmp.journal)
+gp.tell("Actually, Ann never lived in Lyon.")
+check("correction: ambiguous: nothing written until the person chooses", len(lmp.journal) == n0 and lmp.pending_correction)
+lmp.resolve_correction(1)
+check("correction: only the chosen telling (session 2) is retracted (session 0 stays), the correction stored",
+      gp.ask("Where does Ann live?") == ["marseille"] and gp.ask("Where did Ann live before?") == ["lyon"]
+      and lmp.last_correction["retracted"][0]["session"] == 2)
+gn0, _ = RC.boot_reader("translator", FakeClient([CT.CANNED["Ann lives in Lyon."], CT.CANNED["Actually, Ann never lived in Lyon."]]))
+gn0.tell("Ann lives in Lyon.")
+gn0.tell("Actually, Ann never lived in Lyon.")
+check("correction is opt-in: off by default (the measured benches are unchanged)",
+      gn0.core_modules["living_memory"].retracted() == {})
+
 print("FAIL: " + ", ".join(FAIL) if FAIL else "ALL OK")
 sys.exit(1 if FAIL else 0)

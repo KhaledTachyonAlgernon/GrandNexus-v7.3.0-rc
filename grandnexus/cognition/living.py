@@ -55,6 +55,17 @@ def open_kind(question: str):
             return kind, m.group(1)
     return None
 READERS = ("grammar", "translator")
+def _stmt(line: str) -> str:
+    """Logbook 154: the statement of a program line, without its anchor and spaces ("not lives_in(ann,lyon)")."""
+    st = line.split(" @ ")[0].strip().rstrip(".").strip()
+    if not st or st.startswith(("?", "%")):
+        return ""
+    m = re.match(r"not\s+(.*)$", st)
+    return "not " + re.sub(r"\s+", "", m.group(1)) if m else re.sub(r"\s+", "", st)
+
+
+# Logbook 154 (sandbox): a word cue for a retroactive denial ("Ann never lived in Lyon"); "no longer" is not one.
+RETRO = re.compile(r"\b(never|not ever)\b", re.IGNORECASE)
 
 
 def read_question(tr, question: str, block: str) -> dict:
@@ -92,6 +103,7 @@ class LivingMemory:
             extractor = PremiseExtractor()
         self.extractor, self.reasoner, self.translator = extractor, reasoner, translator
         self.reader, self.ontology, self.question_note, self.repair = reader, ontology, question_note, repair
+        self.corrections = False                # logbook 154: retroactive corrections on the LLM reader (sandbox, opt-in)
         self.reset()
 
     # ---- state
@@ -103,6 +115,8 @@ class LivingMemory:
         self.journal: List[list] = []           # what save() writes and load() replays
         self.sources: List[dict] = []           # logbook 130: each told text: journal position, session, text
         self.failed_readings = 0
+        self.pending_correction = None          # logbook 154: a retroactive correction waiting for the person's choice
+        self.last_correction = None
 
     # The memories import the 2025 graph engine (networkx, numpy): about 1 s on Windows, so they are built on first use
     # rather than at boot (logbook 105-106); their logic is unchanged.
@@ -140,7 +154,65 @@ class LivingMemory:
             self.journal.append(["failed", text])
             self.texts.append((self.session, text, ()))
             return 0
+        if self.corrections and RETRO.search(text):          # logbook 154: "never ..." denies what was told before
+            fix = self._retro_correction(text, out["program"], out["parsed"])
+            if fix is not None:
+                return fix
         return self._store_program(text, out["program"], out["parsed"])
+
+    # ---- retroactive correction on the LLM reader (logbook 154, sandbox)
+    def _told_lines(self) -> list:
+        """(journal position, session, text, [statement lines]) of every told program not retracted."""
+        from grandnexus.nexus_logic import parse
+        part = self.retracted_statements()
+        done = {j for j in self.retracted() if j not in part}
+        ses, out = -1, []
+        for j, e in enumerate(self.journal):
+            if e[0] == "session":
+                ses += 1
+            elif e[0] == "program" and j not in done:
+                lines = [_stmt(l) for l in e[2].splitlines() if _stmt(l)]
+                out.append((j, ses, e[1], [l for l in lines if l not in part.get(j, [])]))
+        return out
+
+    def _retro_correction(self, text: str, program: str, prog):
+        """A sentence with a retroactive cue ("never", "not ever") read as negated facts: each negated fact names the
+        told statement it denies. Exactly one told text holding that statement: that statement alone is retracted
+        (the rest of the text stays; the journal keeps the text and records the retraction; rebuilt by replay), then
+        the correction is stored; returns the number of statements stored. Several told texts hold it (ambiguous):
+        nothing changes, the candidates wait in `pending_correction` for the person's choice (resolve_correction);
+        returns 0. No target told: None (the sentence is stored as an ordinary negation)."""
+        denied = [_stmt(str(lit.atom)) for lit, _sid, k in prog.facts if lit.neg and not k]
+        if not denied:
+            return None
+        told = self._told_lines()
+        cands = [(j, ses, t, lines) for j, ses, t, lines in told if any(d in lines for d in denied)]
+        if not cands:
+            return None
+        if len(cands) == 1:                       # one told text holds it: retract that statement only
+            j, ses, t, lines = cands[0]
+            gone = [l for l in lines if l in denied]
+            self._replay(self.journal + [["retract", text, [j], gone]])
+            self.last_correction = {"text": text, "retracted": [{"session": ses, "sentence": t, "statements": gone}]}
+            return self._store_program(text, program, prog)
+        self.pending_correction = {"text": text, "program": program, "denied": denied,
+                                   "candidates": [{"journal": j, "session": ses, "sentence": t, "statements": lines}
+                                                  for j, ses, t, lines in cands]}
+        return 0
+
+    def resolve_correction(self, choice: Optional[int]) -> int:
+        """The person's answer to a pending correction: the index of the candidate to retract (then the correction is
+        stored), or None to cancel (nothing changes). Returns the number of statements stored."""
+        from grandnexus.nexus_logic import parse
+        pc, self.pending_correction = self.pending_correction, None
+        if pc is None or choice is None:
+            return 0
+        c = pc["candidates"][choice]
+        gone = [l for l in c["statements"] if l in pc["denied"]]
+        self._replay(self.journal + [["retract", pc["text"], [c["journal"]], gone]])
+        self.last_correction = {"text": pc["text"], "retracted": [{"session": c["session"], "sentence": c["sentence"], "statements": gone}]}
+        anchor = getattr(self.translator, "require_anchor", True)
+        return self._store_program(pc["text"], pc["program"], parse(pc["program"], source_text=pc["text"], require_anchor=anchor))
 
     def _source(self, text: str) -> int:
         """Record the told text about to be journaled; returns its source id (logbook 130)."""
@@ -590,18 +662,28 @@ class LivingMemory:
         in the journal and its sources but stores nothing (logbook 149)."""
         from grandnexus.nexus_logic import parse
         self.reset()
-        retracted = {j for e in journal if e[0] == "retract" for j in e[2]}
+        retracted = {j for e in journal if e[0] == "retract" and len(e) < 4 for j in e[2]}
+        partial: dict = {}                       # logbook 154: journal position -> statements retracted from that text
+        for e in journal:
+            if e[0] == "retract" and len(e) >= 4:
+                for j in e[2]:
+                    partial.setdefault(j, set()).update(e[3])
         anchor = getattr(self.translator, "require_anchor", True)
         for e in journal:
             if e[0] == "session":
                 self.new_session()
             elif e[0] == "retract":
                 self.journal.append(e)
-            elif e[0] == "tell" and len(self.journal) in retracted:
+            elif e[0] in ("tell", "program") and len(self.journal) in retracted:
                 self._source(e[1])
                 self.journal.append(e)
             elif e[0] == "tell":
                 self._tell_grammar(e[1])
+            elif e[0] == "program" and len(self.journal) in partial:
+                gone = partial[len(self.journal)]
+                kept = "\n".join(l for l in e[2].splitlines() if _stmt(l) not in gone)
+                self._store_program(e[1], kept, parse(kept, source_text=e[1], require_anchor=anchor))
+                self.journal[-1] = e                     # the journal keeps the text as told
             elif e[0] == "program":
                 self._store_program(e[1], e[2], parse(e[2], source_text=e[1], require_anchor=anchor))
             elif e[0] == "failed":
@@ -623,6 +705,15 @@ class LivingMemory:
             elif e[0] == "retract":
                 for j in e[2]:
                     out[j] = (ses, k)
+        return out
+
+    def retracted_statements(self) -> dict:
+        """Logbook 154: journal position -> statements retracted from that text (only part of it), else nothing."""
+        out: dict = {}
+        for e in self.journal:
+            if e[0] == "retract" and len(e) >= 4:
+                for j in e[2]:
+                    out.setdefault(j, []).extend(e[3])
         return out
 
     def retract(self, text: str) -> int:
