@@ -34,6 +34,9 @@ SCRIPT = [
     ("tell", "Ann lives in Marseille."),
     ("ask", "Is Ann still in Lyon?"),
     ("ask", "Does Ann live in Lyon?"),
+    ("ask", "Where does Ann live?"),                  # logbook 152: open residence questions after the move
+    ("ask", "Where did Ann live before?"),
+    ("ask", "Where was Ann living before?"),          # free wording: the LLM reader must abstain (logbook 151)
     ("tell", "Actually, Ann never lived in Lyon."),
     ("ask", "Where did Ann live before?"),
     ("ask", "Does Ann live in Lyon?"),
@@ -83,7 +86,12 @@ def step(gn, kind: str, text: str) -> str:
     else:
         goal = d.get("goal") or "no goal recognised"
         goal = f"{goal}  [{d.get('route', '?')}]"
-    return f"goal {goal} -> {d.get('answer')}"
+    if "open" in d:                               # logbook 152: the open kind, and each element with its sources
+        goal = f"open {d['open']}" + (" (unhandled)" if d.get("unhandled") else "")
+        cites = "; ".join(f"{e['value']} <- " + " + ".join(f"s{u['session']}: {u['sentence']}" for u in e["support"])
+                          for e in d["answers"])
+        return f"goal {goal} -> {d['answer'] or 'I dont know'}" + (f"  [{cites}]" if cites else "")
+    return f"goal {goal} -> {d.get('answer')}" + ("  (open question, abstains)" if d.get("open_unhandled") else "")
 
 
 def main(argv=None, client=None) -> dict:
