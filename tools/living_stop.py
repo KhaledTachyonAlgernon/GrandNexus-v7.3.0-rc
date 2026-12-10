@@ -12,6 +12,7 @@ Stop rule by expected value of the answer. Before each question, for every possi
 GrandNexus asks the question of largest EV if EV >= COST (1.0 net prediction, fixed in logbook 164 before any run),
 otherwise it stops and says why.
 
+Draft rules (logbook 167, debug seeds only): stop2 (two-step value) and rate (gain per question of a two-question plan).
 Arms: adaptive5 (n°163, always 5), stop (cap 5), stop_free (no cap), dumb (adaptive cut after the stop arm's counts
 permuted across worlds), adaptive_k (adaptive cut at the stop arm's own count in the same world).
 Calibration: EV before each question of adaptive5 and stop vs realised change of the held-out net (ruled + coin) and of
@@ -111,6 +112,37 @@ def ev(cases: dict, T: float, p: str, q: str) -> float:
     return py * vy + (1 - py) * vn - v0
 
 
+def ev2(cases: dict, T: float, p: str, q: str, left: list) -> float:
+    """Logbook 167 draft: value of asking (p, q) and then, if worth it, the best one-step follow-up among `left`
+    (questions other than (p, q)): sum over the answers of P(answer) [V(after) + max(0, best EV of a follow-up)] - V(now)."""
+    newcomers, quals = grid(cases)
+    v0 = value(cases, T, newcomers, quals)
+    py = p_yes(cases, T, p, q)
+    tot = 0.0
+    for v, pv in ((True, py), (False, 1 - py)):
+        c1 = with_answer(cases, p, q, v)
+        v1 = value(c1, T, newcomers, quals)
+        best = max([ev(c1, T, p2, q2) for p2, q2, _ in left if (p2, q2) != (p, q)] + [0.0])
+        tot += pv * (v1 + best)
+    return tot - v0
+
+
+def rate_plan(cases: dict, T: float, p: str, q: str, left: list, r: float) -> float:
+    """Logbook 167 draft, rule 'rate': expected net gain PER QUESTION of the plan 'ask (p, q), then the best follow-up if
+    that follow-up alone brings at least r'. Value = sum_a P(a) [V(after a) + follow-up EV if >= r] - V(now);
+    questions = 1 + sum_a P(a) [a follow-up is asked]. Returns value / questions."""
+    newcomers, quals = grid(cases)
+    v0 = value(cases, T, newcomers, quals)
+    py = p_yes(cases, T, p, q)
+    val, nq = 0.0, 1.0
+    for v, pv in ((True, py), (False, 1 - py)):
+        c1 = with_answer(cases, p, q, v)
+        best = max([ev(c1, T, p2, q2) for p2, q2, _ in left if (p2, q2) != (p, q)] + [0.0])
+        val += pv * (value(c1, T, newcomers, quals) + (best if best >= r else 0.0))
+        nq += pv * (best >= r)
+    return (val - v0) / nq
+
+
 def net_of(preds: list, kinds=("ruled",)) -> int:
     return sum((x["answer"] == x["gold"]) - (x["answer"] not in (None, x["gold"])) for x in preds if x["kind"] in kinds)
 
@@ -119,7 +151,7 @@ def run_arm(initial: list, pool: list, heldout: list, policy: str, seed: int, w:
     gn = boot_grammar()
     lm = gn.core_modules["living_memory"]
     lm.HYP_T = T
-    cap = BUDGET if policy in ("adaptive", "stop") else len(pool)
+    cap = BUDGET if policy in ("adaptive", "stop", "stop2", "rate") else len(pool)
     try:
         gn.new_session()
         for f in initial:
@@ -134,7 +166,9 @@ def run_arm(initial: list, pool: list, heldout: list, policy: str, seed: int, w:
                 i, why = choose(cases, left, T, seed * 1000 + w + 970000)
                 e = ev(cases, T, left[i][0], left[i][1])
             else:
-                evs = [(ev(cases, T, p, q), -k, k) for k, (p, q, _v) in enumerate(left)]
+                f = ((lambda p, q: ev2(cases, T, p, q, left)) if policy == "stop2" else
+                     (lambda p, q: rate_plan(cases, T, p, q, left, COST)) if policy == "rate" else (lambda p, q: ev(cases, T, p, q)))
+                evs = [(f(p, q), -k, k) for k, (p, q, _v) in enumerate(left)]
                 e, _, i = max(evs)
                 if e < COST:
                     stop = {"after": len(steps), "best_expected_gain": round(e, 3),
