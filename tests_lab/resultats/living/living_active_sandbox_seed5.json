@@ -1,0 +1,159 @@
+{
+ "seed": 5,
+ "worlds": 20,
+ "T": 0.3,
+ "budget": 5,
+ "ruled": {
+  "before": {
+   "right": 7,
+   "wrong": 1,
+   "abstain": 152,
+   "n": 160
+  },
+  "active_after": {
+   "right": 60,
+   "wrong": 10,
+   "abstain": 90,
+   "n": 160
+  },
+  "random_after": {
+   "right": 18,
+   "wrong": 4,
+   "abstain": 138,
+   "n": 160
+  },
+  "static_after": {
+   "right": 53,
+   "wrong": 7,
+   "abstain": 100,
+   "n": 160
+  }
+ },
+ "coin": {
+  "before": {
+   "right": 1,
+   "wrong": 0,
+   "abstain": 159,
+   "n": 160
+  },
+  "active_after": {
+   "right": 3,
+   "wrong": 3,
+   "abstain": 154,
+   "n": 160
+  },
+  "random_after": {
+   "right": 1,
+   "wrong": 0,
+   "abstain": 159,
+   "n": 160
+  },
+  "static_after": {
+   "right": 2,
+   "wrong": 2,
+   "abstain": 156,
+   "n": 160
+  }
+ },
+ "ruled_vs_random_by_world": {
+  "active_more": 17,
+  "tied": 3,
+  "random_more": 0,
+  "p": 1.5e-05
+ },
+ "ruled_vs_random_by_question": {
+  "active_only": 42,
+  "random_only": 0,
+  "p": 4.5e-13
+ },
+ "ruled_vs_static_by_world": {
+  "active_more": 5,
+  "tied": 15,
+  "static_more": 0,
+  "p": 0.062
+ },
+ "ruled_vs_static_by_question": {
+  "active_only": 7,
+  "static_only": 0,
+  "p": 0.016
+ },
+ "ruled_right_random_mean_of_draws": [
+  19.7,
+  20
+ ],
+ "active_answers_that_changed_the_hypotheses": [
+  38,
+  100
+ ],
+ "hypotheses_active": {
+  "n": 43,
+  "true_rules": 35
+ },
+ "hypotheses_random": {
+  "n": 12,
+  "true_rules": 11
+ },
+ "hypotheses_static": {
+  "n": 35,
+  "true_rules": 30
+ },
+ "hypotheses_before": 5,
+ "strict_unknown": [
+  640,
+  640
+ ],
+ "active_steps_where_the_answer_changed_the_next_question": [
+  19,
+  80
+ ],
+ "example": {
+  "world": 0,
+  "kind_of_person_asked": [
+   "farmer"
+  ],
+  "hidden_rules": [
+   [
+    "teacher",
+    "curious",
+    true
+   ],
+   [
+    "pilot",
+    "curious",
+    false
+   ],
+   [
+    "baker",
+    "strong",
+    true
+   ],
+   [
+    "farmer",
+    "strong",
+    false
+   ]
+  ],
+  "step": 4,
+  "question": "Is Yara strong?",
+  "answer": "no",
+  "why": "nearest pair: 2 agreeing answers to decide",
+  "hypotheses_before": [
+   [
+    "pilot",
+    "curious",
+    false
+   ],
+   [
+    "teacher",
+    "curious",
+    true
+   ]
+  ],
+  "next_if": {
+   "yes": "Is Quinn brave?",
+   "no": "Is Carol strong?"
+  },
+  "hypotheses_changed": false,
+  "next_asked": "Is Carol strong?"
+ }
+}
