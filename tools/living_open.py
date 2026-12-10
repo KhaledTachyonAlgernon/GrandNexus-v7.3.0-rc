@@ -15,6 +15,10 @@ Criteria (logbook 135), every open question counted:
   O2  0 asserted error (an element outside the gold set; a completeness claim cannot be made by the interface)
   O3  every element: non-empty support, and its sentences alone, in their sessions, in an empty memory, give the
       element's polarity to the ground yes/no question                                                   100%
+  O3p (added by logbook 153, reported, no criterion; O3 above stays the criterion as measured in n°137): every
+      element: its cited sentences alone, in their sessions, in an empty memory, give back that element (value and
+      polarity) to the open question itself (for "where before": a proof that the person no longer lives there is
+      not enough; the replay must rebuild the former residence)
   O4  the yes/no verdicts equal those of the code of logbook 133 (main c46c702), run without open questions  100%
   O5  system beats C_words on exact set, two-sided exact sign test on the discordant questions, p < 0.05
 Controls: C_words (word co-occurrence over the told sentences), C_empty (always "I don't know").
@@ -167,6 +171,20 @@ def replay(units: list, question: str) -> str:
         gn.shutdown()
 
 
+def replay_open(units: list, question: str) -> list:
+    """Logbook 153: the cited sentences alone, in their sessions, in an empty memory -> the (value, polarity) elements
+    of the open question itself."""
+    gn = boot_grammar()
+    try:
+        for u in units:
+            gn.tell(u["sentence"], session=u["session"])
+        if gn.core_modules["living_memory"].session < 0:
+            gn.new_session()
+        return [(e["value"], e["polarity"]) for e in gn.ask(question, detail=True)["answers"]]
+    finally:
+        gn.shutdown()
+
+
 def element_pairs(kind: str, arg: str, elems: list) -> list:
     """System elements -> (subject, value, polarity) for the ground question."""
     out = []
@@ -238,15 +256,16 @@ def run_world(world, oq: list, debug: bool = False) -> tuple:
                 for (subj, val, pol), e in zip(element_pairs(kind, arg, d["answers"]), d["answers"]):
                     ok = bool(e["support"]) and replay(e["support"], ground_question(kind, subj, val)) == pol
                     o3.append(ok)
+                o3p = [bool(e["support"]) and (e["value"], e["polarity"]) in replay_open(e["support"], q) for e in d["answers"]]
                 cw = c_words(kind, arg, told, world.people)
                 row = {"kind": kind, "gold_n": len(gset), "n": len(got), "exact": got == gset, "wrong": len(wrong),
                        "missing": len([x for x in gset if x not in got]), "o3": all(o3), "o3_n": len(o3),
-                       "o3_ok": sum(o3), "support_incomplete": sum(not e["support_complete"] for e in d["answers"]),
+                       "o3_ok": sum(o3), "o3p_ok": sum(o3p), "support_incomplete": sum(not e["support_complete"] for e in d["answers"]),
                        "facts": d["facts"], "c_words": cw == gset, "c_words_wrong": len([x for x in cw if x not in gset]),
                        "c_empty": not gset}
                 rows.append(row)
-                if debug and not (row["exact"] and row["o3"]):
-                    print(f"    DEBUG s{s} {q} gold {gset} got {got} o3 {o3}")
+                if debug and not (row["exact"] and row["o3"] and all(o3p)):
+                    print(f"    DEBUG s{s} {q} gold {gset} got {got} o3 {o3} o3p {o3p}")
     finally:
         gn.shutdown()
     return rows, yn
@@ -316,7 +335,8 @@ def summarise(rows: list, yn_new: list, yn_base: list | None) -> dict:
                   "C_empty": sum(r["c_empty"] for r in xs)}
     same = None if yn_base is None else sum(a == b for a, b in zip(yn_new, yn_base))
     out = {"open_questions": n, "O1_exact": [exact, n, pct(exact, n)], "O2_asserted_errors": wrong,
-           "O3_elements": [o3_ok, o3_el], "support_incomplete": sum(r["support_incomplete"] for r in rows),
+           "O3_elements": [o3_ok, o3_el], "O3p_elements_reported": [sum(r.get("o3p_ok", 0) for r in rows), o3_el],
+           "support_incomplete": sum(r["support_incomplete"] for r in rows),
            "O4_yes_no_same": [same, len(yn_new)] if yn_base is not None else None,
            "O5_sign_test_vs_C_words": {"system_only": w, "C_words_only": l, "p": sign_test(w, l)},
            "C_words_exact": sum(r["c_words"] for r in rows), "C_words_asserted": sum(r["c_words_wrong"] for r in rows),

@@ -45,12 +45,13 @@ Modes: laboratory (default, deterministic, nothing runs in the background) or li
 | `tools/bench_folio.py`, `tools/bench_deliberation.py`, `tools/diff_engines.py` | FOLIO bench (content-sha freezing, trivial controls, --strict), deliberation bench, differential reference / clingo / home engine |
 | `tools/bench_learning.py`, `tools/story_split.py` | learning-loop bench (none / static / random / learned, story-aware draws, read items excluded, paired sign tests, power and cost printed, checkpoint/resume) and the offline story split of archived runs |
 | `tools/living_bench.py`, `tools/living_lab.py`, `tools/living_language.py`, `tools/living_llm.py`, `tools/living_lab_language.py`, `tools/living_diag.py`, `tools/living_questions.py` | living bench: facts over sessions, structured memory (episodic + graph / semantic) against text contexts; sandbox and pre-registered lab versions (logbook 76-80), facts in real language read with a shared lexicon (logbook 81-90), questions in free language (logbook 91-101: established at the third pre-registered measurement, 534 never-seen questions, 99.06% as canonical questions, 0 asserted error) |
+| `grandnexus/cognition/living.py`, `tools/living_open.py`, `tools/living_dialogue.py`, `tools/reader_compare.py` | the living profile's memory (tell / ask with cited sources, open questions, hypotheses kept apart, explicit correction); open-question bench (track Q, logbook 135-138, 153); sandbox dialogue; grammar vs LLM reader comparison on hand-written sentences. **Open questions**: grammar reader, five canonical kinds, established (n°137); LLM reader, current and former residence only, sandbox (n°151-152), other kinds and free wording answer "I don't know" |
 | `tools/batch_runner.py`, `tools/audition_confidence.py` | `--batch` for both benches (Message Batches API by replay: half the price, resumable); the first module audition (offline) |
 | `tools/cost.py`, `tools/colab_save.py` | API cost of a run from the recorded usage (prompt cache included); safe Colab save (zips the repository it belongs to, checks the results are inside) |
 | `tools/test_bench.py` | bench for hand-written sets: freezes a set, measures 4 modes, never prints item texts |
 | `tools/smoke_test.py`, `tools/lab_*.py` | import test, labs (controls, layer oracles) |
 | `tests_lab/test_*.py` | offline tests (no API) |
-| `STATUS.md`, `LOGBOOK.md` | one-page current state; logbook: every hypothesis -> result -> decision (101 entries) |
+| `STATUS.md`, `LOGBOOK.md` | one-page current state; logbook: every hypothesis -> result -> decision (153 entries) |
 | `tests_lab/resultats/` | every FOLIO and learning run: results JSON, saved memories, the translated programs |
 | `archive/` | original 15/05 and 29/05 sources (untouched) |
 | `.git` | full history: every repair is one commit (`git log --oneline`) |
