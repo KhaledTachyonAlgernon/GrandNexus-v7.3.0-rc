@@ -67,6 +67,43 @@ def predict(h: dict, kinds: set):
     return ("yes" if h["polarity"] else "no") if h["kind"] in kinds else None
 
 
+WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
+
+
+def cases_kinds(cases: dict, person: str) -> set:
+    return cases.get(person.lower(), (set(), {}))[0]
+
+
+def explain(cases: dict, kinds: set, q: str, person: str) -> list:
+    """Logbook 160 (Khaled's wording): per kind of the person, how many told people of that kind are (not) q, with the
+    counter-examples; then the observed cases that share all the person's kinds."""
+    cap = lambda x: x.capitalize()                                                               # noqa: E731
+    lines = []
+    for k in sorted(kinds):
+        told = {p: v[q] for p, (ks, v) in cases.items() if k in ks and q in v}
+        pos = sorted(p for p, v in told.items() if v)
+        neg = sorted(p for p, v in told.items() if not v)
+        n, plural = len(told), k.replace("_", " ") + "s"
+        if not told:
+            continue
+        if not neg or not pos:
+            lines.append(f"The {WORDS.get(n, n)} {plural} told are {'' if pos else 'not '}{q}.")
+        elif len(pos) == len(neg):
+            lines.append(f"Of the {WORDS.get(n, n)} {plural} told, as many are {q} ({', '.join(map(cap, pos))}) as not "
+                         f"({', '.join(map(cap, neg))}): no tendency.")
+        else:
+            major, minor, pol = (pos, neg, "") if len(pos) > len(neg) else (neg, pos, "not ")
+            lines.append(f"Of the {WORDS.get(n, n)} {plural} told, {WORDS.get(len(major), len(major))} {'is' if len(major) == 1 else 'are'} {pol}{q} "
+                         f"(counter-example{'s' if len(minor) > 1 else ''}: {', '.join(map(cap, minor))}).")
+    both = sorted(p for p, (ks, v) in cases.items() if kinds <= ks and p != person.lower() and q in v)
+    if both:
+        desc = "; ".join(f"{cap(p)} is {'' if cases[p][1][q] else 'not '}{q}" for p in both)
+        lines.append(f"{'The only observed case' if len(both) == 1 else 'The observed cases'} sharing all of {person}'s roles: {desc}.")
+    else:
+        lines.append(f"No observed case shares all of {person}'s roles.")
+    return lines
+
+
 def show(txt: str = "") -> None:
     print(txt)
 
@@ -129,6 +166,9 @@ def main(argv=None) -> dict:
             states.append(n["stands"])
             show(f"  H{i} {name(h)}: {move}; support {len(b['support'])} -> {len(n['support'])}, counter {len(b['counter'])} -> "
                  f"{len(n['counter'])}, score {b['score']} -> {n['score']}: {'still stands' if n['stands'] else 'FALLS below the threshold'}")
+        show(f"  EXPLANATION FOR {HELD_OUT.upper()} (tendencies with their counter-examples, never a verdict):")
+        for line in explain(after, cases_kinds(after, HELD_OUT), QUALITY, HELD_OUT):
+            show("    " + line)
         if all(states):
             show(f"  BOTH REMAIN POSSIBLE: one counter-example weakens the other but does not bring it below T. On {HELD_OUT} they "
                  f"still disagree, so GrandNexus still does not guess (conjecture: "
