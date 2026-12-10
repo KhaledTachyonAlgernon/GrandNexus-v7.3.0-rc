@@ -232,6 +232,7 @@ def summarise(rows: list, readings: int, failed: int, grammar: list) -> dict:
            "R3_elements": [r3, el], "counter_proof_elements": [sum(r["counter_ok"] for r in rows), el],
            "R4_failed_readings": [failed, readings, pct(failed, readings)],
            "where_before_with_a_city": sum(r["kind"] == "where_before" and r["gold_n"] > 0 for r in rows),
+           "where_before_with_a_city_exact": sum(r["kind"] == "where_before" and r["gold_n"] > 0 and r["exact"] for r in rows),
            "empty_gold": sum(r["gold_n"] == 0 for r in rows),
            "C_words_exact": sum(r["c_words"] for r in rows), "C_words_asserted": sum(r["c_words_wrong"] for r in rows),
            "grammar_reader_exact": sum(grammar),

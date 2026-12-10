@@ -1,0 +1,154 @@
+{
+ "seed": 11,
+ "worlds": 20,
+ "T": 0.3,
+ "budget": 5,
+ "ruled": {
+  "before": {
+   "right": 6,
+   "wrong": 0,
+   "abstain": 154,
+   "n": 160
+  },
+  "active_after": {
+   "right": 74,
+   "wrong": 6,
+   "abstain": 80,
+   "n": 160
+  },
+  "random_after": {
+   "right": 16,
+   "wrong": 0,
+   "abstain": 144,
+   "n": 160
+  },
+  "static_after": {
+   "right": 65,
+   "wrong": 5,
+   "abstain": 90,
+   "n": 160
+  }
+ },
+ "coin": {
+  "before": {
+   "right": 0,
+   "wrong": 0,
+   "abstain": 160,
+   "n": 160
+  },
+  "active_after": {
+   "right": 0,
+   "wrong": 0,
+   "abstain": 160,
+   "n": 160
+  },
+  "random_after": {
+   "right": 0,
+   "wrong": 0,
+   "abstain": 160,
+   "n": 160
+  },
+  "static_after": {
+   "right": 0,
+   "wrong": 0,
+   "abstain": 160,
+   "n": 160
+  }
+ },
+ "ruled_vs_random_by_world": {
+  "active_more": 18,
+  "tied": 2,
+  "random_more": 0,
+  "p": 7.6e-06
+ },
+ "ruled_vs_random_by_question": {
+  "active_only": 60,
+  "random_only": 2,
+  "p": 8.5e-16
+ },
+ "ruled_vs_static_by_world": {
+  "active_more": 5,
+  "tied": 14,
+  "static_more": 1,
+  "p": 0.22
+ },
+ "ruled_vs_static_by_question": {
+  "active_only": 15,
+  "static_only": 6,
+  "p": 0.078
+ },
+ "ruled_right_random_mean_of_draws": [
+  19.7,
+  20
+ ],
+ "active_answers_that_changed_the_hypotheses": [
+  42,
+  100
+ ],
+ "hypotheses_active": {
+  "n": 45,
+  "true_rules": 40
+ },
+ "hypotheses_random": {
+  "n": 9,
+  "true_rules": 8
+ },
+ "hypotheses_static": {
+  "n": 40,
+  "true_rules": 35
+ },
+ "hypotheses_before": 3,
+ "strict_unknown": [
+  640,
+  640
+ ],
+ "active_steps_where_the_answer_changed_the_next_question": [
+  19,
+  80
+ ],
+ "example": {
+  "world": 0,
+  "kind_of_person_asked": [
+   "baker"
+  ],
+  "hidden_rules": [
+   [
+    "chess_player",
+    "strong",
+    false
+   ],
+   [
+    "nurse",
+    "strong",
+    true
+   ],
+   [
+    "baker",
+    "patient",
+    true
+   ],
+   [
+    "gardener",
+    "patient",
+    false
+   ]
+  ],
+  "step": 3,
+  "question": "Is Erin calm?",
+  "answer": "no",
+  "why": "nearest pair: 2 agreeing answers to decide",
+  "hypotheses_before": [
+   [
+    "baker",
+    "patient",
+    true
+   ]
+  ],
+  "next_if": {
+   "yes": "Is Wendy calm?",
+   "no": "Is Grace patient?"
+  },
+  "hypotheses_changed": false,
+  "next_asked": "Is Grace patient?"
+ }
+}
