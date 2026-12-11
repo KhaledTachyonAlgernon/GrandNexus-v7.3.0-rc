@@ -1,0 +1,197 @@
+{
+ "sha": "cfd3240b6f2d8f96",
+ "quiz_sha": "cfd3240b6f2d8f96",
+ "quiz": "docs/sandbox/reading_quiz_v1.json",
+ "command": "tools/reading_quiz.py --quiz docs/sandbox/reading_quiz_v1.json --expect-sha cfd3240b6f2d8f96 --preflight --run",
+ "results": {
+  "preflight": {
+   "pass": true,
+   "model": "claude-sonnet-5-5"
+  },
+  "translator": {
+   "reader": "translator",
+   "reading": {
+    "statements": 19,
+    "failed": false,
+    "program": "grew_up_by_sea(nadia). @ \"Nadia Okafor grew up by the sea.\"\nlived_in_before(nadia, porto). @ \"she lived in Porto\"\nformer_net_mender(nadia). @ \"she mended fishing nets for a harbour cooperative\"\nsold_flat_in(nadia, porto). @ \"she sold her flat there\"\nlives_in(nadia, bergen). @ \"moved north to Bergen, and she has lived in Bergen ever since\"\nferry_pilot(nadia). @ \"She now works as a ferry pilot on the fjord routes.\"\nferry_pilot(V) => cautious(V). @ \"Ferry pilots are always cautious\"\ncolleague(nadia, tomas). @ \"Her colleague Tomas\"\nferry_pilot(tomas). @ \"Tomas is a ferry pilot too\"\nlives_in(tomas, bergen). @ \"He rents a small apartment in Bergen with his sister\"\nrestless(tomas). @ \"he is famously restless\"\noldest_friend(nadia, lise). @ \"her oldest friend, Lise\"\nvisits(nadia, lise). @ \"Nadia takes the train south to visit her oldest friend, Lise\"\nbeekeeper(lise). @ \"Lise keeps bees on a hillside outside Lyon.\"\non_hillside(lise). @ \"Lise keeps bees on a hillside outside Lyon.\"\npatient(lise). @ \"She is patient\"\nbeekeeper(V) & on_hillside(V) => not wealthy(V). @ \"No beekeeper on that hillside is wealthy.\"\nvisited(tomas, lise). @ \"Tomas spent two weeks there\"\nhelped_with_harvest(tomas, lise). @ \"helping her with the honey harvest\"\n"
+   },
+   "rows": [
+    {
+     "id": "E1",
+     "question": "Is Tomas a ferry pilot?",
+     "answer": "yes",
+     "route": "template",
+     "goal": "ferry_pilot(tomas)",
+     "lines": [
+      "ferry_pilot(tomas).",
+      "restless(tomas).",
+      "visited(tomas, lise).",
+      "helped_with_harvest(tomas, lise).",
+      "ferry_pilot(V) => cautious(V).",
+      "beekeeper(lise).",
+      "on_hillside(lise).",
+      "patient(lise).",
+      "beekeeper(V) & on_hillside(V) => not wealthy(V)."
+     ],
+     "support_complete": true,
+     "citations": [
+      "Tomas is a ferry pilot too"
+     ],
+     "right": true
+    },
+    {
+     "id": "E2",
+     "question": "Where does Nadia live?",
+     "answer": [
+      "bergen"
+     ],
+     "open": "where_now",
+     "unhandled": false,
+     "elements": [
+      {
+       "value": "bergen",
+       "polarity": "yes",
+       "citations": [
+        "moved north to Bergen, and she has lived in Bergen ever since"
+       ]
+      }
+     ],
+     "right": true
+    },
+    {
+     "id": "D1",
+     "question": "Is Nadia cautious?",
+     "answer": "yes",
+     "route": "template",
+     "goal": "cautious(nadia)",
+     "lines": [
+      "grew_up_by_sea(nadia).",
+      "lived_in_before(nadia, porto).",
+      "former_net_mender(nadia).",
+      "sold_flat_in(nadia, porto).",
+      "ferry_pilot(nadia).",
+      "colleague(nadia, tomas).",
+      "oldest_friend(nadia, lise).",
+      "visits(nadia, lise).",
+      "ferry_pilot(V) => cautious(V).",
+      "ferry_pilot(tomas).",
+      "restless(tomas).",
+      "visited(tomas, lise).",
+      "helped_with_harvest(tomas, lise).",
+      "beekeeper(lise).",
+      "on_hillside(lise).",
+      "patient(lise).",
+      "beekeeper(V) & on_hillside(V) => not wealthy(V)."
+     ],
+     "support_complete": true,
+     "citations": [
+      "She now works as a ferry pilot on the fjord routes.",
+      "Ferry pilots are always cautious"
+     ],
+     "right": true
+    },
+    {
+     "id": "D2",
+     "question": "Is Lise wealthy?",
+     "answer": "no",
+     "route": "template",
+     "goal": "wealthy(lise)",
+     "lines": [
+      "beekeeper(lise).",
+      "on_hillside(lise).",
+      "patient(lise).",
+      "beekeeper(V) & on_hillside(V) => not wealthy(V)."
+     ],
+     "support_complete": true,
+     "citations": [
+      "Lise keeps bees on a hillside outside Lyon.",
+      "No beekeeper on that hillside is wealthy."
+     ],
+     "right": true
+    },
+    {
+     "id": "D3",
+     "question": "Does Tomas live in Lyon?",
+     "answer": "no",
+     "route": "template",
+     "goal": "lives_in(tomas, lyon)",
+     "lines": [
+      "lives_in(tomas, bergen).",
+      "lives_in(nadia, bergen).",
+      "not lives_in(tomas, lyon).",
+      "beekeeper(V) & on_hillside(V) => not wealthy(V)."
+     ],
+     "support_complete": true,
+     "citations": [
+      "He rents a small apartment in Bergen with his sister"
+     ],
+     "right": true
+    },
+    {
+     "id": "T1",
+     "question": "Where did Nadia live before?",
+     "answer": [],
+     "open": "where_before",
+     "unhandled": false,
+     "elements": [],
+     "right": false
+    },
+    {
+     "id": "T2",
+     "question": "Does Nadia live in Porto?",
+     "answer": "no",
+     "route": "template",
+     "goal": "lives_in(nadia, porto)",
+     "lines": [
+      "lives_in(nadia, bergen).",
+      "lives_in(tomas, bergen).",
+      "not lives_in(nadia, porto).",
+      "beekeeper(V) & on_hillside(V) => not wealthy(V)."
+     ],
+     "support_complete": true,
+     "citations": [
+      "moved north to Bergen, and she has lived in Bergen ever since"
+     ],
+     "right": true
+    },
+    {
+     "id": "U1",
+     "question": "Is Lise cautious?",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "cautious(lise)",
+     "lines": [
+      "beekeeper(lise).",
+      "on_hillside(lise).",
+      "patient(lise).",
+      "beekeeper(V) & on_hillside(V) => not wealthy(V)."
+     ],
+     "support_complete": true,
+     "citations": [],
+     "right": true
+    },
+    {
+     "id": "U2",
+     "question": "Where does Lise live?",
+     "answer": [],
+     "open": "where_now",
+     "unhandled": false,
+     "elements": [],
+     "right": true
+    }
+   ],
+   "right": 8,
+   "calls": 1,
+   "reading_calls": 1,
+   "cost": {
+    "usd": 0.0206,
+    "usd_without_cache": 0.0249,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.721
+   },
+   "model": "claude-sonnet-5-5",
+   "retries": 0
+  }
+ }
+}
