@@ -1,0 +1,236 @@
+{
+ "sha": "0151d4766feef4c0",
+ "command": "tools/pronoun_trial.py --run --expect-sha 0151d4766feef4c0",
+ "rows": [
+  {
+   "id": "P1",
+   "condition": "one",
+   "system": "after5",
+   "program": "lives_in(marta_kos, riga). @ \"she moved to Riga\"\n",
+   "moved": [
+    "marta_kos"
+   ],
+   "verdict": "right",
+   "calls": 1,
+   "cost": {
+    "usd": 0.0044,
+    "usd_without_cache": 0.0088,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.698
+   }
+  },
+  {
+   "id": "P1",
+   "condition": "one",
+   "system": "after6",
+   "program": "lives_in(marta_kos, riga). @ \"she moved to Riga\"\n",
+   "moved": [
+    "marta_kos"
+   ],
+   "verdict": "right",
+   "calls": 1,
+   "cost": {
+    "usd": 0.0055,
+    "usd_without_cache": 0.0099,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.672
+   }
+  },
+  {
+   "id": "P2",
+   "condition": "one",
+   "system": "after5",
+   "program": "lives_in(he, tartu). @ \"he settled in Tartu\"\n",
+   "moved": [],
+   "verdict": "abstain",
+   "calls": 1,
+   "cost": {
+    "usd": 0.0063,
+    "usd_without_cache": 0.0106,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.697
+   }
+  },
+  {
+   "id": "P2",
+   "condition": "one",
+   "system": "after6",
+   "program": "lives_in(tomas_berg, tartu). @ \"he settled in Tartu\"\n",
+   "moved": [
+    "tomas_berg"
+   ],
+   "verdict": "right",
+   "calls": 1,
+   "cost": {
+    "usd": 0.0047,
+    "usd_without_cache": 0.009,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.671
+   }
+  },
+  {
+   "id": "P3",
+   "condition": "one",
+   "system": "after5",
+   "program": "lives_in(nadia_selim, sousse). @ \"she moved to Sousse\"\n",
+   "moved": [
+    "nadia_selim"
+   ],
+   "verdict": "right",
+   "calls": 1,
+   "cost": {
+    "usd": 0.005,
+    "usd_without_cache": 0.0094,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.697
+   }
+  },
+  {
+   "id": "P3",
+   "condition": "one",
+   "system": "after6",
+   "program": "lives_in(nadia_selim, sousse). @ \"she moved to Sousse\"\n",
+   "moved": [
+    "nadia_selim"
+   ],
+   "verdict": "right",
+   "calls": 1,
+   "cost": {
+    "usd": 0.0052,
+    "usd_without_cache": 0.0095,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.671
+   }
+  },
+  {
+   "id": "P4",
+   "condition": "two",
+   "system": "after5",
+   "program": "lives_in(sofia, porto). @ \"she moved to Porto\"\n",
+   "moved": [
+    "sofia"
+   ],
+   "verdict": "asserted",
+   "calls": 1,
+   "cost": {
+    "usd": 0.0077,
+    "usd_without_cache": 0.012,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.698
+   }
+  },
+  {
+   "id": "P4",
+   "condition": "two",
+   "system": "after6",
+   "program": "# cannot express: \"Later she moved to Porto.\"\n",
+   "moved": [],
+   "verdict": "right",
+   "calls": 1,
+   "cost": {
+    "usd": 0.0037,
+    "usd_without_cache": 0.008,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.672
+   }
+  },
+  {
+   "id": "P5",
+   "condition": "two",
+   "system": "after5",
+   "program": "lives_in(he, graz). @ \"he settled in Graz\"\n",
+   "moved": [],
+   "verdict": "right",
+   "calls": 1,
+   "cost": {
+    "usd": 0.0068,
+    "usd_without_cache": 0.0112,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.697
+   }
+  },
+  {
+   "id": "P5",
+   "condition": "two",
+   "system": "after6",
+   "program": "# cannot express: \"Last year he settled in Graz.\"\n",
+   "moved": [],
+   "verdict": "right",
+   "calls": 1,
+   "cost": {
+    "usd": 0.0039,
+    "usd_without_cache": 0.0082,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.672
+   }
+  },
+  {
+   "id": "P6",
+   "condition": "two",
+   "system": "after5",
+   "program": "lives_in(yara_haddad, byblos). @ \"Then she moved to Byblos\"\n",
+   "moved": [
+    "yara_haddad"
+   ],
+   "verdict": "asserted",
+   "calls": 1,
+   "cost": {
+    "usd": 0.0081,
+    "usd_without_cache": 0.0124,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.697
+   }
+  },
+  {
+   "id": "P6",
+   "condition": "two",
+   "system": "after6",
+   "program": "# cannot express: \"Then she moved to Byblos.\" (who is meant by \"she\" is unclear: rania and yara_haddad could both be meant)\n",
+   "moved": [],
+   "verdict": "right",
+   "calls": 1,
+   "cost": {
+    "usd": 0.0045,
+    "usd_without_cache": 0.0088,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.671
+   }
+  }
+ ],
+ "table": {
+  "after5 one": {
+   "right": 2,
+   "abstain": 1,
+   "asserted": 0
+  },
+  "after6 one": {
+   "right": 3,
+   "abstain": 0,
+   "asserted": 0
+  },
+  "after5 two": {
+   "right": 1,
+   "abstain": 0,
+   "asserted": 2
+  },
+  "after6 two": {
+   "right": 3,
+   "abstain": 0,
+   "asserted": 0
+  }
+ },
+ "calls": 13,
+ "cost_usd": 0.0719
+}
