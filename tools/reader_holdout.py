@@ -74,6 +74,19 @@ def _person(rng, used: set, first=None, last=None) -> dict:
     return {"first": f, "last": l, "full": f"{f} {l}", "P": g[0], "p": g[1], "q": g[2]}
 
 
+def _named(text: str, x: dict) -> str:
+    """Logbook 183: a later telling names its person instead of a pronoun (n°182 H22: 'Later she settled in ...' in a
+    session of its own, with two women in memory, was read as the other woman). Seeds measured before n°183 keep
+    their text: generate(seed, n, named=False) rebuilds them."""
+    if not NAMED:
+        return text.replace(x["P"] + " ", x["first"] + " ", 1)
+    import re
+    return re.sub(rf"\b({x['P']}|{x['p']})\b", x["first"], text, count=1)
+
+
+NAMED = True
+
+
 def _c(name: str) -> str:
     return name.lower().replace(" ", "_")
 
@@ -169,8 +182,8 @@ def _story(rng, sid: str, kind: str) -> dict:
           "former_open": [f"lived_in({c}, {a_})."]}[kind] + [f"{roles[0]}({c})."]
     if kind == "returned" and rng.random() < 0.5:        # told over sessions: childhood, the move, the return
         tellings = [{"session": 0, "text": main[0] + " " + main[3] + " " + control},
-                    {"session": 1, "text": main[1].replace(x["P"] + " ", xa + " ", 1)},
-                    {"session": 2, "text": main[2].replace(x["P"] + " ", xa + " ", 1)}]
+                    {"session": 1, "text": _named(main[1], x)},
+                    {"session": 2, "text": _named(main[2], x)}]
         facts = [[f"grew_up_in({c}, {a_}).", f"{roles[0]}({c})."] + fy, [f"lives_in({c}, {b_})."], [f"lives_in({c}, {a_})."]]
     else:
         tellings = [{"session": 0, "text": " ".join(main) + " " + control}]
@@ -182,7 +195,10 @@ def _story(rng, sid: str, kind: str) -> dict:
 KINDS = ("childhood_only", "childhood_still", "returned", "former_current", "former_open", "ambiguous")
 
 
-def generate(seed: int, n: int) -> list:
+def generate(seed: int, n: int, named: bool = True) -> list:
+    """named=False: the n°179-182 generator (seed 61's measured set, sha e4333977c8bfbd91)."""
+    global NAMED
+    NAMED = named
     rng = random.Random(seed)
     kinds = [KINDS[i % len(KINDS)] for i in range(n)]
     rng.shuffle(kinds)
@@ -258,6 +274,8 @@ def main(argv=None):
     ap.add_argument("--show", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--write")
+    ap.add_argument("--generator-179", action="store_true",
+                    help="the n°179-182 generator (later tellings may keep a pronoun): reproduces seed 61's measured set")
     ap.add_argument("--ideal", action="store_true", help="offline: the generator's own readings on both systems")
     ap.add_argument("--run", action="store_true", help="real LLM reader on both systems (API; Khaled's go)")
     ap.add_argument("--expect-sha")
@@ -265,7 +283,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     import logging
     logging.disable(logging.CRITICAL)
-    st = generate(a.seed, a.stories)
+    st = generate(a.seed, a.stories, named=not a.generator_179)
     sha = sha_of(st)
     print(f"seed {a.seed}, stories {len(st)}, units {sum(len(s['units']) for s in st)}, "
           f"tellings {sum(len(s['tellings']) for s in st)}, sha {sha}")
