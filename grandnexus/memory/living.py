@@ -226,8 +226,22 @@ ONTOLOGY_V4 = ONTOLOGY_V3 + """
   name (tariq_aziz for Tariq Aziz). A later mention of the same person (first name, surname, title, pronoun) reuses that
   same name, also from memory. Two different people who share a first name or a surname keep two different names
   (anna_berg, anna_lund)."""
+ONTOLOGY_V5 = ONTOLOGY_V3 + """
+- A place where the person lived BEFORE and the text says or implies they no longer live there (lived there until,
+  used to live in, left, came from it to another city, before moving or settling elsewhere) is a former residence:
+  lived_in(person, city). Write it as well as the current residence, which stays lives_in. Living somewhere now, even
+  for many years ("has lived there for nine years", "still lives", "came back to"), is lives_in, never lived_in.
+- Where a person grew up, was born or spent their childhood is NOT a residence by itself: write it as
+  grew_up_in(person, city) (or born_in) and nothing else, unless the text also says they left it (then add lived_in)
+  or still live there / came back to it (then add lives_in). Never put the time in a residence name (no
+  lived_in_before).
+- A person is named by their first name when the text gives only that, and by first_last when the text gives the full
+  name (tariq_aziz for Tariq Aziz). A later mention of the same person (first name, surname, title, pronoun) reuses that
+  same name, also from memory. Two different people who share a first name or a surname keep two different names
+  (anna_berg, anna_lund)."""
 ONTOLOGIES = {1: ONTOLOGY_V1, 2: ONTOLOGY_V2, 3: ONTOLOGY_V3,   # 3: logbook 120 (the n°119 diagnosis)
-              4: ONTOLOGY_V4}                                   # 4: logbook 176 (sandbox: former residences, names)
+              4: ONTOLOGY_V4,                                   # 4: logbook 176 (sandbox: former residences, names)
+              5: ONTOLOGY_V5}                                   # 5: logbook 178 (childhood is not a former residence)
 
 
 def _line_key(line: str) -> str:
@@ -246,6 +260,9 @@ def explain_event(epi, e, field: str) -> list:
     new = epi.events.get((old.metadata or {}).get("superseded_by")) if old is not None else None
     out = [x.metadata.get(field) for x in (old, new) if x is not None and (x.metadata or {}).get(field) is not None]
     return out if len(out) == 2 else []
+
+
+RESIDENCE_PREDS = ("lives_in", "lived_in", "grew_up_in", "born_in")   # logbook 176-178: the person's places
 
 
 def _rename(lit, rn: dict):
@@ -366,6 +383,8 @@ class Memory:
         from grandnexus.memory.episodic import EpisodicMemory, EpisodicMemoryConfig
         self.reach, self.former, self.names = reach, former, names
         self.persons: set = set()                  # logbook 176: constants used as a person (subject of a residence or a role)
+        self.residents: set = set()                # logbook 178: subjects of a residence (now, former, childhood): the
+                                                   # only full names a bare name can resolve to (n°178: priya_agency)
         self.graph = InMemoryGraphEngine()
         self.epi = EpisodicMemory(EpisodicMemoryConfig(single_valued_relations={"lives_in": "not lives_in({subject}, {value})"}))
         self.episode = None
@@ -401,6 +420,8 @@ class Memory:
         def src(sid):
             return None if source is None else (source, prog.anchors.get(sid))
         rn = self._renaming(prog) if self.names else {}
+        here_now = {tuple(rn.get(x, x) for x in l.atom.args) for l, _s, k in prog.facts     # logbook 178: a former
+                    if not k and not l.neg and l.atom.pred == "lives_in" and len(l.atom.args) == 2}  # residence that the
         for lit, sid, knowledge in prog.facts:
             if knowledge:
                 continue
@@ -408,10 +429,13 @@ class Memory:
             a = lit.atom
             self.preds.add((a.pred, len(a.args)))
             self.consts.update(x for x in a.args if not x[:1].isupper())
-            if a.args and (len(a.args) == 1 or a.pred in ("lives_in", "lived_in")) and not a.args[0][:1].isupper():
+            if a.args and (len(a.args) == 1 or a.pred in RESIDENCE_PREDS) and not a.args[0][:1].isupper():
                 self.persons.add(a.args[0])
+            if len(a.args) == 2 and a.pred in RESIDENCE_PREDS and not a.args[0][:1].isupper():
+                self.residents.add(a.args[0])
             if self.former and a.pred == "lived_in" and len(a.args) == 2 and not lit.neg:
-                self.add_former(a.args[0], a.args[1], src(sid))
+                if tuple(a.args) not in here_now:            # same text gives as current (came back) is not stored
+                    self.add_former(a.args[0], a.args[1], src(sid))
             elif a.pred == "lives_in" and len(a.args) == 2 and not lit.neg:
                 self.live_log.append((a.args[0], a.args[1]))
                 self.epi.add_event(self.episode, str(lit), metadata={"subject": a.args[0], "relation": "lives_in", "value": a.args[1],
@@ -446,8 +470,10 @@ class Memory:
                                      "relation": "lives_in", "subject": person, "value": city, "src": src})
 
     def name_candidates(self, c: str, extra=()) -> list:
-        """Logbook 176: the stored persons (and extra ones) whose full name has c as one of its words."""
-        pool = set(self.persons) | set(extra)
+        """Logbook 176: the stored residents (and extra ones) whose full name has c as one of its words. Logbook 178:
+        residents only (a person has a residence, now, former or childhood): a thing named after a person
+        (priya_agency, an agency she founded) is not a second Priya (n°178: S03 left undecided)."""
+        pool = set(self.residents) | set(extra)
         return sorted(p for p in pool if p != c and "_" in p and c in p.split("_"))
 
     def resolve(self, c: str) -> tuple:
@@ -464,16 +490,18 @@ class Memory:
     def _renaming(self, prog) -> dict:
         """Logbook 176: bare one-word persons of a told program -> the one full name they are a word of (stored or in
         the same program); left as they are when none, or when several (two people sharing a name stay apart)."""
-        here = set()
+        here, here_res = set(), set()
         for lit, _sid, k in prog.facts:
             a = lit.atom
-            if not k and a.args and (len(a.args) == 1 or a.pred in ("lives_in", "lived_in")):
+            if not k and a.args and (len(a.args) == 1 or a.pred in RESIDENCE_PREDS):
                 here.add(a.args[0])
+            if not k and len(a.args) == 2 and a.pred in RESIDENCE_PREDS:
+                here_res.add(a.args[0])
         rn = {}
         for c in here:
             if "_" in c or c[:1].isupper() or c in self.persons:
                 continue
-            cands = self.name_candidates(c, extra=[x for x in here if x != c])
+            cands = self.name_candidates(c, extra=[x for x in here_res if x != c])
             if len(cands) == 1:
                 rn[c] = cands[0]
         return rn

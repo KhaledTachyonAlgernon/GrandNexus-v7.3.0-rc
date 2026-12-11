@@ -33,6 +33,7 @@ N175_SET = ROOT / "docs" / "sandbox" / "preview_eval_v1.json"
 N175_RUN = ROOT / "tests_lab" / "resultats" / "living" / "preview_eval_run_2026-12-11_140803.json"
 OUT = ROOT / "tests_lab" / "resultats" / "living"
 SYSTEMS = {"before": (3, 1), "after": (4, 2)}           # (ontology, repair)
+SYSTEM_DEFS = dict(SYSTEMS, after5=(5, 2))               # logbook 178: ontology 5 (childhood is not a former residence)
 PER_READING_USD = 0.009                                 # n°175: 10 readings $0.0903
 
 
@@ -45,7 +46,7 @@ def boot_system(system: str, client):
     import reader_compare as RC
     gn, tr = RC.boot_reader("translator", client)
     lm = gn.core_modules["living_memory"]
-    lm.ontology, lm.repair = SYSTEMS[system]
+    lm.ontology, lm.repair = SYSTEM_DEFS[system]
     lm._mem = None                                      # built on first use with this repair
     return gn, tr
 
