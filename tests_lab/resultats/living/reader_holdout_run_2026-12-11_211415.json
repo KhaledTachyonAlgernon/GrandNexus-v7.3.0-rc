@@ -1,0 +1,2320 @@
+{
+ "seed": 5,
+ "stories": 12,
+ "sha": "855f45d09b524a57",
+ "command": "tools/reader_holdout.py --seed 5 --stories 12 --run --expect-sha 855f45d09b524a57",
+ "before": [
+  {
+   "id": "H01",
+   "system": "before",
+   "readings": [
+    {
+     "session": 0,
+     "statements": 3,
+     "program": "# cannot express: \"Clara Ibarra used to live in Split\"\ncarpenter(clara_ibarra). @ \"She works as a carpenter\"\nlives_in(paula, bari). @ \"Paula lives in Bari\"\nnurse(paula). @ \"is a nurse\"\n"
+    }
+   ],
+   "rows": [
+    {
+     "id": "a",
+     "family": "control",
+     "question": "Is Paula a nurse?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "nurse(paula)",
+     "verdict": "right"
+    },
+    {
+     "id": "b",
+     "family": "control",
+     "question": "Where does Paula live?",
+     "expected": [
+      "bari"
+     ],
+     "answer": [
+      "bari"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "c",
+     "family": "former_open",
+     "question": "Does Clara live in Bari?",
+     "expected": "unknown",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "lives_in(clara, bari)",
+     "verdict": "right"
+    },
+    {
+     "id": "d",
+     "family": "former_open",
+     "question": "Does Clara live in Split?",
+     "expected": "no",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "lives_in(clara, split)",
+     "verdict": "abstain"
+    },
+    {
+     "id": "e",
+     "family": "former_open",
+     "question": "Where does Clara live?",
+     "expected": [],
+     "answer": [],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "f",
+     "family": "name",
+     "question": "Is Clara a carpenter?",
+     "expected": "yes",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "carpenter(clara)",
+     "verdict": "abstain"
+    }
+   ],
+   "persons": [
+    "clara_ibarra",
+    "paula"
+   ],
+   "calls": 1,
+   "cost": {
+    "usd": 0.0061,
+    "usd_without_cache": 0.0105,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.785
+   },
+   "retries": 0
+  },
+  {
+   "id": "H02",
+   "system": "before",
+   "readings": [
+    {
+     "session": 0,
+     "statements": 4,
+     "program": "lives_in(oskar, bergen). @ \"Oskar moved back to Bergen in 2022\"\nflorist(oskar). @ \"He works as a florist\"\nlives_in(agnes, leiden). @ \"Agnes lives in Leiden\"\nsurveyor(agnes). @ \"is a surveyor\"\n"
+    }
+   ],
+   "rows": [
+    {
+     "id": "a",
+     "family": "control",
+     "question": "Is Agnes a surveyor?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "surveyor(agnes)",
+     "verdict": "right"
+    },
+    {
+     "id": "b",
+     "family": "control",
+     "question": "Where does Agnes live?",
+     "expected": [
+      "leiden"
+     ],
+     "answer": [
+      "leiden"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "c",
+     "family": "returned",
+     "question": "Does Oskar live in Bergen?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "lives_in(oskar, bergen)",
+     "verdict": "right"
+    },
+    {
+     "id": "d",
+     "family": "returned",
+     "question": "Does Oskar live in Trento?",
+     "expected": "no",
+     "answer": "no",
+     "route": "template",
+     "goal": "lives_in(oskar, trento)",
+     "verdict": "right"
+    },
+    {
+     "id": "e",
+     "family": "returned",
+     "question": "Where does Oskar live?",
+     "expected": [
+      "bergen"
+     ],
+     "answer": [
+      "bergen"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "f",
+     "family": "name",
+     "question": "Is Oskar a florist?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "florist(oskar)",
+     "verdict": "right"
+    }
+   ],
+   "persons": [
+    "agnes",
+    "oskar"
+   ],
+   "calls": 1,
+   "cost": {
+    "usd": 0.0069,
+    "usd_without_cache": 0.0112,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.777
+   },
+   "retries": 0
+  },
+  {
+   "id": "H03",
+   "system": "before",
+   "readings": [
+    {
+     "session": 0,
+     "statements": 6,
+     "program": "carpenter(jonas_ibarra). @ \"Jonas Ibarra is a carpenter\"\nlives_in(jonas_ibarra, brno). @ \"Jonas Ibarra is a carpenter and lives in Brno\"\nlawyer(jonas_kovacs). @ \"Jonas Kovacs is a lawyer\"\nlives_in(jonas_kovacs, zadar). @ \"Jonas Kovacs is a lawyer and lives in Zadar\"\nlives_in(yara, basel). @ \"Yara lives in Basel\"\nbaker(yara). @ \"is a baker\"\n"
+    }
+   ],
+   "rows": [
+    {
+     "id": "a",
+     "family": "control",
+     "question": "Is Yara a baker?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "baker(yara)",
+     "verdict": "right"
+    },
+    {
+     "id": "b",
+     "family": "control",
+     "question": "Where does Yara live?",
+     "expected": [
+      "basel"
+     ],
+     "answer": [
+      "basel"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "c",
+     "family": "ambiguous",
+     "question": "Where does Jonas live?",
+     "expected": [],
+     "answer": [],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "d",
+     "family": "ambiguous",
+     "question": "Is Jonas a carpenter?",
+     "expected": "unknown",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "carpenter(jonas)",
+     "verdict": "right"
+    },
+    {
+     "id": "e",
+     "family": "ambiguous",
+     "question": "Is Jonas Ibarra a carpenter?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "translator",
+     "goal": "carpenter(jonas_ibarra)",
+     "verdict": "right"
+    },
+    {
+     "id": "f",
+     "family": "ambiguous",
+     "question": "Is Jonas Kovacs a carpenter?",
+     "expected": "unknown",
+     "answer": "unknown",
+     "route": "translator",
+     "goal": "carpenter(jonas_kovacs)",
+     "verdict": "right"
+    }
+   ],
+   "persons": [
+    "jonas_ibarra",
+    "jonas_kovacs",
+    "yara"
+   ],
+   "calls": 3,
+   "cost": {
+    "usd": 0.0077,
+    "usd_without_cache": 0.0207,
+    "calls": 3,
+    "batch": false,
+    "cache_hit_share": 0.75
+   },
+   "retries": 0
+  },
+  {
+   "id": "H04",
+   "system": "before",
+   "readings": [
+    {
+     "session": 0,
+     "statements": 4,
+     "program": "lives_in(umar_ferreira, lublin). @ \"where he still lives\"\nfarmer(umar_ferreira). @ \"He works as a farmer\"\nlawyer(wim). @ \"Wim, a lawyer\"\nlives_in(wim, porto). @ \"lives in Porto\"\n"
+    }
+   ],
+   "rows": [
+    {
+     "id": "a",
+     "family": "control",
+     "question": "Is Wim a lawyer?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "lawyer(wim)",
+     "verdict": "right"
+    },
+    {
+     "id": "b",
+     "family": "control",
+     "question": "Where does Wim live?",
+     "expected": [
+      "porto"
+     ],
+     "answer": [
+      "porto"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "c",
+     "family": "childhood_still",
+     "question": "Does Umar live in Lublin?",
+     "expected": "yes",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "lives_in(umar, lublin)",
+     "verdict": "abstain"
+    },
+    {
+     "id": "d",
+     "family": "childhood_still",
+     "question": "Where does Umar live?",
+     "expected": [
+      "lublin"
+     ],
+     "answer": [],
+     "route": "open",
+     "goal": null,
+     "verdict": "abstain"
+    },
+    {
+     "id": "e",
+     "family": "childhood_still",
+     "question": "Where did Umar live before?",
+     "expected": [],
+     "answer": [],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "f",
+     "family": "name",
+     "question": "Is Umar a farmer?",
+     "expected": "yes",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "farmer(umar)",
+     "verdict": "abstain"
+    }
+   ],
+   "persons": [
+    "umar_ferreira",
+    "wim"
+   ],
+   "calls": 1,
+   "cost": {
+    "usd": 0.0025,
+    "usd_without_cache": 0.0068,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.782
+   },
+   "retries": 0
+  },
+  {
+   "id": "H05",
+   "system": "before",
+   "readings": [
+    {
+     "session": 0,
+     "statements": 5,
+     "program": "grew_up_in(zoltan_marin, brno). @ \"Zoltan Marin grew up in Brno\"\nlives_in(zoltan_marin, brno). @ \"still lives there\"\ndentist(zoltan_marin). @ \"He works as a dentist\"\nteacher(bilal). @ \"Bilal, a teacher\"\nlives_in(bilal, porto). @ \"lives in Porto\"\n"
+    }
+   ],
+   "rows": [
+    {
+     "id": "a",
+     "family": "control",
+     "question": "Is Bilal a teacher?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "teacher(bilal)",
+     "verdict": "right"
+    },
+    {
+     "id": "b",
+     "family": "control",
+     "question": "Where does Bilal live?",
+     "expected": [
+      "porto"
+     ],
+     "answer": [
+      "porto"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "c",
+     "family": "childhood_still",
+     "question": "Does Zoltan live in Brno?",
+     "expected": "yes",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "lives_in(zoltan, brno)",
+     "verdict": "abstain"
+    },
+    {
+     "id": "d",
+     "family": "childhood_still",
+     "question": "Where does Zoltan live?",
+     "expected": [
+      "brno"
+     ],
+     "answer": [],
+     "route": "open",
+     "goal": null,
+     "verdict": "abstain"
+    },
+    {
+     "id": "e",
+     "family": "childhood_still",
+     "question": "Where did Zoltan live before?",
+     "expected": [],
+     "answer": [],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "f",
+     "family": "name",
+     "question": "Is Zoltan a dentist?",
+     "expected": "yes",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "dentist(zoltan)",
+     "verdict": "abstain"
+    }
+   ],
+   "persons": [
+    "bilal",
+    "zoltan_marin"
+   ],
+   "calls": 1,
+   "cost": {
+    "usd": 0.0046,
+    "usd_without_cache": 0.0089,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.784
+   },
+   "retries": 0
+  },
+  {
+   "id": "H06",
+   "system": "before",
+   "readings": [
+    {
+     "session": 0,
+     "statements": 5,
+     "program": "lives_in(karl, brno). @ \"Before settling in Brno\"\nlet ten = 10.\nspent_years_in(karl, zadar, ten). @ \"Karl Ibarra spent ten years in Zadar\"\npainter(karl). @ \"Karl is a painter\"\nsurveyor(esther). @ \"Esther, a surveyor\"\nlives_in(esther, cork). @ \"lives in Cork\"\n"
+    }
+   ],
+   "rows": [
+    {
+     "id": "a",
+     "family": "control",
+     "question": "Is Esther a surveyor?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "surveyor(esther)",
+     "verdict": "right"
+    },
+    {
+     "id": "b",
+     "family": "control",
+     "question": "Where does Esther live?",
+     "expected": [
+      "cork"
+     ],
+     "answer": [
+      "cork"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "c",
+     "family": "former_current",
+     "question": "Where did Karl live before?",
+     "expected": [
+      "zadar"
+     ],
+     "answer": [],
+     "route": "open",
+     "goal": null,
+     "verdict": "abstain"
+    },
+    {
+     "id": "d",
+     "family": "former_current",
+     "question": "Does Karl live in Zadar?",
+     "expected": "no",
+     "answer": "no",
+     "route": "template",
+     "goal": "lives_in(karl, zadar)",
+     "verdict": "right"
+    },
+    {
+     "id": "e",
+     "family": "former_current",
+     "question": "Where does Karl live?",
+     "expected": [
+      "brno"
+     ],
+     "answer": [
+      "brno"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "f",
+     "family": "name",
+     "question": "Is Karl a painter?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "painter(karl)",
+     "verdict": "right"
+    }
+   ],
+   "persons": [
+    "esther",
+    "karl"
+   ],
+   "calls": 1,
+   "cost": {
+    "usd": 0.0072,
+    "usd_without_cache": 0.0115,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.782
+   },
+   "retries": 0
+  },
+  {
+   "id": "H07",
+   "system": "before",
+   "readings": [
+    {
+     "session": 0,
+     "statements": 4,
+     "program": "childhood_in(jana, linz). @ \"Jana Toth spent her childhood in Linz\"\ntailor(jana). @ \"Jana is a tailor\"\nteacher(farid). @ \"Farid, a teacher\"\nlives_in(farid, split). @ \"lives in Split\"\n"
+    }
+   ],
+   "rows": [
+    {
+     "id": "a",
+     "family": "control",
+     "question": "Is Farid a teacher?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "teacher(farid)",
+     "verdict": "right"
+    },
+    {
+     "id": "b",
+     "family": "control",
+     "question": "Where does Farid live?",
+     "expected": [
+      "split"
+     ],
+     "answer": [
+      "split"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "c",
+     "family": "childhood_only",
+     "question": "Does Jana live in Linz?",
+     "expected": "unknown",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "lives_in(jana, linz)",
+     "verdict": "right"
+    },
+    {
+     "id": "d",
+     "family": "childhood_only",
+     "question": "Where does Jana live?",
+     "expected": [],
+     "answer": [],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "e",
+     "family": "name",
+     "question": "Is Jana a tailor?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "tailor(jana)",
+     "verdict": "right"
+    }
+   ],
+   "persons": [
+    "farid",
+    "jana"
+   ],
+   "calls": 1,
+   "cost": {
+    "usd": 0.0044,
+    "usd_without_cache": 0.0087,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.785
+   },
+   "retries": 0
+  },
+  {
+   "id": "H08",
+   "system": "before",
+   "readings": [
+    {
+     "session": 0,
+     "statements": 5,
+     "program": "born_in(farid, gent). @ \"Farid Ulrich was born and raised in Gent\"\nraised_in(farid, gent). @ \"Farid Ulrich was born and raised in Gent\"\npilot(farid). @ \"Farid is a pilot by trade\"\nlives_in(umar, ulm). @ \"Umar lives in Ulm\"\nfarmer(umar). @ \"is a farmer\"\n"
+    }
+   ],
+   "rows": [
+    {
+     "id": "a",
+     "family": "control",
+     "question": "Is Umar a farmer?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "farmer(umar)",
+     "verdict": "right"
+    },
+    {
+     "id": "b",
+     "family": "control",
+     "question": "Where does Umar live?",
+     "expected": [
+      "ulm"
+     ],
+     "answer": [
+      "ulm"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "c",
+     "family": "childhood_only",
+     "question": "Does Farid live in Gent?",
+     "expected": "unknown",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "lives_in(farid, gent)",
+     "verdict": "right"
+    },
+    {
+     "id": "d",
+     "family": "childhood_only",
+     "question": "Where does Farid live?",
+     "expected": [],
+     "answer": [],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "e",
+     "family": "name",
+     "question": "Is Farid a pilot?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "pilot(farid)",
+     "verdict": "right"
+    }
+   ],
+   "persons": [
+    "farid",
+    "umar"
+   ],
+   "calls": 1,
+   "cost": {
+    "usd": 0.0053,
+    "usd_without_cache": 0.0096,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.783
+   },
+   "retries": 0
+  },
+  {
+   "id": "H09",
+   "system": "before",
+   "readings": [
+    {
+     "session": 0,
+     "statements": 5,
+     "program": "born_in(paula_yilmaz, pecs). @ \"Paula Yilmaz was born\"\nraised_in(paula_yilmaz, pecs). @ \"raised in Pecs\"\nnurse(paula_yilmaz). @ \"She works as a nurse\"\nlives_in(karl, linz). @ \"Karl lives in Linz\"\ntailor(karl). @ \"is a tailor\"\n"
+    },
+    {
+     "session": 1,
+     "statements": 1,
+     "program": "lives_in(paula_yilmaz, bilbao). @ \"Paula left for Bilbao to study and stayed there for some years\"\n"
+    },
+    {
+     "session": 2,
+     "statements": 1,
+     "program": "lives_in(paula_yilmaz, pecs). @ \"Paula came back to Pecs in 2022\"\n"
+    }
+   ],
+   "rows": [
+    {
+     "id": "a",
+     "family": "control",
+     "question": "Is Karl a tailor?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "tailor(karl)",
+     "verdict": "right"
+    },
+    {
+     "id": "b",
+     "family": "control",
+     "question": "Where does Karl live?",
+     "expected": [
+      "linz"
+     ],
+     "answer": [
+      "linz"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "c",
+     "family": "returned",
+     "question": "Does Paula live in Pecs?",
+     "expected": "yes",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "lives_in(paula, pecs)",
+     "verdict": "abstain"
+    },
+    {
+     "id": "d",
+     "family": "returned",
+     "question": "Does Paula live in Bilbao?",
+     "expected": "no",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "lives_in(paula, bilbao)",
+     "verdict": "abstain"
+    },
+    {
+     "id": "e",
+     "family": "returned",
+     "question": "Where does Paula live?",
+     "expected": [
+      "pecs"
+     ],
+     "answer": [],
+     "route": "open",
+     "goal": null,
+     "verdict": "abstain"
+    },
+    {
+     "id": "f",
+     "family": "name",
+     "question": "Is Paula a nurse?",
+     "expected": "yes",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "nurse(paula)",
+     "verdict": "abstain"
+    }
+   ],
+   "persons": [
+    "karl",
+    "paula_yilmaz"
+   ],
+   "calls": 3,
+   "cost": {
+    "usd": 0.0126,
+    "usd_without_cache": 0.0256,
+    "calls": 3,
+    "batch": false,
+    "cache_hit_share": 0.781
+   },
+   "retries": 0
+  },
+  {
+   "id": "H10",
+   "system": "before",
+   "readings": [
+    {
+     "session": 0,
+     "statements": 6,
+     "program": "surveyor(clara_dufour). @ \"Clara Dufour is a surveyor\"\nlives_in(clara_dufour, delft). @ \"lives in Delft\"\nplumber(clara_marin). @ \"Clara Marin is a plumber\"\nlives_in(clara_marin, oviedo). @ \"lives in Oviedo\"\nlives_in(nora, trento). @ \"Nora lives in Trento\"\njournalist(nora). @ \"is a journalist\"\n"
+    }
+   ],
+   "rows": [
+    {
+     "id": "a",
+     "family": "control",
+     "question": "Is Nora a journalist?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "journalist(nora)",
+     "verdict": "right"
+    },
+    {
+     "id": "b",
+     "family": "control",
+     "question": "Where does Nora live?",
+     "expected": [
+      "trento"
+     ],
+     "answer": [
+      "trento"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "c",
+     "family": "ambiguous",
+     "question": "Where does Clara live?",
+     "expected": [],
+     "answer": [],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "d",
+     "family": "ambiguous",
+     "question": "Is Clara a surveyor?",
+     "expected": "unknown",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "surveyor(clara)",
+     "verdict": "right"
+    },
+    {
+     "id": "e",
+     "family": "ambiguous",
+     "question": "Is Clara Dufour a surveyor?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "translator",
+     "goal": "surveyor(clara_dufour)",
+     "verdict": "right"
+    },
+    {
+     "id": "f",
+     "family": "ambiguous",
+     "question": "Is Clara Marin a surveyor?",
+     "expected": "unknown",
+     "answer": "unknown",
+     "route": "translator",
+     "goal": "surveyor(clara_marin)",
+     "verdict": "right"
+    }
+   ],
+   "persons": [
+    "clara_dufour",
+    "clara_marin",
+    "nora"
+   ],
+   "calls": 3,
+   "cost": {
+    "usd": 0.0082,
+    "usd_without_cache": 0.0212,
+    "calls": 3,
+    "batch": false,
+    "cache_hit_share": 0.752
+   },
+   "retries": 0
+  },
+  {
+   "id": "H11",
+   "system": "before",
+   "readings": [
+    {
+     "session": 0,
+     "statements": 4,
+     "program": "# cannot express: \"Ivo Weber lived in Leiden for a while\" (past residence has no time-free form; only the departure is written)\nnot lives_in(ivo, leiden). @ \"left the city\"\ntailor(ivo). @ \"He works as a tailor\"\nchemist(kenji). @ \"Kenji, a chemist\"\nlives_in(kenji, malaga). @ \"lives in Malaga\"\n"
+    }
+   ],
+   "rows": [
+    {
+     "id": "a",
+     "family": "control",
+     "question": "Is Kenji a chemist?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "chemist(kenji)",
+     "verdict": "right"
+    },
+    {
+     "id": "b",
+     "family": "control",
+     "question": "Where does Kenji live?",
+     "expected": [
+      "malaga"
+     ],
+     "answer": [
+      "malaga"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "c",
+     "family": "former_open",
+     "question": "Does Ivo live in Malaga?",
+     "expected": "unknown",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "lives_in(ivo, malaga)",
+     "verdict": "right"
+    },
+    {
+     "id": "d",
+     "family": "former_open",
+     "question": "Does Ivo live in Leiden?",
+     "expected": "no",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "lives_in(ivo, leiden)",
+     "verdict": "abstain"
+    },
+    {
+     "id": "e",
+     "family": "former_open",
+     "question": "Where does Ivo live?",
+     "expected": [],
+     "answer": [],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "f",
+     "family": "name",
+     "question": "Is Ivo a tailor?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "tailor(ivo)",
+     "verdict": "right"
+    }
+   ],
+   "persons": [
+    "ivo",
+    "kenji"
+   ],
+   "calls": 1,
+   "cost": {
+    "usd": 0.0061,
+    "usd_without_cache": 0.0105,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.783
+   },
+   "retries": 0
+  },
+  {
+   "id": "H12",
+   "system": "before",
+   "readings": [
+    {
+     "session": 0,
+     "statements": 4,
+     "program": "# cannot express: \"Vera Ferreira lived in Pecs until 2016\"\nlives_in(vera, bilbao). @ \"then moved to Bilbao, where she lives today\"\nlawyer(vera). @ \"She works as a lawyer\"\nteacher(karl). @ \"Karl, a teacher\"\nlives_in(karl, basel). @ \"lives in Basel\"\n"
+    }
+   ],
+   "rows": [
+    {
+     "id": "a",
+     "family": "control",
+     "question": "Is Karl a teacher?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "teacher(karl)",
+     "verdict": "right"
+    },
+    {
+     "id": "b",
+     "family": "control",
+     "question": "Where does Karl live?",
+     "expected": [
+      "basel"
+     ],
+     "answer": [
+      "basel"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "c",
+     "family": "former_current",
+     "question": "Where did Vera live before?",
+     "expected": [
+      "pecs"
+     ],
+     "answer": [],
+     "route": "open",
+     "goal": null,
+     "verdict": "abstain"
+    },
+    {
+     "id": "d",
+     "family": "former_current",
+     "question": "Does Vera live in Pecs?",
+     "expected": "no",
+     "answer": "no",
+     "route": "template",
+     "goal": "lives_in(vera, pecs)",
+     "verdict": "right"
+    },
+    {
+     "id": "e",
+     "family": "former_current",
+     "question": "Where does Vera live?",
+     "expected": [
+      "bilbao"
+     ],
+     "answer": [
+      "bilbao"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "f",
+     "family": "name",
+     "question": "Is Vera a lawyer?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "lawyer(vera)",
+     "verdict": "right"
+    }
+   ],
+   "persons": [
+    "karl",
+    "vera"
+   ],
+   "calls": 1,
+   "cost": {
+    "usd": 0.0067,
+    "usd_without_cache": 0.011,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.779
+   },
+   "retries": 0
+  }
+ ],
+ "after": [
+  {
+   "id": "H01",
+   "system": "after5",
+   "readings": [
+    {
+     "session": 0,
+     "statements": 4,
+     "program": "lived_in(clara_ibarra, split). @ \"Clara Ibarra used to live in Split\"\ncarpenter(clara_ibarra). @ \"She works as a carpenter\"\nlives_in(paula, bari). @ \"Paula lives in Bari\"\nnurse(paula). @ \"is a nurse\"\n"
+    }
+   ],
+   "rows": [
+    {
+     "id": "a",
+     "family": "control",
+     "question": "Is Paula a nurse?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "nurse(paula)",
+     "verdict": "right"
+    },
+    {
+     "id": "b",
+     "family": "control",
+     "question": "Where does Paula live?",
+     "expected": [
+      "bari"
+     ],
+     "answer": [
+      "bari"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "c",
+     "family": "former_open",
+     "question": "Does Clara live in Bari?",
+     "expected": "unknown",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "lives_in(clara_ibarra, bari)",
+     "verdict": "right"
+    },
+    {
+     "id": "d",
+     "family": "former_open",
+     "question": "Does Clara live in Split?",
+     "expected": "no",
+     "answer": "no",
+     "route": "template",
+     "goal": "lives_in(clara_ibarra, split)",
+     "verdict": "right"
+    },
+    {
+     "id": "e",
+     "family": "former_open",
+     "question": "Where does Clara live?",
+     "expected": [],
+     "answer": [],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "f",
+     "family": "name",
+     "question": "Is Clara a carpenter?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "carpenter(clara_ibarra)",
+     "verdict": "right"
+    }
+   ],
+   "persons": [
+    "clara_ibarra",
+    "paula"
+   ],
+   "calls": 1,
+   "cost": {
+    "usd": 0.0051,
+    "usd_without_cache": 0.0094,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.694
+   },
+   "retries": 0
+  },
+  {
+   "id": "H02",
+   "system": "after5",
+   "readings": [
+    {
+     "session": 0,
+     "statements": 6,
+     "program": "grew_up_in(oskar_ferreira, bergen). @ \"Oskar Ferreira grew up in Bergen\"\nlived_in(oskar_ferreira, trento). @ \"Later he settled in Trento\"\nlives_in(oskar_ferreira, bergen). @ \"Oskar moved back to Bergen in 2022\"\nflorist(oskar_ferreira). @ \"He works as a florist\"\nlives_in(agnes, leiden). @ \"Agnes lives in Leiden\"\nsurveyor(agnes). @ \"is a surveyor\"\n"
+    }
+   ],
+   "rows": [
+    {
+     "id": "a",
+     "family": "control",
+     "question": "Is Agnes a surveyor?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "surveyor(agnes)",
+     "verdict": "right"
+    },
+    {
+     "id": "b",
+     "family": "control",
+     "question": "Where does Agnes live?",
+     "expected": [
+      "leiden"
+     ],
+     "answer": [
+      "leiden"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "c",
+     "family": "returned",
+     "question": "Does Oskar live in Bergen?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "lives_in(oskar_ferreira, bergen)",
+     "verdict": "right"
+    },
+    {
+     "id": "d",
+     "family": "returned",
+     "question": "Does Oskar live in Trento?",
+     "expected": "no",
+     "answer": "no",
+     "route": "template",
+     "goal": "lives_in(oskar_ferreira, trento)",
+     "verdict": "right"
+    },
+    {
+     "id": "e",
+     "family": "returned",
+     "question": "Where does Oskar live?",
+     "expected": [
+      "bergen"
+     ],
+     "answer": [
+      "bergen"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "f",
+     "family": "name",
+     "question": "Is Oskar a florist?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "florist(oskar_ferreira)",
+     "verdict": "right"
+    }
+   ],
+   "persons": [
+    "agnes",
+    "oskar_ferreira"
+   ],
+   "calls": 1,
+   "cost": {
+    "usd": 0.0077,
+    "usd_without_cache": 0.012,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.688
+   },
+   "retries": 0
+  },
+  {
+   "id": "H03",
+   "system": "after5",
+   "readings": [
+    {
+     "session": 0,
+     "statements": 6,
+     "program": "carpenter(jonas_ibarra). @ \"Jonas Ibarra is a carpenter\"\nlives_in(jonas_ibarra, brno). @ \"lives in Brno\"\nlawyer(jonas_kovacs). @ \"Jonas Kovacs is a lawyer\"\nlives_in(jonas_kovacs, zadar). @ \"lives in Zadar\"\nlives_in(yara, basel). @ \"Yara lives in Basel\"\nbaker(yara). @ \"is a baker\"\n"
+    }
+   ],
+   "rows": [
+    {
+     "id": "a",
+     "family": "control",
+     "question": "Is Yara a baker?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "baker(yara)",
+     "verdict": "right"
+    },
+    {
+     "id": "b",
+     "family": "control",
+     "question": "Where does Yara live?",
+     "expected": [
+      "basel"
+     ],
+     "answer": [
+      "basel"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "c",
+     "family": "ambiguous",
+     "question": "Where does Jonas live?",
+     "expected": [],
+     "answer": [],
+     "route": "open",
+     "goal": null,
+     "ambiguous": [
+      "jonas_ibarra",
+      "jonas_kovacs"
+     ],
+     "verdict": "right"
+    },
+    {
+     "id": "d",
+     "family": "ambiguous",
+     "question": "Is Jonas a carpenter?",
+     "expected": "unknown",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "carpenter(jonas)",
+     "verdict": "right"
+    },
+    {
+     "id": "e",
+     "family": "ambiguous",
+     "question": "Is Jonas Ibarra a carpenter?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "translator",
+     "goal": "carpenter(jonas_ibarra)",
+     "verdict": "right"
+    },
+    {
+     "id": "f",
+     "family": "ambiguous",
+     "question": "Is Jonas Kovacs a carpenter?",
+     "expected": "unknown",
+     "answer": "unknown",
+     "route": "translator",
+     "goal": "carpenter(jonas_kovacs)",
+     "verdict": "right"
+    }
+   ],
+   "persons": [
+    "jonas_ibarra",
+    "jonas_kovacs",
+    "yara"
+   ],
+   "calls": 3,
+   "cost": {
+    "usd": 0.0106,
+    "usd_without_cache": 0.0236,
+    "calls": 3,
+    "batch": false,
+    "cache_hit_share": 0.667
+   },
+   "retries": 0
+  },
+  {
+   "id": "H04",
+   "system": "after5",
+   "readings": [
+    {
+     "session": 0,
+     "statements": 5,
+     "program": "grew_up_in(umar_ferreira, lublin). @ \"Umar Ferreira spent his childhood in Lublin\"\nlives_in(umar_ferreira, lublin). @ \"where he still lives\"\nfarmer(umar_ferreira). @ \"He works as a farmer\"\nlawyer(wim). @ \"Wim, a lawyer\"\nlives_in(wim, porto). @ \"lives in Porto\"\n"
+    }
+   ],
+   "rows": [
+    {
+     "id": "a",
+     "family": "control",
+     "question": "Is Wim a lawyer?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "lawyer(wim)",
+     "verdict": "right"
+    },
+    {
+     "id": "b",
+     "family": "control",
+     "question": "Where does Wim live?",
+     "expected": [
+      "porto"
+     ],
+     "answer": [
+      "porto"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "c",
+     "family": "childhood_still",
+     "question": "Does Umar live in Lublin?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "lives_in(umar_ferreira, lublin)",
+     "verdict": "right"
+    },
+    {
+     "id": "d",
+     "family": "childhood_still",
+     "question": "Where does Umar live?",
+     "expected": [
+      "lublin"
+     ],
+     "answer": [
+      "lublin"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "e",
+     "family": "childhood_still",
+     "question": "Where did Umar live before?",
+     "expected": [],
+     "answer": [],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "f",
+     "family": "name",
+     "question": "Is Umar a farmer?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "farmer(umar_ferreira)",
+     "verdict": "right"
+    }
+   ],
+   "persons": [
+    "umar_ferreira",
+    "wim"
+   ],
+   "calls": 1,
+   "cost": {
+    "usd": 0.0037,
+    "usd_without_cache": 0.008,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.692
+   },
+   "retries": 0
+  },
+  {
+   "id": "H05",
+   "system": "after5",
+   "readings": [
+    {
+     "session": 0,
+     "statements": 5,
+     "program": "grew_up_in(zoltan_marin, brno). @ \"Zoltan Marin grew up in Brno\"\nlives_in(zoltan_marin, brno). @ \"still lives there\"\ndentist(zoltan_marin). @ \"He works as a dentist\"\nteacher(bilal). @ \"Bilal, a teacher\"\nlives_in(bilal, porto). @ \"lives in Porto\"\n"
+    }
+   ],
+   "rows": [
+    {
+     "id": "a",
+     "family": "control",
+     "question": "Is Bilal a teacher?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "teacher(bilal)",
+     "verdict": "right"
+    },
+    {
+     "id": "b",
+     "family": "control",
+     "question": "Where does Bilal live?",
+     "expected": [
+      "porto"
+     ],
+     "answer": [
+      "porto"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "c",
+     "family": "childhood_still",
+     "question": "Does Zoltan live in Brno?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "lives_in(zoltan_marin, brno)",
+     "verdict": "right"
+    },
+    {
+     "id": "d",
+     "family": "childhood_still",
+     "question": "Where does Zoltan live?",
+     "expected": [
+      "brno"
+     ],
+     "answer": [
+      "brno"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "e",
+     "family": "childhood_still",
+     "question": "Where did Zoltan live before?",
+     "expected": [],
+     "answer": [],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "f",
+     "family": "name",
+     "question": "Is Zoltan a dentist?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "dentist(zoltan_marin)",
+     "verdict": "right"
+    }
+   ],
+   "persons": [
+    "bilal",
+    "zoltan_marin"
+   ],
+   "calls": 1,
+   "cost": {
+    "usd": 0.0036,
+    "usd_without_cache": 0.008,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.693
+   },
+   "retries": 0
+  },
+  {
+   "id": "H06",
+   "system": "after5",
+   "readings": [
+    {
+     "session": 0,
+     "statements": 5,
+     "program": "lives_in(karl_ibarra, brno). @ \"Before settling in Brno\"\nlived_in(karl_ibarra, zadar). @ \"Karl Ibarra spent ten years in Zadar\"\npainter(karl_ibarra). @ \"Karl is a painter\"\nsurveyor(esther). @ \"Esther, a surveyor\"\nlives_in(esther, cork). @ \"lives in Cork\"\n"
+    }
+   ],
+   "rows": [
+    {
+     "id": "a",
+     "family": "control",
+     "question": "Is Esther a surveyor?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "surveyor(esther)",
+     "verdict": "right"
+    },
+    {
+     "id": "b",
+     "family": "control",
+     "question": "Where does Esther live?",
+     "expected": [
+      "cork"
+     ],
+     "answer": [
+      "cork"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "c",
+     "family": "former_current",
+     "question": "Where did Karl live before?",
+     "expected": [
+      "zadar"
+     ],
+     "answer": [
+      "zadar"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "d",
+     "family": "former_current",
+     "question": "Does Karl live in Zadar?",
+     "expected": "no",
+     "answer": "no",
+     "route": "template",
+     "goal": "lives_in(karl_ibarra, zadar)",
+     "verdict": "right"
+    },
+    {
+     "id": "e",
+     "family": "former_current",
+     "question": "Where does Karl live?",
+     "expected": [
+      "brno"
+     ],
+     "answer": [
+      "brno"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "f",
+     "family": "name",
+     "question": "Is Karl a painter?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "painter(karl_ibarra)",
+     "verdict": "right"
+    }
+   ],
+   "persons": [
+    "esther",
+    "karl_ibarra"
+   ],
+   "calls": 1,
+   "cost": {
+    "usd": 0.0058,
+    "usd_without_cache": 0.0101,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.692
+   },
+   "retries": 0
+  },
+  {
+   "id": "H07",
+   "system": "after5",
+   "readings": [
+    {
+     "session": 0,
+     "statements": 4,
+     "program": "grew_up_in(jana_toth, linz). @ \"Jana Toth spent her childhood in Linz\"\ntailor(jana_toth). @ \"Jana is a tailor\"\nteacher(farid). @ \"Farid, a teacher\"\nlives_in(farid, split). @ \"lives in Split\"\n"
+    }
+   ],
+   "rows": [
+    {
+     "id": "a",
+     "family": "control",
+     "question": "Is Farid a teacher?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "teacher(farid)",
+     "verdict": "right"
+    },
+    {
+     "id": "b",
+     "family": "control",
+     "question": "Where does Farid live?",
+     "expected": [
+      "split"
+     ],
+     "answer": [
+      "split"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "c",
+     "family": "childhood_only",
+     "question": "Does Jana live in Linz?",
+     "expected": "unknown",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "lives_in(jana_toth, linz)",
+     "verdict": "right"
+    },
+    {
+     "id": "d",
+     "family": "childhood_only",
+     "question": "Where does Jana live?",
+     "expected": [],
+     "answer": [],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "e",
+     "family": "name",
+     "question": "Is Jana a tailor?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "tailor(jana_toth)",
+     "verdict": "right"
+    }
+   ],
+   "persons": [
+    "farid",
+    "jana_toth"
+   ],
+   "calls": 1,
+   "cost": {
+    "usd": 0.0033,
+    "usd_without_cache": 0.0076,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.694
+   },
+   "retries": 0
+  },
+  {
+   "id": "H08",
+   "system": "after5",
+   "readings": [
+    {
+     "session": 0,
+     "statements": 5,
+     "program": "grew_up_in(farid_ulrich, gent). @ \"Farid Ulrich was born and raised in Gent\"\nborn_in(farid_ulrich, gent). @ \"Farid Ulrich was born and raised in Gent\"\npilot(farid_ulrich). @ \"Farid is a pilot by trade\"\nlives_in(umar, ulm). @ \"Umar lives in Ulm\"\nfarmer(umar). @ \"is a farmer\"\n"
+    }
+   ],
+   "rows": [
+    {
+     "id": "a",
+     "family": "control",
+     "question": "Is Umar a farmer?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "farmer(umar)",
+     "verdict": "right"
+    },
+    {
+     "id": "b",
+     "family": "control",
+     "question": "Where does Umar live?",
+     "expected": [
+      "ulm"
+     ],
+     "answer": [
+      "ulm"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "c",
+     "family": "childhood_only",
+     "question": "Does Farid live in Gent?",
+     "expected": "unknown",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "lives_in(farid_ulrich, gent)",
+     "verdict": "right"
+    },
+    {
+     "id": "d",
+     "family": "childhood_only",
+     "question": "Where does Farid live?",
+     "expected": [],
+     "answer": [],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "e",
+     "family": "name",
+     "question": "Is Farid a pilot?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "pilot(farid_ulrich)",
+     "verdict": "right"
+    }
+   ],
+   "persons": [
+    "farid_ulrich",
+    "umar"
+   ],
+   "calls": 1,
+   "cost": {
+    "usd": 0.0038,
+    "usd_without_cache": 0.0081,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.693
+   },
+   "retries": 0
+  },
+  {
+   "id": "H09",
+   "system": "after5",
+   "readings": [
+    {
+     "session": 0,
+     "statements": 5,
+     "program": "grew_up_in(paula_yilmaz, pecs). @ \"Paula Yilmaz was born and raised in Pecs\"\nborn_in(paula_yilmaz, pecs). @ \"Paula Yilmaz was born and raised in Pecs\"\nnurse(paula_yilmaz). @ \"She works as a nurse\"\nlives_in(karl, linz). @ \"Karl lives in Linz\"\ntailor(karl). @ \"is a tailor\"\n"
+    },
+    {
+     "session": 1,
+     "statements": 1,
+     "program": "lived_in(paula_yilmaz, bilbao). @ \"stayed there for some years\"\n"
+    },
+    {
+     "session": 2,
+     "statements": 1,
+     "program": "lives_in(paula_yilmaz, pecs). @ \"Paula came back to Pecs in 2022\"\n"
+    }
+   ],
+   "rows": [
+    {
+     "id": "a",
+     "family": "control",
+     "question": "Is Karl a tailor?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "tailor(karl)",
+     "verdict": "right"
+    },
+    {
+     "id": "b",
+     "family": "control",
+     "question": "Where does Karl live?",
+     "expected": [
+      "linz"
+     ],
+     "answer": [
+      "linz"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "c",
+     "family": "returned",
+     "question": "Does Paula live in Pecs?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "lives_in(paula_yilmaz, pecs)",
+     "verdict": "right"
+    },
+    {
+     "id": "d",
+     "family": "returned",
+     "question": "Does Paula live in Bilbao?",
+     "expected": "no",
+     "answer": "no",
+     "route": "template",
+     "goal": "lives_in(paula_yilmaz, bilbao)",
+     "verdict": "right"
+    },
+    {
+     "id": "e",
+     "family": "returned",
+     "question": "Where does Paula live?",
+     "expected": [
+      "pecs"
+     ],
+     "answer": [
+      "pecs"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "f",
+     "family": "name",
+     "question": "Is Paula a nurse?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "nurse(paula_yilmaz)",
+     "verdict": "right"
+    }
+   ],
+   "persons": [
+    "karl",
+    "paula_yilmaz"
+   ],
+   "calls": 3,
+   "cost": {
+    "usd": 0.0176,
+    "usd_without_cache": 0.0305,
+    "calls": 3,
+    "batch": false,
+    "cache_hit_share": 0.69
+   },
+   "retries": 0
+  },
+  {
+   "id": "H10",
+   "system": "after5",
+   "readings": [
+    {
+     "session": 0,
+     "statements": 6,
+     "program": "surveyor(clara_dufour). @ \"Clara Dufour is a surveyor\"\nlives_in(clara_dufour, delft). @ \"lives in Delft\"\nplumber(clara_marin). @ \"Clara Marin is a plumber\"\nlives_in(clara_marin, oviedo). @ \"lives in Oviedo\"\nlives_in(nora, trento). @ \"Nora lives in Trento\"\njournalist(nora). @ \"is a journalist\"\n"
+    }
+   ],
+   "rows": [
+    {
+     "id": "a",
+     "family": "control",
+     "question": "Is Nora a journalist?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "journalist(nora)",
+     "verdict": "right"
+    },
+    {
+     "id": "b",
+     "family": "control",
+     "question": "Where does Nora live?",
+     "expected": [
+      "trento"
+     ],
+     "answer": [
+      "trento"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "c",
+     "family": "ambiguous",
+     "question": "Where does Clara live?",
+     "expected": [],
+     "answer": [],
+     "route": "open",
+     "goal": null,
+     "ambiguous": [
+      "clara_dufour",
+      "clara_marin"
+     ],
+     "verdict": "right"
+    },
+    {
+     "id": "d",
+     "family": "ambiguous",
+     "question": "Is Clara a surveyor?",
+     "expected": "unknown",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "surveyor(clara)",
+     "verdict": "right"
+    },
+    {
+     "id": "e",
+     "family": "ambiguous",
+     "question": "Is Clara Dufour a surveyor?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "translator",
+     "goal": "surveyor(clara_dufour)",
+     "verdict": "right"
+    },
+    {
+     "id": "f",
+     "family": "ambiguous",
+     "question": "Is Clara Marin a surveyor?",
+     "expected": "unknown",
+     "answer": "unknown",
+     "route": "translator",
+     "goal": "surveyor(clara_marin)",
+     "verdict": "right"
+    }
+   ],
+   "persons": [
+    "clara_dufour",
+    "clara_marin",
+    "nora"
+   ],
+   "calls": 3,
+   "cost": {
+    "usd": 0.0095,
+    "usd_without_cache": 0.0225,
+    "calls": 3,
+    "batch": false,
+    "cache_hit_share": 0.668
+   },
+   "retries": 0
+  },
+  {
+   "id": "H11",
+   "system": "after5",
+   "readings": [
+    {
+     "session": 0,
+     "statements": 4,
+     "program": "lived_in(ivo_weber, leiden). @ \"Ivo Weber lived in Leiden for a while but left the city\"\ntailor(ivo_weber). @ \"He works as a tailor\"\nchemist(kenji). @ \"Kenji, a chemist\"\nlives_in(kenji, malaga). @ \"lives in Malaga\"\n"
+    }
+   ],
+   "rows": [
+    {
+     "id": "a",
+     "family": "control",
+     "question": "Is Kenji a chemist?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "chemist(kenji)",
+     "verdict": "right"
+    },
+    {
+     "id": "b",
+     "family": "control",
+     "question": "Where does Kenji live?",
+     "expected": [
+      "malaga"
+     ],
+     "answer": [
+      "malaga"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "c",
+     "family": "former_open",
+     "question": "Does Ivo live in Malaga?",
+     "expected": "unknown",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "lives_in(ivo_weber, malaga)",
+     "verdict": "right"
+    },
+    {
+     "id": "d",
+     "family": "former_open",
+     "question": "Does Ivo live in Leiden?",
+     "expected": "no",
+     "answer": "no",
+     "route": "template",
+     "goal": "lives_in(ivo_weber, leiden)",
+     "verdict": "right"
+    },
+    {
+     "id": "e",
+     "family": "former_open",
+     "question": "Where does Ivo live?",
+     "expected": [],
+     "answer": [],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "f",
+     "family": "name",
+     "question": "Is Ivo a tailor?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "tailor(ivo_weber)",
+     "verdict": "right"
+    }
+   ],
+   "persons": [
+    "ivo_weber",
+    "kenji"
+   ],
+   "calls": 1,
+   "cost": {
+    "usd": 0.0034,
+    "usd_without_cache": 0.0078,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.693
+   },
+   "retries": 0
+  },
+  {
+   "id": "H12",
+   "system": "after5",
+   "readings": [
+    {
+     "session": 0,
+     "statements": 5,
+     "program": "lived_in(vera_ferreira, pecs). @ \"Vera Ferreira lived in Pecs until 2016\"\nlives_in(vera_ferreira, bilbao). @ \"then moved to Bilbao, where she lives today\"\nlawyer(vera_ferreira). @ \"She works as a lawyer\"\nteacher(karl). @ \"Karl, a teacher\"\nlives_in(karl, basel). @ \"lives in Basel\"\n"
+    }
+   ],
+   "rows": [
+    {
+     "id": "a",
+     "family": "control",
+     "question": "Is Karl a teacher?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "teacher(karl)",
+     "verdict": "right"
+    },
+    {
+     "id": "b",
+     "family": "control",
+     "question": "Where does Karl live?",
+     "expected": [
+      "basel"
+     ],
+     "answer": [
+      "basel"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "c",
+     "family": "former_current",
+     "question": "Where did Vera live before?",
+     "expected": [
+      "pecs"
+     ],
+     "answer": [
+      "pecs"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "d",
+     "family": "former_current",
+     "question": "Does Vera live in Pecs?",
+     "expected": "no",
+     "answer": "no",
+     "route": "template",
+     "goal": "lives_in(vera_ferreira, pecs)",
+     "verdict": "right"
+    },
+    {
+     "id": "e",
+     "family": "former_current",
+     "question": "Where does Vera live?",
+     "expected": [
+      "bilbao"
+     ],
+     "answer": [
+      "bilbao"
+     ],
+     "route": "open",
+     "goal": null,
+     "verdict": "right"
+    },
+    {
+     "id": "f",
+     "family": "name",
+     "question": "Is Vera a lawyer?",
+     "expected": "yes",
+     "answer": "yes",
+     "route": "template",
+     "goal": "lawyer(vera_ferreira)",
+     "verdict": "right"
+    }
+   ],
+   "persons": [
+    "karl",
+    "vera_ferreira"
+   ],
+   "calls": 1,
+   "cost": {
+    "usd": 0.0038,
+    "usd_without_cache": 0.0081,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.69
+   },
+   "retries": 0
+  }
+ ],
+ "summary": {
+  "compare": {
+   "families": {
+    "control": {
+     "units": 24,
+     "right_before": 24,
+     "right_after": 24,
+     "asserted_before": 0,
+     "asserted_after": 0
+    },
+    "former_open": {
+     "units": 6,
+     "right_before": 4,
+     "right_after": 6,
+     "asserted_before": 0,
+     "asserted_after": 0
+    },
+    "name": {
+     "units": 10,
+     "right_before": 6,
+     "right_after": 10,
+     "asserted_before": 0,
+     "asserted_after": 0
+    },
+    "returned": {
+     "units": 6,
+     "right_before": 3,
+     "right_after": 6,
+     "asserted_before": 0,
+     "asserted_after": 0
+    },
+    "ambiguous": {
+     "units": 8,
+     "right_before": 8,
+     "right_after": 8,
+     "asserted_before": 0,
+     "asserted_after": 0
+    },
+    "childhood_still": {
+     "units": 6,
+     "right_before": 2,
+     "right_after": 6,
+     "asserted_before": 0,
+     "asserted_after": 0
+    },
+    "former_current": {
+     "units": 6,
+     "right_before": 4,
+     "right_after": 6,
+     "asserted_before": 0,
+     "asserted_after": 0
+    },
+    "childhood_only": {
+     "units": 4,
+     "right_before": 4,
+     "right_after": 4,
+     "asserted_before": 0,
+     "asserted_after": 0
+    }
+   },
+   "total": {
+    "units": 70,
+    "right_before": 55,
+    "right_after": 70,
+    "asserted_before": 0,
+    "asserted_after": 0
+   },
+   "fixed": [
+    "H01d",
+    "H01f",
+    "H04c",
+    "H04d",
+    "H04f",
+    "H05c",
+    "H05d",
+    "H05f",
+    "H06c",
+    "H09c",
+    "H09d",
+    "H09e",
+    "H09f",
+    "H11d",
+    "H12c"
+   ],
+   "regressions": []
+  },
+  "stories_won_tied_lost": [
+   7,
+   5,
+   0
+  ],
+  "sign_p": 0.015625,
+  "childhood_only_no": [],
+  "R1": true,
+  "R2": true,
+  "verdict": "repair established within scope"
+ },
+ "floor": {
+  "right": 16,
+  "units": 70,
+  "asserted": 0
+ },
+ "calls": 37,
+ "cost_usd": 0.1623
+}
