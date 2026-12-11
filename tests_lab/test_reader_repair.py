@@ -47,7 +47,8 @@ check("n175 replay: 0 regression, 0 asserted", c175["regressions"] == [] and c17
 # 3. a bare name shared by two stored persons is not merged when stored, and a question about it is not decided
 s = story("T1", [(0, "Anna Berg is a nurse. Anna Lund is a lawyer."), (1, "Anna is a singer.")],
           [("Is Anna a singer?", "unknown"), ("Where does Anna live?", [])])
-r = RR.run_story(s, "after", programs=['nurse(anna_berg). @ "Anna Berg is a nurse"\nlawyer(anna_lund). @ "Anna Lund is a lawyer"\n',
+r = RR.run_story(s, "after", programs=['nurse(anna_berg). @ "Anna Berg is a nurse"\nlives_in(anna_berg, oslo). @ "Anna Berg is a nurse"\n'
+                                       'lawyer(anna_lund). @ "Anna Lund is a lawyer"\nlives_in(anna_lund, bergen). @ "Anna Lund is a lawyer"\n',
                                        'singer(anna). @ "Anna is a singer"\n'])
 check("ambiguous bare name stays apart and is not decided", [x["verdict"] for x in r["rows"]] == ["right", "right"]
       and "anna" in r["persons"])
@@ -98,6 +99,30 @@ try:
 finally:
     T._default_client = _orig
 check("usd() reads a cost dict", RR.usd({"cost": {"usd": 0.5}}) == 0.5 and RR.usd({}) == 0.0)
+
+# 8. logbook 178: a thing named after a person (no residence) is not a second person (n°178 S03: priya_agency)
+s = story("T4", [(0, "Priya Nair lives in Leeds. The design agency she founded is registered in London. Priya is a typographer.")],
+          [("Where does Priya live?", ["leeds"]), ("Is Priya a typographer?", "yes")])
+r = RR.run_story(s, "after", programs=['lives_in(priya_nair, leeds). @ "Priya Nair lives in Leeds"\n'
+                                       'design_agency(priya_agency). @ "The design agency she founded"\n'
+                                       'typographer(priya_nair). @ "Priya is a typographer"\n'])
+check("a thing named after a person does not make the name ambiguous", [x["verdict"] for x in r["rows"]] == ["right", "right"])
+
+# 8b. logbook 180: two people share a first name and only one has a told residence: the name stays ambiguous
+s = story("T5", [(0, "Anna Berg is a nurse and lives in Oslo. Anna Lund is a lawyer.")],
+          [("Where does Anna live?", []), ("Is Anna a lawyer?", "unknown"), ("Is Anna a nurse?", "unknown")])
+r = RR.run_story(s, "after5", programs=['nurse(anna_berg). @ "Anna Berg is a nurse"\nlives_in(anna_berg, oslo). @ "lives in Oslo"\n'
+                                        'lawyer(anna_lund). @ "Anna Lund is a lawyer"\n'])
+check("shared first name, one residence only: not merged", [x["verdict"] for x in r["rows"]] == ["right"] * 3)
+
+# 9. logbook 178: ontology 5, the generator's own readings are all right on the repaired memory (dev seed 5)
+import reader_holdout as RH  # noqa: E402
+hs = RH.generate(5, 12)
+bad = [f"{x['id']}{r['id']}" for x in [RR.run_story(h, "after5", programs=h["ideal"]) for h in hs] for r in x["rows"]
+       if r["verdict"] != "right"]
+check("held-out generator, ideal readings all right (seed 5)", not bad)
+check("ontology 5 says childhood is not a residence", "grew_up_in(person, city)" in __import__(
+    "grandnexus.memory.living", fromlist=["ONTOLOGIES"]).ONTOLOGIES[5])
 
 print("FAIL: " + ", ".join(fails) if fails else "ALL OK")
 sys.exit(1 if fails else 0)

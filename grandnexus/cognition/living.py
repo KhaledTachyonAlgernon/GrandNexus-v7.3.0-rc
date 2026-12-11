@@ -95,7 +95,8 @@ class LivingMemory:
         """repair 1 (logbook 120, default): ontology 3, the template only for names the memory can know
         (template_fits), retrieval by reach. repair 0 with ontology 2: the living memory of logbook 102-119.
         repair 2 with ontology 4 (logbook 176, sandbox, opt-in): told former residences (lived_in) and person names
-        resolved across their variants (Memory former / names)."""
+        resolved across their variants (Memory former / names). Ontology 5 (logbook 178): the same, where a childhood
+        city alone is not a former residence."""
         if reader not in READERS:
             raise ValueError(f"unknown reader {reader!r} ({', '.join(READERS)})")
         if reader == "translator" and translator is None:
