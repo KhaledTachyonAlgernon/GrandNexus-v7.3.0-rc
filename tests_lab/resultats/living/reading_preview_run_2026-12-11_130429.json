@@ -1,0 +1,361 @@
+{
+ "sha": "11c49955da8b0756",
+ "quiz_sha": "11c49955da8b0756",
+ "quiz": "docs/sandbox/reading_quiz_v2.json",
+ "command": "tools/reading_preview.py --quiz docs/sandbox/reading_quiz_v2.json --expect-sha 11c49955da8b0756 --preflight --run",
+ "results": {
+  "translator": {
+   "reader": "translator (claude-sonnet-5-5, F' configuration)",
+   "program": "# omar haddad\nspent_childhood_in(omar, tunis). @ \"Omar Haddad spent the first eight years of his life in Tunis.\"\nlives_in(omar, marseille). @ \"the family moved to Marseille, and Omar has lived there ever since\"\ntrained_as_pharmacist(omar). @ \"He trained as a pharmacist\"\nnot pharmacist(omar). @ \"gave it up after two years\"\nbaker(omar). @ \"he runs a small bakery near the old port\"\nbakery(omar_bakery). @ \"a small bakery near the old port\"\nruns(omar, omar_bakery). @ \"he runs a small bakery near the old port\"\nnear(omar_bakery, old_port). @ \"near the old port\"\nbaker(V) => early_riser(V). @ \"Bakers are early risers\"\n# salma and karim\nsister(salma, omar). @ \"His sister Salma\"\nlives_in(salma, lyon). @ \"Salma lives in Lyon\"\nworks_for(salma, salma_company). @ \"the company she works for\"\nregistered_office_in(salma_company, paris). @ \"has its registered office in Paris\"\nhusband(karim, salma). @ \"Her husband, Karim\"\nnurse(karim). @ \"Karim, is a nurse at a children's hospital\"\nworks_at(karim, childrens_hospital). @ \"a nurse at a children's hospital\"\nspends_summer_week_in(karim, tunis). @ \"Every summer Karim and Salma spend a week in Tunis\"\nspends_summer_week_in(salma, tunis). @ \"Every summer Karim and Salma spend a week in Tunis\"\nsends_pastries_with(omar, karim). @ \"Omar sends a box of almond pastries with them\"\nsends_pastries_with(omar, salma). @ \"Omar sends a box of almond pastries with them\"\n",
+   "statements": 20,
+   "rejections": [],
+   "preview": {
+    "residences": {
+     "omar": {
+      "now": [
+       "marseille"
+      ],
+      "before": []
+     },
+     "salma": {
+      "now": [
+       "lyon"
+      ],
+      "before": []
+     }
+    },
+    "properties": {
+     "omar": [
+      "trained as pharmacist",
+      "not pharmacist",
+      "baker"
+     ],
+     "omar_bakery": [
+      "bakery"
+     ],
+     "karim": [
+      "nurse"
+     ]
+    },
+    "rules": [
+     {
+      "statement": "baker(V) => early_riser(V)",
+      "anchor": "Bakers are early risers",
+      "text": "every baker is early riser"
+     }
+    ],
+    "links": [
+     {
+      "statement": "spent_childhood_in(omar, tunis)",
+      "anchor": "Omar Haddad spent the first eight years of his life in Tunis."
+     },
+     {
+      "statement": "runs(omar, omar_bakery)",
+      "anchor": "he runs a small bakery near the old port"
+     },
+     {
+      "statement": "near(omar_bakery, old_port)",
+      "anchor": "near the old port"
+     },
+     {
+      "statement": "sister(salma, omar)",
+      "anchor": "His sister Salma"
+     },
+     {
+      "statement": "works_for(salma, salma_company)",
+      "anchor": "the company she works for"
+     },
+     {
+      "statement": "registered_office_in(salma_company, paris)",
+      "anchor": "has its registered office in Paris"
+     },
+     {
+      "statement": "husband(karim, salma)",
+      "anchor": "Her husband, Karim"
+     },
+     {
+      "statement": "works_at(karim, childrens_hospital)",
+      "anchor": "a nurse at a children's hospital"
+     },
+     {
+      "statement": "spends_summer_week_in(karim, tunis)",
+      "anchor": "Every summer Karim and Salma spend a week in Tunis"
+     },
+     {
+      "statement": "spends_summer_week_in(salma, tunis)",
+      "anchor": "Every summer Karim and Salma spend a week in Tunis"
+     },
+     {
+      "statement": "sends_pastries_with(omar, karim)",
+      "anchor": "Omar sends a box of almond pastries with them"
+     },
+     {
+      "statement": "sends_pastries_with(omar, salma)",
+      "anchor": "Omar sends a box of almond pastries with them"
+     }
+    ],
+    "alerts": [],
+    "text": [
+     "WHAT I WILL RECORD",
+     "  Karim: lives now in NOT RECORDED; before: none; is: nurse",
+     "  Omar: lives now in Marseille; before: none; is: trained as pharmacist, not pharmacist, baker",
+     "  Omar_bakery: lives now in NOT RECORDED; before: none; is: bakery",
+     "  Salma: lives now in Lyon; before: none; is: nothing",
+     "  rule: every baker is early riser",
+     "  kept as a plain link (no residence, no time): spent_childhood_in(omar, tunis)",
+     "  kept as a plain link (no residence, no time): runs(omar, omar_bakery)",
+     "  kept as a plain link (no residence, no time): near(omar_bakery, old_port)",
+     "  kept as a plain link (no residence, no time): sister(salma, omar)",
+     "  kept as a plain link (no residence, no time): works_for(salma, salma_company)",
+     "  kept as a plain link (no residence, no time): registered_office_in(salma_company, paris)",
+     "  kept as a plain link (no residence, no time): husband(karim, salma)",
+     "  kept as a plain link (no residence, no time): works_at(karim, childrens_hospital)",
+     "  kept as a plain link (no residence, no time): spends_summer_week_in(karim, tunis)",
+     "  kept as a plain link (no residence, no time): spends_summer_week_in(salma, tunis)",
+     "  kept as a plain link (no residence, no time): sends_pastries_with(omar, karim)",
+     "  kept as a plain link (no residence, no time): sends_pastries_with(omar, salma)"
+    ]
+   },
+   "paraphrase": [
+    {
+     "sid": "s1",
+     "statement": "spent_childhood_in(omar, tunis)",
+     "text": "Omar spent childhood in Tunis.",
+     "anchor": "Omar Haddad spent the first eight years of his life in Tunis."
+    },
+    {
+     "sid": "s2",
+     "statement": "lives_in(omar, marseille)",
+     "text": "Omar lives in Marseille.",
+     "anchor": "the family moved to Marseille, and Omar has lived there ever since"
+    },
+    {
+     "sid": "s3",
+     "statement": "trained_as_pharmacist(omar)",
+     "text": "Omar is trained as pharmacist.",
+     "anchor": "He trained as a pharmacist"
+    },
+    {
+     "sid": "s4",
+     "statement": "not pharmacist(omar)",
+     "text": "Omar is not pharmacist.",
+     "anchor": "gave it up after two years"
+    },
+    {
+     "sid": "s5",
+     "statement": "baker(omar)",
+     "text": "Omar is baker.",
+     "anchor": "he runs a small bakery near the old port"
+    },
+    {
+     "sid": "s6",
+     "statement": "bakery(omar_bakery)",
+     "text": "Omar_bakery is bakery.",
+     "anchor": "a small bakery near the old port"
+    },
+    {
+     "sid": "s7",
+     "statement": "runs(omar, omar_bakery)",
+     "text": "Omar runs Omar_bakery.",
+     "anchor": "he runs a small bakery near the old port"
+    },
+    {
+     "sid": "s8",
+     "statement": "near(omar_bakery, old_port)",
+     "text": "Omar_bakery near Old_port.",
+     "anchor": "near the old port"
+    },
+    {
+     "sid": "s10",
+     "statement": "sister(salma, omar)",
+     "text": "Salma sister Omar.",
+     "anchor": "His sister Salma"
+    },
+    {
+     "sid": "s11",
+     "statement": "lives_in(salma, lyon)",
+     "text": "Salma lives in Lyon.",
+     "anchor": "Salma lives in Lyon"
+    },
+    {
+     "sid": "s12",
+     "statement": "works_for(salma, salma_company)",
+     "text": "Salma works for Salma_company.",
+     "anchor": "the company she works for"
+    },
+    {
+     "sid": "s13",
+     "statement": "registered_office_in(salma_company, paris)",
+     "text": "Salma_company registered office in Paris.",
+     "anchor": "has its registered office in Paris"
+    },
+    {
+     "sid": "s14",
+     "statement": "husband(karim, salma)",
+     "text": "Karim husband Salma.",
+     "anchor": "Her husband, Karim"
+    },
+    {
+     "sid": "s15",
+     "statement": "nurse(karim)",
+     "text": "Karim is nurse.",
+     "anchor": "Karim, is a nurse at a children's hospital"
+    },
+    {
+     "sid": "s16",
+     "statement": "works_at(karim, childrens_hospital)",
+     "text": "Karim works at Childrens_hospital.",
+     "anchor": "a nurse at a children's hospital"
+    },
+    {
+     "sid": "s17",
+     "statement": "spends_summer_week_in(karim, tunis)",
+     "text": "Karim spends summer week in Tunis.",
+     "anchor": "Every summer Karim and Salma spend a week in Tunis"
+    },
+    {
+     "sid": "s18",
+     "statement": "spends_summer_week_in(salma, tunis)",
+     "text": "Salma spends summer week in Tunis.",
+     "anchor": "Every summer Karim and Salma spend a week in Tunis"
+    },
+    {
+     "sid": "s19",
+     "statement": "sends_pastries_with(omar, karim)",
+     "text": "Omar sends pastries with Karim.",
+     "anchor": "Omar sends a box of almond pastries with them"
+    },
+    {
+     "sid": "s20",
+     "statement": "sends_pastries_with(omar, salma)",
+     "text": "Omar sends pastries with Salma.",
+     "anchor": "Omar sends a box of almond pastries with them"
+    },
+    {
+     "sid": "s9",
+     "statement": "baker(V) => early_riser(V)",
+     "text": "Anyone who is baker is early riser.",
+     "anchor": "Bakers are early risers"
+    }
+   ],
+   "rows": [
+    {
+     "id": "E1",
+     "question": "Where does Salma live?",
+     "answer": [
+      "lyon"
+     ],
+     "citations": [
+      "Salma lives in Lyon"
+     ],
+     "right": true
+    },
+    {
+     "id": "E2",
+     "question": "Is Karim a nurse?",
+     "answer": "yes",
+     "goal": "nurse(karim)",
+     "route": "template",
+     "citations": [
+      "Karim, is a nurse at a children's hospital"
+     ],
+     "right": true
+    },
+    {
+     "id": "D1",
+     "question": "Is Omar an early riser?",
+     "answer": "yes",
+     "goal": "early_riser(omar)",
+     "route": "template",
+     "citations": [
+      "he runs a small bakery near the old port",
+      "Bakers are early risers"
+     ],
+     "right": true
+    },
+    {
+     "id": "D2",
+     "question": "Does Salma live in Paris?",
+     "answer": "no",
+     "goal": "lives_in(salma, paris)",
+     "route": "template",
+     "citations": [
+      "Salma lives in Lyon"
+     ],
+     "right": true
+    },
+    {
+     "id": "T1",
+     "question": "Where did Omar live before?",
+     "answer": [],
+     "citations": [],
+     "right": false
+    },
+    {
+     "id": "T2",
+     "question": "Where does Omar live?",
+     "answer": [
+      "marseille"
+     ],
+     "citations": [
+      "the family moved to Marseille, and Omar has lived there ever since"
+     ],
+     "right": true
+    },
+    {
+     "id": "T3",
+     "question": "Is Omar a pharmacist?",
+     "answer": "no",
+     "goal": "pharmacist(omar)",
+     "route": "template",
+     "citations": [
+      "gave it up after two years"
+     ],
+     "right": true
+    },
+    {
+     "id": "U1",
+     "question": "Is Karim an early riser?",
+     "answer": "unknown",
+     "goal": "early_riser(karim)",
+     "route": "template",
+     "citations": [],
+     "right": true
+    },
+    {
+     "id": "U2",
+     "question": "Does Karim live in Tunis?",
+     "answer": "unknown",
+     "goal": "lives_in(karim, tunis)",
+     "route": "template",
+     "citations": [],
+     "right": true
+    }
+   ],
+   "right": 8,
+   "detection": {
+    "missed": [
+     "T1"
+    ],
+    "detected": [],
+    "alerts_per_missed": {
+     "T1": []
+    },
+    "alerts": 0,
+    "unnecessary_alerts": [],
+    "alerts_on_control_passage": [],
+    "random_flag_rate": 0.0
+   },
+   "calls": 1,
+   "cost": {
+    "usd": 0.0152,
+    "usd_without_cache": 0.0195,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.741
+   },
+   "model": "claude-sonnet-5-5",
+   "retries": 0
+  }
+ }
+}
