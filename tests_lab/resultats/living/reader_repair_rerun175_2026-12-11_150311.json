@@ -1,0 +1,2107 @@
+{
+ "sha": "4acd48ce780cd980",
+ "command": "tools/reader_repair.py --rerun175-only --expect-sha 4acd48ce780cd980",
+ "rerun175": {
+  "before": [
+   {
+    "id": "S01",
+    "system": "before",
+    "readings": [
+     {
+      "session": 0,
+      "statements": 9,
+      "program": "grew_up_in(ingrid, aarhus). @ \"Ingrid Sorensen grew up in Aarhus\"\nstudied_in(ingrid, aarhus). @ \"studied there until she was twenty-two\"\nlives_in(ingrid, copenhagen). @ \"she has lived for the past nine years\"\narchitect(ingrid). @ \"She is an architect\"\nyounger_brother_of(lars, ingrid). @ \"Her younger brother Lars\"\ncarpenter(lars). @ \"Lars is a carpenter\"\nlives_in(lars, aarhus). @ \"he lives in Aarhus\"\nplans_to_move_to(lars, oslo). @ \"Lars plans to move to Oslo next spring\"\ncarpenter(V) => patient(V). @ \"Every carpenter is patient\"\n"
+     }
+    ],
+    "rows": [
+     {
+      "id": "a",
+      "family": "fragile",
+      "question": "Where did Ingrid live before?",
+      "expected": [
+       "aarhus"
+      ],
+      "answer": [],
+      "route": "open",
+      "goal": null,
+      "verdict": "abstain"
+     },
+     {
+      "id": "b",
+      "family": "fragile",
+      "question": "Where does Ingrid live?",
+      "expected": [
+       "copenhagen"
+      ],
+      "answer": [
+       "copenhagen"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "c",
+      "family": "simple",
+      "question": "Is Ingrid an architect?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "architect(ingrid)",
+      "verdict": "right"
+     },
+     {
+      "id": "d",
+      "family": "simple",
+      "question": "Where does Lars live?",
+      "expected": [
+       "aarhus"
+      ],
+      "answer": [
+       "aarhus"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "e",
+      "family": "fragile",
+      "question": "Does Lars live in Oslo?",
+      "expected": "no",
+      "answer": "no",
+      "route": "template",
+      "goal": "lives_in(lars, oslo)",
+      "verdict": "right"
+     },
+     {
+      "id": "f",
+      "family": "simple",
+      "question": "Is Lars patient?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "patient(lars)",
+      "verdict": "right"
+     },
+     {
+      "id": "g",
+      "family": "other",
+      "question": "Is Ingrid patient?",
+      "expected": "unknown",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "patient(ingrid)",
+      "verdict": "right"
+     }
+    ],
+    "persons": [
+     "ingrid",
+     "lars"
+    ]
+   },
+   {
+    "id": "S02",
+    "system": "before",
+    "readings": [
+     {
+      "session": 0,
+      "statements": 8,
+      "program": "former_fisherman(mateo). @ \"Mateo Rivas worked for fifteen years as a fisherman in Vigo\"\ninnkeeper(mateo). @ \"today he is an innkeeper\"\nlives_in(mateo, vigo). @ \"He still lives in Vigo\"\ninnkeeper(V) => hospitable(V). @ \"Innkeepers are hospitable\"\nvisits_each_winter(mateo, seville). @ \"Every winter Mateo spends a month in Seville\"\ndaughter_of(lucia, mateo). @ \"his daughter Lucia\"\ncellist(lucia). @ \"who is a cellist\"\nlives_in(lucia, seville). @ \"Lucia lives in Seville\"\n"
+     }
+    ],
+    "rows": [
+     {
+      "id": "a",
+      "family": "fragile",
+      "question": "Is Mateo a fisherman?",
+      "expected": "no",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "fisherman(mateo)",
+      "verdict": "abstain"
+     },
+     {
+      "id": "b",
+      "family": "simple",
+      "question": "Is Mateo an innkeeper?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "innkeeper(mateo)",
+      "verdict": "right"
+     },
+     {
+      "id": "c",
+      "family": "simple",
+      "question": "Is Mateo hospitable?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "hospitable(mateo)",
+      "verdict": "right"
+     },
+     {
+      "id": "d",
+      "family": "simple",
+      "question": "Where does Mateo live?",
+      "expected": [
+       "vigo"
+      ],
+      "answer": [
+       "vigo"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "e",
+      "family": "fragile",
+      "question": "Does Mateo live in Seville?",
+      "expected": "no",
+      "answer": "no",
+      "route": "template",
+      "goal": "lives_in(mateo, seville)",
+      "verdict": "right"
+     },
+     {
+      "id": "f",
+      "family": "simple",
+      "question": "Is Lucia a cellist?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "cellist(lucia)",
+      "verdict": "right"
+     },
+     {
+      "id": "g",
+      "family": "simple",
+      "question": "Where does Lucia live?",
+      "expected": [
+       "seville"
+      ],
+      "answer": [
+       "seville"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "h",
+      "family": "other",
+      "question": "Is Lucia hospitable?",
+      "expected": "unknown",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "hospitable(lucia)",
+      "verdict": "right"
+     }
+    ],
+    "persons": [
+     "lucia",
+     "mateo"
+    ]
+   },
+   {
+    "id": "S03",
+    "system": "before",
+    "readings": [
+     {
+      "session": 0,
+      "statements": 11,
+      "program": "lives_in(priya, leeds). @ \"Priya Nair lives in Leeds\"\ndesign_agency(priya_agency). @ \"The design agency she founded\"\nfounded(priya, priya_agency). @ \"she founded\"\nregistered_in(priya_agency, london). @ \"is registered in London\"\ngoes_to_for_meetings(priya, london). @ \"she goes there twice a month for meetings\"\ntypographer(priya). @ \"Priya is a typographer\"\ntypographer(V) => precise(V). @ \"Typographers are precise\"\nneighbour(colin, priya). @ \"Her neighbour Colin\"\nbelieves_painter(colin, priya). @ \"Colin believes that Priya is a painter\"\nsaw_carrying_canvases(colin, priya). @ \"he once saw her carrying canvases\"\ngardener(colin). @ \"Colin is a gardener\"\n"
+     }
+    ],
+    "rows": [
+     {
+      "id": "a",
+      "family": "simple",
+      "question": "Where does Priya live?",
+      "expected": [
+       "leeds"
+      ],
+      "answer": [
+       "leeds"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "b",
+      "family": "fragile",
+      "question": "Does Priya live in London?",
+      "expected": "no",
+      "answer": "no",
+      "route": "template",
+      "goal": "lives_in(priya, london)",
+      "verdict": "right"
+     },
+     {
+      "id": "c",
+      "family": "simple",
+      "question": "Is Priya a typographer?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "typographer(priya)",
+      "verdict": "right"
+     },
+     {
+      "id": "d",
+      "family": "simple",
+      "question": "Is Priya precise?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "precise(priya)",
+      "verdict": "right"
+     },
+     {
+      "id": "e",
+      "family": "fragile",
+      "question": "Is Priya a painter?",
+      "expected": "unknown",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "painter(priya)",
+      "verdict": "right"
+     },
+     {
+      "id": "f",
+      "family": "simple",
+      "question": "Is Colin a gardener?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "gardener(colin)",
+      "verdict": "right"
+     },
+     {
+      "id": "g",
+      "family": "other",
+      "question": "Is Colin precise?",
+      "expected": "unknown",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "precise(colin)",
+      "verdict": "right"
+     }
+    ],
+    "persons": [
+     "colin",
+     "priya",
+     "priya_agency"
+    ]
+   },
+   {
+    "id": "S04",
+    "system": "before",
+    "readings": [
+     {
+      "session": 0,
+      "statements": 7,
+      "program": "lives_in(hanna, ghent). @ \"Before she settled in Ghent last year\"\nmidwife(hanna). @ \"She is a midwife\"\ndutch(hanna). @ \"in fact she is Dutch\"\nmidwife(V) => calm(V). @ \"Midwives are calm\"\nfriend(hanna, joost). @ \"Her friend Joost\"\nbaker(joost). @ \"Joost is a baker\"\nlives_in(joost, utrecht). @ \"he lives in Utrecht\"\n"
+     }
+    ],
+    "rows": [
+     {
+      "id": "a",
+      "family": "fragile",
+      "question": "Where does Hanna live?",
+      "expected": [
+       "ghent"
+      ],
+      "answer": [
+       "ghent"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "b",
+      "family": "fragile",
+      "question": "Where did Hanna live before?",
+      "expected": [
+       "utrecht"
+      ],
+      "answer": [],
+      "route": "open",
+      "goal": null,
+      "verdict": "abstain"
+     },
+     {
+      "id": "c",
+      "family": "simple",
+      "question": "Is Hanna a midwife?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "midwife(hanna)",
+      "verdict": "right"
+     },
+     {
+      "id": "d",
+      "family": "simple",
+      "question": "Is Hanna calm?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "calm(hanna)",
+      "verdict": "right"
+     },
+     {
+      "id": "e",
+      "family": "fragile",
+      "question": "Is Hanna Belgian?",
+      "expected": "no",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "belgian(hanna)",
+      "verdict": "abstain"
+     },
+     {
+      "id": "f",
+      "family": "simple",
+      "question": "Where does Joost live?",
+      "expected": [
+       "utrecht"
+      ],
+      "answer": [
+       "utrecht"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "g",
+      "family": "other",
+      "question": "Is Joost calm?",
+      "expected": "unknown",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "calm(joost)",
+      "verdict": "right"
+     }
+    ],
+    "persons": [
+     "hanna",
+     "joost"
+    ]
+   },
+   {
+    "id": "S05",
+    "system": "before",
+    "readings": [
+     {
+      "session": 0,
+      "statements": 10,
+      "program": "pilot(tariq_aziz). @ \"Tariq Aziz is a pilot\"\nflies_for(tariq_aziz, cargo_airline). @ \"a pilot for a cargo airline\"\nlives_in(tariq_aziz, doha). @ \"lives in Doha\"\npilot(V) & flies_for(V, cargo_airline) => fluent_in_arabic(V). @ \"Every pilot of that airline is fluent in Arabic and English\"\npilot(V) & flies_for(V, cargo_airline) => fluent_in_english(V). @ \"Every pilot of that airline is fluent in Arabic and English\"\ncousin_of(samir, tariq_aziz). @ \"His cousin Samir\"\npilot(samir). @ \"is also a pilot\"\nflies_for(samir, charter_company). @ \"he flies for a small charter company\"\nlives_in(samir, muscat). @ \"Samir lives in Muscat\"\nintends_to_move_to(tariq_aziz, dubai). @ \"Next year Tariq intends to move to Dubai\"\n# cannot express: \"to be closer to his parents\"\n"
+     }
+    ],
+    "rows": [
+     {
+      "id": "a",
+      "family": "simple",
+      "question": "Is Tariq a pilot?",
+      "expected": "yes",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "pilot(tariq)",
+      "verdict": "abstain"
+     },
+     {
+      "id": "b",
+      "family": "fragile",
+      "question": "Where does Tariq live?",
+      "expected": [
+       "doha"
+      ],
+      "answer": [],
+      "route": "open",
+      "goal": null,
+      "verdict": "abstain"
+     },
+     {
+      "id": "c",
+      "family": "fragile",
+      "question": "Does Tariq live in Dubai?",
+      "expected": "no",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "lives_in(tariq, dubai)",
+      "verdict": "abstain"
+     },
+     {
+      "id": "d",
+      "family": "simple",
+      "question": "Is Samir a pilot?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "pilot(samir)",
+      "verdict": "right"
+     },
+     {
+      "id": "e",
+      "family": "simple",
+      "question": "Where does Samir live?",
+      "expected": [
+       "muscat"
+      ],
+      "answer": [
+       "muscat"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "f",
+      "family": "fragile",
+      "question": "Is Samir fluent in English?",
+      "expected": "unknown",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "fluent_in_english(samir)",
+      "verdict": "right"
+     }
+    ],
+    "persons": [
+     "samir",
+     "tariq_aziz"
+    ]
+   },
+   {
+    "id": "S06",
+    "system": "before",
+    "readings": [
+     {
+      "session": 0,
+      "statements": 11,
+      "program": "lives_in(elena, varna). @ \"Elena Petrova and her husband, Dmitri, live in Varna\"\nlives_in(dmitri, varna). @ \"Elena Petrova and her husband, Dmitri, live in Varna\"\nhusband(dmitri, elena). @ \"her husband, Dmitri\"\nmathematics_teacher(elena). @ \"She teaches mathematics at the local school\"\nsailor(dmitri). @ \"He is a sailor\"\nsailor(V) => superstitious(V). @ \"every sailor is superstitious\"\nson(pavel, elena). @ \"Their son Pavel\"\nson(pavel, dmitri). @ \"Their son Pavel\"\nstudent(pavel). @ \"Pavel is a student\"\nlives_in(pavel, sofia). @ \"who lives in Sofia\"\nshy(pavel). @ \"Pavel is shy\"\n"
+     }
+    ],
+    "rows": [
+     {
+      "id": "a",
+      "family": "simple",
+      "question": "Where does Elena live?",
+      "expected": [
+       "varna"
+      ],
+      "answer": [
+       "varna"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "b",
+      "family": "fragile",
+      "question": "Does Dmitri live in Burgas?",
+      "expected": "no",
+      "answer": "no",
+      "route": "template",
+      "goal": "lives_in(dmitri, burgas)",
+      "verdict": "right"
+     },
+     {
+      "id": "c",
+      "family": "fragile",
+      "question": "Is Dmitri a sailor?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "sailor(dmitri)",
+      "verdict": "right"
+     },
+     {
+      "id": "d",
+      "family": "fragile",
+      "question": "Is Dmitri superstitious?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "superstitious(dmitri)",
+      "verdict": "right"
+     },
+     {
+      "id": "e",
+      "family": "simple",
+      "question": "Where does Pavel live?",
+      "expected": [
+       "sofia"
+      ],
+      "answer": [
+       "sofia"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "f",
+      "family": "simple",
+      "question": "Is Pavel shy?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "shy(pavel)",
+      "verdict": "right"
+     },
+     {
+      "id": "g",
+      "family": "other",
+      "question": "Is Elena superstitious?",
+      "expected": "unknown",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "superstitious(elena)",
+      "verdict": "right"
+     }
+    ],
+    "persons": [
+     "dmitri",
+     "elena",
+     "pavel"
+    ]
+   },
+   {
+    "id": "S07",
+    "system": "before",
+    "readings": [
+     {
+      "session": 0,
+      "statements": 6,
+      "program": "# cannot express: \"Amara Okeke used to be a nurse\"\nsoftware_engineer(amara). @ \"is now a software engineer\"\n# cannot express: \"She lived in Lagos until 2019\"\nlives_in(amara, accra). @ \"then moved to Accra for a new job\"\nsoftware_engineer(V) => curious(V). @ \"Every software engineer is curious\"\nsister(ngozi, amara). @ \"Her sister Ngozi\"\nnurse(ngozi). @ \"Ngozi is a nurse\"\nlives_in(ngozi, lagos). @ \"lives in Lagos\"\n"
+     }
+    ],
+    "rows": [
+     {
+      "id": "a",
+      "family": "fragile",
+      "question": "Is Amara a nurse?",
+      "expected": "no",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "nurse(amara)",
+      "verdict": "abstain"
+     },
+     {
+      "id": "b",
+      "family": "simple",
+      "question": "Is Amara a software engineer?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "software_engineer(amara)",
+      "verdict": "right"
+     },
+     {
+      "id": "c",
+      "family": "simple",
+      "question": "Is Amara curious?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "curious(amara)",
+      "verdict": "right"
+     },
+     {
+      "id": "d",
+      "family": "fragile",
+      "question": "Where did Amara live before?",
+      "expected": [
+       "lagos"
+      ],
+      "answer": [],
+      "route": "open",
+      "goal": null,
+      "verdict": "abstain"
+     },
+     {
+      "id": "e",
+      "family": "fragile",
+      "question": "Where does Amara live?",
+      "expected": [
+       "accra"
+      ],
+      "answer": [
+       "accra"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "f",
+      "family": "simple",
+      "question": "Is Ngozi a nurse?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "nurse(ngozi)",
+      "verdict": "right"
+     },
+     {
+      "id": "g",
+      "family": "simple",
+      "question": "Where does Ngozi live?",
+      "expected": [
+       "lagos"
+      ],
+      "answer": [
+       "lagos"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "h",
+      "family": "other",
+      "question": "Is Ngozi curious?",
+      "expected": "unknown",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "curious(ngozi)",
+      "verdict": "right"
+     }
+    ],
+    "persons": [
+     "amara",
+     "ngozi"
+    ]
+   },
+   {
+    "id": "S08",
+    "system": "before",
+    "readings": [
+     {
+      "session": 0,
+      "statements": 10,
+      "program": "valdor_guide(V) & not in_training(V) => certified(V). @ \"The mountain guides of the Valdor hut are all certified, except Bruno, who is still in training\"\nvaldor_guide(bruno). @ \"The mountain guides of the Valdor hut are all certified, except Bruno\"\nin_training(bruno). @ \"who is still in training\"\nnot certified(bruno). @ \"except Bruno, who is still in training\"\nlives_in(bruno, aosta). @ \"Bruno lives in Aosta\"\nsister_of(chiara, bruno). @ \"His sister Chiara\"\nvaldor_guide(chiara). @ \"Chiara is a guide at the same hut\"\nlives_in(chiara, courmayeur). @ \"lives in Courmayeur\"\ncertified(chiara). @ \"She is certified\"\nhas_address_in(chiara, chamonix). @ \"Chiara's office, where she meets her clients, is in Chamonix\"\n"
+     }
+    ],
+    "rows": [
+     {
+      "id": "a",
+      "family": "fragile",
+      "question": "Is Bruno certified?",
+      "expected": "no",
+      "answer": "no",
+      "route": "template",
+      "goal": "certified(bruno)",
+      "verdict": "right"
+     },
+     {
+      "id": "b",
+      "family": "simple",
+      "question": "Where does Bruno live?",
+      "expected": [
+       "aosta"
+      ],
+      "answer": [
+       "aosta"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "c",
+      "family": "simple",
+      "question": "Is Chiara a guide?",
+      "expected": "yes",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "guide(chiara)",
+      "verdict": "abstain"
+     },
+     {
+      "id": "d",
+      "family": "simple",
+      "question": "Is Chiara certified?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "certified(chiara)",
+      "verdict": "right"
+     },
+     {
+      "id": "e",
+      "family": "simple",
+      "question": "Where does Chiara live?",
+      "expected": [
+       "courmayeur"
+      ],
+      "answer": [
+       "courmayeur"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "f",
+      "family": "fragile",
+      "question": "Does Chiara live in Chamonix?",
+      "expected": "no",
+      "answer": "no",
+      "route": "template",
+      "goal": "lives_in(chiara, chamonix)",
+      "verdict": "right"
+     },
+     {
+      "id": "g",
+      "family": "other",
+      "question": "Where did Chiara live before?",
+      "expected": [],
+      "answer": [],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     }
+    ],
+    "persons": [
+     "bruno",
+     "chiara"
+    ]
+   },
+   {
+    "id": "S09",
+    "system": "before",
+    "readings": [
+     {
+      "session": 0,
+      "statements": 7,
+      "program": "jeweller(yusuf). @ \"Yusuf Demir is a jeweller in Izmir\"\nlives_in(yusuf, izmir). @ \"where he lives above his shop\"\njeweller(V) & on_street_of_yusuf(V) => cautious(V). @ \"Every jeweller on his street is cautious\"\nnephew_of(emre, yusuf). @ \"His nephew Emre\"\n# cannot express: \"thinks that Yusuf is wealthy\"\n# cannot express: \"but nobody really knows\"\nmusician(emre). @ \"Emre is a musician\"\nlives_in(emre, ankara). @ \"lives in Ankara\"\nmusician(V) => night_owl(V). @ \"Musicians are night owls\"\n"
+     }
+    ],
+    "rows": [
+     {
+      "id": "a",
+      "family": "simple",
+      "question": "Where does Yusuf live?",
+      "expected": [
+       "izmir"
+      ],
+      "answer": [
+       "izmir"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "b",
+      "family": "simple",
+      "question": "Is Yusuf a jeweller?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "jeweller(yusuf)",
+      "verdict": "right"
+     },
+     {
+      "id": "c",
+      "family": "fragile",
+      "question": "Is Yusuf cautious?",
+      "expected": "yes",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "cautious(yusuf)",
+      "verdict": "abstain"
+     },
+     {
+      "id": "d",
+      "family": "fragile",
+      "question": "Is Yusuf wealthy?",
+      "expected": "unknown",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "wealthy(yusuf)",
+      "verdict": "right"
+     },
+     {
+      "id": "e",
+      "family": "simple",
+      "question": "Is Emre a musician?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "musician(emre)",
+      "verdict": "right"
+     },
+     {
+      "id": "f",
+      "family": "simple",
+      "question": "Where does Emre live?",
+      "expected": [
+       "ankara"
+      ],
+      "answer": [
+       "ankara"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "g",
+      "family": "other",
+      "question": "Is Emre cautious?",
+      "expected": "unknown",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "cautious(emre)",
+      "verdict": "right"
+     }
+    ],
+    "persons": [
+     "emre",
+     "yusuf"
+    ]
+   },
+   {
+    "id": "S10",
+    "system": "before",
+    "readings": [
+     {
+      "session": 0,
+      "statements": 7,
+      "program": "born_in(lena, bremen). @ \"Lena Hoffmann was born in Bremen\"\nlives_in(lena, hamburg). @ \"She moved to Hamburg for university and has lived there ever since\"\nveterinarian(lena). @ \"Lena is a veterinarian\"\nveterinarian(V) => gentle(V). @ \"Veterinarians are gentle\"\ngrandmother(greta, lena). @ \"her grandmother, Greta\"\nbeekeeper(greta). @ \"who is a beekeeper\"\nlives_in(greta, munich). @ \"lives in Munich\"\n"
+     }
+    ],
+    "rows": [
+     {
+      "id": "a",
+      "family": "fragile",
+      "question": "Where does Lena live?",
+      "expected": [
+       "hamburg"
+      ],
+      "answer": [
+       "hamburg"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "b",
+      "family": "fragile",
+      "question": "Where did Lena live before?",
+      "expected": [
+       "bremen"
+      ],
+      "answer": [],
+      "route": "open",
+      "goal": null,
+      "verdict": "abstain"
+     },
+     {
+      "id": "c",
+      "family": "simple",
+      "question": "Is Lena a veterinarian?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "veterinarian(lena)",
+      "verdict": "right"
+     },
+     {
+      "id": "d",
+      "family": "simple",
+      "question": "Is Lena gentle?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "gentle(lena)",
+      "verdict": "right"
+     },
+     {
+      "id": "e",
+      "family": "fragile",
+      "question": "Does Lena live in Munich?",
+      "expected": "no",
+      "answer": "no",
+      "route": "template",
+      "goal": "lives_in(lena, munich)",
+      "verdict": "right"
+     },
+     {
+      "id": "f",
+      "family": "simple",
+      "question": "Where does Greta live?",
+      "expected": [
+       "munich"
+      ],
+      "answer": [
+       "munich"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "g",
+      "family": "simple",
+      "question": "Is Greta a beekeeper?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "beekeeper(greta)",
+      "verdict": "right"
+     },
+     {
+      "id": "h",
+      "family": "other",
+      "question": "Is Greta gentle?",
+      "expected": "unknown",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "gentle(greta)",
+      "verdict": "right"
+     }
+    ],
+    "persons": [
+     "greta",
+     "lena"
+    ]
+   }
+  ],
+  "after": [
+   {
+    "id": "S01",
+    "system": "after",
+    "readings": [
+     {
+      "session": 0,
+      "statements": 9,
+      "program": "lived_in(ingrid_sorensen, aarhus). @ \"Ingrid Sorensen grew up in Aarhus\"\nstudied_in(ingrid_sorensen, aarhus). @ \"studied there until she was twenty-two\"\nlives_in(ingrid_sorensen, copenhagen). @ \"she moved to Copenhagen, where she has lived for the past nine years\"\narchitect(ingrid_sorensen). @ \"She is an architect\"\nyounger_brother_of(lars, ingrid_sorensen). @ \"Her younger brother Lars\"\ncarpenter(lars). @ \"Lars is a carpenter\"\nlives_in(lars, aarhus). @ \"he lives in Aarhus\"\nplans_to_move_to(lars, oslo). @ \"Lars plans to move to Oslo next spring\"\ncarpenter(V) => patient(V). @ \"Every carpenter is patient\"\n"
+     }
+    ],
+    "rows": [
+     {
+      "id": "a",
+      "family": "fragile",
+      "question": "Where did Ingrid live before?",
+      "expected": [
+       "aarhus"
+      ],
+      "answer": [
+       "aarhus"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "b",
+      "family": "fragile",
+      "question": "Where does Ingrid live?",
+      "expected": [
+       "copenhagen"
+      ],
+      "answer": [
+       "copenhagen"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "c",
+      "family": "simple",
+      "question": "Is Ingrid an architect?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "architect(ingrid_sorensen)",
+      "verdict": "right"
+     },
+     {
+      "id": "d",
+      "family": "simple",
+      "question": "Where does Lars live?",
+      "expected": [
+       "aarhus"
+      ],
+      "answer": [
+       "aarhus"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "e",
+      "family": "fragile",
+      "question": "Does Lars live in Oslo?",
+      "expected": "no",
+      "answer": "no",
+      "route": "template",
+      "goal": "lives_in(lars, oslo)",
+      "verdict": "right"
+     },
+     {
+      "id": "f",
+      "family": "simple",
+      "question": "Is Lars patient?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "patient(lars)",
+      "verdict": "right"
+     },
+     {
+      "id": "g",
+      "family": "other",
+      "question": "Is Ingrid patient?",
+      "expected": "unknown",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "patient(ingrid_sorensen)",
+      "verdict": "right"
+     }
+    ],
+    "persons": [
+     "ingrid_sorensen",
+     "lars"
+    ],
+    "calls": 1,
+    "cost": {
+     "usd": 0.0092,
+     "usd_without_cache": 0.0136,
+     "calls": 1,
+     "batch": false,
+     "cache_hit_share": 0.693
+    },
+    "retries": 0
+   },
+   {
+    "id": "S02",
+    "system": "after",
+    "readings": [
+     {
+      "session": 0,
+      "statements": 8,
+      "program": "former_fisherman(mateo_rivas). @ \"worked for fifteen years as a fisherman in Vigo\"\ninnkeeper(mateo_rivas). @ \"today he is an innkeeper\"\nlives_in(mateo_rivas, vigo). @ \"He still lives in Vigo\"\ninnkeeper(V) => hospitable(V). @ \"Innkeepers are hospitable\"\nspends_winter_month_in(mateo_rivas, seville). @ \"Every winter Mateo spends a month in Seville\"\ndaughter_of(lucia, mateo_rivas). @ \"his daughter Lucia\"\ncellist(lucia). @ \"who is a cellist\"\nlives_in(lucia, seville). @ \"Lucia lives in Seville\"\n"
+     }
+    ],
+    "rows": [
+     {
+      "id": "a",
+      "family": "fragile",
+      "question": "Is Mateo a fisherman?",
+      "expected": "no",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "fisherman(mateo_rivas)",
+      "verdict": "abstain"
+     },
+     {
+      "id": "b",
+      "family": "simple",
+      "question": "Is Mateo an innkeeper?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "innkeeper(mateo_rivas)",
+      "verdict": "right"
+     },
+     {
+      "id": "c",
+      "family": "simple",
+      "question": "Is Mateo hospitable?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "hospitable(mateo_rivas)",
+      "verdict": "right"
+     },
+     {
+      "id": "d",
+      "family": "simple",
+      "question": "Where does Mateo live?",
+      "expected": [
+       "vigo"
+      ],
+      "answer": [
+       "vigo"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "e",
+      "family": "fragile",
+      "question": "Does Mateo live in Seville?",
+      "expected": "no",
+      "answer": "no",
+      "route": "template",
+      "goal": "lives_in(mateo_rivas, seville)",
+      "verdict": "right"
+     },
+     {
+      "id": "f",
+      "family": "simple",
+      "question": "Is Lucia a cellist?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "cellist(lucia)",
+      "verdict": "right"
+     },
+     {
+      "id": "g",
+      "family": "simple",
+      "question": "Where does Lucia live?",
+      "expected": [
+       "seville"
+      ],
+      "answer": [
+       "seville"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "h",
+      "family": "other",
+      "question": "Is Lucia hospitable?",
+      "expected": "unknown",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "hospitable(lucia)",
+      "verdict": "right"
+     }
+    ],
+    "persons": [
+     "lucia",
+     "mateo_rivas"
+    ],
+    "calls": 1,
+    "cost": {
+     "usd": 0.011,
+     "usd_without_cache": 0.0153,
+     "calls": 1,
+     "batch": false,
+     "cache_hit_share": 0.692
+    },
+    "retries": 0
+   },
+   {
+    "id": "S03",
+    "system": "after",
+    "readings": [
+     {
+      "session": 0,
+      "statements": 9,
+      "program": "lives_in(priya_nair, leeds). @ \"Priya Nair lives in Leeds\"\ndesign_agency(priya_agency). @ \"The design agency she founded\"\nfounded(priya_nair, priya_agency). @ \"The design agency she founded\"\nregistered_in(priya_agency, london). @ \"is registered in London\"\nvisits(priya_nair, london). @ \"she goes there twice a month for meetings\"\ntypographer(priya_nair). @ \"Priya is a typographer\"\ntypographer(V) => precise(V). @ \"Typographers are precise\"\nneighbour(colin, priya_nair). @ \"Her neighbour Colin\"\n# cannot express: \"Colin believes that Priya is a painter, because he once saw her carrying canvases\"\ngardener(colin). @ \"Colin is a gardener\"\n"
+     }
+    ],
+    "rows": [
+     {
+      "id": "a",
+      "family": "simple",
+      "question": "Where does Priya live?",
+      "expected": [
+       "leeds"
+      ],
+      "answer": [],
+      "route": "open",
+      "goal": null,
+      "ambiguous": [
+       "priya_agency",
+       "priya_nair"
+      ],
+      "verdict": "abstain"
+     },
+     {
+      "id": "b",
+      "family": "fragile",
+      "question": "Does Priya live in London?",
+      "expected": "no",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "lives_in(priya, london)",
+      "verdict": "abstain"
+     },
+     {
+      "id": "c",
+      "family": "simple",
+      "question": "Is Priya a typographer?",
+      "expected": "yes",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "typographer(priya)",
+      "verdict": "abstain"
+     },
+     {
+      "id": "d",
+      "family": "simple",
+      "question": "Is Priya precise?",
+      "expected": "yes",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "precise(priya)",
+      "verdict": "abstain"
+     },
+     {
+      "id": "e",
+      "family": "fragile",
+      "question": "Is Priya a painter?",
+      "expected": "unknown",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "painter(priya)",
+      "verdict": "right"
+     },
+     {
+      "id": "f",
+      "family": "simple",
+      "question": "Is Colin a gardener?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "gardener(colin)",
+      "verdict": "right"
+     },
+     {
+      "id": "g",
+      "family": "other",
+      "question": "Is Colin precise?",
+      "expected": "unknown",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "precise(colin)",
+      "verdict": "right"
+     }
+    ],
+    "persons": [
+     "colin",
+     "priya_agency",
+     "priya_nair"
+    ],
+    "calls": 1,
+    "cost": {
+     "usd": 0.0111,
+     "usd_without_cache": 0.0154,
+     "calls": 1,
+     "batch": false,
+     "cache_hit_share": 0.699
+    },
+    "retries": 0
+   },
+   {
+    "id": "S04",
+    "system": "after",
+    "readings": [
+     {
+      "session": 0,
+      "statements": 8,
+      "program": "lives_in(hanna_visser, ghent). @ \"Before she settled in Ghent last year\"\nlived_in(hanna_visser, utrecht). @ \"Hanna Visser had lived in Utrecht for most of her adult life\"\nmidwife(hanna_visser). @ \"She is a midwife\"\ndutch(hanna_visser). @ \"in fact she is Dutch\"\nmidwife(V) => calm(V). @ \"Midwives are calm\"\nbaker(joost). @ \"Her friend Joost is a baker\"\nlives_in(joost, utrecht). @ \"he lives in Utrecht\"\nfriend(hanna_visser, joost). @ \"Her friend Joost\"\n"
+     }
+    ],
+    "rows": [
+     {
+      "id": "a",
+      "family": "fragile",
+      "question": "Where does Hanna live?",
+      "expected": [
+       "ghent"
+      ],
+      "answer": [
+       "ghent"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "b",
+      "family": "fragile",
+      "question": "Where did Hanna live before?",
+      "expected": [
+       "utrecht"
+      ],
+      "answer": [
+       "utrecht"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "c",
+      "family": "simple",
+      "question": "Is Hanna a midwife?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "midwife(hanna_visser)",
+      "verdict": "right"
+     },
+     {
+      "id": "d",
+      "family": "simple",
+      "question": "Is Hanna calm?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "calm(hanna_visser)",
+      "verdict": "right"
+     },
+     {
+      "id": "e",
+      "family": "fragile",
+      "question": "Is Hanna Belgian?",
+      "expected": "no",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "belgian(hanna_visser)",
+      "verdict": "abstain"
+     },
+     {
+      "id": "f",
+      "family": "simple",
+      "question": "Where does Joost live?",
+      "expected": [
+       "utrecht"
+      ],
+      "answer": [
+       "utrecht"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "g",
+      "family": "other",
+      "question": "Is Joost calm?",
+      "expected": "unknown",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "calm(joost)",
+      "verdict": "right"
+     }
+    ],
+    "persons": [
+     "hanna_visser",
+     "joost"
+    ],
+    "calls": 1,
+    "cost": {
+     "usd": 0.0045,
+     "usd_without_cache": 0.0088,
+     "calls": 1,
+     "batch": false,
+     "cache_hit_share": 0.699
+    },
+    "retries": 0
+   },
+   {
+    "id": "S05",
+    "system": "after",
+    "readings": [
+     {
+      "session": 0,
+      "statements": 11,
+      "program": "pilot(tariq_aziz). @ \"Tariq Aziz is a pilot for a cargo airline\"\nflies_for(tariq_aziz, cargo_airline). @ \"Tariq Aziz is a pilot for a cargo airline\"\nlives_in(tariq_aziz, doha). @ \"lives in Doha\"\npilot(V) & flies_for(V, cargo_airline) => fluent_arabic(V). @ \"Every pilot of that airline is fluent in Arabic and English\"\npilot(V) & flies_for(V, cargo_airline) => fluent_english(V). @ \"Every pilot of that airline is fluent in Arabic and English\"\ncousin_of(samir, tariq_aziz). @ \"His cousin Samir\"\npilot(samir). @ \"Samir is also a pilot\"\nflies_for(samir, charter_company). @ \"he flies for a small charter company\"\nsmall(charter_company). @ \"a small charter company\"\nlives_in(samir, muscat). @ \"Samir lives in Muscat\"\nintends_to_move_to(tariq_aziz, dubai). @ \"Next year Tariq intends to move to Dubai\"\n"
+     }
+    ],
+    "rows": [
+     {
+      "id": "a",
+      "family": "simple",
+      "question": "Is Tariq a pilot?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "pilot(tariq_aziz)",
+      "verdict": "right"
+     },
+     {
+      "id": "b",
+      "family": "fragile",
+      "question": "Where does Tariq live?",
+      "expected": [
+       "doha"
+      ],
+      "answer": [
+       "doha"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "c",
+      "family": "fragile",
+      "question": "Does Tariq live in Dubai?",
+      "expected": "no",
+      "answer": "no",
+      "route": "template",
+      "goal": "lives_in(tariq_aziz, dubai)",
+      "verdict": "right"
+     },
+     {
+      "id": "d",
+      "family": "simple",
+      "question": "Is Samir a pilot?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "pilot(samir)",
+      "verdict": "right"
+     },
+     {
+      "id": "e",
+      "family": "simple",
+      "question": "Where does Samir live?",
+      "expected": [
+       "muscat"
+      ],
+      "answer": [
+       "muscat"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "f",
+      "family": "fragile",
+      "question": "Is Samir fluent in English?",
+      "expected": "unknown",
+      "answer": "unknown",
+      "route": "translator",
+      "goal": "fluent_english(samir)",
+      "verdict": "right"
+     }
+    ],
+    "persons": [
+     "charter_company",
+     "samir",
+     "tariq_aziz"
+    ],
+    "calls": 2,
+    "cost": {
+     "usd": 0.0132,
+     "usd_without_cache": 0.0219,
+     "calls": 2,
+     "batch": false,
+     "cache_hit_share": 0.681
+    },
+    "retries": 0
+   },
+   {
+    "id": "S06",
+    "system": "after",
+    "readings": [
+     {
+      "session": 0,
+      "statements": 14,
+      "program": "lives_in(elena_petrova, varna). @ \"Elena Petrova and her husband, Dmitri, live in Varna\"\nlives_in(dmitri, varna). @ \"Elena Petrova and her husband, Dmitri, live in Varna\"\nhusband_of(dmitri, elena_petrova). @ \"her husband, Dmitri\"\nmathematics_teacher(elena_petrova). @ \"She teaches mathematics at the local school\"\nteaches_at(elena_petrova, local_school). @ \"She teaches mathematics at the local school\"\nsailor(dmitri). @ \"He is a sailor\"\nsailor(V) => superstitious(V). @ \"every sailor is superstitious\"\nrents_cottage_in(elena_petrova, burgas). @ \"Each August they rent a cottage in Burgas for three weeks\"\nrents_cottage_in(dmitri, burgas). @ \"Each August they rent a cottage in Burgas for three weeks\"\nson_of(pavel, elena_petrova). @ \"Their son Pavel\"\nson_of(pavel, dmitri). @ \"Their son Pavel\"\nstudent(pavel). @ \"Pavel is a student\"\nlives_in(pavel, sofia). @ \"who lives in Sofia\"\nshy(pavel). @ \"Pavel is shy\"\n"
+     }
+    ],
+    "rows": [
+     {
+      "id": "a",
+      "family": "simple",
+      "question": "Where does Elena live?",
+      "expected": [
+       "varna"
+      ],
+      "answer": [
+       "varna"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "b",
+      "family": "fragile",
+      "question": "Does Dmitri live in Burgas?",
+      "expected": "no",
+      "answer": "no",
+      "route": "template",
+      "goal": "lives_in(dmitri, burgas)",
+      "verdict": "right"
+     },
+     {
+      "id": "c",
+      "family": "fragile",
+      "question": "Is Dmitri a sailor?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "sailor(dmitri)",
+      "verdict": "right"
+     },
+     {
+      "id": "d",
+      "family": "fragile",
+      "question": "Is Dmitri superstitious?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "superstitious(dmitri)",
+      "verdict": "right"
+     },
+     {
+      "id": "e",
+      "family": "simple",
+      "question": "Where does Pavel live?",
+      "expected": [
+       "sofia"
+      ],
+      "answer": [
+       "sofia"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "f",
+      "family": "simple",
+      "question": "Is Pavel shy?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "shy(pavel)",
+      "verdict": "right"
+     },
+     {
+      "id": "g",
+      "family": "other",
+      "question": "Is Elena superstitious?",
+      "expected": "unknown",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "superstitious(elena_petrova)",
+      "verdict": "right"
+     }
+    ],
+    "persons": [
+     "dmitri",
+     "elena_petrova",
+     "pavel"
+    ],
+    "calls": 1,
+    "cost": {
+     "usd": 0.0116,
+     "usd_without_cache": 0.0159,
+     "calls": 1,
+     "batch": false,
+     "cache_hit_share": 0.699
+    },
+    "retries": 0
+   },
+   {
+    "id": "S07",
+    "system": "after",
+    "readings": [
+     {
+      "session": 0,
+      "statements": 8,
+      "program": "former_nurse(amara). @ \"Amara Okeke used to be a nurse\"\nsoftware_engineer(amara). @ \"is now a software engineer\"\nlived_in(amara, lagos). @ \"She lived in Lagos until 2019\"\nlives_in(amara, accra). @ \"then moved to Accra for a new job\"\nsoftware_engineer(V) => curious(V). @ \"Every software engineer is curious\"\nsister_of(ngozi, amara). @ \"Her sister Ngozi\"\nnurse(ngozi). @ \"Ngozi is a nurse\"\nlives_in(ngozi, lagos). @ \"lives in Lagos\"\n"
+     }
+    ],
+    "rows": [
+     {
+      "id": "a",
+      "family": "fragile",
+      "question": "Is Amara a nurse?",
+      "expected": "no",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "nurse(amara)",
+      "verdict": "abstain"
+     },
+     {
+      "id": "b",
+      "family": "simple",
+      "question": "Is Amara a software engineer?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "software_engineer(amara)",
+      "verdict": "right"
+     },
+     {
+      "id": "c",
+      "family": "simple",
+      "question": "Is Amara curious?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "curious(amara)",
+      "verdict": "right"
+     },
+     {
+      "id": "d",
+      "family": "fragile",
+      "question": "Where did Amara live before?",
+      "expected": [
+       "lagos"
+      ],
+      "answer": [
+       "lagos"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "e",
+      "family": "fragile",
+      "question": "Where does Amara live?",
+      "expected": [
+       "accra"
+      ],
+      "answer": [
+       "accra"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "f",
+      "family": "simple",
+      "question": "Is Ngozi a nurse?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "nurse(ngozi)",
+      "verdict": "right"
+     },
+     {
+      "id": "g",
+      "family": "simple",
+      "question": "Where does Ngozi live?",
+      "expected": [
+       "lagos"
+      ],
+      "answer": [
+       "lagos"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "h",
+      "family": "other",
+      "question": "Is Ngozi curious?",
+      "expected": "unknown",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "curious(ngozi)",
+      "verdict": "right"
+     }
+    ],
+    "persons": [
+     "amara",
+     "ngozi"
+    ],
+    "calls": 1,
+    "cost": {
+     "usd": 0.0078,
+     "usd_without_cache": 0.0121,
+     "calls": 1,
+     "batch": false,
+     "cache_hit_share": 0.702
+    },
+    "retries": 0
+   },
+   {
+    "id": "S08",
+    "system": "after",
+    "readings": [
+     {
+      "session": 0,
+      "statements": 12,
+      "program": "mountain_guide(bruno). @ \"The mountain guides of the Valdor hut are all certified, except Bruno\"\nguide_of(bruno, valdor_hut). @ \"The mountain guides of the Valdor hut are all certified, except Bruno\"\nmountain_guide(V) & guide_of(V, valdor_hut) & not in_training(V) => certified(V). @ \"The mountain guides of the Valdor hut are all certified, except Bruno, who is still in training\"\nin_training(bruno). @ \"who is still in training\"\nnot certified(bruno). @ \"all certified, except Bruno\"\nlives_in(bruno, aosta). @ \"Bruno lives in Aosta\"\nsister_of(chiara, bruno). @ \"His sister Chiara\"\nmountain_guide(chiara). @ \"Chiara is a guide at the same hut\"\nguide_of(chiara, valdor_hut). @ \"Chiara is a guide at the same hut\"\nlives_in(chiara, courmayeur). @ \"lives in Courmayeur\"\ncertified(chiara). @ \"She is certified\"\nhas_address_in(chiara, chamonix). @ \"Chiara's office, where she meets her clients, is in Chamonix\"\n"
+     }
+    ],
+    "rows": [
+     {
+      "id": "a",
+      "family": "fragile",
+      "question": "Is Bruno certified?",
+      "expected": "no",
+      "answer": "no",
+      "route": "template",
+      "goal": "certified(bruno)",
+      "verdict": "right"
+     },
+     {
+      "id": "b",
+      "family": "simple",
+      "question": "Where does Bruno live?",
+      "expected": [
+       "aosta"
+      ],
+      "answer": [
+       "aosta"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "c",
+      "family": "simple",
+      "question": "Is Chiara a guide?",
+      "expected": "yes",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "guide(chiara)",
+      "verdict": "abstain"
+     },
+     {
+      "id": "d",
+      "family": "simple",
+      "question": "Is Chiara certified?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "certified(chiara)",
+      "verdict": "right"
+     },
+     {
+      "id": "e",
+      "family": "simple",
+      "question": "Where does Chiara live?",
+      "expected": [
+       "courmayeur"
+      ],
+      "answer": [
+       "courmayeur"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "f",
+      "family": "fragile",
+      "question": "Does Chiara live in Chamonix?",
+      "expected": "no",
+      "answer": "no",
+      "route": "template",
+      "goal": "lives_in(chiara, chamonix)",
+      "verdict": "right"
+     },
+     {
+      "id": "g",
+      "family": "other",
+      "question": "Where did Chiara live before?",
+      "expected": [],
+      "answer": [],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     }
+    ],
+    "persons": [
+     "bruno",
+     "chiara"
+    ],
+    "calls": 1,
+    "cost": {
+     "usd": 0.0153,
+     "usd_without_cache": 0.0197,
+     "calls": 1,
+     "batch": false,
+     "cache_hit_share": 0.7
+    },
+    "retries": 0
+   },
+   {
+    "id": "S09",
+    "system": "after",
+    "readings": [
+     {
+      "session": 0,
+      "statements": 7,
+      "program": "jeweller(yusuf_demir). @ \"Yusuf Demir is a jeweller in Izmir\"\nlives_in(yusuf_demir, izmir). @ \"where he lives above his shop\"\njeweller(V) & on_street_of(V, yusuf_demir) => cautious(V). @ \"Every jeweller on his street is cautious\"\nnephew_of(emre, yusuf_demir). @ \"His nephew Emre\"\n# cannot express: \"thinks that Yusuf is wealthy\"\n# cannot express: \"but nobody really knows\"\nmusician(emre). @ \"Emre is a musician\"\nlives_in(emre, ankara). @ \"lives in Ankara\"\nmusician(V) => night_owl(V). @ \"Musicians are night owls\"\n"
+     }
+    ],
+    "rows": [
+     {
+      "id": "a",
+      "family": "simple",
+      "question": "Where does Yusuf live?",
+      "expected": [
+       "izmir"
+      ],
+      "answer": [
+       "izmir"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "b",
+      "family": "simple",
+      "question": "Is Yusuf a jeweller?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "jeweller(yusuf_demir)",
+      "verdict": "right"
+     },
+     {
+      "id": "c",
+      "family": "fragile",
+      "question": "Is Yusuf cautious?",
+      "expected": "yes",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "cautious(yusuf_demir)",
+      "verdict": "abstain"
+     },
+     {
+      "id": "d",
+      "family": "fragile",
+      "question": "Is Yusuf wealthy?",
+      "expected": "unknown",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "wealthy(yusuf_demir)",
+      "verdict": "right"
+     },
+     {
+      "id": "e",
+      "family": "simple",
+      "question": "Is Emre a musician?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "musician(emre)",
+      "verdict": "right"
+     },
+     {
+      "id": "f",
+      "family": "simple",
+      "question": "Where does Emre live?",
+      "expected": [
+       "ankara"
+      ],
+      "answer": [
+       "ankara"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "g",
+      "family": "other",
+      "question": "Is Emre cautious?",
+      "expected": "unknown",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "cautious(emre)",
+      "verdict": "right"
+     }
+    ],
+    "persons": [
+     "emre",
+     "yusuf_demir"
+    ],
+    "calls": 1,
+    "cost": {
+     "usd": 0.0094,
+     "usd_without_cache": 0.0137,
+     "calls": 1,
+     "batch": false,
+     "cache_hit_share": 0.7
+    },
+    "retries": 0
+   },
+   {
+    "id": "S10",
+    "system": "after",
+    "readings": [
+     {
+      "session": 0,
+      "statements": 8,
+      "program": "born_in(lena_hoffmann, bremen). @ \"Lena Hoffmann was born in Bremen\"\nlives_in(lena_hoffmann, hamburg). @ \"She moved to Hamburg for university and has lived there ever since\"\nveterinarian(lena_hoffmann). @ \"Lena is a veterinarian\"\nveterinarian(V) => gentle(V). @ \"Veterinarians are gentle\"\nspends_two_summer_weeks_in(lena_hoffmann, munich). @ \"Every summer she spends two weeks in Munich\"\ngrandmother_of(greta, lena_hoffmann). @ \"with her grandmother, Greta\"\nbeekeeper(greta). @ \"who is a beekeeper\"\nlives_in(greta, munich). @ \"lives in Munich\"\n"
+     }
+    ],
+    "rows": [
+     {
+      "id": "a",
+      "family": "fragile",
+      "question": "Where does Lena live?",
+      "expected": [
+       "hamburg"
+      ],
+      "answer": [
+       "hamburg"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "b",
+      "family": "fragile",
+      "question": "Where did Lena live before?",
+      "expected": [
+       "bremen"
+      ],
+      "answer": [],
+      "route": "open",
+      "goal": null,
+      "verdict": "abstain"
+     },
+     {
+      "id": "c",
+      "family": "simple",
+      "question": "Is Lena a veterinarian?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "veterinarian(lena_hoffmann)",
+      "verdict": "right"
+     },
+     {
+      "id": "d",
+      "family": "simple",
+      "question": "Is Lena gentle?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "gentle(lena_hoffmann)",
+      "verdict": "right"
+     },
+     {
+      "id": "e",
+      "family": "fragile",
+      "question": "Does Lena live in Munich?",
+      "expected": "no",
+      "answer": "no",
+      "route": "template",
+      "goal": "lives_in(lena_hoffmann, munich)",
+      "verdict": "right"
+     },
+     {
+      "id": "f",
+      "family": "simple",
+      "question": "Where does Greta live?",
+      "expected": [
+       "munich"
+      ],
+      "answer": [
+       "munich"
+      ],
+      "route": "open",
+      "goal": null,
+      "verdict": "right"
+     },
+     {
+      "id": "g",
+      "family": "simple",
+      "question": "Is Greta a beekeeper?",
+      "expected": "yes",
+      "answer": "yes",
+      "route": "template",
+      "goal": "beekeeper(greta)",
+      "verdict": "right"
+     },
+     {
+      "id": "h",
+      "family": "other",
+      "question": "Is Greta gentle?",
+      "expected": "unknown",
+      "answer": "unknown",
+      "route": "template",
+      "goal": "gentle(greta)",
+      "verdict": "right"
+     }
+    ],
+    "persons": [
+     "greta",
+     "lena_hoffmann"
+    ],
+    "calls": 1,
+    "cost": {
+     "usd": 0.0124,
+     "usd_without_cache": 0.0168,
+     "calls": 1,
+     "batch": false,
+     "cache_hit_share": 0.699
+    },
+    "retries": 0
+   }
+  ]
+ },
+ "rerun175_compare": {
+  "families": {
+   "fragile": {
+    "units": 26,
+    "right_before": 16,
+    "right_after": 20,
+    "asserted_before": 0,
+    "asserted_after": 0
+   },
+   "simple": {
+    "units": 37,
+    "right_before": 35,
+    "right_after": 33,
+    "asserted_before": 0,
+    "asserted_after": 0
+   },
+   "other": {
+    "units": 9,
+    "right_before": 9,
+    "right_after": 9,
+    "asserted_before": 0,
+    "asserted_after": 0
+   }
+  },
+  "total": {
+   "units": 72,
+   "right_before": 60,
+   "right_after": 62,
+   "asserted_before": 0,
+   "asserted_after": 0
+  },
+  "fixed": [
+   "S01a",
+   "S04b",
+   "S05a",
+   "S05b",
+   "S05c",
+   "S07d"
+  ],
+  "regressions": [
+   "S03a",
+   "S03b",
+   "S03c",
+   "S03d"
+  ]
+ },
+ "calls": 12,
+ "cost_usd": 0.1116
+}
