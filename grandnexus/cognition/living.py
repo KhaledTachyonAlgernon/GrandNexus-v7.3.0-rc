@@ -107,6 +107,7 @@ class LivingMemory:
         self.extractor, self.reasoner, self.translator = extractor, reasoner, translator
         self.reader, self.ontology, self.question_note, self.repair = reader, ontology, question_note, repair
         self.corrections = False                # logbook 154: retroactive corrections on the LLM reader (sandbox, opt-in)
+        self.revision = False                   # logbook 189: hypotheses revised by epoch (sandbox, opt-in)
         self.reset()
 
     # ---- state
@@ -480,11 +481,28 @@ class LivingMemory:
                 quals[x] = not neg
         return out
 
+    def _ordered_qualities(self, cases: dict) -> list:
+        """[(person, quality, polarity)] in the order the qualities were told (grammar reader; logbook 189)."""
+        out = []
+        for it in self.lab.items:
+            m = ATOM.match(it[1]) if it[0] == "fact" else None
+            if not m or m.group(2) != "is":
+                continue
+            neg, _rel, p, x = m.groups()
+            if p in cases and x in cases[p][1] and x not in cases[p][0]:
+                out.append((p, x, not neg))
+        return out
+
     def hypotheses(self, threshold: Optional[float] = None) -> list:
         """The general statements the told cases suggest, never told and never used by the strict engine, each with its
         support, its counter-examples, and the people behind them (logbook 142)."""
-        from grandnexus.memory.induction import induce
-        hs = induce(self.cases(), self.HYP_T if threshold is None else threshold)
+        from grandnexus.memory.induction import induce, induce_revising
+        t = self.HYP_T if threshold is None else threshold
+        cases = self.cases()
+        if self.revision:                         # logbook 189 (opt-in): 3 contradictions in a row revise, history kept
+            hs = induce_revising({p: k for p, (k, _q) in cases.items()}, self._ordered_qualities(cases), t)
+        else:
+            hs = induce(cases, t)
         for h in hs:                              # logbook 147: a regularity the user already stated is marked, with its source
             idx = [i for i, it in enumerate(self.lab.items) if it[0] == "univ" and it[3].kind == "is" and it[1] == h["kind"]
                    and it[2] == h["quality"] and bool(it[3].negated) != bool(h["polarity"])]
