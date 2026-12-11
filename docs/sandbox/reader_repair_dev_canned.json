@@ -1,0 +1,91 @@
+{
+ "notes": "Hand-written readings (Claude) for the offline test of logbook 176: 'after' follows ontology 4, 'before' imitates the n\u00b0171-175 misses (time in the name, full name vs first name, cannot express). Not LLM output.",
+ "D01": {
+  "after": [
+   "lived_in(petra_novak, brno). @ \"Petra Novak grew up in Brno\"\nlives_in(petra_novak, vienna). @ \"She moved to Vienna for work and lives there now\"\ntranslator(petra_novak). @ \"Petra is a translator\"\ntranslator(V) => patient(V). @ \"Every translator is patient\"\n"
+  ],
+  "before": [
+   "grew_up_in(petra_novak, brno). @ \"Petra Novak grew up in Brno\"\nlives_in(petra_novak, vienna). @ \"She moved to Vienna for work and lives there now\"\ntranslator(petra). @ \"Petra is a translator\"\ntranslator(V) => patient(V). @ \"Every translator is patient\"\n"
+  ]
+ },
+ "D02": {
+  "after": [
+   "lived_in(kofi, kumasi). @ \"Kofi lived in Kumasi until 2018\"\nlives_in(kofi, tamale). @ \"Then he settled in Tamale\"\nteacher(kofi). @ \"Kofi is a teacher\"\n",
+   "lived_in(yaw, tamale). @ \"Kofi's friend Yaw used to live in Tamale too\"\n"
+  ],
+  "before": [
+   "lives_in(kofi, kumasi). @ \"Kofi lived in Kumasi until 2018\"\nlives_in(kofi, tamale). @ \"Then he settled in Tamale\"\nteacher(kofi). @ \"Kofi is a teacher\"\n",
+   "# cannot express: \"Kofi's friend Yaw used to live in Tamale too, but he left the city years ago\"\n"
+  ]
+ },
+ "D03": {
+  "after": [
+   "lives_in(ines_duarte, coimbra). @ \"Ines Duarte has lived in Coimbra for twelve years\"\npharmacist(ines_duarte). @ \"She is a pharmacist\"\nlived_in(rui, faro). @ \"Her neighbour Rui was born and raised in Faro\"\nlives_in(rui, coimbra). @ \"he moved to Coimbra last spring\"\n"
+  ],
+  "before": [
+   "lives_in(ines, coimbra). @ \"Ines Duarte has lived in Coimbra for twelve years\"\npharmacist(ines). @ \"She is a pharmacist\"\nborn_in(rui, faro). @ \"Her neighbour Rui was born and raised in Faro\"\nlives_in(rui, coimbra). @ \"he moved to Coimbra last spring\"\n"
+  ]
+ },
+ "D04": {
+  "after": [
+   "lives_in(ola, bergen). @ \"Ola lives in Bergen\"\nfisherman(ola). @ \"Ola is a fisherman\"\n",
+   "lives_in(ola, oslo). @ \"Ola moved to Oslo\"\n",
+   "lives_in(ola, bergen). @ \"Ola moved back to Bergen\"\n"
+  ],
+  "before": [
+   "lives_in(ola, bergen). @ \"Ola lives in Bergen\"\nfisherman(ola). @ \"Ola is a fisherman\"\n",
+   "lives_in(ola, oslo). @ \"Ola moved to Oslo\"\n",
+   "lives_in(ola, bergen). @ \"Ola moved back to Bergen\"\n"
+  ]
+ },
+ "D05": {
+  "after": [
+   "surgeon(nadia_haddad). @ \"Dr. Nadia Haddad is a surgeon in Beirut\"\nlives_in(nadia_haddad, beirut). @ \"where she lives\"\nchef(karim_haddad). @ \"Her brother Karim Haddad is a chef\"\nlives_in(karim_haddad, tyre). @ \"lives in Tyre\"\n",
+   "pianist(nadia_haddad). @ \"Nadia is also a pianist\"\n",
+   "lived_in(karim_haddad, sidon). @ \"Karim, who spent his childhood in Sidon\"\n"
+  ],
+  "before": [
+   "surgeon(nadia_haddad). @ \"Dr. Nadia Haddad is a surgeon in Beirut\"\nlives_in(nadia_haddad, beirut). @ \"where she lives\"\nchef(karim_haddad). @ \"Her brother Karim Haddad is a chef\"\nlives_in(karim_haddad, tyre). @ \"lives in Tyre\"\n",
+   "pianist(nadia). @ \"Nadia is also a pianist\"\n",
+   "spent_childhood_in(karim, sidon). @ \"Karim, who spent his childhood in Sidon\"\n"
+  ]
+ },
+ "D06": {
+  "after": [
+   "nurse(anna_berg). @ \"Anna Berg is a nurse\"\nlives_in(anna_berg, uppsala). @ \"lives in Uppsala\"\nlawyer(anna_lund). @ \"Anna Lund is a lawyer\"\nlives_in(anna_lund, malmo). @ \"lives in Malmo\"\n",
+   "lived_in(anna_lund, lund). @ \"Anna Lund used to live in Lund before she moved to Malmo\"\n",
+   "? nurse(anna_berg).\n",
+   "? nurse(anna_lund).\n",
+   "? lives_in(anna_berg, malmo).\n",
+   "? lives_in(anna_lund, lund).\n"
+  ],
+  "before": [
+   "nurse(anna_berg). @ \"Anna Berg is a nurse\"\nlives_in(anna_berg, uppsala). @ \"lives in Uppsala\"\nlawyer(anna_lund). @ \"Anna Lund is a lawyer\"\nlives_in(anna_lund, malmo). @ \"lives in Malmo\"\n",
+   "lived_in_before(anna_lund, lund). @ \"Anna Lund used to live in Lund before she moved to Malmo\"\n",
+   "? nurse(anna_berg).\n",
+   "? nurse(anna_lund).\n",
+   "? lives_in(anna_berg, malmo).\n",
+   "? lives_in(anna_lund, lund).\n"
+  ]
+ },
+ "D07": {
+  "after": [
+   "carpenter(marek_kowal). @ \"Marek Kowal is a carpenter\"\nlives_in(marek_kowal, gdansk). @ \"who lives in Gdansk\"\nlived_in(marek_kowal, krakow). @ \"Before settling in Gdansk, he spent ten years in Krakow\"\ncarpenter(V) => careful(V). @ \"Every carpenter is careful\"\n",
+   "teacher(marek_kowal). @ \"he is a teacher now\"\n"
+  ],
+  "before": [
+   "carpenter(marek_kowal). @ \"Marek Kowal is a carpenter\"\nlives_in(marek_kowal, gdansk). @ \"who lives in Gdansk\"\n# cannot express: \"Before settling in Gdansk, he spent ten years in Krakow\"\ncarpenter(V) => careful(V). @ \"Every carpenter is careful\"\n",
+   "teacher(kowal). @ \"he is a teacher now\"\n"
+  ]
+ },
+ "D08": {
+  "after": [
+   "baker(lucas_moreau). @ \"Lucas Moreau and his cousin Julien Moreau are both bakers\"\nbaker(julien_moreau). @ \"Lucas Moreau and his cousin Julien Moreau are both bakers\"\nlives_in(lucas_moreau, lyon). @ \"Lucas lives in Lyon\"\nlived_in(julien_moreau, dijon). @ \"Julien came from Dijon\"\nlives_in(julien_moreau, paris). @ \"now lives in Paris\"\n",
+   "cyclist(lucas). @ \"Lucas is a cyclist\"\n"
+  ],
+  "before": [
+   "baker(lucas). @ \"Lucas Moreau and his cousin Julien Moreau are both bakers\"\nbaker(julien). @ \"Lucas Moreau and his cousin Julien Moreau are both bakers\"\nlives_in(lucas, lyon). @ \"Lucas lives in Lyon\"\ncomes_from(julien, dijon). @ \"Julien came from Dijon\"\nlives_in(julien, paris). @ \"now lives in Paris\"\n",
+   "cyclist(lucas). @ \"Lucas is a cyclist\"\n"
+  ]
+ }
+}
