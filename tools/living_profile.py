@@ -66,7 +66,7 @@ def content_sha(seed: int, n_worlds: int, sessions: int) -> tuple:
 
 def _boot(**kw):
     from grandnexus.boot import boot
-    return boot(log_level=logging.CRITICAL, llm="off", profile="living", **kw)
+    return boot(log_level=logging.CRITICAL, llm="off", profile="living", living_config="legacy", **kw)  # logbook 186
 
 
 def profile_world(world, pipelines=PIPELINES, restart_after: int | None = None, boot_kw=None, gn=None) -> list:
