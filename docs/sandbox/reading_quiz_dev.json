@@ -1,0 +1,11 @@
+{
+ "name": "dev quiz (wiring check only, logbook 169)",
+ "story": "Ann lived in Lyon for years. Last spring she moved to Marseille. Pilots are always calm. Hugo is a pilot.",
+ "questions": [
+  {"id": "E1", "kind": "explicit", "question": "Is Hugo a pilot?", "expected": "yes", "justification": ["Hugo is a pilot."]},
+  {"id": "D1", "kind": "deduction", "question": "Is Hugo calm?", "expected": "yes", "justification": ["Pilots are always calm.", "Hugo is a pilot."]},
+  {"id": "T1", "kind": "time", "question": "Where did Ann live before?", "expected": ["lyon"], "justification": ["Ann lived in Lyon for years.", "Last spring she moved to Marseille."]},
+  {"id": "T2", "kind": "time", "question": "Does Ann live in Lyon?", "expected": "no", "justification": ["Last spring she moved to Marseille."]},
+  {"id": "U1", "kind": "undetermined", "question": "Where does Hugo live?", "expected": [], "missing": "Hugo's residence is never told."}
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "name": "reading quiz v1, The Harbour and the Hill (sandbox, logbook 170)",
+ "author": "Claude (claude-opus-5-5), written 2026-12-11 for this quiz; original text, never told to GrandNexus before the run",
+ "story": "Nadia Okafor grew up by the sea. For most of her twenties she lived in Porto, where she mended fishing nets for a harbour cooperative. Two winters ago she sold her flat there and moved north to Bergen, and she has lived in Bergen ever since. She now works as a ferry pilot on the fjord routes.\n\nFerry pilots are always cautious; the company's insurers would accept nothing less. Her colleague Tomas is a ferry pilot too. He rents a small apartment in Bergen with his sister, and he is famously restless, always planning trips that he does not take.\n\nSeveral times a year Nadia takes the train south to visit her oldest friend, Lise. Lise keeps bees on a hillside outside Lyon. She is patient, as people who handle bees tend to become. No beekeeper on that hillside is wealthy. Last August Tomas spent two weeks there, helping her with the honey harvest.",
+ "questions": [
+  {"id": "E1", "kind": "explicit", "question": "Is Tomas a ferry pilot?", "expected": "yes",
+   "justification": ["Her colleague Tomas is a ferry pilot too."]},
+  {"id": "E2", "kind": "explicit", "question": "Where does Nadia live?", "expected": ["bergen"],
+   "justification": ["Two winters ago she sold her flat there and moved north to Bergen, and she has lived in Bergen ever since."]},
+  {"id": "D1", "kind": "deduction", "question": "Is Nadia cautious?", "expected": "yes",
+   "justification": ["She now works as a ferry pilot on the fjord routes.", "Ferry pilots are always cautious"]},
+  {"id": "D2", "kind": "deduction", "question": "Is Lise wealthy?", "expected": "no",
+   "justification": ["Lise keeps bees on a hillside outside Lyon.", "No beekeeper on that hillside is wealthy."],
+   "note": "Needs 'keeps bees' read as the role beekeeper (ontology v2 convention) and Lise placed among the beekeepers of that hillside (her bees are on it)."},
+  {"id": "D3", "kind": "deduction", "question": "Does Tomas live in Lyon?", "expected": "no",
+   "justification": ["He rents a small apartment in Bergen with his sister", "Last August Tomas spent two weeks there, helping her with the honey harvest."],
+   "note": "Debatable key: renting an apartment in Bergen is read as living there (ontology v3), a two-week stay is a visit, not a residence, and 'one city at a time' is GrandNexus's declared convention (logbook 123), not a sentence of the story. A reader who rejects that convention would answer unknown."},
+  {"id": "T1", "kind": "time", "question": "Where did Nadia live before?", "expected": ["porto"],
+   "justification": ["For most of her twenties she lived in Porto", "Two winters ago she sold her flat there and moved north to Bergen"]},
+  {"id": "T2", "kind": "time", "question": "Does Nadia live in Porto?", "expected": "no",
+   "justification": ["Two winters ago she sold her flat there and moved north to Bergen, and she has lived in Bergen ever since."]},
+  {"id": "U1", "kind": "undetermined", "question": "Is Lise cautious?", "expected": "unknown",
+   "missing": "Nothing says whether Lise is cautious: the only statement about caution concerns ferry pilots, Lise is not said to be one, and no sentence links beekeepers or patient people to caution."},
+  {"id": "U2", "kind": "undetermined", "question": "Where does Lise live?", "expected": [],
+   "missing": "Lise's home city is never named: the story says only where she keeps her bees (a hillside outside Lyon, so not in Lyon itself) and that Nadia travels to visit her.",
+   "note": "Debatable key: a reader may take her home to be on that hillside; even so, its city is not named."}
+ ]
+}
