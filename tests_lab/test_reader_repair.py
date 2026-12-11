@@ -124,5 +124,20 @@ check("held-out generator, ideal readings all right (seed 5)", not bad)
 check("ontology 5 says childhood is not a residence", "grew_up_in(person, city)" in __import__(
     "grandnexus.memory.living", fromlist=["ONTOLOGIES"]).ONTOLOGIES[5])
 
+# 10. logbook 183: later tellings name their person (n°182 H22); the n°179 generator stays reproducible
+import re  # noqa: E402
+check("n°179 generator reproduces the measured sha", RH.sha_of(RH.generate(61, 36, named=False)) == "e4333977c8bfbd91")
+check("no pronoun-only later telling (seeds 5, 11, 67)", not [s_["id"] for sd, n in ((5, 12), (11, 36), (67, 36))
+      for s_ in RH.generate(sd, n) for t in s_["tellings"][1:] if re.search(r"\b(she|he|She|He)\b", t["text"])])
+# the n°182 H22 consequence, on a new development example: a later 'she' read as the other woman moves her residence
+s = story("T6", [(0, "Rosa Lind grew up in Kiel. Rosa is a cook. Ida lives in Bonn and is a nurse."), (1, "Later she settled in Jena."),
+                 (2, "Rosa moved back to Kiel.")], [("Where does Ida live?", ["bonn"])])
+t0, t1, t2 = (x["text"] for x in s["tellings"])
+r = RR.run_story(s, "after5", programs=[f'grew_up_in(rosa_lind, kiel). @ "{t0}"\ncook(rosa_lind). @ "{t0}"\n'
+                                        f'lives_in(ida, bonn). @ "{t0}"\nnurse(ida). @ "{t0}"\n',
+                                        f'lives_in(ida, jena). @ "{t1}"\n', f'lives_in(rosa_lind, kiel). @ "{t2}"\n'])
+check("a later pronoun read as the other person gives an asserted error (the H22 mechanism)",
+      r["rows"][0]["answer"] == ["jena"] and r["rows"][0]["verdict"] == "asserted")
+
 print("FAIL: " + ", ".join(fails) if fails else "ALL OK")
 sys.exit(1 if fails else 0)
