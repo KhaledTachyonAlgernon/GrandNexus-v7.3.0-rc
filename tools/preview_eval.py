@@ -310,7 +310,7 @@ def summarise(results: list) -> dict:
     p = sign_test(w, l)
     if lost < 6:
         verdict = "no conclusion: fewer than 6 omissions in all"
-    elif (tot["preview"]["described"] > tot["paraphrase"]["described"] and p < 0.05
+    elif (tot["preview"]["described"] > tot["paraphrase"]["described"] and w > l and p < 0.05   # w > l: Khaled, 13:03
           and tot["preview"]["false_on_correct"] <= tot["paraphrase"]["false_on_correct"] + 2):
         verdict = "the preview helps to describe losses before writing (sandbox)"
     else:
