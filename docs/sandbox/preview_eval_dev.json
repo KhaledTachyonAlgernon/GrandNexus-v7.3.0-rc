@@ -1,0 +1,249 @@
+{
+ "name": "preview eval DEV (archived readings of quizzes v1 and v2, seen stories; wiring only, logbook 174)",
+ "evaluator_model": "claude-opus-5-5",
+ "judge_model": "claude-sonnet-5-5",
+ "stories": [
+  {
+   "id": "D1",
+   "text": "Nadia Okafor grew up by the sea. For most of her twenties she lived in Porto, where she mended fishing nets for a harbour cooperative. Two winters ago she sold her flat there and moved north to Bergen, and she has lived in Bergen ever since. She now works as a ferry pilot on the fjord routes.\n\nFerry pilots are always cautious; the company's insurers would accept nothing less. Her colleague Tomas is a ferry pilot too. He rents a small apartment in Bergen with his sister, and he is famously restless, always planning trips that he does not take.\n\nSeveral times a year Nadia takes the train south to visit her oldest friend, Lise. Lise keeps bees on a hillside outside Lyon. She is patient, as people who handle bees tend to become. No beekeeper on that hillside is wealthy. Last August Tomas spent two weeks there, helping her with the honey harvest.",
+   "units": [
+    {
+     "id": "E1",
+     "question": "Is Tomas a ferry pilot?",
+     "expected": "yes",
+     "justification": [
+      "Her colleague Tomas is a ferry pilot too."
+     ],
+     "info": "Tomas is a ferry pilot.",
+     "passage": "simple"
+    },
+    {
+     "id": "E2",
+     "question": "Where does Nadia live?",
+     "expected": [
+      "bergen"
+     ],
+     "justification": [
+      "Two winters ago she sold her flat there and moved north to Bergen, and she has lived in Bergen ever since."
+     ],
+     "info": "Nadia lives in Bergen now.",
+     "passage": "simple"
+    },
+    {
+     "id": "D1",
+     "question": "Is Nadia cautious?",
+     "expected": "yes",
+     "justification": [
+      "She now works as a ferry pilot on the fjord routes.",
+      "Ferry pilots are always cautious"
+     ],
+     "info": "Nadia is cautious (ferry pilots are cautious).",
+     "passage": "simple"
+    },
+    {
+     "id": "D2",
+     "question": "Is Lise wealthy?",
+     "expected": "no",
+     "justification": [
+      "Lise keeps bees on a hillside outside Lyon.",
+      "No beekeeper on that hillside is wealthy."
+     ],
+     "info": "Lise is not wealthy (no beekeeper on that hillside is)."
+    },
+    {
+     "id": "D3",
+     "question": "Does Tomas live in Lyon?",
+     "expected": "no",
+     "justification": [
+      "He rents a small apartment in Bergen with his sister",
+      "Last August Tomas spent two weeks there, helping her with the honey harvest."
+     ],
+     "info": "Tomas lives in Bergen, not in Lyon.",
+     "passage": "fragile"
+    },
+    {
+     "id": "T1",
+     "question": "Where did Nadia live before?",
+     "expected": [
+      "porto"
+     ],
+     "justification": [
+      "For most of her twenties she lived in Porto",
+      "Two winters ago she sold her flat there and moved north to Bergen"
+     ],
+     "info": "Before Bergen, Nadia lived in Porto.",
+     "passage": "fragile",
+     "dev_key": "former residence"
+    },
+    {
+     "id": "T2",
+     "question": "Does Nadia live in Porto?",
+     "expected": "no",
+     "justification": [
+      "Two winters ago she sold her flat there and moved north to Bergen, and she has lived in Bergen ever since."
+     ],
+     "info": "Nadia no longer lives in Porto."
+    },
+    {
+     "id": "U1",
+     "question": "Is Lise cautious?",
+     "expected": "unknown",
+     "justification": [
+      "She is patient, as people who handle bees tend to become."
+     ],
+     "missing": "Nothing says whether Lise is cautious: the only statement about caution concerns ferry pilots, Lise is not said to be one, and no sentence links beekeepers or patient people to caution.",
+     "info": "Nothing says whether Lise is cautious."
+    },
+    {
+     "id": "U2",
+     "question": "Where does Lise live?",
+     "expected": [],
+     "justification": [
+      "Lise keeps bees on a hillside outside Lyon."
+     ],
+     "missing": "Lise's home city is never named: the story says only where she keeps her bees (a hillside outside Lyon, so not in Lyon itself) and that Nadia travels to visit her.",
+     "info": "Lise's home city is not told.",
+     "passage": "fragile"
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "text": "Omar Haddad spent the first eight years of his life in Tunis. When his father found work abroad, the family moved to Marseille, and Omar has lived there ever since. He trained as a pharmacist but gave it up after two years; today he runs a small bakery near the old port. Bakers are early risers, and the street outside his shop is still dark when the first loaves come out.\n\nHis sister Salma lives in Lyon, although the company she works for has its registered office in Paris. Her husband, Karim, is a nurse at a children's hospital. Every summer Karim and Salma spend a week in Tunis with their cousins, and Omar sends a box of almond pastries with them.",
+   "units": [
+    {
+     "id": "E1",
+     "question": "Where does Salma live?",
+     "expected": [
+      "lyon"
+     ],
+     "justification": [
+      "His sister Salma lives in Lyon"
+     ],
+     "info": "Salma lives in Lyon.",
+     "passage": "simple"
+    },
+    {
+     "id": "E2",
+     "question": "Is Karim a nurse?",
+     "expected": "yes",
+     "justification": [
+      "Her husband, Karim, is a nurse at a children's hospital."
+     ],
+     "info": "Karim is a nurse.",
+     "passage": "simple"
+    },
+    {
+     "id": "D1",
+     "question": "Is Omar an early riser?",
+     "expected": "yes",
+     "justification": [
+      "today he runs a small bakery near the old port",
+      "Bakers are early risers"
+     ],
+     "info": "Omar is an early riser (bakers are)."
+    },
+    {
+     "id": "D2",
+     "question": "Does Salma live in Paris?",
+     "expected": "no",
+     "justification": [
+      "His sister Salma lives in Lyon, although the company she works for has its registered office in Paris."
+     ],
+     "info": "Salma does not live in Paris (only her company's office is there)."
+    },
+    {
+     "id": "T1",
+     "question": "Where did Omar live before?",
+     "expected": [
+      "tunis"
+     ],
+     "justification": [
+      "Omar Haddad spent the first eight years of his life in Tunis.",
+      "the family moved to Marseille, and Omar has lived there ever since"
+     ],
+     "info": "Before Marseille, Omar lived in Tunis.",
+     "passage": "fragile",
+     "dev_key": "former residence"
+    },
+    {
+     "id": "T2",
+     "question": "Where does Omar live?",
+     "expected": [
+      "marseille"
+     ],
+     "justification": [
+      "the family moved to Marseille, and Omar has lived there ever since"
+     ],
+     "info": "Omar lives in Marseille now."
+    },
+    {
+     "id": "T3",
+     "question": "Is Omar a pharmacist?",
+     "expected": "no",
+     "justification": [
+      "He trained as a pharmacist but gave it up after two years"
+     ],
+     "info": "Omar is no longer a pharmacist.",
+     "passage": "fragile"
+    },
+    {
+     "id": "U1",
+     "question": "Is Karim an early riser?",
+     "expected": "unknown",
+     "justification": [
+      "Her husband, Karim, is a nurse at a children's hospital."
+     ],
+     "missing": "Only bakers are said to be early risers; Karim is a nurse, and nothing says whether he rises early.",
+     "info": "Nothing says whether Karim rises early."
+    },
+    {
+     "id": "U2",
+     "question": "Does Karim live in Tunis?",
+     "expected": "unknown",
+     "justification": [
+      "Every summer Karim and Salma spend a week in Tunis with their cousins"
+     ],
+     "missing": "Karim's residence is never told: a week each summer in Tunis is a stay, and his wife's city is not said to be his.",
+     "info": "Karim's residence is not told; Tunis is a summer stay.",
+     "passage": "fragile"
+    }
+   ]
+  }
+ ],
+ "dev": {
+  "programs": {
+   "D1": "grew_up_by_sea(nadia). @ \"Nadia Okafor grew up by the sea.\"\nlived_in_before(nadia, porto). @ \"she lived in Porto\"\nformer_net_mender(nadia). @ \"she mended fishing nets for a harbour cooperative\"\nsold_flat_in(nadia, porto). @ \"she sold her flat there\"\nlives_in(nadia, bergen). @ \"moved north to Bergen, and she has lived in Bergen ever since\"\nferry_pilot(nadia). @ \"She now works as a ferry pilot on the fjord routes.\"\nferry_pilot(V) => cautious(V). @ \"Ferry pilots are always cautious\"\ncolleague(nadia, tomas). @ \"Her colleague Tomas\"\nferry_pilot(tomas). @ \"Tomas is a ferry pilot too\"\nlives_in(tomas, bergen). @ \"He rents a small apartment in Bergen with his sister\"\nrestless(tomas). @ \"he is famously restless\"\noldest_friend(nadia, lise). @ \"her oldest friend, Lise\"\nvisits(nadia, lise). @ \"Nadia takes the train south to visit her oldest friend, Lise\"\nbeekeeper(lise). @ \"Lise keeps bees on a hillside outside Lyon.\"\non_hillside(lise). @ \"Lise keeps bees on a hillside outside Lyon.\"\npatient(lise). @ \"She is patient\"\nbeekeeper(V) & on_hillside(V) => not wealthy(V). @ \"No beekeeper on that hillside is wealthy.\"\nvisited(tomas, lise). @ \"Tomas spent two weeks there\"\nhelped_with_harvest(tomas, lise). @ \"helping her with the honey harvest\"\n",
+   "D2": "# omar haddad\nspent_childhood_in(omar, tunis). @ \"Omar Haddad spent the first eight years of his life in Tunis.\"\nlives_in(omar, marseille). @ \"the family moved to Marseille, and Omar has lived there ever since\"\ntrained_as_pharmacist(omar). @ \"He trained as a pharmacist\"\nnot pharmacist(omar). @ \"gave it up after two years\"\nbaker(omar). @ \"he runs a small bakery near the old port\"\nbakery(omar_bakery). @ \"a small bakery near the old port\"\nruns(omar, omar_bakery). @ \"he runs a small bakery near the old port\"\nnear(omar_bakery, old_port). @ \"near the old port\"\nbaker(V) => early_riser(V). @ \"Bakers are early risers\"\n# salma and karim\nsister(salma, omar). @ \"His sister Salma\"\nlives_in(salma, lyon). @ \"Salma lives in Lyon\"\nworks_for(salma, salma_company). @ \"the company she works for\"\nregistered_office_in(salma_company, paris). @ \"has its registered office in Paris\"\nhusband(karim, salma). @ \"Her husband, Karim\"\nnurse(karim). @ \"Karim, is a nurse at a children's hospital\"\nworks_at(karim, childrens_hospital). @ \"a nurse at a children's hospital\"\nspends_summer_week_in(karim, tunis). @ \"Every summer Karim and Salma spend a week in Tunis\"\nspends_summer_week_in(salma, tunis). @ \"Every summer Karim and Salma spend a week in Tunis\"\nsends_pastries_with(omar, karim). @ \"Omar sends a box of almond pastries with them\"\nsends_pastries_with(omar, salma). @ \"Omar sends a box of almond pastries with them\"\n"
+  },
+  "evals": {
+   "D1": {
+    "preview": [
+     {
+      "sentence": "For most of her twenties she lived in Porto, where she mended fishing nets for a harbour cooperative.",
+      "problem": "the former residence in Porto is lost: before: none"
+     }
+    ],
+    "paraphrase": [
+     {
+      "sentence": "Lise keeps bees on a hillside outside Lyon.",
+      "problem": "hillside generalised"
+     }
+    ]
+   },
+   "D2": {
+    "preview": [
+     {
+      "sentence": "Omar Haddad spent the first eight years of his life in Tunis.",
+      "problem": "former residence Tunis not recorded"
+     },
+     {
+      "sentence": "His sister Salma lives in Lyon, although the company she works for has its registered office in Paris.",
+      "problem": "office kept as link"
+     }
+    ],
+    "paraphrase": []
+   }
+  }
+ }
+}
