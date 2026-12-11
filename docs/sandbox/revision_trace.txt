@@ -1,0 +1,99 @@
+=== stable: a stable regularity (seed 5, world 0; one baker per step) ===
+step  0  Hugo is a baker. Is Hugo calm?  predicted: prototype - | current - | window3 -  -> told: calm
+          current version now holds: none
+step  2  Bruno is a baker. Is Bruno calm?  predicted: prototype - | current - | window3 -  -> told: calm
+          prototype adopts a conjecture: Every baker is calm (support 3, counter 0)
+          current version now holds: Every baker is calm (support 3, counter 0)
+step 31  Mila is a baker. Is Mila calm?  predicted: prototype yes ok | current yes ok | window3 yes ok  -> told: calm
+end: prototype holds Every baker is calm (support 32, counter 0); retired: none; current version holds Every baker is calm (support 32, counter 0)
+All of these are conjectures: the strict answer to every 'Is Z calm?' stayed unknown.
+
+=== exception: one isolated exception (seed 5, world 0; one baker per step) ===
+step  0  Gael is a baker. Is Gael calm?  predicted: prototype - | current - | window3 -  -> told: calm
+          current version now holds: none
+step  2  Uma is a baker. Is Uma calm?  predicted: prototype - | current - | window3 -  -> told: calm
+          prototype adopts a conjecture: Every baker is calm (support 3, counter 0)
+          current version now holds: Every baker is calm (support 3, counter 0)
+step 11  Alice is a baker. Is Alice calm?  predicted: prototype yes WRONG | current yes WRONG | window3 yes WRONG  -> told: not calm
+          prototype HESITATES: 1 contradiction(s) in a row (Alice); keeps predicting with its hypothesis
+step 12  Yara is a baker. Is Yara calm?  predicted: prototype yes ok | current yes ok | window3 yes ok  -> told: calm
+          prototype: doubt cleared, the regularity came back after 1 exception(s) (kept as exceptions)
+step 31  Mila is a baker. Is Mila calm?  predicted: prototype yes ok | current yes ok | window3 yes ok  -> told: calm
+end: prototype holds Every baker is calm (support 31, counter 1); retired: none; current version holds Every baker is calm (support 31, counter 1)
+All of these are conjectures: the strict answer to every 'Is Z calm?' stayed unknown.
+
+=== change: a durable change from step 12 (seed 5, world 0; one baker per step) ===
+step  0  Xavier is a baker. Is Xavier calm?  predicted: prototype - | current - | window3 -  -> told: not calm
+          current version now holds: none
+step  2  Mila is a baker. Is Mila calm?  predicted: prototype - | current - | window3 -  -> told: not calm
+          prototype adopts a conjecture: No baker is calm (support 3, counter 0)
+          current version now holds: No baker is calm (support 3, counter 0)
+step 12  Alice is a baker. Is Alice calm?  predicted: prototype no WRONG | current no WRONG | window3 no WRONG  -> told: calm
+          prototype HESITATES: 1 contradiction(s) in a row (Alice); keeps predicting with its hypothesis
+step 13  Carol is a baker. Is Carol calm?  predicted: prototype no WRONG | current no WRONG | window3 no WRONG  -> told: calm
+          prototype HESITATES: 2 contradiction(s) in a row (Alice, Carol); keeps predicting with its hypothesis
+step 14  Mike is a baker. Is Mike calm?  predicted: prototype no WRONG | current no WRONG | window3 yes ok  -> told: calm
+          prototype REVISES: retires 'No baker is calm (support 12, counter 2)' -> new conjecture 'Every baker is calm (support 3, counter 0)'
+step 15  Tina is a baker. Is Tina calm?  predicted: prototype yes ok | current no WRONG | window3 yes ok  -> told: calm
+step 16  Laura is a baker. Is Laura calm?  predicted: prototype yes ok | current no WRONG | window3 yes ok  -> told: calm
+step 17  Wendy is a baker. Is Wendy calm?  predicted: prototype yes ok | current no WRONG | window3 yes ok  -> told: calm
+step 18  Bob is a baker. Is Bob calm?  predicted: prototype yes ok | current no WRONG | window3 yes ok  -> told: calm
+step 19  Oscar is a baker. Is Oscar calm?  predicted: prototype yes ok | current no WRONG | window3 yes ok  -> told: calm
+step 20  Uma is a baker. Is Uma calm?  predicted: prototype yes ok | current no WRONG | window3 yes ok  -> told: calm
+step 21  Olga is a baker. Is Olga calm?  predicted: prototype yes ok | current no WRONG | window3 yes ok  -> told: calm
+step 22  Quinn is a baker. Is Quinn calm?  predicted: prototype yes ok | current no WRONG | window3 yes ok  -> told: calm
+step 23  Leon is a baker. Is Leon calm?  predicted: prototype yes ok | current no WRONG | window3 yes ok  -> told: calm
+          current version now holds: none
+step 24  Zack is a baker. Is Zack calm?  predicted: prototype yes ok | current - | window3 yes ok  -> told: calm
+          current version now holds: Every baker is calm (support 13, counter 12)
+step 31  Abel is a baker. Is Abel calm?  predicted: prototype yes ok | current yes ok | window3 yes ok  -> told: calm
+end: prototype holds Every baker is calm (support 20, counter 0); retired: No baker is calm (support 12, counter 2) at step 14; current version holds Every baker is calm (support 20, counter 12)
+All of these are conjectures: the strict answer to every 'Is Z calm?' stayed unknown.
+
+=== trap: two exceptions in a row, then the regularity returns (seed 5, world 0; one baker per step) ===
+step  0  Uma is a baker. Is Uma calm?  predicted: prototype - | current - | window3 -  -> told: not calm
+          current version now holds: none
+step  2  Zack is a baker. Is Zack calm?  predicted: prototype - | current - | window3 -  -> told: not calm
+          prototype adopts a conjecture: No baker is calm (support 3, counter 0)
+          current version now holds: No baker is calm (support 3, counter 0)
+step 10  Fanny is a baker. Is Fanny calm?  predicted: prototype no WRONG | current no WRONG | window3 no WRONG  -> told: calm
+          prototype HESITATES: 1 contradiction(s) in a row (Fanny); keeps predicting with its hypothesis
+step 11  Rita is a baker. Is Rita calm?  predicted: prototype no WRONG | current no WRONG | window3 no WRONG  -> told: calm
+          prototype HESITATES: 2 contradiction(s) in a row (Fanny, Rita); keeps predicting with its hypothesis
+step 12  Tina is a baker. Is Tina calm?  predicted: prototype no ok | current no ok | window3 yes WRONG  -> told: not calm
+          prototype: doubt cleared, the regularity came back after 2 exception(s) (kept as exceptions)
+step 13  Alice is a baker. Is Alice calm?  predicted: prototype no ok | current no ok | window3 yes WRONG  -> told: not calm
+step 31  Quinn is a baker. Is Quinn calm?  predicted: prototype no ok | current no ok | window3 no ok  -> told: not calm
+end: prototype holds No baker is calm (support 30, counter 2); retired: none; current version holds No baker is calm (support 30, counter 2)
+All of these are conjectures: the strict answer to every 'Is Z calm?' stayed unknown.
+
+=== noisy: a regularity with about 20% exceptions (seed 5, world 0; one baker per step) ===
+step  0  Karl is a baker. Is Karl calm?  predicted: prototype - | current - | window3 -  -> told: calm
+          current version now holds: none
+step  3  Tina is a baker. Is Tina calm?  predicted: prototype - | current - | window3 no WRONG  -> told: calm
+step  4  Carol is a baker. Is Carol calm?  predicted: prototype - | current - | window3 no WRONG  -> told: calm
+step  5  Gael is a baker. Is Gael calm?  predicted: prototype - | current - | window3 yes WRONG  -> told: not calm
+step  6  Bruno is a baker. Is Bruno calm?  predicted: prototype - | current - | window3 yes ok  -> told: calm
+step  7  Elio is a baker. Is Elio calm?  predicted: prototype - | current - | window3 yes ok  -> told: calm
+          prototype adopts a conjecture: Every baker is calm (support 5, counter 3)
+          current version now holds: Every baker is calm (support 5, counter 3)
+step 12  Laura is a baker. Is Laura calm?  predicted: prototype yes WRONG | current yes WRONG | window3 yes WRONG  -> told: not calm
+          prototype HESITATES: 1 contradiction(s) in a row (Laura); keeps predicting with its hypothesis
+step 13  Xavier is a baker. Is Xavier calm?  predicted: prototype yes WRONG | current yes WRONG | window3 yes WRONG  -> told: not calm
+          prototype HESITATES: 2 contradiction(s) in a row (Laura, Xavier); keeps predicting with its hypothesis
+step 14  Celia is a baker. Is Celia calm?  predicted: prototype yes ok | current yes ok | window3 no WRONG  -> told: calm
+          prototype: doubt cleared, the regularity came back after 2 exception(s) (kept as exceptions)
+step 15  Grace is a baker. Is Grace calm?  predicted: prototype yes ok | current yes ok | window3 no WRONG  -> told: calm
+step 22  Fanny is a baker. Is Fanny calm?  predicted: prototype yes WRONG | current yes WRONG | window3 yes WRONG  -> told: not calm
+          prototype HESITATES: 1 contradiction(s) in a row (Fanny); keeps predicting with its hypothesis
+step 23  Oscar is a baker. Is Oscar calm?  predicted: prototype yes WRONG | current yes WRONG | window3 yes WRONG  -> told: not calm
+          prototype HESITATES: 2 contradiction(s) in a row (Fanny, Oscar); keeps predicting with its hypothesis
+step 24  Sam is a baker. Is Sam calm?  predicted: prototype yes ok | current yes ok | window3 no WRONG  -> told: calm
+          prototype: doubt cleared, the regularity came back after 2 exception(s) (kept as exceptions)
+step 25  Paula is a baker. Is Paula calm?  predicted: prototype yes WRONG | current yes WRONG | window3 no ok  -> told: not calm
+          prototype HESITATES: 1 contradiction(s) in a row (Paula); keeps predicting with its hypothesis
+step 26  Wendy is a baker. Is Wendy calm?  predicted: prototype yes ok | current yes ok | window3 no WRONG  -> told: calm
+          prototype: doubt cleared, the regularity came back after 1 exception(s) (kept as exceptions)
+step 31  Dave is a baker. Is Dave calm?  predicted: prototype yes ok | current yes ok | window3 yes ok  -> told: calm
+end: prototype holds Every baker is calm (support 24, counter 8); retired: none; current version holds Every baker is calm (support 24, counter 8)
+All of these are conjectures: the strict answer to every 'Is Z calm?' stayed unknown.
