@@ -82,5 +82,22 @@ r = RR.run_story(story("T3", [(0, "x")], [("Where did Omar live before?", []), (
                  programs=['lived_in(omar, tunis). @ "x"\npilot(omar_aziz). @ "x"\n'])
 check("before (repair 1): unchanged", [x["answer"] for x in r["rows"]] == [[], "unknown"])
 
+# 7. logbook 177: the API path end to end with a fake client (the n°176 run crashed summing cost dicts after the
+#    development stories); --rerun175-only reads the 10 n°175 stories again and writes its JSON
+import grandnexus.llm_interface.translator_v5 as T  # noqa: E402
+from grandnexus.llm_interface.translator_v5 import FakeClient as _FC  # noqa: E402
+_orig = T._default_client
+T._default_client = lambda: _FC(['lives_in(ann, lyon). @ "Ann lives in Lyon"\n'] + [progs[x["id"]] for x in st])
+try:
+    with tempfile.TemporaryDirectory() as tmp:
+        rec = RR.main(["--rerun175-only", "--expect-sha", RR.sha_of(stories), "--out", tmp])
+        files = list(pathlib.Path(tmp).glob("reader_repair_rerun175_*.json"))
+        check("rerun175-only: JSON written, 11 calls, same answers as the archive",
+              len(files) == 1 and rec["calls"] == 11 and rec["rerun175_compare"]["fixed"] == ["S05a", "S05b", "S05c"]
+              and isinstance(rec["cost_usd"], float))
+finally:
+    T._default_client = _orig
+check("usd() reads a cost dict", RR.usd({"cost": {"usd": 0.5}}) == 0.5 and RR.usd({}) == 0.0)
+
 print("FAIL: " + ", ".join(fails) if fails else "ALL OK")
 sys.exit(1 if fails else 0)

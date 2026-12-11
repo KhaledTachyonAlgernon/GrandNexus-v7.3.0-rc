@@ -50,6 +50,22 @@ def boot_system(system: str, client):
     return gn, tr
 
 
+def usd(r: dict) -> float:
+    """The dollars of one story result: living_world.cost_of gives a dict ({"usd": ...}) or None (logbook 177: the
+    n°176 run summed the dicts and crashed after the development stories)."""
+    c = r.get("cost")
+    return float(c.get("usd", 0)) if isinstance(c, dict) else float(c or 0)
+
+
+def save(rec: dict, out: str, kind: str) -> pathlib.Path:
+    o = pathlib.Path(out)
+    o.mkdir(parents=True, exist_ok=True)
+    p = o / f"reader_repair_{kind}_{_dt.datetime.now().strftime('%Y-%m-%d_%H%M%S')}.json"
+    p.write_text(json.dumps(rec, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
+    print(f"saved {p}")
+    return p
+
+
 def norm(ans):
     return sorted(ans) if isinstance(ans, list) else ans
 
@@ -185,6 +201,8 @@ def main(argv=None) -> dict:
     ap.add_argument("--replay175", action="store_true")
     ap.add_argument("--run", action="store_true")
     ap.add_argument("--rerun175", action="store_true")
+    ap.add_argument("--rerun175-only", action="store_true",
+                    help="logbook 177: only the n°175 stories read again under 'after' (pre-flight + 10 readings)")
     ap.add_argument("--expect-sha")
     ap.add_argument("--out", default=str(OUT))
     a = ap.parse_args(argv)
@@ -210,7 +228,7 @@ def main(argv=None) -> dict:
         cmp = compare(res)
         show(res, cmp)
         rec.update(canned=res, canned_compare=cmp)
-    if a.run:
+    if a.run or a.rerun175_only:
         if a.expect_sha != sha:
             raise SystemExit(f"STOP: sha {sha} differs from --expect-sha {a.expect_sha}")
         import living_world as LW
@@ -220,36 +238,36 @@ def main(argv=None) -> dict:
         tr = LW.make_translator(client, "claude-sonnet-5-5")
         tr.corrective_rounds = 0
         ok = "lives_in(ann" in tr.translate("Ann lives in Lyon.", READ_QUERY)["program"].replace(" ", "")
-        print(f"PRE-FLIGHT {'PASS' if ok else 'FAIL'}: 1 call, cost {LW.cost_of(tr, tr.model)}")
+        pf = LW.cost_of(tr, tr.model)
+        print(f"PRE-FLIGHT {'PASS' if ok else 'FAIL'}: 1 call, cost {pf}")
         if not ok:
             raise SystemExit("STOP: pre-flight failed")
-        res = {s: [run_story(x, s, client) for x in stories] for s in SYSTEMS}
-        cmp = compare(res)
-        show(res, cmp)
-        rec.update(run=res, run_compare=cmp)
-        cost = sum(r.get("cost", 0) for s in res.values() for r in s)
-        calls = 1 + sum(r.get("calls", 0) for s in res.values() for r in s)
-        if a.rerun175:
+        cost, calls = usd({"cost": pf}), 1
+        if a.run:
+            res = {s: [run_story(x, s, client) for x in stories] for s in SYSTEMS}
+            rec.update(run=res)                              # kept before any summary (logbook 177)
+            cost += sum(usd(r) for s in res.values() for r in s)
+            calls += sum(r.get("calls", 0) for s in res.values() for r in s)
+            cmp = compare(res)
+            rec.update(run_compare=cmp)
+            show(res, cmp)
+        if a.rerun175 or a.rerun175_only:
             progs, st = n175_programs(), n175_stories()
             before = [run_story(x, "before", programs=[progs[x["id"]]]) for x in st]
             after = [run_story(x, "after", client) for x in st]
             r175 = {"before": before, "after": after}
+            rec.update(rerun175=r175)
+            cost += sum(usd(r) for r in after)
+            calls += sum(r.get("calls", 0) for r in after)
             c175 = compare(r175)
+            rec.update(rerun175_compare=c175)
             print("\n#### n°175 stories: archived reading (before) vs a new reading (after)")
             show(r175, c175)
-            rec.update(rerun175=r175, rerun175_compare=c175)
-            cost += sum(r.get("cost", 0) for r in after)
-            calls += sum(r.get("calls", 0) for r in after)
         rec.update(calls=calls, cost_usd=round(cost, 4))
         print(f"\nCALLS {calls}, COST ${cost:.4f}")
-    if a.run or a.canned or a.replay175:
-        out = pathlib.Path(a.out)
-        out.mkdir(parents=True, exist_ok=True)
-        stamp = _dt.datetime.now().strftime("%Y-%m-%d_%H%M%S")
-        kind = "run" if a.run else "offline"
-        (out / f"reader_repair_{kind}_{stamp}.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False, default=str),
-                                                               encoding="utf-8")
-        print(f"saved {out / f'reader_repair_{kind}_{stamp}.json'}")
+        save(rec, a.out, "run" if a.run else "rerun175")
+    elif a.canned or a.replay175:
+        save(rec, a.out, "offline")
     return rec
 
 
