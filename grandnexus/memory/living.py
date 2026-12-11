@@ -383,6 +383,7 @@ class Memory:
         from grandnexus.memory.episodic import EpisodicMemory, EpisodicMemoryConfig
         self.reach, self.former, self.names = reach, former, names
         self.persons: set = set()                  # logbook 176: constants used as a person (subject of a residence or a role)
+        self.roles_of: dict = defaultdict(set)     # logbook 180: constant -> its unary predicates (things())
         self.residents: set = set()                # logbook 178: subjects of a residence (now, former, childhood): the
                                                    # only full names a bare name can resolve to (n°178: priya_agency)
         self.graph = InMemoryGraphEngine()
@@ -433,6 +434,8 @@ class Memory:
                 self.persons.add(a.args[0])
             if len(a.args) == 2 and a.pred in RESIDENCE_PREDS and not a.args[0][:1].isupper():
                 self.residents.add(a.args[0])
+            if len(a.args) == 1:
+                self.roles_of[a.args[0]].add(a.pred)
             if self.former and a.pred == "lived_in" and len(a.args) == 2 and not lit.neg:
                 if tuple(a.args) not in here_now:            # same text gives as current (came back) is not stored
                     self.add_former(a.args[0], a.args[1], src(sid))
@@ -470,11 +473,22 @@ class Memory:
                                      "relation": "lives_in", "subject": person, "value": city, "src": src})
 
     def name_candidates(self, c: str, extra=()) -> list:
-        """Logbook 176: the stored residents (and extra ones) whose full name has c as one of its words. Logbook 178:
-        residents only (a person has a residence, now, former or childhood): a thing named after a person
-        (priya_agency, an agency she founded) is not a second Priya (n°178: S03 left undecided)."""
-        pool = set(self.residents) | set(extra)
+        """Logbook 176: the stored persons (and extra ones) whose full name has c as one of its words. Logbook 178-180:
+        a thing named after a person is not a second person (priya_agency, an agency she founded: n°178 S03 left
+        undecided); a thing is a name whose other word is a word of a role it has (design_agency(priya_agency)).
+        Every other person counts, with or without a told residence (n°180: Anna Berg in Oslo and Anna Lund, a lawyer
+        with no residence, keep 'Anna' ambiguous)."""
+        pool = (set(self.persons) | set(extra)) - self.things()
         return sorted(p for p in pool if p != c and "_" in p and c in p.split("_"))
+
+    def things(self) -> set:
+        """Logbook 180: constants named after something they are (priya_agency is a design_agency)."""
+        out = set()
+        for p, roles in self.roles_of.items():
+            rest = set(p.split("_")[1:])
+            if rest and any(rest & set(r.split("_")) for r in roles):
+                out.add(p)
+        return out
 
     def resolve(self, c: str) -> tuple:
         """Logbook 176: a person name as asked -> (name to use, candidates when ambiguous, else [])."""
@@ -497,11 +511,17 @@ class Memory:
                 here.add(a.args[0])
             if not k and len(a.args) == 2 and a.pred in RESIDENCE_PREDS:
                 here_res.add(a.args[0])
+        here_roles = defaultdict(set)
+        for lit, _sid, k in prog.facts:
+            if not k and len(lit.atom.args) == 1:
+                here_roles[lit.atom.args[0]].add(lit.atom.pred)
+        here_things = {p for p, rs in here_roles.items()
+                       if set(p.split("_")[1:]) & {w for r in rs for w in r.split("_")}}
         rn = {}
         for c in here:
             if "_" in c or c[:1].isupper() or c in self.persons:
                 continue
-            cands = self.name_candidates(c, extra=[x for x in here_res if x != c])
+            cands = self.name_candidates(c, extra=[x for x in here if x != c and x not in here_things])
             if len(cands) == 1:
                 rn[c] = cands[0]
         return rn

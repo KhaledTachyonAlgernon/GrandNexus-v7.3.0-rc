@@ -108,6 +108,13 @@ r = RR.run_story(s, "after", programs=['lives_in(priya_nair, leeds). @ "Priya Na
                                        'typographer(priya_nair). @ "Priya is a typographer"\n'])
 check("a thing named after a person does not make the name ambiguous", [x["verdict"] for x in r["rows"]] == ["right", "right"])
 
+# 8b. logbook 180: two people share a first name and only one has a told residence: the name stays ambiguous
+s = story("T5", [(0, "Anna Berg is a nurse and lives in Oslo. Anna Lund is a lawyer.")],
+          [("Where does Anna live?", []), ("Is Anna a lawyer?", "unknown"), ("Is Anna a nurse?", "unknown")])
+r = RR.run_story(s, "after5", programs=['nurse(anna_berg). @ "Anna Berg is a nurse"\nlives_in(anna_berg, oslo). @ "lives in Oslo"\n'
+                                        'lawyer(anna_lund). @ "Anna Lund is a lawyer"\n'])
+check("shared first name, one residence only: not merged", [x["verdict"] for x in r["rows"]] == ["right"] * 3)
+
 # 9. logbook 178: ontology 5, the generator's own readings are all right on the repaired memory (dev seed 5)
 import reader_holdout as RH  # noqa: E402
 hs = RH.generate(5, 12)
