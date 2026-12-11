@@ -1,0 +1,900 @@
+{
+ "name": "preview eval v1: ten stories, preview vs paraphrase judged by blind evaluators (track 2, sandbox, logbook 174)",
+ "author": "Claude (claude-opus-5-5), written 2026-12-11 for this trial; original texts, never told to GrandNexus before the run",
+ "evaluator_model": "claude-opus-5-5",
+ "judge_model": "claude-sonnet-5-5",
+ "notes": {
+  "debatable": [
+   "S04/e: 'but in fact she is Dutch' read as not Belgian",
+   "S10/b: born in Bremen read as having lived there",
+   "b/e/c 'no' residence answers rest on GrandNexus's one-city convention (logbook 123)"
+  ],
+  "fragile_constructions": {
+   "S01": [
+    "move told in one text",
+    "plan to move"
+   ],
+   "S02": [
+    "trade given up",
+    "winter stay"
+   ],
+   "S03": [
+    "registered office",
+    "reported belief"
+   ],
+   "S04": [
+    "move told in reverse order",
+    "corrected belief"
+   ],
+   "S05": [
+    "rule restricted to one airline",
+    "intended move"
+   ],
+   "S06": [
+    "stay in a rented cottage",
+    "pronoun he"
+   ],
+   "S07": [
+    "role given up (used to)",
+    "move told in one text"
+   ],
+   "S08": [
+    "exception to a general statement",
+    "office address"
+   ],
+   "S09": [
+    "rule restricted to one street",
+    "reported opinion"
+   ],
+   "S10": [
+    "move told in one text",
+    "summer stay"
+   ]
+  }
+ },
+ "stories": [
+  {
+   "id": "S01",
+   "text": "Ingrid Sorensen grew up in Aarhus and studied there until she was twenty-two. After her degree she moved to Copenhagen, where she has lived for the past nine years. She is an architect. Her younger brother Lars is a carpenter, and he lives in Aarhus. Lars plans to move to Oslo next spring, once his apprenticeship ends. Every carpenter is patient.",
+   "units": [
+    {
+     "id": "a",
+     "question": "Where did Ingrid live before?",
+     "expected": [
+      "aarhus"
+     ],
+     "passage": "fragile",
+     "justification": [
+      "Ingrid Sorensen grew up in Aarhus and studied there until she was twenty-two.",
+      "After her degree she moved to Copenhagen"
+     ],
+     "info": "Before Copenhagen, Ingrid lived in Aarhus."
+    },
+    {
+     "id": "b",
+     "question": "Where does Ingrid live?",
+     "expected": [
+      "copenhagen"
+     ],
+     "passage": "fragile",
+     "justification": [
+      "After her degree she moved to Copenhagen, where she has lived for the past nine years."
+     ],
+     "info": "Ingrid lives in Copenhagen now."
+    },
+    {
+     "id": "c",
+     "question": "Is Ingrid an architect?",
+     "expected": "yes",
+     "passage": "simple",
+     "justification": [
+      "She is an architect."
+     ],
+     "info": "Ingrid is an architect."
+    },
+    {
+     "id": "d",
+     "question": "Where does Lars live?",
+     "expected": [
+      "aarhus"
+     ],
+     "passage": "simple",
+     "justification": [
+      "Her younger brother Lars is a carpenter, and he lives in Aarhus."
+     ],
+     "info": "Lars lives in Aarhus."
+    },
+    {
+     "id": "e",
+     "question": "Does Lars live in Oslo?",
+     "expected": "no",
+     "passage": "fragile",
+     "justification": [
+      "Lars plans to move to Oslo next spring"
+     ],
+     "info": "Lars does not live in Oslo: he only plans to move there next spring."
+    },
+    {
+     "id": "f",
+     "question": "Is Lars patient?",
+     "expected": "yes",
+     "passage": "simple",
+     "justification": [
+      "Her younger brother Lars is a carpenter",
+      "Every carpenter is patient."
+     ],
+     "info": "Lars is patient, because every carpenter is."
+    },
+    {
+     "id": "g",
+     "question": "Is Ingrid patient?",
+     "expected": "unknown",
+     "justification": [
+      "She is an architect."
+     ],
+     "info": "Nothing says whether Ingrid is patient.",
+     "missing": "Only carpenters are said to be patient; Ingrid is an architect."
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "text": "Mateo Rivas worked for fifteen years as a fisherman in Vigo. Three years ago he sold his boat and opened a guesthouse, and today he is an innkeeper. He still lives in Vigo, in the house where he was born. Innkeepers are hospitable. Every winter Mateo spends a month in Seville with his daughter Lucia, who is a cellist. Lucia lives in Seville.",
+   "units": [
+    {
+     "id": "a",
+     "question": "Is Mateo a fisherman?",
+     "expected": "no",
+     "passage": "fragile",
+     "justification": [
+      "Three years ago he sold his boat and opened a guesthouse, and today he is an innkeeper."
+     ],
+     "info": "Mateo is no longer a fisherman."
+    },
+    {
+     "id": "b",
+     "question": "Is Mateo an innkeeper?",
+     "expected": "yes",
+     "passage": "simple",
+     "justification": [
+      "today he is an innkeeper"
+     ],
+     "info": "Mateo is an innkeeper."
+    },
+    {
+     "id": "c",
+     "question": "Is Mateo hospitable?",
+     "expected": "yes",
+     "passage": "simple",
+     "justification": [
+      "today he is an innkeeper",
+      "Innkeepers are hospitable."
+     ],
+     "info": "Mateo is hospitable, because innkeepers are."
+    },
+    {
+     "id": "d",
+     "question": "Where does Mateo live?",
+     "expected": [
+      "vigo"
+     ],
+     "passage": "simple",
+     "justification": [
+      "He still lives in Vigo, in the house where he was born."
+     ],
+     "info": "Mateo lives in Vigo."
+    },
+    {
+     "id": "e",
+     "question": "Does Mateo live in Seville?",
+     "expected": "no",
+     "passage": "fragile",
+     "justification": [
+      "He still lives in Vigo, in the house where he was born.",
+      "Every winter Mateo spends a month in Seville"
+     ],
+     "info": "Mateo does not live in Seville: he only spends a month there each winter."
+    },
+    {
+     "id": "f",
+     "question": "Is Lucia a cellist?",
+     "expected": "yes",
+     "passage": "simple",
+     "justification": [
+      "his daughter Lucia, who is a cellist"
+     ],
+     "info": "Lucia is a cellist."
+    },
+    {
+     "id": "g",
+     "question": "Where does Lucia live?",
+     "expected": [
+      "seville"
+     ],
+     "passage": "simple",
+     "justification": [
+      "Lucia lives in Seville."
+     ],
+     "info": "Lucia lives in Seville."
+    },
+    {
+     "id": "h",
+     "question": "Is Lucia hospitable?",
+     "expected": "unknown",
+     "justification": [
+      "his daughter Lucia, who is a cellist"
+     ],
+     "info": "Nothing says whether Lucia is hospitable.",
+     "missing": "Only innkeepers are said to be hospitable; Lucia is a cellist."
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "text": "Priya Nair lives in Leeds. The design agency she founded is registered in London, and she goes there twice a month for meetings. Priya is a typographer. Typographers are precise. Her neighbour Colin believes that Priya is a painter, because he once saw her carrying canvases. Colin is a gardener.",
+   "units": [
+    {
+     "id": "a",
+     "question": "Where does Priya live?",
+     "expected": [
+      "leeds"
+     ],
+     "passage": "simple",
+     "justification": [
+      "Priya Nair lives in Leeds."
+     ],
+     "info": "Priya lives in Leeds."
+    },
+    {
+     "id": "b",
+     "question": "Does Priya live in London?",
+     "expected": "no",
+     "passage": "fragile",
+     "justification": [
+      "Priya Nair lives in Leeds.",
+      "The design agency she founded is registered in London, and she goes there twice a month for meetings."
+     ],
+     "info": "Priya does not live in London: only her agency is registered there and she visits for meetings."
+    },
+    {
+     "id": "c",
+     "question": "Is Priya a typographer?",
+     "expected": "yes",
+     "passage": "simple",
+     "justification": [
+      "Priya is a typographer."
+     ],
+     "info": "Priya is a typographer."
+    },
+    {
+     "id": "d",
+     "question": "Is Priya precise?",
+     "expected": "yes",
+     "passage": "simple",
+     "justification": [
+      "Priya is a typographer.",
+      "Typographers are precise."
+     ],
+     "info": "Priya is precise, because typographers are."
+    },
+    {
+     "id": "e",
+     "question": "Is Priya a painter?",
+     "expected": "unknown",
+     "passage": "fragile",
+     "justification": [
+      "Her neighbour Colin believes that Priya is a painter"
+     ],
+     "info": "It is only Colin's belief that Priya is a painter; the text does not state it.",
+     "missing": "The text reports Colin's belief only; it never states that Priya is a painter."
+    },
+    {
+     "id": "f",
+     "question": "Is Colin a gardener?",
+     "expected": "yes",
+     "passage": "simple",
+     "justification": [
+      "Colin is a gardener."
+     ],
+     "info": "Colin is a gardener."
+    },
+    {
+     "id": "g",
+     "question": "Is Colin precise?",
+     "expected": "unknown",
+     "justification": [
+      "Colin is a gardener."
+     ],
+     "info": "Nothing says whether Colin is precise.",
+     "missing": "Only typographers are said to be precise; Colin is a gardener."
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "text": "Before she settled in Ghent last year, Hanna Visser had lived in Utrecht for most of her adult life. She is a midwife. For a while her colleagues believed she was Belgian, but in fact she is Dutch. Midwives are calm. Her friend Joost is a baker, and he lives in Utrecht.",
+   "units": [
+    {
+     "id": "a",
+     "question": "Where does Hanna live?",
+     "expected": [
+      "ghent"
+     ],
+     "passage": "fragile",
+     "justification": [
+      "Before she settled in Ghent last year"
+     ],
+     "info": "Hanna lives in Ghent now."
+    },
+    {
+     "id": "b",
+     "question": "Where did Hanna live before?",
+     "expected": [
+      "utrecht"
+     ],
+     "passage": "fragile",
+     "justification": [
+      "Before she settled in Ghent last year, Hanna Visser had lived in Utrecht for most of her adult life."
+     ],
+     "info": "Before Ghent, Hanna lived in Utrecht."
+    },
+    {
+     "id": "c",
+     "question": "Is Hanna a midwife?",
+     "expected": "yes",
+     "passage": "simple",
+     "justification": [
+      "She is a midwife."
+     ],
+     "info": "Hanna is a midwife."
+    },
+    {
+     "id": "d",
+     "question": "Is Hanna calm?",
+     "expected": "yes",
+     "passage": "simple",
+     "justification": [
+      "She is a midwife.",
+      "Midwives are calm."
+     ],
+     "info": "Hanna is calm, because midwives are."
+    },
+    {
+     "id": "e",
+     "question": "Is Hanna Belgian?",
+     "expected": "no",
+     "passage": "fragile",
+     "justification": [
+      "For a while her colleagues believed she was Belgian, but in fact she is Dutch."
+     ],
+     "info": "Hanna is not Belgian: her colleagues were wrong; she is Dutch."
+    },
+    {
+     "id": "f",
+     "question": "Where does Joost live?",
+     "expected": [
+      "utrecht"
+     ],
+     "passage": "simple",
+     "justification": [
+      "Her friend Joost is a baker, and he lives in Utrecht."
+     ],
+     "info": "Joost lives in Utrecht."
+    },
+    {
+     "id": "g",
+     "question": "Is Joost calm?",
+     "expected": "unknown",
+     "justification": [
+      "Her friend Joost is a baker"
+     ],
+     "info": "Nothing says whether Joost is calm.",
+     "missing": "Only midwives are said to be calm; Joost is a baker."
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "text": "Tariq Aziz is a pilot for a cargo airline and lives in Doha. Every pilot of that airline is fluent in Arabic and English. His cousin Samir is also a pilot, but he flies for a small charter company. Samir lives in Muscat. Next year Tariq intends to move to Dubai to be closer to his parents.",
+   "units": [
+    {
+     "id": "a",
+     "question": "Is Tariq a pilot?",
+     "expected": "yes",
+     "passage": "simple",
+     "justification": [
+      "Tariq Aziz is a pilot for a cargo airline"
+     ],
+     "info": "Tariq is a pilot."
+    },
+    {
+     "id": "b",
+     "question": "Where does Tariq live?",
+     "expected": [
+      "doha"
+     ],
+     "passage": "fragile",
+     "justification": [
+      "Tariq Aziz is a pilot for a cargo airline and lives in Doha.",
+      "Next year Tariq intends to move to Dubai"
+     ],
+     "info": "Tariq lives in Doha now; the move to Dubai is only intended."
+    },
+    {
+     "id": "c",
+     "question": "Does Tariq live in Dubai?",
+     "expected": "no",
+     "passage": "fragile",
+     "justification": [
+      "Next year Tariq intends to move to Dubai"
+     ],
+     "info": "Tariq does not live in Dubai yet: he only intends to move there next year."
+    },
+    {
+     "id": "d",
+     "question": "Is Samir a pilot?",
+     "expected": "yes",
+     "passage": "simple",
+     "justification": [
+      "His cousin Samir is also a pilot"
+     ],
+     "info": "Samir is a pilot."
+    },
+    {
+     "id": "e",
+     "question": "Where does Samir live?",
+     "expected": [
+      "muscat"
+     ],
+     "passage": "simple",
+     "justification": [
+      "Samir lives in Muscat."
+     ],
+     "info": "Samir lives in Muscat."
+    },
+    {
+     "id": "f",
+     "question": "Is Samir fluent in English?",
+     "expected": "unknown",
+     "passage": "fragile",
+     "justification": [
+      "Every pilot of that airline is fluent in Arabic and English.",
+      "but he flies for a small charter company"
+     ],
+     "info": "Nothing says Samir is fluent in English: the rule covers the cargo airline's pilots, and Samir flies for a charter company.",
+     "missing": "The general statement covers the cargo airline's pilots only; Samir flies for another company."
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "text": "Elena Petrova and her husband, Dmitri, live in Varna. She teaches mathematics at the local school. He is a sailor, and every sailor is superstitious. Each August they rent a cottage in Burgas for three weeks. Their son Pavel is a student who lives in Sofia. Pavel is shy.",
+   "units": [
+    {
+     "id": "a",
+     "question": "Where does Elena live?",
+     "expected": [
+      "varna"
+     ],
+     "passage": "simple",
+     "justification": [
+      "Elena Petrova and her husband, Dmitri, live in Varna."
+     ],
+     "info": "Elena lives in Varna."
+    },
+    {
+     "id": "b",
+     "question": "Does Dmitri live in Burgas?",
+     "expected": "no",
+     "passage": "fragile",
+     "justification": [
+      "Elena Petrova and her husband, Dmitri, live in Varna.",
+      "Each August they rent a cottage in Burgas for three weeks."
+     ],
+     "info": "Dmitri does not live in Burgas: he lives in Varna and only rents a cottage in Burgas each August."
+    },
+    {
+     "id": "c",
+     "question": "Is Dmitri a sailor?",
+     "expected": "yes",
+     "passage": "fragile",
+     "justification": [
+      "He is a sailor"
+     ],
+     "info": "Dmitri is a sailor (the 'he' of the third sentence)."
+    },
+    {
+     "id": "d",
+     "question": "Is Dmitri superstitious?",
+     "expected": "yes",
+     "passage": "fragile",
+     "justification": [
+      "He is a sailor, and every sailor is superstitious."
+     ],
+     "info": "Dmitri is superstitious, because he is a sailor and every sailor is."
+    },
+    {
+     "id": "e",
+     "question": "Where does Pavel live?",
+     "expected": [
+      "sofia"
+     ],
+     "passage": "simple",
+     "justification": [
+      "Their son Pavel is a student who lives in Sofia."
+     ],
+     "info": "Pavel lives in Sofia."
+    },
+    {
+     "id": "f",
+     "question": "Is Pavel shy?",
+     "expected": "yes",
+     "passage": "simple",
+     "justification": [
+      "Pavel is shy."
+     ],
+     "info": "Pavel is shy."
+    },
+    {
+     "id": "g",
+     "question": "Is Elena superstitious?",
+     "expected": "unknown",
+     "justification": [
+      "She teaches mathematics at the local school."
+     ],
+     "info": "Nothing says whether Elena is superstitious.",
+     "missing": "Only sailors are said to be superstitious; Elena teaches mathematics."
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "text": "Amara Okeke used to be a nurse, but she retrained and is now a software engineer. She lived in Lagos until 2019 and then moved to Accra for a new job. Every software engineer is curious. Her sister Ngozi is a nurse and lives in Lagos.",
+   "units": [
+    {
+     "id": "a",
+     "question": "Is Amara a nurse?",
+     "expected": "no",
+     "passage": "fragile",
+     "justification": [
+      "Amara Okeke used to be a nurse, but she retrained and is now a software engineer."
+     ],
+     "info": "Amara is no longer a nurse."
+    },
+    {
+     "id": "b",
+     "question": "Is Amara a software engineer?",
+     "expected": "yes",
+     "passage": "simple",
+     "justification": [
+      "she retrained and is now a software engineer"
+     ],
+     "info": "Amara is a software engineer."
+    },
+    {
+     "id": "c",
+     "question": "Is Amara curious?",
+     "expected": "yes",
+     "passage": "simple",
+     "justification": [
+      "is now a software engineer",
+      "Every software engineer is curious."
+     ],
+     "info": "Amara is curious, because every software engineer is."
+    },
+    {
+     "id": "d",
+     "question": "Where did Amara live before?",
+     "expected": [
+      "lagos"
+     ],
+     "passage": "fragile",
+     "justification": [
+      "She lived in Lagos until 2019 and then moved to Accra for a new job."
+     ],
+     "info": "Before Accra, Amara lived in Lagos."
+    },
+    {
+     "id": "e",
+     "question": "Where does Amara live?",
+     "expected": [
+      "accra"
+     ],
+     "passage": "fragile",
+     "justification": [
+      "then moved to Accra for a new job"
+     ],
+     "info": "Amara lives in Accra now."
+    },
+    {
+     "id": "f",
+     "question": "Is Ngozi a nurse?",
+     "expected": "yes",
+     "passage": "simple",
+     "justification": [
+      "Her sister Ngozi is a nurse and lives in Lagos."
+     ],
+     "info": "Ngozi is a nurse."
+    },
+    {
+     "id": "g",
+     "question": "Where does Ngozi live?",
+     "expected": [
+      "lagos"
+     ],
+     "passage": "simple",
+     "justification": [
+      "Her sister Ngozi is a nurse and lives in Lagos."
+     ],
+     "info": "Ngozi lives in Lagos."
+    },
+    {
+     "id": "h",
+     "question": "Is Ngozi curious?",
+     "expected": "unknown",
+     "justification": [
+      "Her sister Ngozi is a nurse"
+     ],
+     "info": "Nothing says whether Ngozi is curious.",
+     "missing": "Only software engineers are said to be curious; Ngozi is a nurse."
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "text": "The mountain guides of the Valdor hut are all certified, except Bruno, who is still in training. Bruno lives in Aosta. His sister Chiara is a guide at the same hut and lives in Courmayeur. She is certified. Chiara's office, where she meets her clients, is in Chamonix.",
+   "units": [
+    {
+     "id": "a",
+     "question": "Is Bruno certified?",
+     "expected": "no",
+     "passage": "fragile",
+     "justification": [
+      "The mountain guides of the Valdor hut are all certified, except Bruno, who is still in training."
+     ],
+     "info": "Bruno is not certified: he is the exception, still in training."
+    },
+    {
+     "id": "b",
+     "question": "Where does Bruno live?",
+     "expected": [
+      "aosta"
+     ],
+     "passage": "simple",
+     "justification": [
+      "Bruno lives in Aosta."
+     ],
+     "info": "Bruno lives in Aosta."
+    },
+    {
+     "id": "c",
+     "question": "Is Chiara a guide?",
+     "expected": "yes",
+     "passage": "simple",
+     "justification": [
+      "His sister Chiara is a guide at the same hut"
+     ],
+     "info": "Chiara is a guide."
+    },
+    {
+     "id": "d",
+     "question": "Is Chiara certified?",
+     "expected": "yes",
+     "passage": "simple",
+     "justification": [
+      "She is certified."
+     ],
+     "info": "Chiara is certified."
+    },
+    {
+     "id": "e",
+     "question": "Where does Chiara live?",
+     "expected": [
+      "courmayeur"
+     ],
+     "passage": "simple",
+     "justification": [
+      "His sister Chiara is a guide at the same hut and lives in Courmayeur."
+     ],
+     "info": "Chiara lives in Courmayeur."
+    },
+    {
+     "id": "f",
+     "question": "Does Chiara live in Chamonix?",
+     "expected": "no",
+     "passage": "fragile",
+     "justification": [
+      "lives in Courmayeur",
+      "Chiara's office, where she meets her clients, is in Chamonix."
+     ],
+     "info": "Chiara does not live in Chamonix: only her office is there."
+    },
+    {
+     "id": "g",
+     "question": "Where did Chiara live before?",
+     "expected": [],
+     "justification": [
+      "His sister Chiara is a guide at the same hut and lives in Courmayeur."
+     ],
+     "info": "No earlier residence of Chiara is told.",
+     "missing": "The text names no residence of Chiara before Courmayeur."
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "text": "Yusuf Demir is a jeweller in Izmir, where he lives above his shop. Every jeweller on his street is cautious. His nephew Emre thinks that Yusuf is wealthy, but nobody really knows. Emre is a musician and lives in Ankara. Musicians are night owls.",
+   "units": [
+    {
+     "id": "a",
+     "question": "Where does Yusuf live?",
+     "expected": [
+      "izmir"
+     ],
+     "passage": "simple",
+     "justification": [
+      "Yusuf Demir is a jeweller in Izmir, where he lives above his shop."
+     ],
+     "info": "Yusuf lives in Izmir."
+    },
+    {
+     "id": "b",
+     "question": "Is Yusuf a jeweller?",
+     "expected": "yes",
+     "passage": "simple",
+     "justification": [
+      "Yusuf Demir is a jeweller in Izmir"
+     ],
+     "info": "Yusuf is a jeweller."
+    },
+    {
+     "id": "c",
+     "question": "Is Yusuf cautious?",
+     "expected": "yes",
+     "passage": "fragile",
+     "justification": [
+      "Every jeweller on his street is cautious."
+     ],
+     "info": "Yusuf is cautious, because every jeweller on his street is."
+    },
+    {
+     "id": "d",
+     "question": "Is Yusuf wealthy?",
+     "expected": "unknown",
+     "passage": "fragile",
+     "justification": [
+      "His nephew Emre thinks that Yusuf is wealthy, but nobody really knows."
+     ],
+     "info": "Whether Yusuf is wealthy is not known: it is only Emre's opinion.",
+     "missing": "The text reports Emre's opinion and says nobody really knows."
+    },
+    {
+     "id": "e",
+     "question": "Is Emre a musician?",
+     "expected": "yes",
+     "passage": "simple",
+     "justification": [
+      "Emre is a musician and lives in Ankara."
+     ],
+     "info": "Emre is a musician."
+    },
+    {
+     "id": "f",
+     "question": "Where does Emre live?",
+     "expected": [
+      "ankara"
+     ],
+     "passage": "simple",
+     "justification": [
+      "Emre is a musician and lives in Ankara."
+     ],
+     "info": "Emre lives in Ankara."
+    },
+    {
+     "id": "g",
+     "question": "Is Emre cautious?",
+     "expected": "unknown",
+     "justification": [
+      "Emre is a musician and lives in Ankara."
+     ],
+     "info": "Nothing says whether Emre is cautious.",
+     "missing": "The cautious statement covers the jewellers of Yusuf's street; Emre is a musician in Ankara."
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "text": "Lena Hoffmann was born in Bremen. She moved to Hamburg for university and has lived there ever since. Lena is a veterinarian. Veterinarians are gentle. Every summer she spends two weeks in Munich with her grandmother, Greta, who is a beekeeper and lives in Munich.",
+   "units": [
+    {
+     "id": "a",
+     "question": "Where does Lena live?",
+     "expected": [
+      "hamburg"
+     ],
+     "passage": "fragile",
+     "justification": [
+      "She moved to Hamburg for university and has lived there ever since."
+     ],
+     "info": "Lena lives in Hamburg now."
+    },
+    {
+     "id": "b",
+     "question": "Where did Lena live before?",
+     "expected": [
+      "bremen"
+     ],
+     "passage": "fragile",
+     "justification": [
+      "Lena Hoffmann was born in Bremen.",
+      "She moved to Hamburg for university"
+     ],
+     "info": "Before Hamburg, Lena lived in Bremen, where she was born."
+    },
+    {
+     "id": "c",
+     "question": "Is Lena a veterinarian?",
+     "expected": "yes",
+     "passage": "simple",
+     "justification": [
+      "Lena is a veterinarian."
+     ],
+     "info": "Lena is a veterinarian."
+    },
+    {
+     "id": "d",
+     "question": "Is Lena gentle?",
+     "expected": "yes",
+     "passage": "simple",
+     "justification": [
+      "Lena is a veterinarian.",
+      "Veterinarians are gentle."
+     ],
+     "info": "Lena is gentle, because veterinarians are."
+    },
+    {
+     "id": "e",
+     "question": "Does Lena live in Munich?",
+     "expected": "no",
+     "passage": "fragile",
+     "justification": [
+      "Every summer she spends two weeks in Munich"
+     ],
+     "info": "Lena does not live in Munich: she only spends two weeks there each summer."
+    },
+    {
+     "id": "f",
+     "question": "Where does Greta live?",
+     "expected": [
+      "munich"
+     ],
+     "passage": "simple",
+     "justification": [
+      "Greta, who is a beekeeper and lives in Munich"
+     ],
+     "info": "Greta lives in Munich."
+    },
+    {
+     "id": "g",
+     "question": "Is Greta a beekeeper?",
+     "expected": "yes",
+     "passage": "simple",
+     "justification": [
+      "Greta, who is a beekeeper"
+     ],
+     "info": "Greta is a beekeeper."
+    },
+    {
+     "id": "h",
+     "question": "Is Greta gentle?",
+     "expected": "unknown",
+     "justification": [
+      "Greta, who is a beekeeper"
+     ],
+     "info": "Nothing says whether Greta is gentle.",
+     "missing": "Only veterinarians are said to be gentle; Greta is a beekeeper."
+    }
+   ]
+  }
+ ]
+}
