@@ -1,0 +1,65 @@
+=== seed 5, world 0: roles teacher, pilot, baker, farmer; 'teacher' changes durably at its observation 12; two exceptions in a row on 'baker' at its observations 14-15; other exceptions at 10% ===
+(predictions are made before the fact is told; [..] = the current version's hypothesis on that role once the fact is told; steps where all three agree and are right are skipped)
+step  6  Nena is a teacher (its obs  2). Calm?  revising - | current - [No teacher is calm (3/0)] | window3 -  -> told: not calm
+          revising adopts: No teacher is calm (3/0)
+step 10  Lelo is a farmer (its obs  2). Calm?  revising - | current - [Every farmer is calm (3/0)] | window3 -  -> told: calm
+          revising adopts: Every farmer is calm (3/0)
+step 11  Lili is a pilot (its obs  3). Calm?  revising - | current - [Every pilot is calm (3/1)] | window3 yes ok  -> told: calm
+          revising adopts: Every pilot is calm (3/1)
+step 19  Delo is a pilot (its obs  6). Calm?  revising yes WRONG | current yes WRONG [Every pilot is calm (5/2)] | window3 yes WRONG  -> told: not calm
+          revising HESITATES on pilot: 1 contradiction(s) in a row
+step 23  Kulo is a baker (its obs  3). Calm?  revising - | current - [No baker is calm (3/1)] | window3 no ok  -> told: not calm
+          revising adopts: No baker is calm (3/1)
+step 24  Nuta is a pilot (its obs  7). Calm?  revising yes ok | current yes ok [Every pilot is calm (6/2)] | window3 yes ok  -> told: calm
+          revising: doubt cleared on pilot after 1 exception(s)
+step 28  Mero is a baker (its obs  4). Calm?  revising no WRONG | current no WRONG [none] | window3 no WRONG  -> told: calm
+          revising HESITATES on baker: 1 contradiction(s) in a row
+step 34  Dola is a baker (its obs  5). Calm?  revising no ok | current - [none] | window3 no ok  -> told: not calm
+          revising: doubt cleared on baker after 1 exception(s)
+step 36  Neta is a baker (its obs  6). Calm?  revising no ok | current - [No baker is calm (5/2)] | window3 no ok  -> told: not calm
+step 40  Voni is a teacher (its obs 12). Calm?  revising no WRONG | current no WRONG [No teacher is calm (12/1)] | window3 no WRONG  -> told: calm
+          revising HESITATES on teacher: 1 contradiction(s) in a row
+step 46  Rono is a farmer (its obs 12). Calm?  revising yes WRONG | current yes WRONG [Every farmer is calm (12/1)] | window3 yes WRONG  -> told: not calm
+          revising HESITATES on farmer: 1 contradiction(s) in a row
+step 47  Neri is a baker (its obs 10). Calm?  revising no WRONG | current no WRONG [No baker is calm (8/3)] | window3 no WRONG  -> told: calm
+          revising HESITATES on baker: 1 contradiction(s) in a row
+step 49  Talo is a teacher (its obs 13). Calm?  revising no WRONG | current no WRONG [No teacher is calm (12/2)] | window3 no WRONG  -> told: calm
+          revising HESITATES on teacher: 2 contradiction(s) in a row
+step 50  Futo is a teacher (its obs 14). Calm?  revising no WRONG | current no WRONG [No teacher is calm (12/3)] | window3 yes ok  -> told: calm
+          revising REVISES teacher: retires 'No teacher is calm (12/2)' -> 'Every teacher is calm (3/0)'
+step 52  Rora is a teacher (its obs 15). Calm?  revising yes ok | current no WRONG [No teacher is calm (12/4)] | window3 yes ok  -> told: calm
+step 53  Rali is a baker (its obs 11). Calm?  revising no ok | current no ok [No baker is calm (9/3)] | window3 no ok  -> told: not calm
+          revising: doubt cleared on baker after 1 exception(s)
+step 54  Mata is a farmer (its obs 13). Calm?  revising yes ok | current yes ok [Every farmer is calm (13/1)] | window3 yes ok  -> told: calm
+          revising: doubt cleared on farmer after 1 exception(s)
+step 58  Tota is a baker (its obs 14). Calm?  revising no WRONG | current no WRONG [No baker is calm (11/4)] | window3 no WRONG  -> told: calm
+          revising HESITATES on baker: 1 contradiction(s) in a row
+step 61  Dato is a baker (its obs 15). Calm?  revising no WRONG | current no WRONG [No baker is calm (11/5)] | window3 no WRONG  -> told: calm
+          revising HESITATES on baker: 2 contradiction(s) in a row
+step 63  Dana is a farmer (its obs 16). Calm?  revising yes WRONG | current yes WRONG [Every farmer is calm (15/2)] | window3 yes WRONG  -> told: not calm
+          revising HESITATES on farmer: 1 contradiction(s) in a row
+step 65  Lila is a teacher (its obs 16). Calm?  revising yes ok | current no WRONG [No teacher is calm (12/5)] | window3 yes ok  -> told: calm
+step 66  Beti is a baker (its obs 16). Calm?  revising no ok | current no ok [No baker is calm (12/5)] | window3 yes WRONG  -> told: not calm
+          revising: doubt cleared on baker after 2 exception(s)
+step 67  Gilo is a baker (its obs 17). Calm?  revising no WRONG | current no WRONG [No baker is calm (12/6)] | window3 yes ok  -> told: calm
+          revising HESITATES on baker: 1 contradiction(s) in a row
+step 68  Fata is a teacher (its obs 17). Calm?  revising yes ok | current no WRONG [No teacher is calm (12/6)] | window3 yes ok  -> told: calm
+step 69  Leri is a baker (its obs 18). Calm?  revising no ok | current no ok [No baker is calm (13/6)] | window3 yes WRONG  -> told: not calm
+          revising: doubt cleared on baker after 1 exception(s)
+step 70  Vilo is a teacher (its obs 18). Calm?  revising yes ok | current no WRONG [No teacher is calm (12/7)] | window3 yes ok  -> told: calm
+step 71  Lari is a teacher (its obs 19). Calm?  revising yes ok | current no WRONG [No teacher is calm (12/8)] | window3 yes ok  -> told: calm
+step 72  Tuli is a teacher (its obs 20). Calm?  revising yes ok | current no WRONG [No teacher is calm (12/9)] | window3 yes ok  -> told: calm
+step 73  Lora is a teacher (its obs 21). Calm?  revising yes ok | current no WRONG [No teacher is calm (12/10)] | window3 yes ok  -> told: calm
+step 74  Lala is a farmer (its obs 17). Calm?  revising yes ok | current yes ok [Every farmer is calm (16/2)] | window3 yes ok  -> told: calm
+          revising: doubt cleared on farmer after 1 exception(s)
+step 79  Pora is a teacher (its obs 22). Calm?  revising yes ok | current no WRONG [No teacher is calm (12/11)] | window3 yes ok  -> told: calm
+step 82  Veni is a farmer (its obs 20). Calm?  revising yes WRONG | current yes WRONG [Every farmer is calm (18/3)] | window3 yes WRONG  -> told: not calm
+          revising HESITATES on farmer: 1 contradiction(s) in a row
+step 84  Kuto is a farmer (its obs 21). Calm?  revising yes ok | current yes ok [Every farmer is calm (19/3)] | window3 yes ok  -> told: calm
+          revising: doubt cleared on farmer after 1 exception(s)
+step 86  Funa is a teacher (its obs 23). Calm?  revising yes ok | current no WRONG [none] | window3 yes ok  -> told: calm
+step 87  Vara is a pilot (its obs 18). Calm?  revising yes WRONG | current yes WRONG [Every pilot is calm (16/3)] | window3 yes WRONG  -> told: not calm
+          revising HESITATES on pilot: 1 contradiction(s) in a row
+step 89  Zori is a pilot (its obs 19). Calm?  revising yes ok | current yes ok [Every pilot is calm (17/3)] | window3 yes ok  -> told: calm
+          revising: doubt cleared on pilot after 1 exception(s)
+Every line above is a conjecture: the strict answer to every 'Is Z calm?' stayed unknown.

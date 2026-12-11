@@ -52,3 +52,45 @@ def conjecture(hyps: list, kinds: set, quality: str):
     used = [h for h in hyps if h["kind"] in kinds and h["quality"] == quality]
     pols = {h["polarity"] for h in used}
     return (pols.pop(), used) if len(pols) == 1 else (None, [])
+
+
+def _key_hypothesis(seq: list, kind: str, quality: str, threshold: float, min_cases: int):
+    hs = induce({p: ({kind}, {quality: v}) for p, v in seq}, threshold, min_cases)
+    return hs[0] if hs else None
+
+
+def induce_revising(kinds: dict, ordered: list, threshold: float, min_cases: int = MIN_CASES) -> list:
+    """Logbook 187-189 (sandbox, opt-in): the induction above applied, for each (kind r, quality a), to the cases of
+    the current EPOCH, in the order their quality was told. While a hypothesis is held, a case that agrees with it
+    clears any doubt; min_cases contradictions IN A ROW retire it into "revised" (with the people that caused it) and
+    open a new epoch at the first case of the run. kinds: person -> set of kinds; ordered: [(person, quality, polarity)]
+    in the order told. Same fields as induce(), plus "revised" and "hesitating" (the current run of contradictions).
+    A revised hypothesis is a conjecture like any other: it never reaches the strict engine."""
+    seqs: dict = defaultdict(list)
+    for person, a, v in ordered:
+        for r in kinds.get(person, ()):
+            if a not in kinds.get(person, ()):
+                seqs[(r, a)].append((person, v))
+    out = []
+    for (r, a), seq in seqs.items():
+        epoch, held, run, hist = 0, None, [], []
+        for i, (p, v) in enumerate(seq):
+            if held is None:
+                held = _key_hypothesis(seq[epoch:i + 1], r, a, threshold, min_cases)
+                continue
+            if v == held["polarity"]:
+                run = []
+                held = _key_hypothesis(seq[epoch:i + 1], r, a, threshold, min_cases) or held
+                continue
+            run.append(p)
+            if len(run) < min_cases:
+                held = _key_hypothesis(seq[epoch:i + 1], r, a, threshold, min_cases) or held
+                continue
+            hist.append({"kind": r, "quality": a, "polarity": held["polarity"], "support": held["support"],
+                         "counter": held["counter"], "because_of": list(run)})
+            epoch, run = i + 1 - len(run), []
+            held = _key_hypothesis(seq[epoch:i + 1], r, a, threshold, min_cases)
+        if held is not None:
+            out.append(dict(held, revised=hist, hesitating=list(run)))
+    out.sort(key=lambda h: (-h["score"], h["kind"], h["quality"]))
+    return out
