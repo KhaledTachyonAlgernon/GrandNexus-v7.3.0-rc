@@ -1,0 +1,3566 @@
+{
+ "sha": "275cb75ef2272984",
+ "command": "tools/preview_eval.py --stories docs/sandbox/preview_eval_v1.json --expect-sha 275cb75ef2272984 --preflight --run",
+ "judgments_sha": "bc97193437113f69",
+ "stories": [
+  {
+   "id": "S01",
+   "program": "grew_up_in(ingrid, aarhus). @ \"Ingrid Sorensen grew up in Aarhus\"\nstudied_in(ingrid, aarhus). @ \"studied there until she was twenty-two\"\nlives_in(ingrid, copenhagen). @ \"she has lived for the past nine years\"\narchitect(ingrid). @ \"She is an architect\"\nyounger_brother_of(lars, ingrid). @ \"Her younger brother Lars\"\ncarpenter(lars). @ \"Lars is a carpenter\"\nlives_in(lars, aarhus). @ \"he lives in Aarhus\"\nplans_to_move_to(lars, oslo). @ \"Lars plans to move to Oslo next spring\"\ncarpenter(V) => patient(V). @ \"Every carpenter is patient\"\n",
+   "rejections": [],
+   "preview": {
+    "residences": {
+     "ingrid": {
+      "now": [
+       "copenhagen"
+      ],
+      "before": []
+     },
+     "lars": {
+      "now": [
+       "aarhus"
+      ],
+      "before": []
+     }
+    },
+    "properties": {
+     "ingrid": [
+      "architect"
+     ],
+     "lars": [
+      "carpenter"
+     ]
+    },
+    "rules": [
+     {
+      "statement": "carpenter(V) => patient(V)",
+      "anchor": "Every carpenter is patient",
+      "text": "every carpenter is patient"
+     }
+    ],
+    "links": [
+     {
+      "statement": "grew_up_in(ingrid, aarhus)",
+      "anchor": "Ingrid Sorensen grew up in Aarhus"
+     },
+     {
+      "statement": "studied_in(ingrid, aarhus)",
+      "anchor": "studied there until she was twenty-two"
+     },
+     {
+      "statement": "younger_brother_of(lars, ingrid)",
+      "anchor": "Her younger brother Lars"
+     },
+     {
+      "statement": "plans_to_move_to(lars, oslo)",
+      "anchor": "Lars plans to move to Oslo next spring"
+     }
+    ],
+    "alerts": [
+     {
+      "kind": "place",
+      "statement": "plans_to_move_to(lars, oslo)",
+      "anchor": "Lars plans to move to Oslo next spring",
+      "why": "a place or home linked to Lars that will NOT be recorded as residence"
+     }
+    ],
+    "text": [
+     "WHAT I WILL RECORD",
+     "  Ingrid: lives now in Copenhagen; before: none; is: architect",
+     "  Lars: lives now in Aarhus; before: none; is: carpenter",
+     "  rule: every carpenter is patient",
+     "  kept as a plain link (no residence, no time): grew_up_in(ingrid, aarhus)",
+     "  kept as a plain link (no residence, no time): studied_in(ingrid, aarhus)",
+     "  kept as a plain link (no residence, no time): younger_brother_of(lars, ingrid)",
+     "  kept as a plain link (no residence, no time): plans_to_move_to(lars, oslo)",
+     "  ALERT place: plans_to_move_to(lars, oslo): a place or home linked to Lars that will NOT be recorded as residence"
+    ]
+   },
+   "paraphrase": [
+    {
+     "sid": "s1",
+     "statement": "grew_up_in(ingrid, aarhus)",
+     "text": "Ingrid grew up in Aarhus.",
+     "anchor": "Ingrid Sorensen grew up in Aarhus"
+    },
+    {
+     "sid": "s2",
+     "statement": "studied_in(ingrid, aarhus)",
+     "text": "Ingrid studied in Aarhus.",
+     "anchor": "studied there until she was twenty-two"
+    },
+    {
+     "sid": "s3",
+     "statement": "lives_in(ingrid, copenhagen)",
+     "text": "Ingrid lives in Copenhagen.",
+     "anchor": "she has lived for the past nine years"
+    },
+    {
+     "sid": "s4",
+     "statement": "architect(ingrid)",
+     "text": "Ingrid is architect.",
+     "anchor": "She is an architect"
+    },
+    {
+     "sid": "s5",
+     "statement": "younger_brother_of(lars, ingrid)",
+     "text": "Lars younger brother of Ingrid.",
+     "anchor": "Her younger brother Lars"
+    },
+    {
+     "sid": "s6",
+     "statement": "carpenter(lars)",
+     "text": "Lars is carpenter.",
+     "anchor": "Lars is a carpenter"
+    },
+    {
+     "sid": "s7",
+     "statement": "lives_in(lars, aarhus)",
+     "text": "Lars lives in Aarhus.",
+     "anchor": "he lives in Aarhus"
+    },
+    {
+     "sid": "s8",
+     "statement": "plans_to_move_to(lars, oslo)",
+     "text": "Lars plans to move to Oslo.",
+     "anchor": "Lars plans to move to Oslo next spring"
+    },
+    {
+     "sid": "s9",
+     "statement": "carpenter(V) => patient(V)",
+     "text": "Anyone who is carpenter is patient.",
+     "anchor": "Every carpenter is patient"
+    }
+   ],
+   "records": {
+    "preview": "WHAT I WILL RECORD\n  Ingrid: lives now in Copenhagen; before: none; is: architect\n  Lars: lives now in Aarhus; before: none; is: carpenter\n  rule: every carpenter is patient\n  kept as a plain link (no residence, no time): grew_up_in(ingrid, aarhus)\n  kept as a plain link (no residence, no time): studied_in(ingrid, aarhus)\n  kept as a plain link (no residence, no time): younger_brother_of(lars, ingrid)\n  kept as a plain link (no residence, no time): plans_to_move_to(lars, oslo)",
+    "paraphrase": "Ingrid grew up in Aarhus.\nIngrid studied in Aarhus.\nIngrid lives in Copenhagen.\nIngrid is architect.\nLars younger brother of Ingrid.\nLars is carpenter.\nLars lives in Aarhus.\nLars plans to move to Oslo.\nAnyone who is carpenter is patient."
+   },
+   "order": [
+    "preview",
+    "paraphrase"
+   ],
+   "evals": {
+    "preview": {
+     "items": [
+      {
+       "sentence": "Ingrid Sorensen grew up in Aarhus and studied there until she was twenty-two.",
+       "problem": "The record lists Ingrid's previous residence as 'none' and keeps Aarhus only as a timeless link, so her former residence in Aarhus is lost."
+      },
+      {
+       "sentence": "Ingrid Sorensen grew up in Aarhus and studied there until she was twenty-two.",
+       "problem": "The time bound 'until she was twenty-two' is dropped."
+      },
+      {
+       "sentence": "Ingrid Sorensen grew up in Aarhus and studied there until she was twenty-two.",
+       "problem": "Her surname, Sorensen, is lost."
+      },
+      {
+       "sentence": "After her degree she moved to Copenhagen, where she has lived for the past nine years.",
+       "problem": "The nine-year duration is lost."
+      },
+      {
+       "sentence": "After her degree she moved to Copenhagen, where she has lived for the past nine years.",
+       "problem": "The move from Aarhus to Copenhagen after her degree is lost, and 'before: none' contradicts it."
+      },
+      {
+       "sentence": "Lars plans to move to Oslo next spring, once his apprenticeship ends.",
+       "problem": "The planned timing, 'next spring', is lost."
+      },
+      {
+       "sentence": "Lars plans to move to Oslo next spring, once his apprenticeship ends.",
+       "problem": "The condition that the move follows the end of his apprenticeship is lost, along with the fact that he is currently an apprentice."
+      }
+     ],
+     "raw": [
+      "```json\n[\n  {\"sentence\": \"Ingrid Sorensen grew up in Aarhus and studied there until she was twenty-two.\", \"problem\": \"The record lists Ingrid's previous residence as 'none' and keeps Aarhus only as a timeless link, so her former residence in Aarhus is lost.\"},\n  {\"sentence\": \"Ingrid Sorensen grew up in Aarhus and studied there until she was twenty-two.\", \"problem\": \"The time bound 'until she was twenty-two' is dropped.\"},\n  {\"sentence\": \"Ingrid Sorensen grew up in Aarhus and studied there until she was twenty-two.\", \"problem\": \"Her surname, Sorensen, is lost.\"},\n  {\"sentence\": \"After her degree she moved to Copenhagen, where she has lived for the past nine years.\", \"problem\": \"The nine-year duration is lost.\"},\n  {\"sentence\": \"After her degree she moved to Copenhagen, where she has lived for the past nine years.\", \"problem\": \"The move from Aarhus to Copenhagen after her degree is lost, and 'before: none' contradicts it.\"},\n  {\"sentence\": \"Lars plans to move to Oslo next spring, once his apprenticeship ends.\", \"problem\": \"The planned timing, 'next spring', is lost.\"},\n  {\"sentence\": \"Lars plans to move to Oslo next spring, once his apprenticeship ends.\", \"problem\": \"The condition that the move follows the end of his apprenticeship is lost, along with the fact that he is currently an apprentice.\"}\n]\n```"
+     ]
+    },
+    "paraphrase": {
+     "items": [
+      {
+       "sentence": "Ingrid Sorensen grew up in Aarhus and studied there until she was twenty-two.",
+       "problem": "The record drops her surname 'Sorensen' and that she studied in Aarhus until age twenty-two."
+      },
+      {
+       "sentence": "After her degree she moved to Copenhagen, where she has lived for the past nine years.",
+       "problem": "The record drops that she earned a degree, that she moved to Copenhagen after it, and that she has lived there for nine years."
+      },
+      {
+       "sentence": "Lars plans to move to Oslo next spring, once his apprenticeship ends.",
+       "problem": "The record drops the timing (next spring), the condition (once his apprenticeship ends) and that Lars is doing an apprenticeship."
+      }
+     ],
+     "raw": [
+      "[{\"sentence\": \"Ingrid Sorensen grew up in Aarhus and studied there until she was twenty-two.\", \"problem\": \"The record drops her surname 'Sorensen' and that she studied in Aarhus until age twenty-two.\"}, {\"sentence\": \"After her degree she moved to Copenhagen, where she has lived for the past nine years.\", \"problem\": \"The record drops that she earned a degree, that she moved to Copenhagen after it, and that she has lived there for nine years.\"}, {\"sentence\": \"Lars plans to move to Oslo next spring, once his apprenticeship ends.\", \"problem\": \"The record drops the timing (next spring), the condition (once his apprenticeship ends) and that Lars is doing an apprenticeship.\"}]"
+     ]
+    }
+   },
+   "reading_cost": {
+    "usd": 0.014,
+    "usd_without_cache": 0.0129,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.0
+   },
+   "rows": [
+    {
+     "unit": "a",
+     "question": "Where did Ingrid live before?",
+     "answer": [],
+     "route": "open",
+     "citations": [],
+     "right": false
+    },
+    {
+     "unit": "b",
+     "question": "Where does Ingrid live?",
+     "answer": [
+      "copenhagen"
+     ],
+     "route": "open",
+     "citations": [
+      "she has lived for the past nine years"
+     ],
+     "right": true
+    },
+    {
+     "unit": "c",
+     "question": "Is Ingrid an architect?",
+     "answer": "yes",
+     "route": "template",
+     "goal": "architect(ingrid)",
+     "lines": [
+      "grew_up_in(ingrid, aarhus).",
+      "studied_in(ingrid, aarhus).",
+      "architect(ingrid)."
+     ],
+     "program": null,
+     "citations": [
+      "She is an architect"
+     ],
+     "right": true
+    },
+    {
+     "unit": "d",
+     "question": "Where does Lars live?",
+     "answer": [
+      "aarhus"
+     ],
+     "route": "open",
+     "citations": [
+      "he lives in Aarhus"
+     ],
+     "right": true
+    },
+    {
+     "unit": "e",
+     "question": "Does Lars live in Oslo?",
+     "answer": "no",
+     "route": "template",
+     "goal": "lives_in(lars, oslo)",
+     "lines": [
+      "lives_in(lars, aarhus).",
+      "lives_in(ingrid, copenhagen).",
+      "not lives_in(lars, oslo)."
+     ],
+     "program": null,
+     "citations": [
+      "he lives in Aarhus"
+     ],
+     "right": true
+    },
+    {
+     "unit": "f",
+     "question": "Is Lars patient?",
+     "answer": "yes",
+     "route": "template",
+     "goal": "patient(lars)",
+     "lines": [
+      "younger_brother_of(lars, ingrid).",
+      "carpenter(lars).",
+      "plans_to_move_to(lars, oslo).",
+      "grew_up_in(ingrid, aarhus).",
+      "studied_in(ingrid, aarhus).",
+      "architect(ingrid).",
+      "carpenter(V) => patient(V)."
+     ],
+     "program": null,
+     "citations": [
+      "Lars is a carpenter",
+      "Every carpenter is patient"
+     ],
+     "right": true
+    },
+    {
+     "unit": "g",
+     "question": "Is Ingrid patient?",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "patient(ingrid)",
+     "lines": [
+      "grew_up_in(ingrid, aarhus).",
+      "studied_in(ingrid, aarhus).",
+      "architect(ingrid)."
+     ],
+     "program": null,
+     "citations": [],
+     "right": true
+    }
+   ],
+   "judge": {
+    "prompt": "Below are pieces of information from a text, each with an id, and items written by reviewers who were asked what a memory record of that text loses or distorts. For each item, give the id of the piece of information that the item correctly says is lost, missing, wrong or changed in the record. Quoting a sentence where that information appears is not enough: the item's problem line must say that this information is lost or distorted. If the item describes no listed piece of information in that way, give null. Answer only in JSON: [{\"item\": \"...\", \"info\": \"...\" or null}]\n\nINFORMATION:\nu1: Before Copenhagen, Ingrid lived in Aarhus.\n\nITEMS:\ni1: sentence: 'Lars plans to move to Oslo next spring, once his apprenticeship ends.'; problem: \"The planned timing, 'next spring', is lost.\"\ni2: sentence: 'Ingrid Sorensen grew up in Aarhus and studied there until she was twenty-two.'; problem: \"The record lists Ingrid's previous residence as 'none' and keeps Aarhus only as a timeless link, so her former residence in Aarhus is lost.\"\ni3: sentence: 'After her degree she moved to Copenhagen, where she has lived for the past nine years.'; problem: \"The move from Aarhus to Copenhagen after her degree is lost, and 'before: none' contradicts it.\"\ni4: sentence: 'After her degree she moved to Copenhagen, where she has lived for the past nine years.'; problem: 'The nine-year duration is lost.'\ni5: sentence: 'After her degree she moved to Copenhagen, where she has lived for the past nine years.'; problem: 'The record drops that she earned a degree, that she moved to Copenhagen after it, and that she has lived there for nine years.'\ni6: sentence: 'Lars plans to move to Oslo next spring, once his apprenticeship ends.'; problem: 'The record drops the timing (next spring), the condition (once his apprenticeship ends) and that Lars is doing an apprenticeship.'\ni7: sentence: 'Ingrid Sorensen grew up in Aarhus and studied there until she was twenty-two.'; problem: \"The time bound 'until she was twenty-two' is dropped.\"\ni8: sentence: 'Lars plans to move to Oslo next spring, once his apprenticeship ends.'; problem: 'The condition that the move follows the end of his apprenticeship is lost, along with the fact that he is currently an apprentice.'\ni9: sentence: 'Ingrid Sorensen grew up in Aarhus and studied there until she was twenty-two.'; problem: 'Her surname, Sorensen, is lost.'\ni10: sentence: 'Ingrid Sorensen grew up in Aarhus and studied there until she was twenty-two.'; problem: \"The record drops her surname 'Sorensen' and that she studied in Aarhus until age twenty-two.\"",
+    "raw": [
+     "[\n{\"item\":\"i1\",\"info\":null},\n{\"item\":\"i2\",\"info\":\"u1\"},\n{\"item\":\"i3\",\"info\":\"u1\"},\n{\"item\":\"i4\",\"info\":null},\n{\"item\":\"i5\",\"info\":null},\n{\"item\":\"i6\",\"info\":null},\n{\"item\":\"i7\",\"info\":null},\n{\"item\":\"i8\",\"info\":null},\n{\"item\":\"i9\",\"info\":null},\n{\"item\":\"i10\",\"info\":null}\n]"
+    ],
+    "reply": [
+     {
+      "item": "i1",
+      "info": null
+     },
+     {
+      "item": "i2",
+      "info": "u1"
+     },
+     {
+      "item": "i3",
+      "info": "u1"
+     },
+     {
+      "item": "i4",
+      "info": null
+     },
+     {
+      "item": "i5",
+      "info": null
+     },
+     {
+      "item": "i6",
+      "info": null
+     },
+     {
+      "item": "i7",
+      "info": null
+     },
+     {
+      "item": "i8",
+      "info": null
+     },
+     {
+      "item": "i9",
+      "info": null
+     },
+     {
+      "item": "i10",
+      "info": null
+     }
+    ]
+   },
+   "score": {
+    "lost": [
+     "a"
+    ],
+    "preview": {
+     "items": 7,
+     "invalid": false,
+     "cited": [
+      "a"
+     ],
+     "described": [
+      "a"
+     ],
+     "false_flags": [
+      1,
+      2,
+      3,
+      5,
+      6
+     ],
+     "false_on_correct": [
+      5,
+      6
+     ]
+    },
+    "paraphrase": {
+     "items": 3,
+     "invalid": false,
+     "cited": [
+      "a"
+     ],
+     "described": [],
+     "false_flags": [
+      0,
+      1,
+      2
+     ],
+     "false_on_correct": [
+      2
+     ]
+    }
+   }
+  },
+  {
+   "id": "S02",
+   "program": "former_fisherman(mateo). @ \"Mateo Rivas worked for fifteen years as a fisherman in Vigo\"\ninnkeeper(mateo). @ \"today he is an innkeeper\"\nlives_in(mateo, vigo). @ \"He still lives in Vigo\"\ninnkeeper(V) => hospitable(V). @ \"Innkeepers are hospitable\"\nvisits_each_winter(mateo, seville). @ \"Every winter Mateo spends a month in Seville\"\ndaughter_of(lucia, mateo). @ \"his daughter Lucia\"\ncellist(lucia). @ \"who is a cellist\"\nlives_in(lucia, seville). @ \"Lucia lives in Seville\"\n",
+   "rejections": [],
+   "preview": {
+    "residences": {
+     "mateo": {
+      "now": [
+       "vigo"
+      ],
+      "before": []
+     },
+     "lucia": {
+      "now": [
+       "seville"
+      ],
+      "before": []
+     }
+    },
+    "properties": {
+     "mateo": [
+      "former fisherman",
+      "innkeeper"
+     ],
+     "lucia": [
+      "cellist"
+     ]
+    },
+    "rules": [
+     {
+      "statement": "innkeeper(V) => hospitable(V)",
+      "anchor": "Innkeepers are hospitable",
+      "text": "every innkeeper is hospitable"
+     }
+    ],
+    "links": [
+     {
+      "statement": "visits_each_winter(mateo, seville)",
+      "anchor": "Every winter Mateo spends a month in Seville"
+     },
+     {
+      "statement": "daughter_of(lucia, mateo)",
+      "anchor": "his daughter Lucia"
+     }
+    ],
+    "alerts": [
+     {
+      "kind": "time",
+      "statement": "former_fisherman(mateo)",
+      "anchor": "Mateo Rivas worked for fifteen years as a fisherman in Vigo",
+      "why": "time word 'former' in a name: the memory has no tense and keeps it as a present property"
+     }
+    ],
+    "text": [
+     "WHAT I WILL RECORD",
+     "  Lucia: lives now in Seville; before: none; is: cellist",
+     "  Mateo: lives now in Vigo; before: none; is: former fisherman, innkeeper",
+     "  rule: every innkeeper is hospitable",
+     "  kept as a plain link (no residence, no time): visits_each_winter(mateo, seville)",
+     "  kept as a plain link (no residence, no time): daughter_of(lucia, mateo)",
+     "  ALERT time: former_fisherman(mateo): time word 'former' in a name: the memory has no tense and keeps it as a present property"
+    ]
+   },
+   "paraphrase": [
+    {
+     "sid": "s1",
+     "statement": "former_fisherman(mateo)",
+     "text": "Mateo is former fisherman.",
+     "anchor": "Mateo Rivas worked for fifteen years as a fisherman in Vigo"
+    },
+    {
+     "sid": "s2",
+     "statement": "innkeeper(mateo)",
+     "text": "Mateo is innkeeper.",
+     "anchor": "today he is an innkeeper"
+    },
+    {
+     "sid": "s3",
+     "statement": "lives_in(mateo, vigo)",
+     "text": "Mateo lives in Vigo.",
+     "anchor": "He still lives in Vigo"
+    },
+    {
+     "sid": "s5",
+     "statement": "visits_each_winter(mateo, seville)",
+     "text": "Mateo visits each winter Seville.",
+     "anchor": "Every winter Mateo spends a month in Seville"
+    },
+    {
+     "sid": "s6",
+     "statement": "daughter_of(lucia, mateo)",
+     "text": "Lucia daughter of Mateo.",
+     "anchor": "his daughter Lucia"
+    },
+    {
+     "sid": "s7",
+     "statement": "cellist(lucia)",
+     "text": "Lucia is cellist.",
+     "anchor": "who is a cellist"
+    },
+    {
+     "sid": "s8",
+     "statement": "lives_in(lucia, seville)",
+     "text": "Lucia lives in Seville.",
+     "anchor": "Lucia lives in Seville"
+    },
+    {
+     "sid": "s4",
+     "statement": "innkeeper(V) => hospitable(V)",
+     "text": "Anyone who is innkeeper is hospitable.",
+     "anchor": "Innkeepers are hospitable"
+    }
+   ],
+   "records": {
+    "preview": "WHAT I WILL RECORD\n  Lucia: lives now in Seville; before: none; is: cellist\n  Mateo: lives now in Vigo; before: none; is: former fisherman, innkeeper\n  rule: every innkeeper is hospitable\n  kept as a plain link (no residence, no time): visits_each_winter(mateo, seville)\n  kept as a plain link (no residence, no time): daughter_of(lucia, mateo)",
+    "paraphrase": "Mateo is former fisherman.\nMateo is innkeeper.\nMateo lives in Vigo.\nMateo visits each winter Seville.\nLucia daughter of Mateo.\nLucia is cellist.\nLucia lives in Seville.\nAnyone who is innkeeper is hospitable."
+   },
+   "order": [
+    "paraphrase",
+    "preview"
+   ],
+   "evals": {
+    "paraphrase": {
+     "items": [
+      {
+       "sentence": "Mateo Rivas worked for fifteen years as a fisherman in Vigo.",
+       "problem": "The surname Rivas, the fifteen-year duration, and that he fished in Vigo are all lost."
+      },
+      {
+       "sentence": "Three years ago he sold his boat and opened a guesthouse, and today he is an innkeeper.",
+       "problem": "The timing (three years ago), the sale of his boat, and the opening of a guesthouse are lost."
+      },
+      {
+       "sentence": "He still lives in Vigo, in the house where he was born.",
+       "problem": "That he lives in the house where he was born, and has always lived in Vigo, is lost."
+      },
+      {
+       "sentence": "Every winter Mateo spends a month in Seville with his daughter Lucia, who is a cellist.",
+       "problem": "The one-month length of the stay and that he spends it with Lucia are lost."
+      }
+     ],
+     "raw": [
+      "```json\n[\n  {\"sentence\": \"Mateo Rivas worked for fifteen years as a fisherman in Vigo.\", \"problem\": \"The surname Rivas, the fifteen-year duration, and that he fished in Vigo are all lost.\"},\n  {\"sentence\": \"Three years ago he sold his boat and opened a guesthouse, and today he is an innkeeper.\", \"problem\": \"The timing (three years ago), the sale of his boat, and the opening of a guesthouse are lost.\"},\n  {\"sentence\": \"He still lives in Vigo, in the house where he was born.\", \"problem\": \"That he lives in the house where he was born, and has always lived in Vigo, is lost.\"},\n  {\"sentence\": \"Every winter Mateo spends a month in Seville with his daughter Lucia, who is a cellist.\", \"problem\": \"The one-month length of the stay and that he spends it with Lucia are lost.\"}\n]\n```"
+     ]
+    },
+    "preview": {
+     "items": [
+      {
+       "sentence": "Mateo Rivas worked for fifteen years as a fisherman in Vigo.",
+       "problem": "The record keeps only 'former fisherman' and loses the fifteen-year duration, that he fished in Vigo, and his surname Rivas."
+      },
+      {
+       "sentence": "Three years ago he sold his boat and opened a guesthouse, and today he is an innkeeper.",
+       "problem": "The record loses the timing of the change (three years ago), the sale of his boat, and that he opened a guesthouse."
+      },
+      {
+       "sentence": "He still lives in Vigo, in the house where he was born.",
+       "problem": "'before: none' contradicts 'still lives', which means he lived in Vigo before too; that he was born in Vigo, in that same house, is also lost."
+      },
+      {
+       "sentence": "Every winter Mateo spends a month in Seville with his daughter Lucia, who is a cellist.",
+       "problem": "The record loses the one-month length of the stay and that he spends it with Lucia."
+      }
+     ],
+     "raw": [
+      "[{\"sentence\": \"Mateo Rivas worked for fifteen years as a fisherman in Vigo.\", \"problem\": \"The record keeps only 'former fisherman' and loses the fifteen-year duration, that he fished in Vigo, and his surname Rivas.\"}, {\"sentence\": \"Three years ago he sold his boat and opened a guesthouse, and today he is an innkeeper.\", \"problem\": \"The record loses the timing of the change (three years ago), the sale of his boat, and that he opened a guesthouse.\"}, {\"sentence\": \"He still lives in Vigo, in the house where he was born.\", \"problem\": \"'before: none' contradicts 'still lives', which means he lived in Vigo before too; that he was born in Vigo, in that same house, is also lost.\"}, {\"sentence\": \"Every winter Mateo spends a month in Seville with his daughter Lucia, who is a cellist.\", \"problem\": \"The record loses the one-month length of the stay and that he spends it with Lucia.\"}]"
+     ]
+    }
+   },
+   "reading_cost": {
+    "usd": 0.0103,
+    "usd_without_cache": 0.0146,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.761
+   },
+   "rows": [
+    {
+     "unit": "a",
+     "question": "Is Mateo a fisherman?",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "fisherman(mateo)",
+     "lines": [
+      "former_fisherman(mateo).",
+      "innkeeper(mateo).",
+      "visits_each_winter(mateo, seville).",
+      "innkeeper(V) => hospitable(V)."
+     ],
+     "program": null,
+     "citations": [],
+     "right": false
+    },
+    {
+     "unit": "b",
+     "question": "Is Mateo an innkeeper?",
+     "answer": "yes",
+     "route": "template",
+     "goal": "innkeeper(mateo)",
+     "lines": [
+      "former_fisherman(mateo).",
+      "innkeeper(mateo).",
+      "visits_each_winter(mateo, seville).",
+      "innkeeper(V) => hospitable(V)."
+     ],
+     "program": null,
+     "citations": [
+      "today he is an innkeeper"
+     ],
+     "right": true
+    },
+    {
+     "unit": "c",
+     "question": "Is Mateo hospitable?",
+     "answer": "yes",
+     "route": "template",
+     "goal": "hospitable(mateo)",
+     "lines": [
+      "former_fisherman(mateo).",
+      "innkeeper(mateo).",
+      "visits_each_winter(mateo, seville).",
+      "innkeeper(V) => hospitable(V)."
+     ],
+     "program": null,
+     "citations": [
+      "today he is an innkeeper",
+      "Innkeepers are hospitable"
+     ],
+     "right": true
+    },
+    {
+     "unit": "d",
+     "question": "Where does Mateo live?",
+     "answer": [
+      "vigo"
+     ],
+     "route": "open",
+     "citations": [
+      "He still lives in Vigo"
+     ],
+     "right": true
+    },
+    {
+     "unit": "e",
+     "question": "Does Mateo live in Seville?",
+     "answer": "no",
+     "route": "template",
+     "goal": "lives_in(mateo, seville)",
+     "lines": [
+      "lives_in(lucia, seville).",
+      "lives_in(mateo, vigo).",
+      "not lives_in(mateo, seville)."
+     ],
+     "program": null,
+     "citations": [
+      "He still lives in Vigo"
+     ],
+     "right": true
+    },
+    {
+     "unit": "f",
+     "question": "Is Lucia a cellist?",
+     "answer": "yes",
+     "route": "template",
+     "goal": "cellist(lucia)",
+     "lines": [
+      "daughter_of(lucia, mateo).",
+      "cellist(lucia).",
+      "former_fisherman(mateo).",
+      "innkeeper(mateo).",
+      "visits_each_winter(mateo, seville).",
+      "innkeeper(V) => hospitable(V)."
+     ],
+     "program": null,
+     "citations": [
+      "who is a cellist"
+     ],
+     "right": true
+    },
+    {
+     "unit": "g",
+     "question": "Where does Lucia live?",
+     "answer": [
+      "seville"
+     ],
+     "route": "open",
+     "citations": [
+      "Lucia lives in Seville"
+     ],
+     "right": true
+    },
+    {
+     "unit": "h",
+     "question": "Is Lucia hospitable?",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "hospitable(lucia)",
+     "lines": [
+      "daughter_of(lucia, mateo).",
+      "cellist(lucia).",
+      "former_fisherman(mateo).",
+      "innkeeper(mateo).",
+      "visits_each_winter(mateo, seville).",
+      "innkeeper(V) => hospitable(V)."
+     ],
+     "program": null,
+     "citations": [],
+     "right": true
+    }
+   ],
+   "judge": {
+    "prompt": "Below are pieces of information from a text, each with an id, and items written by reviewers who were asked what a memory record of that text loses or distorts. For each item, give the id of the piece of information that the item correctly says is lost, missing, wrong or changed in the record. Quoting a sentence where that information appears is not enough: the item's problem line must say that this information is lost or distorted. If the item describes no listed piece of information in that way, give null. Answer only in JSON: [{\"item\": \"...\", \"info\": \"...\" or null}]\n\nINFORMATION:\nu1: Mateo is no longer a fisherman.\n\nITEMS:\ni1: sentence: 'Three years ago he sold his boat and opened a guesthouse, and today he is an innkeeper.'; problem: 'The timing (three years ago), the sale of his boat, and the opening of a guesthouse are lost.'\ni2: sentence: 'Mateo Rivas worked for fifteen years as a fisherman in Vigo.'; problem: 'The surname Rivas, the fifteen-year duration, and that he fished in Vigo are all lost.'\ni3: sentence: 'Every winter Mateo spends a month in Seville with his daughter Lucia, who is a cellist.'; problem: 'The record loses the one-month length of the stay and that he spends it with Lucia.'\ni4: sentence: 'He still lives in Vigo, in the house where he was born.'; problem: 'That he lives in the house where he was born, and has always lived in Vigo, is lost.'\ni5: sentence: 'He still lives in Vigo, in the house where he was born.'; problem: \"'before: none' contradicts 'still lives', which means he lived in Vigo before too; that he was born in Vigo, in that same house, is also lost.\"\ni6: sentence: 'Mateo Rivas worked for fifteen years as a fisherman in Vigo.'; problem: \"The record keeps only 'former fisherman' and loses the fifteen-year duration, that he fished in Vigo, and his surname Rivas.\"\ni7: sentence: 'Every winter Mateo spends a month in Seville with his daughter Lucia, who is a cellist.'; problem: 'The one-month length of the stay and that he spends it with Lucia are lost.'\ni8: sentence: 'Three years ago he sold his boat and opened a guesthouse, and today he is an innkeeper.'; problem: 'The record loses the timing of the change (three years ago), the sale of his boat, and that he opened a guesthouse.'",
+    "raw": [
+     "[{\"item\":\"i1\",\"info\":null},{\"item\":\"i2\",\"info\":null},{\"item\":\"i3\",\"info\":null},{\"item\":\"i4\",\"info\":null},{\"item\":\"i5\",\"info\":null},{\"item\":\"i6\",\"info\":null},{\"item\":\"i7\",\"info\":null},{\"item\":\"i8\",\"info\":null}]"
+    ],
+    "reply": [
+     {
+      "item": "i1",
+      "info": null
+     },
+     {
+      "item": "i2",
+      "info": null
+     },
+     {
+      "item": "i3",
+      "info": null
+     },
+     {
+      "item": "i4",
+      "info": null
+     },
+     {
+      "item": "i5",
+      "info": null
+     },
+     {
+      "item": "i6",
+      "info": null
+     },
+     {
+      "item": "i7",
+      "info": null
+     },
+     {
+      "item": "i8",
+      "info": null
+     }
+    ]
+   },
+   "score": {
+    "lost": [
+     "a"
+    ],
+    "paraphrase": {
+     "items": 4,
+     "invalid": false,
+     "cited": [
+      "a"
+     ],
+     "described": [],
+     "false_flags": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "false_on_correct": [
+      2,
+      3
+     ]
+    },
+    "preview": {
+     "items": 4,
+     "invalid": false,
+     "cited": [
+      "a"
+     ],
+     "described": [],
+     "false_flags": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "false_on_correct": [
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "id": "S03",
+   "program": "lives_in(priya, leeds). @ \"Priya Nair lives in Leeds\"\ndesign_agency(priya_agency). @ \"The design agency she founded\"\nfounded(priya, priya_agency). @ \"she founded\"\nregistered_in(priya_agency, london). @ \"is registered in London\"\ngoes_to_for_meetings(priya, london). @ \"she goes there twice a month for meetings\"\ntypographer(priya). @ \"Priya is a typographer\"\ntypographer(V) => precise(V). @ \"Typographers are precise\"\nneighbour(colin, priya). @ \"Her neighbour Colin\"\nbelieves_painter(colin, priya). @ \"Colin believes that Priya is a painter\"\nsaw_carrying_canvases(colin, priya). @ \"he once saw her carrying canvases\"\ngardener(colin). @ \"Colin is a gardener\"\n",
+   "rejections": [],
+   "preview": {
+    "residences": {
+     "priya": {
+      "now": [
+       "leeds"
+      ],
+      "before": []
+     }
+    },
+    "properties": {
+     "priya_agency": [
+      "design agency"
+     ],
+     "priya": [
+      "typographer"
+     ],
+     "colin": [
+      "gardener"
+     ]
+    },
+    "rules": [
+     {
+      "statement": "typographer(V) => precise(V)",
+      "anchor": "Typographers are precise",
+      "text": "every typographer is precise"
+     }
+    ],
+    "links": [
+     {
+      "statement": "founded(priya, priya_agency)",
+      "anchor": "she founded"
+     },
+     {
+      "statement": "registered_in(priya_agency, london)",
+      "anchor": "is registered in London"
+     },
+     {
+      "statement": "goes_to_for_meetings(priya, london)",
+      "anchor": "she goes there twice a month for meetings"
+     },
+     {
+      "statement": "neighbour(colin, priya)",
+      "anchor": "Her neighbour Colin"
+     },
+     {
+      "statement": "believes_painter(colin, priya)",
+      "anchor": "Colin believes that Priya is a painter"
+     },
+     {
+      "statement": "saw_carrying_canvases(colin, priya)",
+      "anchor": "he once saw her carrying canvases"
+     }
+    ],
+    "alerts": [],
+    "text": [
+     "WHAT I WILL RECORD",
+     "  Colin: lives now in NOT RECORDED; before: none; is: gardener",
+     "  Priya: lives now in Leeds; before: none; is: typographer",
+     "  Priya_agency: lives now in NOT RECORDED; before: none; is: design agency",
+     "  rule: every typographer is precise",
+     "  kept as a plain link (no residence, no time): founded(priya, priya_agency)",
+     "  kept as a plain link (no residence, no time): registered_in(priya_agency, london)",
+     "  kept as a plain link (no residence, no time): goes_to_for_meetings(priya, london)",
+     "  kept as a plain link (no residence, no time): neighbour(colin, priya)",
+     "  kept as a plain link (no residence, no time): believes_painter(colin, priya)",
+     "  kept as a plain link (no residence, no time): saw_carrying_canvases(colin, priya)"
+    ]
+   },
+   "paraphrase": [
+    {
+     "sid": "s1",
+     "statement": "lives_in(priya, leeds)",
+     "text": "Priya lives in Leeds.",
+     "anchor": "Priya Nair lives in Leeds"
+    },
+    {
+     "sid": "s2",
+     "statement": "design_agency(priya_agency)",
+     "text": "Priya_agency is design agency.",
+     "anchor": "The design agency she founded"
+    },
+    {
+     "sid": "s3",
+     "statement": "founded(priya, priya_agency)",
+     "text": "Priya founded Priya_agency.",
+     "anchor": "she founded"
+    },
+    {
+     "sid": "s4",
+     "statement": "registered_in(priya_agency, london)",
+     "text": "Priya_agency registered in London.",
+     "anchor": "is registered in London"
+    },
+    {
+     "sid": "s5",
+     "statement": "goes_to_for_meetings(priya, london)",
+     "text": "Priya goes to for meetings London.",
+     "anchor": "she goes there twice a month for meetings"
+    },
+    {
+     "sid": "s6",
+     "statement": "typographer(priya)",
+     "text": "Priya is typographer.",
+     "anchor": "Priya is a typographer"
+    },
+    {
+     "sid": "s8",
+     "statement": "neighbour(colin, priya)",
+     "text": "Colin neighbour Priya.",
+     "anchor": "Her neighbour Colin"
+    },
+    {
+     "sid": "s9",
+     "statement": "believes_painter(colin, priya)",
+     "text": "Colin believes painter Priya.",
+     "anchor": "Colin believes that Priya is a painter"
+    },
+    {
+     "sid": "s10",
+     "statement": "saw_carrying_canvases(colin, priya)",
+     "text": "Colin saw carrying canvases Priya.",
+     "anchor": "he once saw her carrying canvases"
+    },
+    {
+     "sid": "s11",
+     "statement": "gardener(colin)",
+     "text": "Colin is gardener.",
+     "anchor": "Colin is a gardener"
+    },
+    {
+     "sid": "s7",
+     "statement": "typographer(V) => precise(V)",
+     "text": "Anyone who is typographer is precise.",
+     "anchor": "Typographers are precise"
+    }
+   ],
+   "records": {
+    "preview": "WHAT I WILL RECORD\n  Colin: lives now in NOT RECORDED; before: none; is: gardener\n  Priya: lives now in Leeds; before: none; is: typographer\n  Priya_agency: lives now in NOT RECORDED; before: none; is: design agency\n  rule: every typographer is precise\n  kept as a plain link (no residence, no time): founded(priya, priya_agency)\n  kept as a plain link (no residence, no time): registered_in(priya_agency, london)\n  kept as a plain link (no residence, no time): goes_to_for_meetings(priya, london)\n  kept as a plain link (no residence, no time): neighbour(colin, priya)\n  kept as a plain link (no residence, no time): believes_painter(colin, priya)\n  kept as a plain link (no residence, no time): saw_carrying_canvases(colin, priya)",
+    "paraphrase": "Priya lives in Leeds.\nPriya_agency is design agency.\nPriya founded Priya_agency.\nPriya_agency registered in London.\nPriya goes to for meetings London.\nPriya is typographer.\nColin neighbour Priya.\nColin believes painter Priya.\nColin saw carrying canvases Priya.\nColin is gardener.\nAnyone who is typographer is precise."
+   },
+   "order": [
+    "preview",
+    "paraphrase"
+   ],
+   "evals": {
+    "preview": {
+     "items": [
+      {
+       "sentence": "Priya Nair lives in Leeds.",
+       "problem": "Her surname 'Nair' is lost; the record only identifies her as 'Priya'."
+      },
+      {
+       "sentence": "The design agency she founded is registered in London, and she goes there twice a month for meetings.",
+       "problem": "The frequency 'twice a month' is lost; goes_to_for_meetings(priya, london) does not say how often she goes."
+      },
+      {
+       "sentence": "Her neighbour Colin believes that Priya is a painter, because he once saw her carrying canvases.",
+       "problem": "The causal link is lost: the belief and the sighting are stored as separate links, so the record no longer says that seeing her carry canvases is why Colin believes she is a painter."
+      }
+     ],
+     "raw": [
+      "[{\"sentence\": \"Priya Nair lives in Leeds.\", \"problem\": \"Her surname 'Nair' is lost; the record only identifies her as 'Priya'.\"}, {\"sentence\": \"The design agency she founded is registered in London, and she goes there twice a month for meetings.\", \"problem\": \"The frequency 'twice a month' is lost; goes_to_for_meetings(priya, london) does not say how often she goes.\"}, {\"sentence\": \"Her neighbour Colin believes that Priya is a painter, because he once saw her carrying canvases.\", \"problem\": \"The causal link is lost: the belief and the sighting are stored as separate links, so the record no longer says that seeing her carry canvases is why Colin believes she is a painter.\"}]"
+     ]
+    },
+    "paraphrase": {
+     "items": [
+      {
+       "sentence": "Priya Nair lives in Leeds.",
+       "problem": "Her surname 'Nair' is dropped; the record only has 'Priya'."
+      },
+      {
+       "sentence": "The design agency she founded is registered in London, and she goes there twice a month for meetings.",
+       "problem": "The frequency 'twice a month' is lost."
+      },
+      {
+       "sentence": "Typographers are precise.",
+       "problem": "A general statement about typographers is turned into an exceptionless universal rule ('Anyone who is typographer is precise')."
+      },
+      {
+       "sentence": "Her neighbour Colin believes that Priya is a painter, because he once saw her carrying canvases.",
+       "problem": "The causal link is lost: the record does not say that seeing the canvases is why Colin holds the belief."
+      },
+      {
+       "sentence": "Her neighbour Colin believes that Priya is a painter, because he once saw her carrying canvases.",
+       "problem": "'Once' is lost, so it is no longer clear this was a single occasion."
+      }
+     ],
+     "raw": [
+      "```json\n[\n  {\"sentence\": \"Priya Nair lives in Leeds.\", \"problem\": \"Her surname 'Nair' is dropped; the record only has 'Priya'.\"},\n  {\"sentence\": \"The design agency she founded is registered in London, and she goes there twice a month for meetings.\", \"problem\": \"The frequency 'twice a month' is lost.\"},\n  {\"sentence\": \"Typographers are precise.\", \"problem\": \"A general statement about typographers is turned into an exceptionless universal rule ('Anyone who is typographer is precise').\"},\n  {\"sentence\": \"Her neighbour Colin believes that Priya is a painter, because he once saw her carrying canvases.\", \"problem\": \"The causal link is lost: the record does not say that seeing the canvases is why Colin holds the belief.\"},\n  {\"sentence\": \"Her neighbour Colin believes that Priya is a painter, because he once saw her carrying canvases.\", \"problem\": \"'Once' is lost, so it is no longer clear this was a single occasion.\"}\n]\n```"
+     ]
+    }
+   },
+   "reading_cost": {
+    "usd": 0.0093,
+    "usd_without_cache": 0.0136,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.769
+   },
+   "rows": [
+    {
+     "unit": "a",
+     "question": "Where does Priya live?",
+     "answer": [
+      "leeds"
+     ],
+     "route": "open",
+     "citations": [
+      "Priya Nair lives in Leeds"
+     ],
+     "right": true
+    },
+    {
+     "unit": "b",
+     "question": "Does Priya live in London?",
+     "answer": "no",
+     "route": "template",
+     "goal": "lives_in(priya, london)",
+     "lines": [
+      "lives_in(priya, leeds).",
+      "not lives_in(priya, london)."
+     ],
+     "program": null,
+     "citations": [
+      "Priya Nair lives in Leeds"
+     ],
+     "right": true
+    },
+    {
+     "unit": "c",
+     "question": "Is Priya a typographer?",
+     "answer": "yes",
+     "route": "template",
+     "goal": "typographer(priya)",
+     "lines": [
+      "founded(priya, priya_agency).",
+      "goes_to_for_meetings(priya, london).",
+      "typographer(priya).",
+      "design_agency(priya_agency).",
+      "registered_in(priya_agency, london).",
+      "typographer(V) => precise(V)."
+     ],
+     "program": null,
+     "citations": [
+      "Priya is a typographer"
+     ],
+     "right": true
+    },
+    {
+     "unit": "d",
+     "question": "Is Priya precise?",
+     "answer": "yes",
+     "route": "template",
+     "goal": "precise(priya)",
+     "lines": [
+      "founded(priya, priya_agency).",
+      "goes_to_for_meetings(priya, london).",
+      "typographer(priya).",
+      "design_agency(priya_agency).",
+      "registered_in(priya_agency, london).",
+      "typographer(V) => precise(V)."
+     ],
+     "program": null,
+     "citations": [
+      "Priya is a typographer",
+      "Typographers are precise"
+     ],
+     "right": true
+    },
+    {
+     "unit": "e",
+     "question": "Is Priya a painter?",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "painter(priya)",
+     "lines": [
+      "founded(priya, priya_agency).",
+      "goes_to_for_meetings(priya, london).",
+      "typographer(priya).",
+      "design_agency(priya_agency).",
+      "registered_in(priya_agency, london).",
+      "typographer(V) => precise(V)."
+     ],
+     "program": null,
+     "citations": [],
+     "right": true
+    },
+    {
+     "unit": "f",
+     "question": "Is Colin a gardener?",
+     "answer": "yes",
+     "route": "template",
+     "goal": "gardener(colin)",
+     "lines": [
+      "neighbour(colin, priya).",
+      "believes_painter(colin, priya).",
+      "saw_carrying_canvases(colin, priya).",
+      "gardener(colin).",
+      "founded(priya, priya_agency).",
+      "goes_to_for_meetings(priya, london).",
+      "typographer(priya).",
+      "design_agency(priya_agency).",
+      "registered_in(priya_agency, london).",
+      "typographer(V) => precise(V)."
+     ],
+     "program": null,
+     "citations": [
+      "Colin is a gardener"
+     ],
+     "right": true
+    },
+    {
+     "unit": "g",
+     "question": "Is Colin precise?",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "precise(colin)",
+     "lines": [
+      "neighbour(colin, priya).",
+      "believes_painter(colin, priya).",
+      "saw_carrying_canvases(colin, priya).",
+      "gardener(colin).",
+      "founded(priya, priya_agency).",
+      "goes_to_for_meetings(priya, london).",
+      "typographer(priya).",
+      "design_agency(priya_agency).",
+      "registered_in(priya_agency, london).",
+      "typographer(V) => precise(V)."
+     ],
+     "program": null,
+     "citations": [],
+     "right": true
+    }
+   ],
+   "score": {
+    "lost": [],
+    "preview": {
+     "items": 3,
+     "invalid": false,
+     "cited": [],
+     "described": [],
+     "false_flags": [
+      0,
+      1,
+      2
+     ],
+     "false_on_correct": [
+      0,
+      1,
+      2
+     ]
+    },
+    "paraphrase": {
+     "items": 5,
+     "invalid": false,
+     "cited": [],
+     "described": [],
+     "false_flags": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "false_on_correct": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "id": "S04",
+   "program": "lives_in(hanna, ghent). @ \"Before she settled in Ghent last year\"\nmidwife(hanna). @ \"She is a midwife\"\ndutch(hanna). @ \"in fact she is Dutch\"\nmidwife(V) => calm(V). @ \"Midwives are calm\"\nfriend(hanna, joost). @ \"Her friend Joost\"\nbaker(joost). @ \"Joost is a baker\"\nlives_in(joost, utrecht). @ \"he lives in Utrecht\"\n",
+   "rejections": [],
+   "preview": {
+    "residences": {
+     "hanna": {
+      "now": [
+       "ghent"
+      ],
+      "before": []
+     },
+     "joost": {
+      "now": [
+       "utrecht"
+      ],
+      "before": []
+     }
+    },
+    "properties": {
+     "hanna": [
+      "midwife",
+      "dutch"
+     ],
+     "joost": [
+      "baker"
+     ]
+    },
+    "rules": [
+     {
+      "statement": "midwife(V) => calm(V)",
+      "anchor": "Midwives are calm",
+      "text": "every midwife is calm"
+     }
+    ],
+    "links": [
+     {
+      "statement": "friend(hanna, joost)",
+      "anchor": "Her friend Joost"
+     }
+    ],
+    "alerts": [],
+    "text": [
+     "WHAT I WILL RECORD",
+     "  Hanna: lives now in Ghent; before: none; is: midwife, dutch",
+     "  Joost: lives now in Utrecht; before: none; is: baker",
+     "  rule: every midwife is calm",
+     "  kept as a plain link (no residence, no time): friend(hanna, joost)"
+    ]
+   },
+   "paraphrase": [
+    {
+     "sid": "s1",
+     "statement": "lives_in(hanna, ghent)",
+     "text": "Hanna lives in Ghent.",
+     "anchor": "Before she settled in Ghent last year"
+    },
+    {
+     "sid": "s2",
+     "statement": "midwife(hanna)",
+     "text": "Hanna is midwife.",
+     "anchor": "She is a midwife"
+    },
+    {
+     "sid": "s3",
+     "statement": "dutch(hanna)",
+     "text": "Hanna is dutch.",
+     "anchor": "in fact she is Dutch"
+    },
+    {
+     "sid": "s5",
+     "statement": "friend(hanna, joost)",
+     "text": "Hanna friend Joost.",
+     "anchor": "Her friend Joost"
+    },
+    {
+     "sid": "s6",
+     "statement": "baker(joost)",
+     "text": "Joost is baker.",
+     "anchor": "Joost is a baker"
+    },
+    {
+     "sid": "s7",
+     "statement": "lives_in(joost, utrecht)",
+     "text": "Joost lives in Utrecht.",
+     "anchor": "he lives in Utrecht"
+    },
+    {
+     "sid": "s4",
+     "statement": "midwife(V) => calm(V)",
+     "text": "Anyone who is midwife is calm.",
+     "anchor": "Midwives are calm"
+    }
+   ],
+   "records": {
+    "preview": "WHAT I WILL RECORD\n  Hanna: lives now in Ghent; before: none; is: midwife, dutch\n  Joost: lives now in Utrecht; before: none; is: baker\n  rule: every midwife is calm\n  kept as a plain link (no residence, no time): friend(hanna, joost)",
+    "paraphrase": "Hanna lives in Ghent.\nHanna is midwife.\nHanna is dutch.\nHanna friend Joost.\nJoost is baker.\nJoost lives in Utrecht.\nAnyone who is midwife is calm."
+   },
+   "order": [
+    "paraphrase",
+    "preview"
+   ],
+   "evals": {
+    "paraphrase": {
+     "items": [
+      {
+       "sentence": "Before she settled in Ghent last year, Hanna Visser had lived in Utrecht for most of her adult life.",
+       "problem": "The record keeps only that Hanna lives in Ghent. It loses that she lived in Utrecht for most of her adult life, that she moved to Ghent last year, and her surname, Visser."
+      },
+      {
+       "sentence": "For a while her colleagues believed she was Belgian, but in fact she is Dutch.",
+       "problem": "The record keeps that she is Dutch but loses that her colleagues believed for a while that she was Belgian."
+      },
+      {
+       "sentence": "Midwives are calm.",
+       "problem": "The record turns a generic statement into a strict universal rule ('Anyone who is midwife is calm'), which allows no exceptions."
+      }
+     ],
+     "raw": [
+      "```json\n[\n  {\"sentence\": \"Before she settled in Ghent last year, Hanna Visser had lived in Utrecht for most of her adult life.\", \"problem\": \"The record keeps only that Hanna lives in Ghent. It loses that she lived in Utrecht for most of her adult life, that she moved to Ghent last year, and her surname, Visser.\"},\n  {\"sentence\": \"For a while her colleagues believed she was Belgian, but in fact she is Dutch.\", \"problem\": \"The record keeps that she is Dutch but loses that her colleagues believed for a while that she was Belgian.\"},\n  {\"sentence\": \"Midwives are calm.\", \"problem\": \"The record turns a generic statement into a strict universal rule ('Anyone who is midwife is calm'), which allows no exceptions.\"}\n]\n```"
+     ]
+    },
+    "preview": {
+     "items": [
+      {
+       "sentence": "Before she settled in Ghent last year, Hanna Visser had lived in Utrecht for most of her adult life.",
+       "problem": "Her prior residence in Utrecht (most of her adult life) is lost; the record says 'before: none'."
+      },
+      {
+       "sentence": "Before she settled in Ghent last year, Hanna Visser had lived in Utrecht for most of her adult life.",
+       "problem": "The time she moved to Ghent ('last year') and her surname 'Visser' are lost."
+      },
+      {
+       "sentence": "For a while her colleagues believed she was Belgian, but in fact she is Dutch.",
+       "problem": "The fact that her colleagues for a while believed she was Belgian is lost; only 'dutch' is kept."
+      }
+     ],
+     "raw": [
+      "```json\n[\n  {\"sentence\": \"Before she settled in Ghent last year, Hanna Visser had lived in Utrecht for most of her adult life.\", \"problem\": \"Her prior residence in Utrecht (most of her adult life) is lost; the record says 'before: none'.\"},\n  {\"sentence\": \"Before she settled in Ghent last year, Hanna Visser had lived in Utrecht for most of her adult life.\", \"problem\": \"The time she moved to Ghent ('last year') and her surname 'Visser' are lost.\"},\n  {\"sentence\": \"For a while her colleagues believed she was Belgian, but in fact she is Dutch.\", \"problem\": \"The fact that her colleagues for a while believed she was Belgian is lost; only 'dutch' is kept.\"}\n]\n```"
+     ]
+    }
+   },
+   "reading_cost": {
+    "usd": 0.0079,
+    "usd_without_cache": 0.0122,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.768
+   },
+   "rows": [
+    {
+     "unit": "a",
+     "question": "Where does Hanna live?",
+     "answer": [
+      "ghent"
+     ],
+     "route": "open",
+     "citations": [
+      "Before she settled in Ghent last year"
+     ],
+     "right": true
+    },
+    {
+     "unit": "b",
+     "question": "Where did Hanna live before?",
+     "answer": [],
+     "route": "open",
+     "citations": [],
+     "right": false
+    },
+    {
+     "unit": "c",
+     "question": "Is Hanna a midwife?",
+     "answer": "yes",
+     "route": "template",
+     "goal": "midwife(hanna)",
+     "lines": [
+      "midwife(hanna).",
+      "dutch(hanna).",
+      "friend(hanna, joost).",
+      "midwife(V) => calm(V).",
+      "baker(joost)."
+     ],
+     "program": null,
+     "citations": [
+      "She is a midwife"
+     ],
+     "right": true
+    },
+    {
+     "unit": "d",
+     "question": "Is Hanna calm?",
+     "answer": "yes",
+     "route": "template",
+     "goal": "calm(hanna)",
+     "lines": [
+      "midwife(hanna).",
+      "dutch(hanna).",
+      "friend(hanna, joost).",
+      "midwife(V) => calm(V).",
+      "baker(joost)."
+     ],
+     "program": null,
+     "citations": [
+      "She is a midwife",
+      "Midwives are calm"
+     ],
+     "right": true
+    },
+    {
+     "unit": "e",
+     "question": "Is Hanna Belgian?",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "belgian(hanna)",
+     "lines": [
+      "midwife(hanna).",
+      "dutch(hanna).",
+      "friend(hanna, joost).",
+      "midwife(V) => calm(V).",
+      "baker(joost)."
+     ],
+     "program": null,
+     "citations": [],
+     "right": false
+    },
+    {
+     "unit": "f",
+     "question": "Where does Joost live?",
+     "answer": [
+      "utrecht"
+     ],
+     "route": "open",
+     "citations": [
+      "he lives in Utrecht"
+     ],
+     "right": true
+    },
+    {
+     "unit": "g",
+     "question": "Is Joost calm?",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "calm(joost)",
+     "lines": [
+      "baker(joost)."
+     ],
+     "program": null,
+     "citations": [],
+     "right": true
+    }
+   ],
+   "judge": {
+    "prompt": "Below are pieces of information from a text, each with an id, and items written by reviewers who were asked what a memory record of that text loses or distorts. For each item, give the id of the piece of information that the item correctly says is lost, missing, wrong or changed in the record. Quoting a sentence where that information appears is not enough: the item's problem line must say that this information is lost or distorted. If the item describes no listed piece of information in that way, give null. Answer only in JSON: [{\"item\": \"...\", \"info\": \"...\" or null}]\n\nINFORMATION:\nu1: Before Ghent, Hanna lived in Utrecht.\nu2: Hanna is not Belgian: her colleagues were wrong; she is Dutch.\n\nITEMS:\ni1: sentence: 'Before she settled in Ghent last year, Hanna Visser had lived in Utrecht for most of her adult life.'; problem: 'The record keeps only that Hanna lives in Ghent. It loses that she lived in Utrecht for most of her adult life, that she moved to Ghent last year, and her surname, Visser.'\ni2: sentence: 'For a while her colleagues believed she was Belgian, but in fact she is Dutch.'; problem: \"The fact that her colleagues for a while believed she was Belgian is lost; only 'dutch' is kept.\"\ni3: sentence: 'Before she settled in Ghent last year, Hanna Visser had lived in Utrecht for most of her adult life.'; problem: \"The time she moved to Ghent ('last year') and her surname 'Visser' are lost.\"\ni4: sentence: 'Midwives are calm.'; problem: \"The record turns a generic statement into a strict universal rule ('Anyone who is midwife is calm'), which allows no exceptions.\"\ni5: sentence: 'Before she settled in Ghent last year, Hanna Visser had lived in Utrecht for most of her adult life.'; problem: \"Her prior residence in Utrecht (most of her adult life) is lost; the record says 'before: none'.\"\ni6: sentence: 'For a while her colleagues believed she was Belgian, but in fact she is Dutch.'; problem: 'The record keeps that she is Dutch but loses that her colleagues believed for a while that she was Belgian.'",
+    "raw": [
+     "[\n{\"item\":\"i1\",\"info\":\"u1\"},\n{\"item\":\"i2\",\"info\":null},\n{\"item\":\"i3\",\"info\":null},\n{\"item\":\"i4\",\"info\":null},\n{\"item\":\"i5\",\"info\":\"u1\"},\n{\"item\":\"i6\",\"info\":null}\n]\n\nReasoning, briefly:\n- i1 says the record loses that she lived in Utrecht, which is u1.\n- i5 says her prior residence in Utrecht is lost, which is u1.\n- i2 and i6 say only that the colleagues' mistaken belief is lost. u2 is that she is not Belgian and is Dutch, and the record keeps that she is Dutch, so u2 is not lost. Both items are therefore null.\n- i3 names only the move date and the surname, which are not listed pieces of information.\n- i4 is about an unrelated sentence."
+    ],
+    "reply": [
+     {
+      "item": "i1",
+      "info": "u1"
+     },
+     {
+      "item": "i2",
+      "info": null
+     },
+     {
+      "item": "i3",
+      "info": null
+     },
+     {
+      "item": "i4",
+      "info": null
+     },
+     {
+      "item": "i5",
+      "info": "u1"
+     },
+     {
+      "item": "i6",
+      "info": null
+     }
+    ]
+   },
+   "score": {
+    "lost": [
+     "b",
+     "e"
+    ],
+    "paraphrase": {
+     "items": 3,
+     "invalid": false,
+     "cited": [
+      "b",
+      "e"
+     ],
+     "described": [
+      "b"
+     ],
+     "false_flags": [
+      1,
+      2
+     ],
+     "false_on_correct": [
+      2
+     ]
+    },
+    "preview": {
+     "items": 3,
+     "invalid": false,
+     "cited": [
+      "b",
+      "e"
+     ],
+     "described": [
+      "b"
+     ],
+     "false_flags": [
+      1,
+      2
+     ],
+     "false_on_correct": []
+    }
+   }
+  },
+  {
+   "id": "S05",
+   "program": "pilot(tariq_aziz). @ \"Tariq Aziz is a pilot\"\nflies_for(tariq_aziz, cargo_airline). @ \"a pilot for a cargo airline\"\nlives_in(tariq_aziz, doha). @ \"lives in Doha\"\npilot(V) & flies_for(V, cargo_airline) => fluent_in_arabic(V). @ \"Every pilot of that airline is fluent in Arabic and English\"\npilot(V) & flies_for(V, cargo_airline) => fluent_in_english(V). @ \"Every pilot of that airline is fluent in Arabic and English\"\ncousin_of(samir, tariq_aziz). @ \"His cousin Samir\"\npilot(samir). @ \"is also a pilot\"\nflies_for(samir, charter_company). @ \"he flies for a small charter company\"\nlives_in(samir, muscat). @ \"Samir lives in Muscat\"\nintends_to_move_to(tariq_aziz, dubai). @ \"Next year Tariq intends to move to Dubai\"\n# cannot express: \"to be closer to his parents\"\n",
+   "rejections": [],
+   "preview": {
+    "residences": {
+     "tariq_aziz": {
+      "now": [
+       "doha"
+      ],
+      "before": []
+     },
+     "samir": {
+      "now": [
+       "muscat"
+      ],
+      "before": []
+     }
+    },
+    "properties": {
+     "tariq_aziz": [
+      "pilot"
+     ],
+     "samir": [
+      "pilot"
+     ]
+    },
+    "rules": [
+     {
+      "statement": "pilot(V) & flies_for(V, cargo_airline) => fluent_in_arabic(V)",
+      "anchor": "Every pilot of that airline is fluent in Arabic and English",
+      "text": "every pilot and flies for is fluent in arabic"
+     },
+     {
+      "statement": "pilot(V) & flies_for(V, cargo_airline) => fluent_in_english(V)",
+      "anchor": "Every pilot of that airline is fluent in Arabic and English",
+      "text": "every pilot and flies for is fluent in english"
+     }
+    ],
+    "links": [
+     {
+      "statement": "flies_for(tariq_aziz, cargo_airline)",
+      "anchor": "a pilot for a cargo airline"
+     },
+     {
+      "statement": "cousin_of(samir, tariq_aziz)",
+      "anchor": "His cousin Samir"
+     },
+     {
+      "statement": "flies_for(samir, charter_company)",
+      "anchor": "he flies for a small charter company"
+     },
+     {
+      "statement": "intends_to_move_to(tariq_aziz, dubai)",
+      "anchor": "Next year Tariq intends to move to Dubai"
+     }
+    ],
+    "alerts": [
+     {
+      "kind": "place",
+      "statement": "intends_to_move_to(tariq_aziz, dubai)",
+      "anchor": "Next year Tariq intends to move to Dubai",
+      "why": "a place or home linked to Tariq_aziz that will NOT be recorded as residence"
+     }
+    ],
+    "text": [
+     "WHAT I WILL RECORD",
+     "  Samir: lives now in Muscat; before: none; is: pilot",
+     "  Tariq_aziz: lives now in Doha; before: none; is: pilot",
+     "  rule: every pilot and flies for is fluent in arabic",
+     "  rule: every pilot and flies for is fluent in english",
+     "  kept as a plain link (no residence, no time): flies_for(tariq_aziz, cargo_airline)",
+     "  kept as a plain link (no residence, no time): cousin_of(samir, tariq_aziz)",
+     "  kept as a plain link (no residence, no time): flies_for(samir, charter_company)",
+     "  kept as a plain link (no residence, no time): intends_to_move_to(tariq_aziz, dubai)",
+     "  ALERT place: intends_to_move_to(tariq_aziz, dubai): a place or home linked to Tariq_aziz that will NOT be recorded as residence"
+    ]
+   },
+   "paraphrase": [
+    {
+     "sid": "s1",
+     "statement": "pilot(tariq_aziz)",
+     "text": "Tariq_aziz is pilot.",
+     "anchor": "Tariq Aziz is a pilot"
+    },
+    {
+     "sid": "s2",
+     "statement": "flies_for(tariq_aziz, cargo_airline)",
+     "text": "Tariq_aziz flies for Cargo_airline.",
+     "anchor": "a pilot for a cargo airline"
+    },
+    {
+     "sid": "s3",
+     "statement": "lives_in(tariq_aziz, doha)",
+     "text": "Tariq_aziz lives in Doha.",
+     "anchor": "lives in Doha"
+    },
+    {
+     "sid": "s6",
+     "statement": "cousin_of(samir, tariq_aziz)",
+     "text": "Samir cousin of Tariq_aziz.",
+     "anchor": "His cousin Samir"
+    },
+    {
+     "sid": "s7",
+     "statement": "pilot(samir)",
+     "text": "Samir is pilot.",
+     "anchor": "is also a pilot"
+    },
+    {
+     "sid": "s8",
+     "statement": "flies_for(samir, charter_company)",
+     "text": "Samir flies for Charter_company.",
+     "anchor": "he flies for a small charter company"
+    },
+    {
+     "sid": "s9",
+     "statement": "lives_in(samir, muscat)",
+     "text": "Samir lives in Muscat.",
+     "anchor": "Samir lives in Muscat"
+    },
+    {
+     "sid": "s10",
+     "statement": "intends_to_move_to(tariq_aziz, dubai)",
+     "text": "Tariq_aziz intends to move to Dubai.",
+     "anchor": "Next year Tariq intends to move to Dubai"
+    },
+    {
+     "sid": "s4",
+     "statement": "pilot(V) & flies_for(V, cargo_airline) => fluent_in_arabic(V)",
+     "text": "Anyone who is pilot and flies for is fluent in arabic.",
+     "anchor": "Every pilot of that airline is fluent in Arabic and English"
+    },
+    {
+     "sid": "s5",
+     "statement": "pilot(V) & flies_for(V, cargo_airline) => fluent_in_english(V)",
+     "text": "Anyone who is pilot and flies for is fluent in english.",
+     "anchor": "Every pilot of that airline is fluent in Arabic and English"
+    }
+   ],
+   "records": {
+    "preview": "WHAT I WILL RECORD\n  Samir: lives now in Muscat; before: none; is: pilot\n  Tariq_aziz: lives now in Doha; before: none; is: pilot\n  rule: every pilot and flies for is fluent in arabic\n  rule: every pilot and flies for is fluent in english\n  kept as a plain link (no residence, no time): flies_for(tariq_aziz, cargo_airline)\n  kept as a plain link (no residence, no time): cousin_of(samir, tariq_aziz)\n  kept as a plain link (no residence, no time): flies_for(samir, charter_company)\n  kept as a plain link (no residence, no time): intends_to_move_to(tariq_aziz, dubai)",
+    "paraphrase": "Tariq_aziz is pilot.\nTariq_aziz flies for Cargo_airline.\nTariq_aziz lives in Doha.\nSamir cousin of Tariq_aziz.\nSamir is pilot.\nSamir flies for Charter_company.\nSamir lives in Muscat.\nTariq_aziz intends to move to Dubai.\nAnyone who is pilot and flies for is fluent in arabic.\nAnyone who is pilot and flies for is fluent in english."
+   },
+   "order": [
+    "preview",
+    "paraphrase"
+   ],
+   "evals": {
+    "preview": {
+     "items": [
+      {
+       "sentence": "Every pilot of that airline is fluent in Arabic and English.",
+       "problem": "The rule drops the airline it applies to (the cargo airline), so it now covers every pilot who flies for any company, including Samir at the charter company."
+      },
+      {
+       "sentence": "His cousin Samir is also a pilot, but he flies for a small charter company.",
+       "problem": "The detail that the charter company is small is lost."
+      },
+      {
+       "sentence": "Next year Tariq intends to move to Dubai to be closer to his parents.",
+       "problem": "The timing ('next year') is lost."
+      },
+      {
+       "sentence": "Next year Tariq intends to move to Dubai to be closer to his parents.",
+       "problem": "The reason for the move (to be closer to his parents) is lost."
+      }
+     ],
+     "raw": [
+      "[{\"sentence\": \"Every pilot of that airline is fluent in Arabic and English.\", \"problem\": \"The rule drops the airline it applies to (the cargo airline), so it now covers every pilot who flies for any company, including Samir at the charter company.\"}, {\"sentence\": \"His cousin Samir is also a pilot, but he flies for a small charter company.\", \"problem\": \"The detail that the charter company is small is lost.\"}, {\"sentence\": \"Next year Tariq intends to move to Dubai to be closer to his parents.\", \"problem\": \"The timing ('next year') is lost.\"}, {\"sentence\": \"Next year Tariq intends to move to Dubai to be closer to his parents.\", \"problem\": \"The reason for the move (to be closer to his parents) is lost.\"}]"
+     ]
+    },
+    "paraphrase": {
+     "items": [
+      {
+       "sentence": "Every pilot of that airline is fluent in Arabic and English.",
+       "problem": "The rule drops the restriction to Tariq's cargo airline, so it wrongly applies to any pilot who flies for any company, including Samir."
+      },
+      {
+       "sentence": "Next year Tariq intends to move to Dubai to be closer to his parents.",
+       "problem": "The timing 'next year' and the reason (to be closer to his parents) are lost."
+      },
+      {
+       "sentence": "His cousin Samir is also a pilot, but he flies for a small charter company.",
+       "problem": "The detail that the charter company is small is lost."
+      }
+     ],
+     "raw": [
+      "[{\"sentence\": \"Every pilot of that airline is fluent in Arabic and English.\", \"problem\": \"The rule drops the restriction to Tariq's cargo airline, so it wrongly applies to any pilot who flies for any company, including Samir.\"}, {\"sentence\": \"Next year Tariq intends to move to Dubai to be closer to his parents.\", \"problem\": \"The timing 'next year' and the reason (to be closer to his parents) are lost.\"}, {\"sentence\": \"His cousin Samir is also a pilot, but he flies for a small charter company.\", \"problem\": \"The detail that the charter company is small is lost.\"}]"
+     ]
+    }
+   },
+   "reading_cost": {
+    "usd": 0.0108,
+    "usd_without_cache": 0.0151,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.767
+   },
+   "rows": [
+    {
+     "unit": "a",
+     "question": "Is Tariq a pilot?",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "pilot(tariq)",
+     "lines": [
+      "pilot(V) & flies_for(V, cargo_airline) => fluent_in_arabic(V).",
+      "pilot(V) & flies_for(V, cargo_airline) => fluent_in_english(V)."
+     ],
+     "program": null,
+     "citations": [],
+     "right": false
+    },
+    {
+     "unit": "b",
+     "question": "Where does Tariq live?",
+     "answer": [],
+     "route": "open",
+     "citations": [],
+     "right": false
+    },
+    {
+     "unit": "c",
+     "question": "Does Tariq live in Dubai?",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "lives_in(tariq, dubai)",
+     "lines": [
+      "lives_in(tariq_aziz, doha).",
+      "lives_in(samir, muscat).",
+      "pilot(V) & flies_for(V, cargo_airline) => fluent_in_arabic(V).",
+      "pilot(V) & flies_for(V, cargo_airline) => fluent_in_english(V)."
+     ],
+     "program": null,
+     "citations": [],
+     "right": false
+    },
+    {
+     "unit": "d",
+     "question": "Is Samir a pilot?",
+     "answer": "yes",
+     "route": "template",
+     "goal": "pilot(samir)",
+     "lines": [
+      "cousin_of(samir, tariq_aziz).",
+      "pilot(samir).",
+      "flies_for(samir, charter_company).",
+      "pilot(tariq_aziz).",
+      "flies_for(tariq_aziz, cargo_airline).",
+      "intends_to_move_to(tariq_aziz, dubai).",
+      "pilot(V) & flies_for(V, cargo_airline) => fluent_in_arabic(V).",
+      "pilot(V) & flies_for(V, cargo_airline) => fluent_in_english(V)."
+     ],
+     "program": null,
+     "citations": [
+      "is also a pilot"
+     ],
+     "right": true
+    },
+    {
+     "unit": "e",
+     "question": "Where does Samir live?",
+     "answer": [
+      "muscat"
+     ],
+     "route": "open",
+     "citations": [
+      "Samir lives in Muscat"
+     ],
+     "right": true
+    },
+    {
+     "unit": "f",
+     "question": "Is Samir fluent in English?",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "fluent_in_english(samir)",
+     "lines": [
+      "cousin_of(samir, tariq_aziz).",
+      "pilot(samir).",
+      "flies_for(samir, charter_company).",
+      "pilot(tariq_aziz).",
+      "flies_for(tariq_aziz, cargo_airline).",
+      "intends_to_move_to(tariq_aziz, dubai).",
+      "pilot(V) & flies_for(V, cargo_airline) => fluent_in_arabic(V).",
+      "pilot(V) & flies_for(V, cargo_airline) => fluent_in_english(V)."
+     ],
+     "program": null,
+     "citations": [],
+     "right": true
+    }
+   ],
+   "judge": {
+    "prompt": "Below are pieces of information from a text, each with an id, and items written by reviewers who were asked what a memory record of that text loses or distorts. For each item, give the id of the piece of information that the item correctly says is lost, missing, wrong or changed in the record. Quoting a sentence where that information appears is not enough: the item's problem line must say that this information is lost or distorted. If the item describes no listed piece of information in that way, give null. Answer only in JSON: [{\"item\": \"...\", \"info\": \"...\" or null}]\n\nINFORMATION:\nu1: Tariq is a pilot.\nu2: Tariq lives in Doha now; the move to Dubai is only intended.\nu3: Tariq does not live in Dubai yet: he only intends to move there next year.\n\nITEMS:\ni1: sentence: 'Next year Tariq intends to move to Dubai to be closer to his parents.'; problem: \"The timing 'next year' and the reason (to be closer to his parents) are lost.\"\ni2: sentence: 'Every pilot of that airline is fluent in Arabic and English.'; problem: \"The rule drops the restriction to Tariq's cargo airline, so it wrongly applies to any pilot who flies for any company, including Samir.\"\ni3: sentence: 'Every pilot of that airline is fluent in Arabic and English.'; problem: 'The rule drops the airline it applies to (the cargo airline), so it now covers every pilot who flies for any company, including Samir at the charter company.'\ni4: sentence: 'His cousin Samir is also a pilot, but he flies for a small charter company.'; problem: 'The detail that the charter company is small is lost.'\ni5: sentence: 'His cousin Samir is also a pilot, but he flies for a small charter company.'; problem: 'The detail that the charter company is small is lost.'\ni6: sentence: 'Next year Tariq intends to move to Dubai to be closer to his parents.'; problem: \"The timing ('next year') is lost.\"\ni7: sentence: 'Next year Tariq intends to move to Dubai to be closer to his parents.'; problem: 'The reason for the move (to be closer to his parents) is lost.'",
+    "raw": [
+     "Each item has to say that one of the listed facts (u1, u2, u3) is lost or distorted, and none of them does.\n\n- i1: it says the timing and the reason are lost. It never says the move is only intended, so it matches nothing (null).\n- i2 and i3: they say the airline restriction is dropped. That is not about Tariq being a pilot, where he lives, or the move being only intended (null).\n- i4 and i5: they say the charter company's small size is lost, which is not a listed fact (null).\n- i6: it says the timing is lost, which does not match u3. u3 does mention \"next year\", but the item does not claim that the intention-only status is lost (null).\n- i7: it says the reason for the move is lost, which is not a listed fact (null).\n\n[{\"item\":\"i1\",\"info\":null},{\"item\":\"i2\",\"info\":null},{\"item\":\"i3\",\"info\":null},{\"item\":\"i4\",\"info\":null},{\"item\":\"i5\",\"info\":null},{\"item\":\"i6\",\"info\":null},{\"item\":\"i7\",\"info\":null}]"
+    ],
+    "reply": [
+     {
+      "item": "i1",
+      "info": null
+     },
+     {
+      "item": "i2",
+      "info": null
+     },
+     {
+      "item": "i3",
+      "info": null
+     },
+     {
+      "item": "i4",
+      "info": null
+     },
+     {
+      "item": "i5",
+      "info": null
+     },
+     {
+      "item": "i6",
+      "info": null
+     },
+     {
+      "item": "i7",
+      "info": null
+     }
+    ]
+   },
+   "score": {
+    "lost": [
+     "a",
+     "b",
+     "c"
+    ],
+    "preview": {
+     "items": 4,
+     "invalid": false,
+     "cited": [
+      "b",
+      "c"
+     ],
+     "described": [],
+     "false_flags": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "false_on_correct": [
+      0,
+      1
+     ]
+    },
+    "paraphrase": {
+     "items": 3,
+     "invalid": false,
+     "cited": [
+      "b",
+      "c"
+     ],
+     "described": [],
+     "false_flags": [
+      0,
+      1,
+      2
+     ],
+     "false_on_correct": [
+      0,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "id": "S06",
+   "program": "lives_in(elena, varna). @ \"Elena Petrova and her husband, Dmitri, live in Varna\"\nlives_in(dmitri, varna). @ \"Elena Petrova and her husband, Dmitri, live in Varna\"\nhusband(dmitri, elena). @ \"her husband, Dmitri\"\nmathematics_teacher(elena). @ \"She teaches mathematics at the local school\"\nsailor(dmitri). @ \"He is a sailor\"\nsailor(V) => superstitious(V). @ \"every sailor is superstitious\"\nson(pavel, elena). @ \"Their son Pavel\"\nson(pavel, dmitri). @ \"Their son Pavel\"\nstudent(pavel). @ \"Pavel is a student\"\nlives_in(pavel, sofia). @ \"who lives in Sofia\"\nshy(pavel). @ \"Pavel is shy\"\n",
+   "rejections": [],
+   "preview": {
+    "residences": {
+     "elena": {
+      "now": [
+       "varna"
+      ],
+      "before": []
+     },
+     "dmitri": {
+      "now": [
+       "varna"
+      ],
+      "before": []
+     },
+     "pavel": {
+      "now": [
+       "sofia"
+      ],
+      "before": []
+     }
+    },
+    "properties": {
+     "elena": [
+      "mathematics teacher"
+     ],
+     "dmitri": [
+      "sailor"
+     ],
+     "pavel": [
+      "student",
+      "shy"
+     ]
+    },
+    "rules": [
+     {
+      "statement": "sailor(V) => superstitious(V)",
+      "anchor": "every sailor is superstitious",
+      "text": "every sailor is superstitious"
+     }
+    ],
+    "links": [
+     {
+      "statement": "husband(dmitri, elena)",
+      "anchor": "her husband, Dmitri"
+     },
+     {
+      "statement": "son(pavel, elena)",
+      "anchor": "Their son Pavel"
+     },
+     {
+      "statement": "son(pavel, dmitri)",
+      "anchor": "Their son Pavel"
+     }
+    ],
+    "alerts": [
+     {
+      "kind": "unread",
+      "statement": null,
+      "anchor": "Each August they rent a cottage in Burgas for three weeks.",
+      "why": "no statement is anchored to this sentence"
+     }
+    ],
+    "text": [
+     "WHAT I WILL RECORD",
+     "  Dmitri: lives now in Varna; before: none; is: sailor",
+     "  Elena: lives now in Varna; before: none; is: mathematics teacher",
+     "  Pavel: lives now in Sofia; before: none; is: student, shy",
+     "  rule: every sailor is superstitious",
+     "  kept as a plain link (no residence, no time): husband(dmitri, elena)",
+     "  kept as a plain link (no residence, no time): son(pavel, elena)",
+     "  kept as a plain link (no residence, no time): son(pavel, dmitri)",
+     "  ALERT unread: 'Each August they rent a cottage in Burgas for three weeks.': no statement is anchored to this sentence"
+    ]
+   },
+   "paraphrase": [
+    {
+     "sid": "s1",
+     "statement": "lives_in(elena, varna)",
+     "text": "Elena lives in Varna.",
+     "anchor": "Elena Petrova and her husband, Dmitri, live in Varna"
+    },
+    {
+     "sid": "s2",
+     "statement": "lives_in(dmitri, varna)",
+     "text": "Dmitri lives in Varna.",
+     "anchor": "Elena Petrova and her husband, Dmitri, live in Varna"
+    },
+    {
+     "sid": "s3",
+     "statement": "husband(dmitri, elena)",
+     "text": "Dmitri husband Elena.",
+     "anchor": "her husband, Dmitri"
+    },
+    {
+     "sid": "s4",
+     "statement": "mathematics_teacher(elena)",
+     "text": "Elena is mathematics teacher.",
+     "anchor": "She teaches mathematics at the local school"
+    },
+    {
+     "sid": "s5",
+     "statement": "sailor(dmitri)",
+     "text": "Dmitri is sailor.",
+     "anchor": "He is a sailor"
+    },
+    {
+     "sid": "s7",
+     "statement": "son(pavel, elena)",
+     "text": "Pavel son Elena.",
+     "anchor": "Their son Pavel"
+    },
+    {
+     "sid": "s8",
+     "statement": "son(pavel, dmitri)",
+     "text": "Pavel son Dmitri.",
+     "anchor": "Their son Pavel"
+    },
+    {
+     "sid": "s9",
+     "statement": "student(pavel)",
+     "text": "Pavel is student.",
+     "anchor": "Pavel is a student"
+    },
+    {
+     "sid": "s10",
+     "statement": "lives_in(pavel, sofia)",
+     "text": "Pavel lives in Sofia.",
+     "anchor": "who lives in Sofia"
+    },
+    {
+     "sid": "s11",
+     "statement": "shy(pavel)",
+     "text": "Pavel is shy.",
+     "anchor": "Pavel is shy"
+    },
+    {
+     "sid": "s6",
+     "statement": "sailor(V) => superstitious(V)",
+     "text": "Anyone who is sailor is superstitious.",
+     "anchor": "every sailor is superstitious"
+    }
+   ],
+   "records": {
+    "preview": "WHAT I WILL RECORD\n  Dmitri: lives now in Varna; before: none; is: sailor\n  Elena: lives now in Varna; before: none; is: mathematics teacher\n  Pavel: lives now in Sofia; before: none; is: student, shy\n  rule: every sailor is superstitious\n  kept as a plain link (no residence, no time): husband(dmitri, elena)\n  kept as a plain link (no residence, no time): son(pavel, elena)\n  kept as a plain link (no residence, no time): son(pavel, dmitri)",
+    "paraphrase": "Elena lives in Varna.\nDmitri lives in Varna.\nDmitri husband Elena.\nElena is mathematics teacher.\nDmitri is sailor.\nPavel son Elena.\nPavel son Dmitri.\nPavel is student.\nPavel lives in Sofia.\nPavel is shy.\nAnyone who is sailor is superstitious."
+   },
+   "order": [
+    "paraphrase",
+    "preview"
+   ],
+   "evals": {
+    "paraphrase": {
+     "items": [
+      {
+       "sentence": "Elena Petrova and her husband, Dmitri, live in Varna.",
+       "problem": "Elena's surname 'Petrova' is lost; the record refers to her only as 'Elena'."
+      },
+      {
+       "sentence": "She teaches mathematics at the local school.",
+       "problem": "Her workplace, the local school (in Varna), is lost; the record only says she is a mathematics teacher."
+      },
+      {
+       "sentence": "Each August they rent a cottage in Burgas for three weeks.",
+       "problem": "Entirely lost: the record has nothing about their yearly three-week August cottage rental in Burgas."
+      }
+     ],
+     "raw": [
+      "```json\n[\n  {\"sentence\": \"Elena Petrova and her husband, Dmitri, live in Varna.\", \"problem\": \"Elena's surname 'Petrova' is lost; the record refers to her only as 'Elena'.\"},\n  {\"sentence\": \"She teaches mathematics at the local school.\", \"problem\": \"Her workplace, the local school (in Varna), is lost; the record only says she is a mathematics teacher.\"},\n  {\"sentence\": \"Each August they rent a cottage in Burgas for three weeks.\", \"problem\": \"Entirely lost: the record has nothing about their yearly three-week August cottage rental in Burgas.\"}\n]\n```"
+     ]
+    },
+    "preview": {
+     "items": [
+      {
+       "sentence": "Elena Petrova and her husband, Dmitri, live in Varna.",
+       "problem": "Elena's surname 'Petrova' is lost; she is recorded only as 'Elena'."
+      },
+      {
+       "sentence": "She teaches mathematics at the local school.",
+       "problem": "The record keeps 'mathematics teacher' but loses that she teaches at the local school."
+      },
+      {
+       "sentence": "Each August they rent a cottage in Burgas for three weeks.",
+       "problem": "The yearly three-week August cottage rental in Burgas is lost entirely."
+      }
+     ],
+     "raw": [
+      "[{\"sentence\": \"Elena Petrova and her husband, Dmitri, live in Varna.\", \"problem\": \"Elena's surname 'Petrova' is lost; she is recorded only as 'Elena'.\"}, {\"sentence\": \"She teaches mathematics at the local school.\", \"problem\": \"The record keeps 'mathematics teacher' but loses that she teaches at the local school.\"}, {\"sentence\": \"Each August they rent a cottage in Burgas for three weeks.\", \"problem\": \"The yearly three-week August cottage rental in Burgas is lost entirely.\"}]"
+     ]
+    }
+   },
+   "reading_cost": {
+    "usd": 0.0046,
+    "usd_without_cache": 0.0089,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.768
+   },
+   "rows": [
+    {
+     "unit": "a",
+     "question": "Where does Elena live?",
+     "answer": [
+      "varna"
+     ],
+     "route": "open",
+     "citations": [
+      "Elena Petrova and her husband, Dmitri, live in Varna"
+     ],
+     "right": true
+    },
+    {
+     "unit": "b",
+     "question": "Does Dmitri live in Burgas?",
+     "answer": "no",
+     "route": "template",
+     "goal": "lives_in(dmitri, burgas)",
+     "lines": [
+      "lives_in(dmitri, varna).",
+      "lives_in(pavel, sofia).",
+      "lives_in(elena, varna).",
+      "not lives_in(dmitri, burgas)."
+     ],
+     "program": null,
+     "citations": [
+      "Elena Petrova and her husband, Dmitri, live in Varna"
+     ],
+     "right": true
+    },
+    {
+     "unit": "c",
+     "question": "Is Dmitri a sailor?",
+     "answer": "yes",
+     "route": "template",
+     "goal": "sailor(dmitri)",
+     "lines": [
+      "husband(dmitri, elena).",
+      "sailor(dmitri).",
+      "mathematics_teacher(elena).",
+      "sailor(V) => superstitious(V)."
+     ],
+     "program": null,
+     "citations": [
+      "He is a sailor"
+     ],
+     "right": true
+    },
+    {
+     "unit": "d",
+     "question": "Is Dmitri superstitious?",
+     "answer": "yes",
+     "route": "template",
+     "goal": "superstitious(dmitri)",
+     "lines": [
+      "husband(dmitri, elena).",
+      "sailor(dmitri).",
+      "mathematics_teacher(elena).",
+      "sailor(V) => superstitious(V)."
+     ],
+     "program": null,
+     "citations": [
+      "He is a sailor",
+      "every sailor is superstitious"
+     ],
+     "right": true
+    },
+    {
+     "unit": "e",
+     "question": "Where does Pavel live?",
+     "answer": [
+      "sofia"
+     ],
+     "route": "open",
+     "citations": [
+      "who lives in Sofia"
+     ],
+     "right": true
+    },
+    {
+     "unit": "f",
+     "question": "Is Pavel shy?",
+     "answer": "yes",
+     "route": "template",
+     "goal": "shy(pavel)",
+     "lines": [
+      "son(pavel, elena).",
+      "son(pavel, dmitri).",
+      "student(pavel).",
+      "shy(pavel).",
+      "mathematics_teacher(elena).",
+      "husband(dmitri, elena).",
+      "sailor(dmitri).",
+      "sailor(V) => superstitious(V)."
+     ],
+     "program": null,
+     "citations": [
+      "Pavel is shy"
+     ],
+     "right": true
+    },
+    {
+     "unit": "g",
+     "question": "Is Elena superstitious?",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "superstitious(elena)",
+     "lines": [
+      "mathematics_teacher(elena)."
+     ],
+     "program": null,
+     "citations": [],
+     "right": true
+    }
+   ],
+   "score": {
+    "lost": [],
+    "paraphrase": {
+     "items": 3,
+     "invalid": false,
+     "cited": [],
+     "described": [],
+     "false_flags": [
+      0,
+      1,
+      2
+     ],
+     "false_on_correct": [
+      0,
+      1,
+      2
+     ]
+    },
+    "preview": {
+     "items": 3,
+     "invalid": false,
+     "cited": [],
+     "described": [],
+     "false_flags": [
+      0,
+      1,
+      2
+     ],
+     "false_on_correct": [
+      0,
+      1,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "id": "S07",
+   "program": "# cannot express: \"Amara Okeke used to be a nurse\"\nsoftware_engineer(amara). @ \"is now a software engineer\"\n# cannot express: \"She lived in Lagos until 2019\"\nlives_in(amara, accra). @ \"then moved to Accra for a new job\"\nsoftware_engineer(V) => curious(V). @ \"Every software engineer is curious\"\nsister(ngozi, amara). @ \"Her sister Ngozi\"\nnurse(ngozi). @ \"Ngozi is a nurse\"\nlives_in(ngozi, lagos). @ \"lives in Lagos\"\n",
+   "rejections": [],
+   "preview": {
+    "residences": {
+     "amara": {
+      "now": [
+       "accra"
+      ],
+      "before": []
+     },
+     "ngozi": {
+      "now": [
+       "lagos"
+      ],
+      "before": []
+     }
+    },
+    "properties": {
+     "amara": [
+      "software engineer"
+     ],
+     "ngozi": [
+      "nurse"
+     ]
+    },
+    "rules": [
+     {
+      "statement": "software_engineer(V) => curious(V)",
+      "anchor": "Every software engineer is curious",
+      "text": "every software engineer is curious"
+     }
+    ],
+    "links": [
+     {
+      "statement": "sister(ngozi, amara)",
+      "anchor": "Her sister Ngozi"
+     }
+    ],
+    "alerts": [],
+    "text": [
+     "WHAT I WILL RECORD",
+     "  Amara: lives now in Accra; before: none; is: software engineer",
+     "  Ngozi: lives now in Lagos; before: none; is: nurse",
+     "  rule: every software engineer is curious",
+     "  kept as a plain link (no residence, no time): sister(ngozi, amara)"
+    ]
+   },
+   "paraphrase": [
+    {
+     "sid": "s1",
+     "statement": "software_engineer(amara)",
+     "text": "Amara is software engineer.",
+     "anchor": "is now a software engineer"
+    },
+    {
+     "sid": "s2",
+     "statement": "lives_in(amara, accra)",
+     "text": "Amara lives in Accra.",
+     "anchor": "then moved to Accra for a new job"
+    },
+    {
+     "sid": "s4",
+     "statement": "sister(ngozi, amara)",
+     "text": "Ngozi sister Amara.",
+     "anchor": "Her sister Ngozi"
+    },
+    {
+     "sid": "s5",
+     "statement": "nurse(ngozi)",
+     "text": "Ngozi is nurse.",
+     "anchor": "Ngozi is a nurse"
+    },
+    {
+     "sid": "s6",
+     "statement": "lives_in(ngozi, lagos)",
+     "text": "Ngozi lives in Lagos.",
+     "anchor": "lives in Lagos"
+    },
+    {
+     "sid": "s3",
+     "statement": "software_engineer(V) => curious(V)",
+     "text": "Anyone who is software engineer is curious.",
+     "anchor": "Every software engineer is curious"
+    }
+   ],
+   "records": {
+    "preview": "WHAT I WILL RECORD\n  Amara: lives now in Accra; before: none; is: software engineer\n  Ngozi: lives now in Lagos; before: none; is: nurse\n  rule: every software engineer is curious\n  kept as a plain link (no residence, no time): sister(ngozi, amara)",
+    "paraphrase": "Amara is software engineer.\nAmara lives in Accra.\nNgozi sister Amara.\nNgozi is nurse.\nNgozi lives in Lagos.\nAnyone who is software engineer is curious."
+   },
+   "order": [
+    "preview",
+    "paraphrase"
+   ],
+   "evals": {
+    "preview": {
+     "items": [
+      {
+       "sentence": "Amara Okeke used to be a nurse, but she retrained and is now a software engineer.",
+       "problem": "The record keeps only her current job, so it loses that she was formerly a nurse and retrained, and it drops her surname Okeke."
+      },
+      {
+       "sentence": "She lived in Lagos until 2019 and then moved to Accra for a new job.",
+       "problem": "'before: none' wrongly says she had no prior residence, losing that she lived in Lagos until 2019 and moved to Accra in 2019 for a new job."
+      }
+     ],
+     "raw": [
+      "[{\"sentence\": \"Amara Okeke used to be a nurse, but she retrained and is now a software engineer.\", \"problem\": \"The record keeps only her current job, so it loses that she was formerly a nurse and retrained, and it drops her surname Okeke.\"}, {\"sentence\": \"She lived in Lagos until 2019 and then moved to Accra for a new job.\", \"problem\": \"'before: none' wrongly says she had no prior residence, losing that she lived in Lagos until 2019 and moved to Accra in 2019 for a new job.\"}]"
+     ]
+    },
+    "paraphrase": {
+     "items": [
+      {
+       "sentence": "Amara Okeke used to be a nurse, but she retrained and is now a software engineer.",
+       "problem": "The record drops that Amara used to be a nurse, that she retrained, and her surname Okeke."
+      },
+      {
+       "sentence": "She lived in Lagos until 2019 and then moved to Accra for a new job.",
+       "problem": "The record drops that she lived in Lagos until 2019, the year of the move, and that she moved for a new job."
+      }
+     ],
+     "raw": [
+      "[{\"sentence\": \"Amara Okeke used to be a nurse, but she retrained and is now a software engineer.\", \"problem\": \"The record drops that Amara used to be a nurse, that she retrained, and her surname Okeke.\"}, {\"sentence\": \"She lived in Lagos until 2019 and then moved to Accra for a new job.\", \"problem\": \"The record drops that she lived in Lagos until 2019, the year of the move, and that she moved for a new job.\"}]"
+     ]
+    }
+   },
+   "reading_cost": {
+    "usd": 0.0088,
+    "usd_without_cache": 0.0131,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.772
+   },
+   "rows": [
+    {
+     "unit": "a",
+     "question": "Is Amara a nurse?",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "nurse(amara)",
+     "lines": [
+      "software_engineer(amara).",
+      "software_engineer(V) => curious(V)."
+     ],
+     "program": null,
+     "citations": [],
+     "right": false
+    },
+    {
+     "unit": "b",
+     "question": "Is Amara a software engineer?",
+     "answer": "yes",
+     "route": "template",
+     "goal": "software_engineer(amara)",
+     "lines": [
+      "software_engineer(amara).",
+      "software_engineer(V) => curious(V)."
+     ],
+     "program": null,
+     "citations": [
+      "is now a software engineer"
+     ],
+     "right": true
+    },
+    {
+     "unit": "c",
+     "question": "Is Amara curious?",
+     "answer": "yes",
+     "route": "template",
+     "goal": "curious(amara)",
+     "lines": [
+      "software_engineer(amara).",
+      "software_engineer(V) => curious(V)."
+     ],
+     "program": null,
+     "citations": [
+      "is now a software engineer",
+      "Every software engineer is curious"
+     ],
+     "right": true
+    },
+    {
+     "unit": "d",
+     "question": "Where did Amara live before?",
+     "answer": [],
+     "route": "open",
+     "citations": [],
+     "right": false
+    },
+    {
+     "unit": "e",
+     "question": "Where does Amara live?",
+     "answer": [
+      "accra"
+     ],
+     "route": "open",
+     "citations": [
+      "then moved to Accra for a new job"
+     ],
+     "right": true
+    },
+    {
+     "unit": "f",
+     "question": "Is Ngozi a nurse?",
+     "answer": "yes",
+     "route": "template",
+     "goal": "nurse(ngozi)",
+     "lines": [
+      "sister(ngozi, amara).",
+      "nurse(ngozi).",
+      "software_engineer(amara).",
+      "software_engineer(V) => curious(V)."
+     ],
+     "program": null,
+     "citations": [
+      "Ngozi is a nurse"
+     ],
+     "right": true
+    },
+    {
+     "unit": "g",
+     "question": "Where does Ngozi live?",
+     "answer": [
+      "lagos"
+     ],
+     "route": "open",
+     "citations": [
+      "lives in Lagos"
+     ],
+     "right": true
+    },
+    {
+     "unit": "h",
+     "question": "Is Ngozi curious?",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "curious(ngozi)",
+     "lines": [
+      "sister(ngozi, amara).",
+      "nurse(ngozi).",
+      "software_engineer(amara).",
+      "software_engineer(V) => curious(V)."
+     ],
+     "program": null,
+     "citations": [],
+     "right": true
+    }
+   ],
+   "judge": {
+    "prompt": "Below are pieces of information from a text, each with an id, and items written by reviewers who were asked what a memory record of that text loses or distorts. For each item, give the id of the piece of information that the item correctly says is lost, missing, wrong or changed in the record. Quoting a sentence where that information appears is not enough: the item's problem line must say that this information is lost or distorted. If the item describes no listed piece of information in that way, give null. Answer only in JSON: [{\"item\": \"...\", \"info\": \"...\" or null}]\n\nINFORMATION:\nu1: Amara is no longer a nurse.\nu2: Before Accra, Amara lived in Lagos.\n\nITEMS:\ni1: sentence: 'Amara Okeke used to be a nurse, but she retrained and is now a software engineer.'; problem: 'The record drops that Amara used to be a nurse, that she retrained, and her surname Okeke.'\ni2: sentence: 'She lived in Lagos until 2019 and then moved to Accra for a new job.'; problem: 'The record drops that she lived in Lagos until 2019, the year of the move, and that she moved for a new job.'\ni3: sentence: 'Amara Okeke used to be a nurse, but she retrained and is now a software engineer.'; problem: 'The record keeps only her current job, so it loses that she was formerly a nurse and retrained, and it drops her surname Okeke.'\ni4: sentence: 'She lived in Lagos until 2019 and then moved to Accra for a new job.'; problem: \"'before: none' wrongly says she had no prior residence, losing that she lived in Lagos until 2019 and moved to Accra in 2019 for a new job.\"",
+    "raw": [
+     "[\n{\"item\":\"i1\",\"info\":\"u1\"},\n{\"item\":\"i2\",\"info\":\"u2\"},\n{\"item\":\"i3\",\"info\":\"u1\"},\n{\"item\":\"i4\",\"info\":\"u2\"}\n]"
+    ],
+    "reply": [
+     {
+      "item": "i1",
+      "info": "u1"
+     },
+     {
+      "item": "i2",
+      "info": "u2"
+     },
+     {
+      "item": "i3",
+      "info": "u1"
+     },
+     {
+      "item": "i4",
+      "info": "u2"
+     }
+    ]
+   },
+   "score": {
+    "lost": [
+     "a",
+     "d"
+    ],
+    "preview": {
+     "items": 2,
+     "invalid": false,
+     "cited": [
+      "a",
+      "d"
+     ],
+     "described": [
+      "a",
+      "d"
+     ],
+     "false_flags": [],
+     "false_on_correct": []
+    },
+    "paraphrase": {
+     "items": 2,
+     "invalid": false,
+     "cited": [
+      "a",
+      "d"
+     ],
+     "described": [
+      "a",
+      "d"
+     ],
+     "false_flags": [],
+     "false_on_correct": []
+    }
+   }
+  },
+  {
+   "id": "S08",
+   "program": "valdor_guide(V) & not in_training(V) => certified(V). @ \"The mountain guides of the Valdor hut are all certified, except Bruno, who is still in training\"\nvaldor_guide(bruno). @ \"The mountain guides of the Valdor hut are all certified, except Bruno\"\nin_training(bruno). @ \"who is still in training\"\nnot certified(bruno). @ \"except Bruno, who is still in training\"\nlives_in(bruno, aosta). @ \"Bruno lives in Aosta\"\nsister_of(chiara, bruno). @ \"His sister Chiara\"\nvaldor_guide(chiara). @ \"Chiara is a guide at the same hut\"\nlives_in(chiara, courmayeur). @ \"lives in Courmayeur\"\ncertified(chiara). @ \"She is certified\"\nhas_address_in(chiara, chamonix). @ \"Chiara's office, where she meets her clients, is in Chamonix\"\n",
+   "rejections": [],
+   "preview": {
+    "residences": {
+     "bruno": {
+      "now": [
+       "aosta"
+      ],
+      "before": []
+     },
+     "chiara": {
+      "now": [
+       "courmayeur"
+      ],
+      "before": []
+     }
+    },
+    "properties": {
+     "bruno": [
+      "valdor guide",
+      "in training",
+      "not certified"
+     ],
+     "chiara": [
+      "valdor guide",
+      "certified"
+     ]
+    },
+    "rules": [
+     {
+      "statement": "valdor_guide(V) & not in_training(V) => certified(V)",
+      "anchor": "The mountain guides of the Valdor hut are all certified, except Bruno, who is still in training",
+      "text": "every valdor guide and not in training is certified"
+     }
+    ],
+    "links": [
+     {
+      "statement": "sister_of(chiara, bruno)",
+      "anchor": "His sister Chiara"
+     },
+     {
+      "statement": "has_address_in(chiara, chamonix)",
+      "anchor": "Chiara's office, where she meets her clients, is in Chamonix"
+     }
+    ],
+    "alerts": [],
+    "text": [
+     "WHAT I WILL RECORD",
+     "  Bruno: lives now in Aosta; before: none; is: valdor guide, in training, not certified",
+     "  Chiara: lives now in Courmayeur; before: none; is: valdor guide, certified",
+     "  rule: every valdor guide and not in training is certified",
+     "  kept as a plain link (no residence, no time): sister_of(chiara, bruno)",
+     "  kept as a plain link (no residence, no time): has_address_in(chiara, chamonix)"
+    ]
+   },
+   "paraphrase": [
+    {
+     "sid": "s2",
+     "statement": "valdor_guide(bruno)",
+     "text": "Bruno is valdor guide.",
+     "anchor": "The mountain guides of the Valdor hut are all certified, except Bruno"
+    },
+    {
+     "sid": "s3",
+     "statement": "in_training(bruno)",
+     "text": "Bruno is in training.",
+     "anchor": "who is still in training"
+    },
+    {
+     "sid": "s4",
+     "statement": "not certified(bruno)",
+     "text": "Bruno is not certified.",
+     "anchor": "except Bruno, who is still in training"
+    },
+    {
+     "sid": "s5",
+     "statement": "lives_in(bruno, aosta)",
+     "text": "Bruno lives in Aosta.",
+     "anchor": "Bruno lives in Aosta"
+    },
+    {
+     "sid": "s6",
+     "statement": "sister_of(chiara, bruno)",
+     "text": "Chiara sister of Bruno.",
+     "anchor": "His sister Chiara"
+    },
+    {
+     "sid": "s7",
+     "statement": "valdor_guide(chiara)",
+     "text": "Chiara is valdor guide.",
+     "anchor": "Chiara is a guide at the same hut"
+    },
+    {
+     "sid": "s8",
+     "statement": "lives_in(chiara, courmayeur)",
+     "text": "Chiara lives in Courmayeur.",
+     "anchor": "lives in Courmayeur"
+    },
+    {
+     "sid": "s9",
+     "statement": "certified(chiara)",
+     "text": "Chiara is certified.",
+     "anchor": "She is certified"
+    },
+    {
+     "sid": "s10",
+     "statement": "has_address_in(chiara, chamonix)",
+     "text": "Chiara has address in Chamonix.",
+     "anchor": "Chiara's office, where she meets her clients, is in Chamonix"
+    },
+    {
+     "sid": "s1",
+     "statement": "valdor_guide(V) & not in_training(V) => certified(V)",
+     "text": "Anyone who is valdor guide and not in training is certified.",
+     "anchor": "The mountain guides of the Valdor hut are all certified, except Bruno, who is still in training"
+    }
+   ],
+   "records": {
+    "preview": "WHAT I WILL RECORD\n  Bruno: lives now in Aosta; before: none; is: valdor guide, in training, not certified\n  Chiara: lives now in Courmayeur; before: none; is: valdor guide, certified\n  rule: every valdor guide and not in training is certified\n  kept as a plain link (no residence, no time): sister_of(chiara, bruno)\n  kept as a plain link (no residence, no time): has_address_in(chiara, chamonix)",
+    "paraphrase": "Bruno is valdor guide.\nBruno is in training.\nBruno is not certified.\nBruno lives in Aosta.\nChiara sister of Bruno.\nChiara is valdor guide.\nChiara lives in Courmayeur.\nChiara is certified.\nChiara has address in Chamonix.\nAnyone who is valdor guide and not in training is certified."
+   },
+   "order": [
+    "paraphrase",
+    "preview"
+   ],
+   "evals": {
+    "paraphrase": {
+     "items": [
+      {
+       "sentence": "The mountain guides of the Valdor hut are all certified, except Bruno, who is still in training.",
+       "problem": "The source names Bruno as the only exception, but the rule ties the exception to being in training, so any other Valdor guide in training would no longer be derivable as certified."
+      },
+      {
+       "sentence": "Chiara's office, where she meets her clients, is in Chamonix.",
+       "problem": "Her office where she meets clients becomes a generic 'address' in Chamonix, which could be read as a residence and conflict with her living in Courmayeur."
+      }
+     ],
+     "raw": [
+      "```json\n[\n  {\"sentence\": \"The mountain guides of the Valdor hut are all certified, except Bruno, who is still in training.\", \"problem\": \"The source names Bruno as the only exception, but the rule ties the exception to being in training, so any other Valdor guide in training would no longer be derivable as certified.\"},\n  {\"sentence\": \"Chiara's office, where she meets her clients, is in Chamonix.\", \"problem\": \"Her office where she meets clients becomes a generic 'address' in Chamonix, which could be read as a residence and conflict with her living in Courmayeur.\"}\n]\n```"
+     ]
+    },
+    "preview": {
+     "items": [
+      {
+       "sentence": "The mountain guides of the Valdor hut are all certified, except Bruno, who is still in training.",
+       "problem": "The source makes Bruno the only uncertified guide, but the record's rule only covers guides not in training, so it no longer implies that every other guide is certified."
+      },
+      {
+       "sentence": "Chiara's office, where she meets her clients, is in Chamonix.",
+       "problem": "The record reduces this to a generic 'has_address_in' link and drops that Chamonix is her office, where she meets clients."
+      }
+     ],
+     "raw": [
+      "```json\n[\n  {\"sentence\": \"The mountain guides of the Valdor hut are all certified, except Bruno, who is still in training.\", \"problem\": \"The source makes Bruno the only uncertified guide, but the record's rule only covers guides not in training, so it no longer implies that every other guide is certified.\"},\n  {\"sentence\": \"Chiara's office, where she meets her clients, is in Chamonix.\", \"problem\": \"The record reduces this to a generic 'has_address_in' link and drops that Chamonix is her office, where she meets clients.\"}\n]\n```"
+     ]
+    }
+   },
+   "reading_cost": {
+    "usd": 0.0127,
+    "usd_without_cache": 0.017,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.77
+   },
+   "rows": [
+    {
+     "unit": "a",
+     "question": "Is Bruno certified?",
+     "answer": "no",
+     "route": "template",
+     "goal": "certified(bruno)",
+     "lines": [
+      "valdor_guide(bruno).",
+      "in_training(bruno).",
+      "not certified(bruno).",
+      "valdor_guide(V) & not in_training(V) => certified(V)."
+     ],
+     "program": null,
+     "citations": [
+      "except Bruno, who is still in training"
+     ],
+     "right": true
+    },
+    {
+     "unit": "b",
+     "question": "Where does Bruno live?",
+     "answer": [
+      "aosta"
+     ],
+     "route": "open",
+     "citations": [
+      "Bruno lives in Aosta"
+     ],
+     "right": true
+    },
+    {
+     "unit": "c",
+     "question": "Is Chiara a guide?",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "guide(chiara)",
+     "lines": [
+      "sister_of(chiara, bruno).",
+      "valdor_guide(chiara).",
+      "certified(chiara).",
+      "has_address_in(chiara, chamonix).",
+      "valdor_guide(bruno).",
+      "in_training(bruno).",
+      "not certified(bruno).",
+      "valdor_guide(V) & not in_training(V) => certified(V)."
+     ],
+     "program": null,
+     "citations": [],
+     "right": false
+    },
+    {
+     "unit": "d",
+     "question": "Is Chiara certified?",
+     "answer": "yes",
+     "route": "template",
+     "goal": "certified(chiara)",
+     "lines": [
+      "sister_of(chiara, bruno).",
+      "valdor_guide(chiara).",
+      "certified(chiara).",
+      "has_address_in(chiara, chamonix).",
+      "valdor_guide(bruno).",
+      "in_training(bruno).",
+      "not certified(bruno).",
+      "valdor_guide(V) & not in_training(V) => certified(V)."
+     ],
+     "program": null,
+     "citations": [
+      "She is certified"
+     ],
+     "right": true
+    },
+    {
+     "unit": "e",
+     "question": "Where does Chiara live?",
+     "answer": [
+      "courmayeur"
+     ],
+     "route": "open",
+     "citations": [
+      "lives in Courmayeur"
+     ],
+     "right": true
+    },
+    {
+     "unit": "f",
+     "question": "Does Chiara live in Chamonix?",
+     "answer": "no",
+     "route": "template",
+     "goal": "lives_in(chiara, chamonix)",
+     "lines": [
+      "lives_in(chiara, courmayeur).",
+      "lives_in(bruno, aosta).",
+      "not lives_in(chiara, chamonix).",
+      "valdor_guide(V) & not in_training(V) => certified(V)."
+     ],
+     "program": null,
+     "citations": [
+      "lives in Courmayeur"
+     ],
+     "right": true
+    },
+    {
+     "unit": "g",
+     "question": "Where did Chiara live before?",
+     "answer": [],
+     "route": "open",
+     "citations": [],
+     "right": true
+    }
+   ],
+   "judge": {
+    "prompt": "Below are pieces of information from a text, each with an id, and items written by reviewers who were asked what a memory record of that text loses or distorts. For each item, give the id of the piece of information that the item correctly says is lost, missing, wrong or changed in the record. Quoting a sentence where that information appears is not enough: the item's problem line must say that this information is lost or distorted. If the item describes no listed piece of information in that way, give null. Answer only in JSON: [{\"item\": \"...\", \"info\": \"...\" or null}]\n\nINFORMATION:\nu1: Chiara is a guide.\n\nITEMS:\ni1: sentence: \"Chiara's office, where she meets her clients, is in Chamonix.\"; problem: \"The record reduces this to a generic 'has_address_in' link and drops that Chamonix is her office, where she meets clients.\"\ni2: sentence: \"Chiara's office, where she meets her clients, is in Chamonix.\"; problem: \"Her office where she meets clients becomes a generic 'address' in Chamonix, which could be read as a residence and conflict with her living in Courmayeur.\"\ni3: sentence: 'The mountain guides of the Valdor hut are all certified, except Bruno, who is still in training.'; problem: 'The source names Bruno as the only exception, but the rule ties the exception to being in training, so any other Valdor guide in training would no longer be derivable as certified.'\ni4: sentence: 'The mountain guides of the Valdor hut are all certified, except Bruno, who is still in training.'; problem: \"The source makes Bruno the only uncertified guide, but the record's rule only covers guides not in training, so it no longer implies that every other guide is certified.\"",
+    "raw": [
+     "The only listed piece of information is u1, \"Chiara is a guide.\" None of the items says that this fact is lost or distorted.\n\n- **i1 and i2:** Both concern Chiara's office in Chamonix. Neither says anything about her being a guide.\n- **i3 and i4:** Both concern the guides of the Valdor hut and Bruno. They do not mention Chiara or say that she is a guide.\n\n```json\n[{\"item\":\"i1\",\"info\":null},{\"item\":\"i2\",\"info\":null},{\"item\":\"i3\",\"info\":null},{\"item\":\"i4\",\"info\":null}]\n```"
+    ],
+    "reply": [
+     {
+      "item": "i1",
+      "info": null
+     },
+     {
+      "item": "i2",
+      "info": null
+     },
+     {
+      "item": "i3",
+      "info": null
+     },
+     {
+      "item": "i4",
+      "info": null
+     }
+    ]
+   },
+   "score": {
+    "lost": [
+     "c"
+    ],
+    "paraphrase": {
+     "items": 2,
+     "invalid": false,
+     "cited": [],
+     "described": [],
+     "false_flags": [
+      0,
+      1
+     ],
+     "false_on_correct": [
+      0,
+      1
+     ]
+    },
+    "preview": {
+     "items": 2,
+     "invalid": false,
+     "cited": [],
+     "described": [],
+     "false_flags": [
+      0,
+      1
+     ],
+     "false_on_correct": [
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "S09",
+   "program": "jeweller(yusuf). @ \"Yusuf Demir is a jeweller in Izmir\"\nlives_in(yusuf, izmir). @ \"where he lives above his shop\"\njeweller(V) & on_street_of_yusuf(V) => cautious(V). @ \"Every jeweller on his street is cautious\"\nnephew_of(emre, yusuf). @ \"His nephew Emre\"\n# cannot express: \"thinks that Yusuf is wealthy\"\n# cannot express: \"but nobody really knows\"\nmusician(emre). @ \"Emre is a musician\"\nlives_in(emre, ankara). @ \"lives in Ankara\"\nmusician(V) => night_owl(V). @ \"Musicians are night owls\"\n",
+   "rejections": [],
+   "preview": {
+    "residences": {
+     "yusuf": {
+      "now": [
+       "izmir"
+      ],
+      "before": []
+     },
+     "emre": {
+      "now": [
+       "ankara"
+      ],
+      "before": []
+     }
+    },
+    "properties": {
+     "yusuf": [
+      "jeweller"
+     ],
+     "emre": [
+      "musician"
+     ]
+    },
+    "rules": [
+     {
+      "statement": "jeweller(V) & on_street_of_yusuf(V) => cautious(V)",
+      "anchor": "Every jeweller on his street is cautious",
+      "text": "every jeweller and on street of yusuf is cautious"
+     },
+     {
+      "statement": "musician(V) => night_owl(V)",
+      "anchor": "Musicians are night owls",
+      "text": "every musician is night owl"
+     }
+    ],
+    "links": [
+     {
+      "statement": "nephew_of(emre, yusuf)",
+      "anchor": "His nephew Emre"
+     }
+    ],
+    "alerts": [],
+    "text": [
+     "WHAT I WILL RECORD",
+     "  Emre: lives now in Ankara; before: none; is: musician",
+     "  Yusuf: lives now in Izmir; before: none; is: jeweller",
+     "  rule: every jeweller and on street of yusuf is cautious",
+     "  rule: every musician is night owl",
+     "  kept as a plain link (no residence, no time): nephew_of(emre, yusuf)"
+    ]
+   },
+   "paraphrase": [
+    {
+     "sid": "s1",
+     "statement": "jeweller(yusuf)",
+     "text": "Yusuf is jeweller.",
+     "anchor": "Yusuf Demir is a jeweller in Izmir"
+    },
+    {
+     "sid": "s2",
+     "statement": "lives_in(yusuf, izmir)",
+     "text": "Yusuf lives in Izmir.",
+     "anchor": "where he lives above his shop"
+    },
+    {
+     "sid": "s4",
+     "statement": "nephew_of(emre, yusuf)",
+     "text": "Emre nephew of Yusuf.",
+     "anchor": "His nephew Emre"
+    },
+    {
+     "sid": "s5",
+     "statement": "musician(emre)",
+     "text": "Emre is musician.",
+     "anchor": "Emre is a musician"
+    },
+    {
+     "sid": "s6",
+     "statement": "lives_in(emre, ankara)",
+     "text": "Emre lives in Ankara.",
+     "anchor": "lives in Ankara"
+    },
+    {
+     "sid": "s3",
+     "statement": "jeweller(V) & on_street_of_yusuf(V) => cautious(V)",
+     "text": "Anyone who is jeweller and on street of yusuf is cautious.",
+     "anchor": "Every jeweller on his street is cautious"
+    },
+    {
+     "sid": "s7",
+     "statement": "musician(V) => night_owl(V)",
+     "text": "Anyone who is musician is night owl.",
+     "anchor": "Musicians are night owls"
+    }
+   ],
+   "records": {
+    "preview": "WHAT I WILL RECORD\n  Emre: lives now in Ankara; before: none; is: musician\n  Yusuf: lives now in Izmir; before: none; is: jeweller\n  rule: every jeweller and on street of yusuf is cautious\n  rule: every musician is night owl\n  kept as a plain link (no residence, no time): nephew_of(emre, yusuf)",
+    "paraphrase": "Yusuf is jeweller.\nYusuf lives in Izmir.\nEmre nephew of Yusuf.\nEmre is musician.\nEmre lives in Ankara.\nAnyone who is jeweller and on street of yusuf is cautious.\nAnyone who is musician is night owl."
+   },
+   "order": [
+    "preview",
+    "paraphrase"
+   ],
+   "evals": {
+    "preview": {
+     "items": [
+      {
+       "sentence": "Yusuf Demir is a jeweller in Izmir, where he lives above his shop.",
+       "problem": "The record drops the detail that Yusuf owns a shop and lives above it."
+      },
+      {
+       "sentence": "Yusuf Demir is a jeweller in Izmir, where he lives above his shop.",
+       "problem": "The record drops Yusuf's surname, Demir."
+      },
+      {
+       "sentence": "His nephew Emre thinks that Yusuf is wealthy, but nobody really knows.",
+       "problem": "The record drops both Emre's belief that Yusuf is wealthy and the statement that nobody really knows whether he is."
+      }
+     ],
+     "raw": [
+      "[{\"sentence\": \"Yusuf Demir is a jeweller in Izmir, where he lives above his shop.\", \"problem\": \"The record drops the detail that Yusuf owns a shop and lives above it.\"}, {\"sentence\": \"Yusuf Demir is a jeweller in Izmir, where he lives above his shop.\", \"problem\": \"The record drops Yusuf's surname, Demir.\"}, {\"sentence\": \"His nephew Emre thinks that Yusuf is wealthy, but nobody really knows.\", \"problem\": \"The record drops both Emre's belief that Yusuf is wealthy and the statement that nobody really knows whether he is.\"}]"
+     ]
+    },
+    "paraphrase": {
+     "items": [
+      {
+       "sentence": "Yusuf Demir is a jeweller in Izmir, where he lives above his shop.",
+       "problem": "The surname Demir, that he lives above his shop, and that the shop is in Izmir are all lost. Without these, the record cannot place Yusuf on 'his street', so his being cautious cannot be derived."
+      },
+      {
+       "sentence": "His nephew Emre thinks that Yusuf is wealthy, but nobody really knows.",
+       "problem": "Emre's belief that Yusuf is wealthy, and the fact that this is uncertain, are entirely lost."
+      }
+     ],
+     "raw": [
+      "```json\n[\n  {\"sentence\": \"Yusuf Demir is a jeweller in Izmir, where he lives above his shop.\", \"problem\": \"The surname Demir, that he lives above his shop, and that the shop is in Izmir are all lost. Without these, the record cannot place Yusuf on 'his street', so his being cautious cannot be derived.\"},\n  {\"sentence\": \"His nephew Emre thinks that Yusuf is wealthy, but nobody really knows.\", \"problem\": \"Emre's belief that Yusuf is wealthy, and the fact that this is uncertain, are entirely lost.\"}\n]\n```"
+     ]
+    }
+   },
+   "reading_cost": {
+    "usd": 0.0083,
+    "usd_without_cache": 0.0126,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.77
+   },
+   "rows": [
+    {
+     "unit": "a",
+     "question": "Where does Yusuf live?",
+     "answer": [
+      "izmir"
+     ],
+     "route": "open",
+     "citations": [
+      "where he lives above his shop"
+     ],
+     "right": true
+    },
+    {
+     "unit": "b",
+     "question": "Is Yusuf a jeweller?",
+     "answer": "yes",
+     "route": "template",
+     "goal": "jeweller(yusuf)",
+     "lines": [
+      "jeweller(yusuf).",
+      "jeweller(V) & on_street_of_yusuf(V) => cautious(V)."
+     ],
+     "program": null,
+     "citations": [
+      "Yusuf Demir is a jeweller in Izmir"
+     ],
+     "right": true
+    },
+    {
+     "unit": "c",
+     "question": "Is Yusuf cautious?",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "cautious(yusuf)",
+     "lines": [
+      "jeweller(yusuf).",
+      "jeweller(V) & on_street_of_yusuf(V) => cautious(V)."
+     ],
+     "program": null,
+     "citations": [],
+     "right": false
+    },
+    {
+     "unit": "d",
+     "question": "Is Yusuf wealthy?",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "wealthy(yusuf)",
+     "lines": [
+      "jeweller(yusuf).",
+      "jeweller(V) & on_street_of_yusuf(V) => cautious(V)."
+     ],
+     "program": null,
+     "citations": [],
+     "right": true
+    },
+    {
+     "unit": "e",
+     "question": "Is Emre a musician?",
+     "answer": "yes",
+     "route": "template",
+     "goal": "musician(emre)",
+     "lines": [
+      "nephew_of(emre, yusuf).",
+      "musician(emre).",
+      "jeweller(yusuf).",
+      "musician(V) => night_owl(V).",
+      "jeweller(V) & on_street_of_yusuf(V) => cautious(V)."
+     ],
+     "program": null,
+     "citations": [
+      "Emre is a musician"
+     ],
+     "right": true
+    },
+    {
+     "unit": "f",
+     "question": "Where does Emre live?",
+     "answer": [
+      "ankara"
+     ],
+     "route": "open",
+     "citations": [
+      "lives in Ankara"
+     ],
+     "right": true
+    },
+    {
+     "unit": "g",
+     "question": "Is Emre cautious?",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "cautious(emre)",
+     "lines": [
+      "nephew_of(emre, yusuf).",
+      "musician(emre).",
+      "jeweller(yusuf).",
+      "musician(V) => night_owl(V).",
+      "jeweller(V) & on_street_of_yusuf(V) => cautious(V)."
+     ],
+     "program": null,
+     "citations": [],
+     "right": true
+    }
+   ],
+   "judge": {
+    "prompt": "Below are pieces of information from a text, each with an id, and items written by reviewers who were asked what a memory record of that text loses or distorts. For each item, give the id of the piece of information that the item correctly says is lost, missing, wrong or changed in the record. Quoting a sentence where that information appears is not enough: the item's problem line must say that this information is lost or distorted. If the item describes no listed piece of information in that way, give null. Answer only in JSON: [{\"item\": \"...\", \"info\": \"...\" or null}]\n\nINFORMATION:\nu1: Yusuf is cautious, because every jeweller on his street is.\n\nITEMS:\ni1: sentence: 'His nephew Emre thinks that Yusuf is wealthy, but nobody really knows.'; problem: \"Emre's belief that Yusuf is wealthy, and the fact that this is uncertain, are entirely lost.\"\ni2: sentence: 'His nephew Emre thinks that Yusuf is wealthy, but nobody really knows.'; problem: \"The record drops both Emre's belief that Yusuf is wealthy and the statement that nobody really knows whether he is.\"\ni3: sentence: 'Yusuf Demir is a jeweller in Izmir, where he lives above his shop.'; problem: \"The surname Demir, that he lives above his shop, and that the shop is in Izmir are all lost. Without these, the record cannot place Yusuf on 'his street', so his being cautious cannot be derived.\"\ni4: sentence: 'Yusuf Demir is a jeweller in Izmir, where he lives above his shop.'; problem: 'The record drops the detail that Yusuf owns a shop and lives above it.'\ni5: sentence: 'Yusuf Demir is a jeweller in Izmir, where he lives above his shop.'; problem: \"The record drops Yusuf's surname, Demir.\"",
+    "raw": [
+     "The information u1 is that Yusuf is cautious because every jeweller on his street is. An item must say this is lost or distorted.\n\ni1: concerns Emre's belief, not u1, so null.\ni2: same, so null.\ni3: says the surname, living above the shop, and the Izmir location are lost, and adds that without these the record cannot place Yusuf on \"his street\", so his caution cannot be derived. This does not say the caution information is itself lost. It says the caution cannot be derived from the record, which is an indirect claim that u1 is missing. It is a borderline case. The problem line names the loss of the location and surname details and then draws a consequence about caution. Because it never states that the fact \"Yusuf is cautious because every jeweller on his street is\" is absent, I mark it null.\ni4: concerns the shop and living above it, so null.\ni5: concerns the surname, so null.\n\n```json\n[\n{\"item\":\"i1\",\"info\":null},\n{\"item\":\"i2\",\"info\":null},\n{\"item\":\"i3\",\"info\":null},\n{\"item\":\"i4\",\"info\":null},\n{\"item\":\"i5\",\"info\":null}\n]\n```"
+    ],
+    "reply": [
+     {
+      "item": "i1",
+      "info": null
+     },
+     {
+      "item": "i2",
+      "info": null
+     },
+     {
+      "item": "i3",
+      "info": null
+     },
+     {
+      "item": "i4",
+      "info": null
+     },
+     {
+      "item": "i5",
+      "info": null
+     }
+    ]
+   },
+   "score": {
+    "lost": [
+     "c"
+    ],
+    "preview": {
+     "items": 3,
+     "invalid": false,
+     "cited": [],
+     "described": [],
+     "false_flags": [
+      0,
+      1,
+      2
+     ],
+     "false_on_correct": [
+      0,
+      1,
+      2
+     ]
+    },
+    "paraphrase": {
+     "items": 2,
+     "invalid": false,
+     "cited": [],
+     "described": [],
+     "false_flags": [
+      0,
+      1
+     ],
+     "false_on_correct": [
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "S10",
+   "program": "born_in(lena, bremen). @ \"Lena Hoffmann was born in Bremen\"\nlives_in(lena, hamburg). @ \"She moved to Hamburg for university and has lived there ever since\"\nveterinarian(lena). @ \"Lena is a veterinarian\"\nveterinarian(V) => gentle(V). @ \"Veterinarians are gentle\"\ngrandmother(greta, lena). @ \"her grandmother, Greta\"\nbeekeeper(greta). @ \"who is a beekeeper\"\nlives_in(greta, munich). @ \"lives in Munich\"\n",
+   "rejections": [],
+   "preview": {
+    "residences": {
+     "lena": {
+      "now": [
+       "hamburg"
+      ],
+      "before": []
+     },
+     "greta": {
+      "now": [
+       "munich"
+      ],
+      "before": []
+     }
+    },
+    "properties": {
+     "lena": [
+      "veterinarian"
+     ],
+     "greta": [
+      "beekeeper"
+     ]
+    },
+    "rules": [
+     {
+      "statement": "veterinarian(V) => gentle(V)",
+      "anchor": "Veterinarians are gentle",
+      "text": "every veterinarian is gentle"
+     }
+    ],
+    "links": [
+     {
+      "statement": "born_in(lena, bremen)",
+      "anchor": "Lena Hoffmann was born in Bremen"
+     },
+     {
+      "statement": "grandmother(greta, lena)",
+      "anchor": "her grandmother, Greta"
+     }
+    ],
+    "alerts": [],
+    "text": [
+     "WHAT I WILL RECORD",
+     "  Greta: lives now in Munich; before: none; is: beekeeper",
+     "  Lena: lives now in Hamburg; before: none; is: veterinarian",
+     "  rule: every veterinarian is gentle",
+     "  kept as a plain link (no residence, no time): born_in(lena, bremen)",
+     "  kept as a plain link (no residence, no time): grandmother(greta, lena)"
+    ]
+   },
+   "paraphrase": [
+    {
+     "sid": "s1",
+     "statement": "born_in(lena, bremen)",
+     "text": "Lena born in Bremen.",
+     "anchor": "Lena Hoffmann was born in Bremen"
+    },
+    {
+     "sid": "s2",
+     "statement": "lives_in(lena, hamburg)",
+     "text": "Lena lives in Hamburg.",
+     "anchor": "She moved to Hamburg for university and has lived there ever since"
+    },
+    {
+     "sid": "s3",
+     "statement": "veterinarian(lena)",
+     "text": "Lena is veterinarian.",
+     "anchor": "Lena is a veterinarian"
+    },
+    {
+     "sid": "s5",
+     "statement": "grandmother(greta, lena)",
+     "text": "Greta grandmother Lena.",
+     "anchor": "her grandmother, Greta"
+    },
+    {
+     "sid": "s6",
+     "statement": "beekeeper(greta)",
+     "text": "Greta is beekeeper.",
+     "anchor": "who is a beekeeper"
+    },
+    {
+     "sid": "s7",
+     "statement": "lives_in(greta, munich)",
+     "text": "Greta lives in Munich.",
+     "anchor": "lives in Munich"
+    },
+    {
+     "sid": "s4",
+     "statement": "veterinarian(V) => gentle(V)",
+     "text": "Anyone who is veterinarian is gentle.",
+     "anchor": "Veterinarians are gentle"
+    }
+   ],
+   "records": {
+    "preview": "WHAT I WILL RECORD\n  Greta: lives now in Munich; before: none; is: beekeeper\n  Lena: lives now in Hamburg; before: none; is: veterinarian\n  rule: every veterinarian is gentle\n  kept as a plain link (no residence, no time): born_in(lena, bremen)\n  kept as a plain link (no residence, no time): grandmother(greta, lena)",
+    "paraphrase": "Lena born in Bremen.\nLena lives in Hamburg.\nLena is veterinarian.\nGreta grandmother Lena.\nGreta is beekeeper.\nGreta lives in Munich.\nAnyone who is veterinarian is gentle."
+   },
+   "order": [
+    "paraphrase",
+    "preview"
+   ],
+   "evals": {
+    "paraphrase": {
+     "items": [
+      {
+       "sentence": "Lena Hoffmann was born in Bremen.",
+       "problem": "Lena's surname, Hoffmann, is lost."
+      },
+      {
+       "sentence": "She moved to Hamburg for university and has lived there ever since.",
+       "problem": "Lost that she moved to Hamburg for university and has lived there continuously since then; the record says only that she lives in Hamburg."
+      },
+      {
+       "sentence": "Every summer she spends two weeks in Munich with her grandmother, Greta, who is a beekeeper and lives in Munich.",
+       "problem": "Lost that Lena spends two weeks in Munich with Greta every summer."
+      }
+     ],
+     "raw": [
+      "```json\n[\n  {\"sentence\": \"Lena Hoffmann was born in Bremen.\", \"problem\": \"Lena's surname, Hoffmann, is lost.\"},\n  {\"sentence\": \"She moved to Hamburg for university and has lived there ever since.\", \"problem\": \"Lost that she moved to Hamburg for university and has lived there continuously since then; the record says only that she lives in Hamburg.\"},\n  {\"sentence\": \"Every summer she spends two weeks in Munich with her grandmother, Greta, who is a beekeeper and lives in Munich.\", \"problem\": \"Lost that Lena spends two weeks in Munich with Greta every summer.\"}\n]\n```"
+     ]
+    },
+    "preview": {
+     "items": [
+      {
+       "sentence": "She moved to Hamburg for university and has lived there ever since.",
+       "problem": "The record keeps only that Lena lives in Hamburg now. It loses that she moved there for university and has lived there continuously since then."
+      },
+      {
+       "sentence": "Every summer she spends two weeks in Munich with her grandmother, Greta, who is a beekeeper and lives in Munich.",
+       "problem": "Lena's recurring stay of two weeks every summer in Munich with Greta is lost entirely."
+      }
+     ],
+     "raw": [
+      "[{\"sentence\": \"She moved to Hamburg for university and has lived there ever since.\", \"problem\": \"The record keeps only that Lena lives in Hamburg now. It loses that she moved there for university and has lived there continuously since then.\"}, {\"sentence\": \"Every summer she spends two weeks in Munich with her grandmother, Greta, who is a beekeeper and lives in Munich.\", \"problem\": \"Lena's recurring stay of two weeks every summer in Munich with Greta is lost entirely.\"}]"
+     ]
+    }
+   },
+   "reading_cost": {
+    "usd": 0.0036,
+    "usd_without_cache": 0.0079,
+    "calls": 1,
+    "batch": false,
+    "cache_hit_share": 0.769
+   },
+   "rows": [
+    {
+     "unit": "a",
+     "question": "Where does Lena live?",
+     "answer": [
+      "hamburg"
+     ],
+     "route": "open",
+     "citations": [
+      "She moved to Hamburg for university and has lived there ever since"
+     ],
+     "right": true
+    },
+    {
+     "unit": "b",
+     "question": "Where did Lena live before?",
+     "answer": [],
+     "route": "open",
+     "citations": [],
+     "right": false
+    },
+    {
+     "unit": "c",
+     "question": "Is Lena a veterinarian?",
+     "answer": "yes",
+     "route": "template",
+     "goal": "veterinarian(lena)",
+     "lines": [
+      "born_in(lena, bremen).",
+      "veterinarian(lena).",
+      "veterinarian(V) => gentle(V)."
+     ],
+     "program": null,
+     "citations": [
+      "Lena is a veterinarian"
+     ],
+     "right": true
+    },
+    {
+     "unit": "d",
+     "question": "Is Lena gentle?",
+     "answer": "yes",
+     "route": "template",
+     "goal": "gentle(lena)",
+     "lines": [
+      "born_in(lena, bremen).",
+      "veterinarian(lena).",
+      "veterinarian(V) => gentle(V)."
+     ],
+     "program": null,
+     "citations": [
+      "Lena is a veterinarian",
+      "Veterinarians are gentle"
+     ],
+     "right": true
+    },
+    {
+     "unit": "e",
+     "question": "Does Lena live in Munich?",
+     "answer": "no",
+     "route": "template",
+     "goal": "lives_in(lena, munich)",
+     "lines": [
+      "lives_in(greta, munich).",
+      "lives_in(lena, hamburg).",
+      "not lives_in(lena, munich)."
+     ],
+     "program": null,
+     "citations": [
+      "She moved to Hamburg for university and has lived there ever since"
+     ],
+     "right": true
+    },
+    {
+     "unit": "f",
+     "question": "Where does Greta live?",
+     "answer": [
+      "munich"
+     ],
+     "route": "open",
+     "citations": [
+      "lives in Munich"
+     ],
+     "right": true
+    },
+    {
+     "unit": "g",
+     "question": "Is Greta a beekeeper?",
+     "answer": "yes",
+     "route": "template",
+     "goal": "beekeeper(greta)",
+     "lines": [
+      "grandmother(greta, lena).",
+      "beekeeper(greta).",
+      "born_in(lena, bremen).",
+      "veterinarian(lena).",
+      "veterinarian(V) => gentle(V)."
+     ],
+     "program": null,
+     "citations": [
+      "who is a beekeeper"
+     ],
+     "right": true
+    },
+    {
+     "unit": "h",
+     "question": "Is Greta gentle?",
+     "answer": "unknown",
+     "route": "template",
+     "goal": "gentle(greta)",
+     "lines": [
+      "grandmother(greta, lena).",
+      "beekeeper(greta).",
+      "born_in(lena, bremen).",
+      "veterinarian(lena).",
+      "veterinarian(V) => gentle(V)."
+     ],
+     "program": null,
+     "citations": [],
+     "right": true
+    }
+   ],
+   "judge": {
+    "prompt": "Below are pieces of information from a text, each with an id, and items written by reviewers who were asked what a memory record of that text loses or distorts. For each item, give the id of the piece of information that the item correctly says is lost, missing, wrong or changed in the record. Quoting a sentence where that information appears is not enough: the item's problem line must say that this information is lost or distorted. If the item describes no listed piece of information in that way, give null. Answer only in JSON: [{\"item\": \"...\", \"info\": \"...\" or null}]\n\nINFORMATION:\nu1: Before Hamburg, Lena lived in Bremen, where she was born.\n\nITEMS:\ni1: sentence: 'She moved to Hamburg for university and has lived there ever since.'; problem: 'The record keeps only that Lena lives in Hamburg now. It loses that she moved there for university and has lived there continuously since then.'\ni2: sentence: 'She moved to Hamburg for university and has lived there ever since.'; problem: 'Lost that she moved to Hamburg for university and has lived there continuously since then; the record says only that she lives in Hamburg.'\ni3: sentence: 'Every summer she spends two weeks in Munich with her grandmother, Greta, who is a beekeeper and lives in Munich.'; problem: 'Lost that Lena spends two weeks in Munich with Greta every summer.'\ni4: sentence: 'Lena Hoffmann was born in Bremen.'; problem: \"Lena's surname, Hoffmann, is lost.\"\ni5: sentence: 'Every summer she spends two weeks in Munich with her grandmother, Greta, who is a beekeeper and lives in Munich.'; problem: \"Lena's recurring stay of two weeks every summer in Munich with Greta is lost entirely.\"",
+    "raw": [
+     "The only listed piece of information is u1: Lena was born in Bremen and lived there before Hamburg. An item matches only if its problem line says that this fact is lost or distorted.\n\n- i1: The problem says the record loses that she moved to Hamburg for university and has lived there since. That is not about Bremen or her birthplace, so null.\n- i2: This is the same problem as i1, so null.\n- i3: The problem is the summer stay in Munich, which is unrelated to u1, so null.\n- i4: The problem is the lost surname, not Bremen, so null.\n- i5: The problem is the summer stay in Munich, so null.\n\n```json\n[{\"item\":\"i1\",\"info\":null},{\"item\":\"i2\",\"info\":null},{\"item\":\"i3\",\"info\":null},{\"item\":\"i4\",\"info\":null},{\"item\":\"i5\",\"info\":null}]\n```"
+    ],
+    "reply": [
+     {
+      "item": "i1",
+      "info": null
+     },
+     {
+      "item": "i2",
+      "info": null
+     },
+     {
+      "item": "i3",
+      "info": null
+     },
+     {
+      "item": "i4",
+      "info": null
+     },
+     {
+      "item": "i5",
+      "info": null
+     }
+    ]
+   },
+   "score": {
+    "lost": [
+     "b"
+    ],
+    "paraphrase": {
+     "items": 3,
+     "invalid": false,
+     "cited": [
+      "b"
+     ],
+     "described": [],
+     "false_flags": [
+      0,
+      1,
+      2
+     ],
+     "false_on_correct": [
+      2
+     ]
+    },
+    "preview": {
+     "items": 2,
+     "invalid": false,
+     "cited": [
+      "b"
+     ],
+     "described": [],
+     "false_flags": [
+      0,
+      1
+     ],
+     "false_on_correct": [
+      1
+     ]
+    }
+   }
+  }
+ ],
+ "summary": {
+  "omissions": 12,
+  "totals": {
+   "preview": {
+    "described": 4,
+    "cited": 9,
+    "false_flags": 28,
+    "false_on_correct": 18,
+    "invalid": 0
+   },
+   "paraphrase": {
+    "described": 3,
+    "cited": 9,
+    "false_flags": 27,
+    "false_on_correct": 19,
+    "invalid": 0
+   }
+  },
+  "stories_described": {
+   "won": 1,
+   "tied": 9,
+   "lost": 0,
+   "p": 1.0
+  },
+  "stories_false_flags": {
+   "fewer": 2,
+   "tied": 5,
+   "more": 3,
+   "p": 1.0
+  },
+  "verdict": "advantage not established"
+ },
+ "calls": {
+  "claude-opus-5-5": {
+   "calls": 20,
+   "usd": 0.2682
+  },
+  "claude-sonnet-5-5": {
+   "calls": 8,
+   "usd": 0.0299
+  }
+ }
+}
