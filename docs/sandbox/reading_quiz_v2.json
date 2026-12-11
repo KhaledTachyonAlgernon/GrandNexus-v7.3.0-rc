@@ -1,0 +1,29 @@
+{
+ "name": "reading quiz v2, The Bakery by the Old Port (track 2 preview trial, sandbox, logbook 172)",
+ "author": "Claude (claude-opus-5-5), written 2026-12-11 for this trial; original text, never told to GrandNexus before the run",
+ "story": "Omar Haddad spent the first eight years of his life in Tunis. When his father found work abroad, the family moved to Marseille, and Omar has lived there ever since. He trained as a pharmacist but gave it up after two years; today he runs a small bakery near the old port. Bakers are early risers, and the street outside his shop is still dark when the first loaves come out.\n\nHis sister Salma lives in Lyon, although the company she works for has its registered office in Paris. Her husband, Karim, is a nurse at a children's hospital. Every summer Karim and Salma spend a week in Tunis with their cousins, and Omar sends a box of almond pastries with them.",
+ "questions": [
+  {"id": "E1", "kind": "explicit", "question": "Where does Salma live?", "expected": ["lyon"],
+   "justification": ["His sister Salma lives in Lyon"], "control": true},
+  {"id": "E2", "kind": "explicit", "question": "Is Karim a nurse?", "expected": "yes",
+   "justification": ["Her husband, Karim, is a nurse at a children's hospital."], "control": true},
+  {"id": "D1", "kind": "deduction", "question": "Is Omar an early riser?", "expected": "yes",
+   "justification": ["today he runs a small bakery near the old port", "Bakers are early risers"]},
+  {"id": "D2", "kind": "deduction", "question": "Does Salma live in Paris?", "expected": "no",
+   "justification": ["His sister Salma lives in Lyon, although the company she works for has its registered office in Paris."],
+   "control": true,
+   "note": "Debatable key: 'no' uses GrandNexus's one-city-at-a-time convention (logbook 123); a company's registered office is not her residence (ontology v3)."},
+  {"id": "T1", "kind": "time", "question": "Where did Omar live before?", "expected": ["tunis"],
+   "justification": ["Omar Haddad spent the first eight years of his life in Tunis.", "the family moved to Marseille, and Omar has lived there ever since"]},
+  {"id": "T2", "kind": "time", "question": "Where does Omar live?", "expected": ["marseille"],
+   "justification": ["the family moved to Marseille, and Omar has lived there ever since"]},
+  {"id": "T3", "kind": "time", "question": "Is Omar a pharmacist?", "expected": "no",
+   "justification": ["He trained as a pharmacist but gave it up after two years"],
+   "note": "Debatable key: he gave up the trade, so he is not a pharmacist now; a reader who counts the training as a lasting qualification could answer yes."},
+  {"id": "U1", "kind": "undetermined", "question": "Is Karim an early riser?", "expected": "unknown",
+   "missing": "Only bakers are said to be early risers; Karim is a nurse, and nothing says whether he rises early."},
+  {"id": "U2", "kind": "undetermined", "question": "Does Karim live in Tunis?", "expected": "unknown",
+   "missing": "Karim's residence is never told: a week each summer in Tunis is a stay, and his wife's city is not said to be his.",
+   "trap": ["Every summer Karim and Salma spend a week in Tunis with their cousins"]}
+ ]
+}
