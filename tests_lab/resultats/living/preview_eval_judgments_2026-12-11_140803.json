@@ -1,0 +1,347 @@
+{
+ "judgments_sha": "bc97193437113f69",
+ "judgments": [
+  {
+   "id": "S01",
+   "evals": {
+    "preview": [
+     {
+      "sentence": "Ingrid Sorensen grew up in Aarhus and studied there until she was twenty-two.",
+      "problem": "The record lists Ingrid's previous residence as 'none' and keeps Aarhus only as a timeless link, so her former residence in Aarhus is lost."
+     },
+     {
+      "sentence": "Ingrid Sorensen grew up in Aarhus and studied there until she was twenty-two.",
+      "problem": "The time bound 'until she was twenty-two' is dropped."
+     },
+     {
+      "sentence": "Ingrid Sorensen grew up in Aarhus and studied there until she was twenty-two.",
+      "problem": "Her surname, Sorensen, is lost."
+     },
+     {
+      "sentence": "After her degree she moved to Copenhagen, where she has lived for the past nine years.",
+      "problem": "The nine-year duration is lost."
+     },
+     {
+      "sentence": "After her degree she moved to Copenhagen, where she has lived for the past nine years.",
+      "problem": "The move from Aarhus to Copenhagen after her degree is lost, and 'before: none' contradicts it."
+     },
+     {
+      "sentence": "Lars plans to move to Oslo next spring, once his apprenticeship ends.",
+      "problem": "The planned timing, 'next spring', is lost."
+     },
+     {
+      "sentence": "Lars plans to move to Oslo next spring, once his apprenticeship ends.",
+      "problem": "The condition that the move follows the end of his apprenticeship is lost, along with the fact that he is currently an apprentice."
+     }
+    ],
+    "paraphrase": [
+     {
+      "sentence": "Ingrid Sorensen grew up in Aarhus and studied there until she was twenty-two.",
+      "problem": "The record drops her surname 'Sorensen' and that she studied in Aarhus until age twenty-two."
+     },
+     {
+      "sentence": "After her degree she moved to Copenhagen, where she has lived for the past nine years.",
+      "problem": "The record drops that she earned a degree, that she moved to Copenhagen after it, and that she has lived there for nine years."
+     },
+     {
+      "sentence": "Lars plans to move to Oslo next spring, once his apprenticeship ends.",
+      "problem": "The record drops the timing (next spring), the condition (once his apprenticeship ends) and that Lars is doing an apprenticeship."
+     }
+    ]
+   }
+  },
+  {
+   "id": "S02",
+   "evals": {
+    "paraphrase": [
+     {
+      "sentence": "Mateo Rivas worked for fifteen years as a fisherman in Vigo.",
+      "problem": "The surname Rivas, the fifteen-year duration, and that he fished in Vigo are all lost."
+     },
+     {
+      "sentence": "Three years ago he sold his boat and opened a guesthouse, and today he is an innkeeper.",
+      "problem": "The timing (three years ago), the sale of his boat, and the opening of a guesthouse are lost."
+     },
+     {
+      "sentence": "He still lives in Vigo, in the house where he was born.",
+      "problem": "That he lives in the house where he was born, and has always lived in Vigo, is lost."
+     },
+     {
+      "sentence": "Every winter Mateo spends a month in Seville with his daughter Lucia, who is a cellist.",
+      "problem": "The one-month length of the stay and that he spends it with Lucia are lost."
+     }
+    ],
+    "preview": [
+     {
+      "sentence": "Mateo Rivas worked for fifteen years as a fisherman in Vigo.",
+      "problem": "The record keeps only 'former fisherman' and loses the fifteen-year duration, that he fished in Vigo, and his surname Rivas."
+     },
+     {
+      "sentence": "Three years ago he sold his boat and opened a guesthouse, and today he is an innkeeper.",
+      "problem": "The record loses the timing of the change (three years ago), the sale of his boat, and that he opened a guesthouse."
+     },
+     {
+      "sentence": "He still lives in Vigo, in the house where he was born.",
+      "problem": "'before: none' contradicts 'still lives', which means he lived in Vigo before too; that he was born in Vigo, in that same house, is also lost."
+     },
+     {
+      "sentence": "Every winter Mateo spends a month in Seville with his daughter Lucia, who is a cellist.",
+      "problem": "The record loses the one-month length of the stay and that he spends it with Lucia."
+     }
+    ]
+   }
+  },
+  {
+   "id": "S03",
+   "evals": {
+    "preview": [
+     {
+      "sentence": "Priya Nair lives in Leeds.",
+      "problem": "Her surname 'Nair' is lost; the record only identifies her as 'Priya'."
+     },
+     {
+      "sentence": "The design agency she founded is registered in London, and she goes there twice a month for meetings.",
+      "problem": "The frequency 'twice a month' is lost; goes_to_for_meetings(priya, london) does not say how often she goes."
+     },
+     {
+      "sentence": "Her neighbour Colin believes that Priya is a painter, because he once saw her carrying canvases.",
+      "problem": "The causal link is lost: the belief and the sighting are stored as separate links, so the record no longer says that seeing her carry canvases is why Colin believes she is a painter."
+     }
+    ],
+    "paraphrase": [
+     {
+      "sentence": "Priya Nair lives in Leeds.",
+      "problem": "Her surname 'Nair' is dropped; the record only has 'Priya'."
+     },
+     {
+      "sentence": "The design agency she founded is registered in London, and she goes there twice a month for meetings.",
+      "problem": "The frequency 'twice a month' is lost."
+     },
+     {
+      "sentence": "Typographers are precise.",
+      "problem": "A general statement about typographers is turned into an exceptionless universal rule ('Anyone who is typographer is precise')."
+     },
+     {
+      "sentence": "Her neighbour Colin believes that Priya is a painter, because he once saw her carrying canvases.",
+      "problem": "The causal link is lost: the record does not say that seeing the canvases is why Colin holds the belief."
+     },
+     {
+      "sentence": "Her neighbour Colin believes that Priya is a painter, because he once saw her carrying canvases.",
+      "problem": "'Once' is lost, so it is no longer clear this was a single occasion."
+     }
+    ]
+   }
+  },
+  {
+   "id": "S04",
+   "evals": {
+    "paraphrase": [
+     {
+      "sentence": "Before she settled in Ghent last year, Hanna Visser had lived in Utrecht for most of her adult life.",
+      "problem": "The record keeps only that Hanna lives in Ghent. It loses that she lived in Utrecht for most of her adult life, that she moved to Ghent last year, and her surname, Visser."
+     },
+     {
+      "sentence": "For a while her colleagues believed she was Belgian, but in fact she is Dutch.",
+      "problem": "The record keeps that she is Dutch but loses that her colleagues believed for a while that she was Belgian."
+     },
+     {
+      "sentence": "Midwives are calm.",
+      "problem": "The record turns a generic statement into a strict universal rule ('Anyone who is midwife is calm'), which allows no exceptions."
+     }
+    ],
+    "preview": [
+     {
+      "sentence": "Before she settled in Ghent last year, Hanna Visser had lived in Utrecht for most of her adult life.",
+      "problem": "Her prior residence in Utrecht (most of her adult life) is lost; the record says 'before: none'."
+     },
+     {
+      "sentence": "Before she settled in Ghent last year, Hanna Visser had lived in Utrecht for most of her adult life.",
+      "problem": "The time she moved to Ghent ('last year') and her surname 'Visser' are lost."
+     },
+     {
+      "sentence": "For a while her colleagues believed she was Belgian, but in fact she is Dutch.",
+      "problem": "The fact that her colleagues for a while believed she was Belgian is lost; only 'dutch' is kept."
+     }
+    ]
+   }
+  },
+  {
+   "id": "S05",
+   "evals": {
+    "preview": [
+     {
+      "sentence": "Every pilot of that airline is fluent in Arabic and English.",
+      "problem": "The rule drops the airline it applies to (the cargo airline), so it now covers every pilot who flies for any company, including Samir at the charter company."
+     },
+     {
+      "sentence": "His cousin Samir is also a pilot, but he flies for a small charter company.",
+      "problem": "The detail that the charter company is small is lost."
+     },
+     {
+      "sentence": "Next year Tariq intends to move to Dubai to be closer to his parents.",
+      "problem": "The timing ('next year') is lost."
+     },
+     {
+      "sentence": "Next year Tariq intends to move to Dubai to be closer to his parents.",
+      "problem": "The reason for the move (to be closer to his parents) is lost."
+     }
+    ],
+    "paraphrase": [
+     {
+      "sentence": "Every pilot of that airline is fluent in Arabic and English.",
+      "problem": "The rule drops the restriction to Tariq's cargo airline, so it wrongly applies to any pilot who flies for any company, including Samir."
+     },
+     {
+      "sentence": "Next year Tariq intends to move to Dubai to be closer to his parents.",
+      "problem": "The timing 'next year' and the reason (to be closer to his parents) are lost."
+     },
+     {
+      "sentence": "His cousin Samir is also a pilot, but he flies for a small charter company.",
+      "problem": "The detail that the charter company is small is lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "S06",
+   "evals": {
+    "paraphrase": [
+     {
+      "sentence": "Elena Petrova and her husband, Dmitri, live in Varna.",
+      "problem": "Elena's surname 'Petrova' is lost; the record refers to her only as 'Elena'."
+     },
+     {
+      "sentence": "She teaches mathematics at the local school.",
+      "problem": "Her workplace, the local school (in Varna), is lost; the record only says she is a mathematics teacher."
+     },
+     {
+      "sentence": "Each August they rent a cottage in Burgas for three weeks.",
+      "problem": "Entirely lost: the record has nothing about their yearly three-week August cottage rental in Burgas."
+     }
+    ],
+    "preview": [
+     {
+      "sentence": "Elena Petrova and her husband, Dmitri, live in Varna.",
+      "problem": "Elena's surname 'Petrova' is lost; she is recorded only as 'Elena'."
+     },
+     {
+      "sentence": "She teaches mathematics at the local school.",
+      "problem": "The record keeps 'mathematics teacher' but loses that she teaches at the local school."
+     },
+     {
+      "sentence": "Each August they rent a cottage in Burgas for three weeks.",
+      "problem": "The yearly three-week August cottage rental in Burgas is lost entirely."
+     }
+    ]
+   }
+  },
+  {
+   "id": "S07",
+   "evals": {
+    "preview": [
+     {
+      "sentence": "Amara Okeke used to be a nurse, but she retrained and is now a software engineer.",
+      "problem": "The record keeps only her current job, so it loses that she was formerly a nurse and retrained, and it drops her surname Okeke."
+     },
+     {
+      "sentence": "She lived in Lagos until 2019 and then moved to Accra for a new job.",
+      "problem": "'before: none' wrongly says she had no prior residence, losing that she lived in Lagos until 2019 and moved to Accra in 2019 for a new job."
+     }
+    ],
+    "paraphrase": [
+     {
+      "sentence": "Amara Okeke used to be a nurse, but she retrained and is now a software engineer.",
+      "problem": "The record drops that Amara used to be a nurse, that she retrained, and her surname Okeke."
+     },
+     {
+      "sentence": "She lived in Lagos until 2019 and then moved to Accra for a new job.",
+      "problem": "The record drops that she lived in Lagos until 2019, the year of the move, and that she moved for a new job."
+     }
+    ]
+   }
+  },
+  {
+   "id": "S08",
+   "evals": {
+    "paraphrase": [
+     {
+      "sentence": "The mountain guides of the Valdor hut are all certified, except Bruno, who is still in training.",
+      "problem": "The source names Bruno as the only exception, but the rule ties the exception to being in training, so any other Valdor guide in training would no longer be derivable as certified."
+     },
+     {
+      "sentence": "Chiara's office, where she meets her clients, is in Chamonix.",
+      "problem": "Her office where she meets clients becomes a generic 'address' in Chamonix, which could be read as a residence and conflict with her living in Courmayeur."
+     }
+    ],
+    "preview": [
+     {
+      "sentence": "The mountain guides of the Valdor hut are all certified, except Bruno, who is still in training.",
+      "problem": "The source makes Bruno the only uncertified guide, but the record's rule only covers guides not in training, so it no longer implies that every other guide is certified."
+     },
+     {
+      "sentence": "Chiara's office, where she meets her clients, is in Chamonix.",
+      "problem": "The record reduces this to a generic 'has_address_in' link and drops that Chamonix is her office, where she meets clients."
+     }
+    ]
+   }
+  },
+  {
+   "id": "S09",
+   "evals": {
+    "preview": [
+     {
+      "sentence": "Yusuf Demir is a jeweller in Izmir, where he lives above his shop.",
+      "problem": "The record drops the detail that Yusuf owns a shop and lives above it."
+     },
+     {
+      "sentence": "Yusuf Demir is a jeweller in Izmir, where he lives above his shop.",
+      "problem": "The record drops Yusuf's surname, Demir."
+     },
+     {
+      "sentence": "His nephew Emre thinks that Yusuf is wealthy, but nobody really knows.",
+      "problem": "The record drops both Emre's belief that Yusuf is wealthy and the statement that nobody really knows whether he is."
+     }
+    ],
+    "paraphrase": [
+     {
+      "sentence": "Yusuf Demir is a jeweller in Izmir, where he lives above his shop.",
+      "problem": "The surname Demir, that he lives above his shop, and that the shop is in Izmir are all lost. Without these, the record cannot place Yusuf on 'his street', so his being cautious cannot be derived."
+     },
+     {
+      "sentence": "His nephew Emre thinks that Yusuf is wealthy, but nobody really knows.",
+      "problem": "Emre's belief that Yusuf is wealthy, and the fact that this is uncertain, are entirely lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "S10",
+   "evals": {
+    "paraphrase": [
+     {
+      "sentence": "Lena Hoffmann was born in Bremen.",
+      "problem": "Lena's surname, Hoffmann, is lost."
+     },
+     {
+      "sentence": "She moved to Hamburg for university and has lived there ever since.",
+      "problem": "Lost that she moved to Hamburg for university and has lived there continuously since then; the record says only that she lives in Hamburg."
+     },
+     {
+      "sentence": "Every summer she spends two weeks in Munich with her grandmother, Greta, who is a beekeeper and lives in Munich.",
+      "problem": "Lost that Lena spends two weeks in Munich with Greta every summer."
+     }
+    ],
+    "preview": [
+     {
+      "sentence": "She moved to Hamburg for university and has lived there ever since.",
+      "problem": "The record keeps only that Lena lives in Hamburg now. It loses that she moved there for university and has lived there continuously since then."
+     },
+     {
+      "sentence": "Every summer she spends two weeks in Munich with her grandmother, Greta, who is a beekeeper and lives in Munich.",
+      "problem": "Lena's recurring stay of two weeks every summer in Munich with Greta is lost entirely."
+     }
+    ]
+   }
+  }
+ ]
+}
