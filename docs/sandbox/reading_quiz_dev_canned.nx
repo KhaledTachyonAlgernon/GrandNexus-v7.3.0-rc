@@ -1,0 +1,4 @@
+lives_in(ann, lyon). @ "Ann lived in Lyon for years"
+lives_in(ann, marseille). @ "she moved to Marseille"
+pilot(V) => calm(V). @ "Pilots are always calm"
+pilot(hugo). @ "Hugo is a pilot"
