@@ -98,7 +98,7 @@ def shadow_memory(lm):
     """A copy of the living memory built the same way (Memory class, replay of the told programs, sessions kept)."""
     from grandnexus.memory.living import Memory
     from grandnexus.nexus_logic import parse
-    m = Memory(reach=lm.repair >= 1)
+    m = Memory(reach=lm.repair >= 1, former=lm.repair >= 2, names=lm.repair >= 2)   # logbook 176: same flags
     started = False
     for e in lm.journal:
         if e[0] == "session":
@@ -141,6 +141,8 @@ def preview(lm, text: str, prog) -> dict:
         a, anchor = lit.atom, prog.anchors.get(sid)
         if len(a.args) == 1:
             props.setdefault(a.args[0], []).append(("not " if lit.neg else "") + nice(a.pred))
+        elif a.pred == "lived_in" and len(a.args) == 2 and lm.repair >= 2 and not lit.neg:
+            pass                                       # logbook 176: a told former residence, shown under "before"
         elif a.pred == "lives_in" and len(a.args) == 2:
             if lit.neg:
                 links.append({"statement": str(lit), "anchor": anchor, "note": "told negation of a residence"})

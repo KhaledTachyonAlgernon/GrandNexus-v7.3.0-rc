@@ -14,6 +14,7 @@ from __future__ import annotations
 import re
 import uuid
 from collections import defaultdict
+from dataclasses import replace
 
 ATOM = re.compile(r"^(not )?(\w+)\((\w+),(\w+)\)$")
 
@@ -215,7 +216,18 @@ ONTOLOGY_V3 = ONTOLOGY_V2 + """
   lives_in(person, city). A postal, mailing, work or business address is not residence and does not change where the
   person lives: never write lives_in for it (use another name, such as has_address_in(person, city)). A question
   about residence (still, now, any wording) is asked with lives_in(person, city)."""
-ONTOLOGIES = {1: ONTOLOGY_V1, 2: ONTOLOGY_V2, 3: ONTOLOGY_V3}   # 3: logbook 120 (the n°119 diagnosis)
+ONTOLOGY_V4 = ONTOLOGY_V3 + """
+- A place where the person lived BEFORE and no longer lives (grew up in, was born and raised in, lived there until,
+  used to live in, came from, left, before moving or settling elsewhere) is a former residence: lived_in(person, city).
+  Write it as well as the current residence, which stays lives_in. Living somewhere now, even for many years ("has
+  lived there for nine years", "still lives"), is lives_in, never lived_in. Never put the time in the name
+  (no lived_in_before, grew_up_in, born_in for a former residence).
+- A person is named by their first name when the text gives only that, and by first_last when the text gives the full
+  name (tariq_aziz for Tariq Aziz). A later mention of the same person (first name, surname, title, pronoun) reuses that
+  same name, also from memory. Two different people who share a first name or a surname keep two different names
+  (anna_berg, anna_lund)."""
+ONTOLOGIES = {1: ONTOLOGY_V1, 2: ONTOLOGY_V2, 3: ONTOLOGY_V3,   # 3: logbook 120 (the n°119 diagnosis)
+              4: ONTOLOGY_V4}                                   # 4: logbook 176 (sandbox: former residences, names)
 
 
 def _line_key(line: str) -> str:
@@ -228,12 +240,19 @@ def explain_event(epi, e, field: str) -> list:
     the told events: its own for a told event; for the derived negation of a former value, the superseded event's and
     the superseding event's, in that order. Missing links give []."""
     md = e.metadata or {}
-    if not md.get("derived"):
+    if not md.get("derived") or md.get("former"):            # a told event, or a told former residence (logbook 176)
         return [md[field]] if md.get(field) is not None else []
     old = epi.events.get(md.get("superseded_event"))
     new = epi.events.get((old.metadata or {}).get("superseded_by")) if old is not None else None
     out = [x.metadata.get(field) for x in (old, new) if x is not None and (x.metadata or {}).get(field) is not None]
     return out if len(out) == 2 else []
+
+
+def _rename(lit, rn: dict):
+    """Logbook 176: a literal with its constants renamed (rn: old -> new)."""
+    if not rn or not any(a in rn for a in lit.atom.args):
+        return lit
+    return replace(lit, atom=replace(lit.atom, args=tuple(rn.get(a, a) for a in lit.atom.args)))
 
 
 def node(x: str) -> str:
@@ -331,15 +350,22 @@ class Memory:
     """Structured memory fed by nx programs: graph engine for categories and rules, repaired episodic memory for
     residence (succession), and the plain structures of the trivial control."""
 
-    def __init__(self, reach: bool = False) -> None:
+    def __init__(self, reach: bool = False, former: bool = False, names: bool = False) -> None:
         """reach (logbook 120): a rule with several conditions also links each condition's name to its conclusion's,
         and a question about a person retrieves everything reachable from that person in the graph (up to REACH_DEPTH
         links) instead of the paths of at most 3 links to the name asked. n°119: a chain of 4 links (lucas, pilot,
         traveler, curious, not lazy) and a rule with two conditions (patient & person => not rude) were never
-        retrieved. False: the retrieval of logbook 82-119, unchanged."""
+        retrieved. False: the retrieval of logbook 82-119, unchanged.
+        former (logbook 176, sandbox): lived_in(person, city) is a told former residence, stored as an episodic event
+        "not lives_in(person, city)" that answers "Where did X live before?" and cites its own sentence; a later
+        lives_in(person, city) for that city closes it (back to an old value, logbook 77).
+        names (logbook 176, sandbox): a bare one-word person name (tariq) that is one word of exactly one stored
+        person's full name (tariq_aziz) is that person, when stored and when asked; two or more such persons: the name
+        is ambiguous (never merged when stored; a question about it is not decided)."""
         from grandnexus.graph.graph_engine import InMemoryGraphEngine
         from grandnexus.memory.episodic import EpisodicMemory, EpisodicMemoryConfig
-        self.reach = reach
+        self.reach, self.former, self.names = reach, former, names
+        self.persons: set = set()                  # logbook 176: constants used as a person (subject of a residence or a role)
         self.graph = InMemoryGraphEngine()
         self.epi = EpisodicMemory(EpisodicMemoryConfig(single_valued_relations={"lives_in": "not lives_in({subject}, {value})"}))
         self.episode = None
@@ -374,13 +400,19 @@ class Memory:
         (source, its anchored quote) so that a verdict can cite the sentence and its session. None: no provenance."""
         def src(sid):
             return None if source is None else (source, prog.anchors.get(sid))
+        rn = self._renaming(prog) if self.names else {}
         for lit, sid, knowledge in prog.facts:
             if knowledge:
                 continue
+            lit = _rename(lit, rn)
             a = lit.atom
             self.preds.add((a.pred, len(a.args)))
             self.consts.update(x for x in a.args if not x[:1].isupper())
-            if a.pred == "lives_in" and len(a.args) == 2 and not lit.neg:
+            if a.args and (len(a.args) == 1 or a.pred in ("lives_in", "lived_in")) and not a.args[0][:1].isupper():
+                self.persons.add(a.args[0])
+            if self.former and a.pred == "lived_in" and len(a.args) == 2 and not lit.neg:
+                self.add_former(a.args[0], a.args[1], src(sid))
+            elif a.pred == "lives_in" and len(a.args) == 2 and not lit.neg:
                 self.live_log.append((a.args[0], a.args[1]))
                 self.epi.add_event(self.episode, str(lit), metadata={"subject": a.args[0], "relation": "lives_in", "value": a.args[1],
                                                                      "src": src(sid)})
@@ -391,6 +423,8 @@ class Memory:
         for r in prog.rules:
             if r.knowledge:
                 continue
+            if rn:
+                r = replace(r, body=tuple(_rename(b, rn) for b in r.body), head=_rename(r.head, rn))
             for x in list(r.body) + [r.head]:
                 self.preds.add((x.atom.pred, len(x.atom.args)))
             if len(r.body) == 1 and len(r.body[0].atom.args) == 1 and len(r.head.atom.args) == 1 and not r.body[0].neg:
@@ -403,6 +437,46 @@ class Memory:
                         and all(len(b.atom.args) == 1 and not b.neg for b in r.body)):
                     for b in dict.fromkeys(b.atom.pred for b in r.body):
                         self._edge(b, r.head.atom.pred, str(r))
+
+    def add_former(self, person: str, city: str, src=None) -> None:
+        """Logbook 176: a told former residence. Not a superseded current value (nothing closes it), so it is stored
+        directly as the negation it means, marked former, with its own source."""
+        self.epi.add_event(self.episode, f"not lives_in({person}, {city})",
+                           metadata={"derived": "told former residence", "former": True, "negated": True,
+                                     "relation": "lives_in", "subject": person, "value": city, "src": src})
+
+    def name_candidates(self, c: str, extra=()) -> list:
+        """Logbook 176: the stored persons (and extra ones) whose full name has c as one of its words."""
+        pool = set(self.persons) | set(extra)
+        return sorted(p for p in pool if p != c and "_" in p and c in p.split("_"))
+
+    def resolve(self, c: str) -> tuple:
+        """Logbook 176: a person name as asked -> (name to use, candidates when ambiguous, else [])."""
+        if not self.names or "_" in c or c[:1].isupper():
+            return c, []
+        cands = self.name_candidates(c)
+        if c in self.persons:
+            return c, ([c] + cands if cands else [])
+        if len(cands) == 1:
+            return cands[0], []
+        return c, cands
+
+    def _renaming(self, prog) -> dict:
+        """Logbook 176: bare one-word persons of a told program -> the one full name they are a word of (stored or in
+        the same program); left as they are when none, or when several (two people sharing a name stay apart)."""
+        here = set()
+        for lit, _sid, k in prog.facts:
+            a = lit.atom
+            if not k and a.args and (len(a.args) == 1 or a.pred in ("lives_in", "lived_in")):
+                here.add(a.args[0])
+        rn = {}
+        for c in here:
+            if "_" in c or c[:1].isupper() or c in self.persons:
+                continue
+            cands = self.name_candidates(c, extra=[x for x in here if x != c])
+            if len(cands) == 1:
+                rn[c] = cands[0]
+        return rn
 
     def explain(self, line: str) -> list:
         """Logbook 130: the sources that explain one statement given to the engine. A told statement: its latest
@@ -511,6 +585,13 @@ class Memory:
         if g is None:
             return ("unknown", 0, "", []) if detail else ("unknown", 0)
         goal, start, end = g
+        if self.names:                                       # logbook 176: the person as stored, or not decided
+            who, amb = self.resolve(start)
+            if amb:
+                return ("unknown", 0, goal, []) if detail else ("unknown", 0)
+            if who != start:
+                goal = re.sub(rf"\b{start}\b", who, goal, count=1)
+                start = who
         items = self.residence(goal, start, trivial) if end == "lives_in" else self.path(start, end, trivial)
         lines = list(dict.fromkeys(x if x.rstrip().endswith(".") else x + "." for x in items + self.global_rules))
         prog = parse("\n".join(lines + [f"? {goal}."]), require_anchor=False)
@@ -528,6 +609,19 @@ class Memory:
         if g is None:
             return ("unknown", 0, "", []) if detail else ("unknown", 0)
         goal, lits, universal = g
+        if self.names and not universal:                     # logbook 176: persons as stored, or not decided
+            rn = {}
+            for l in lits:
+                if l.atom.args:
+                    who, amb = self.resolve(str(l.atom.args[0]))
+                    if amb:
+                        return ("unknown", 0, goal, []) if detail else ("unknown", 0)
+                    if who != str(l.atom.args[0]):
+                        rn[str(l.atom.args[0])] = who
+            if rn:
+                lits = [_rename(l, rn) for l in lits]
+                for a, b in rn.items():
+                    goal = re.sub(rf"\b{a}\b", b, goal)
         items: list = []
         if universal:
             found = self.path(lits[0].atom.pred, lits[-1].atom.pred, trivial)

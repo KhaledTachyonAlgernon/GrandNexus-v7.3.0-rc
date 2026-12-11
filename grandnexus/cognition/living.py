@@ -93,7 +93,9 @@ class LivingMemory:
     def __init__(self, extractor=None, reasoner=None, translator=None, reader: str = "grammar", ontology: int = 3,
                  question_note: int = 2, repair: int = 1) -> None:
         """repair 1 (logbook 120, default): ontology 3, the template only for names the memory can know
-        (template_fits), retrieval by reach. repair 0 with ontology 2: the living memory of logbook 102-119."""
+        (template_fits), retrieval by reach. repair 0 with ontology 2: the living memory of logbook 102-119.
+        repair 2 with ontology 4 (logbook 176, sandbox, opt-in): told former residences (lived_in) and person names
+        resolved across their variants (Memory former / names)."""
         if reader not in READERS:
             raise ValueError(f"unknown reader {reader!r} ({', '.join(READERS)})")
         if reader == "translator" and translator is None:
@@ -129,7 +131,7 @@ class LivingMemory:
     @property
     def mem(self) -> Memory:
         if self._mem is None:
-            self._mem = Memory(reach=self.repair >= 1)
+            self._mem = Memory(reach=self.repair >= 1, former=self.repair >= 2, names=self.repair >= 2)
         return self._mem
 
     def new_session(self) -> int:
@@ -557,6 +559,10 @@ class LivingMemory:
         if kind not in ("where_now", "where_before"):
             return {"answer": [], "open": kind, "answers": [], "facts": 0, "unhandled": True}
         person = arg.lower()
+        if self.mem.names:                                   # logbook 176: the person as stored, or not decided
+            person, amb = self.mem.resolve(person)
+            if amb:
+                return {"answer": [], "open": kind, "answers": [], "facts": 0, "ambiguous": amb}
         evs = [e for e in self.mem.epi.events.values()
                if (e.metadata or {}).get("relation") == "lives_in" and (e.metadata or {}).get("subject") == person]
         cur = [e for e in evs if not e.metadata.get("derived") and not e.metadata.get("superseded_by")][-1:]

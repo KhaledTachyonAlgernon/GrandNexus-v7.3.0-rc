@@ -1,0 +1,125 @@
+{
+ "name": "reader repair dev stories v1 (logbook 176, sandbox)",
+ "author": "Claude (written for this development set; never measured)",
+ "notes": "Development stories for two reader losses of n°175: former residences and the same person named differently. Families: former (a former residence in several wordings), current (living somewhere for years is current, no former), name (one person, several namings), distinct (two people sharing part of a name stay apart), control (plain facts). Expected lists are the complete strict answers of an open question; [] = I don't know.",
+ "stories": [
+  {
+   "id": "D01",
+   "tellings": [
+    {"session": 0, "text": "Petra Novak grew up in Brno. She moved to Vienna for work and lives there now. Petra is a translator. Every translator is patient."}
+   ],
+   "units": [
+    {"id": "a", "family": "former", "question": "Where did Petra live before?", "expected": ["brno"]},
+    {"id": "b", "family": "former", "question": "Does Petra live in Brno?", "expected": "no"},
+    {"id": "c", "family": "name", "question": "Where does Petra live?", "expected": ["vienna"]},
+    {"id": "d", "family": "name", "question": "Is Petra patient?", "expected": "yes"}
+   ]
+  },
+  {
+   "id": "D02",
+   "tellings": [
+    {"session": 0, "text": "Kofi lived in Kumasi until 2018. Then he settled in Tamale, where he teaches music. Kofi is a teacher."},
+    {"session": 1, "text": "Kofi's friend Yaw used to live in Tamale too, but he left the city years ago."}
+   ],
+   "units": [
+    {"id": "a", "family": "former", "question": "Where did Kofi live before?", "expected": ["kumasi"]},
+    {"id": "b", "family": "former", "question": "Where does Kofi live?", "expected": ["tamale"]},
+    {"id": "c", "family": "former", "question": "Where did Yaw live before?", "expected": ["tamale"]},
+    {"id": "d", "family": "former", "question": "Does Yaw live in Tamale?", "expected": "no"},
+    {"id": "e", "family": "former", "question": "Where does Yaw live?", "expected": []},
+    {"id": "f", "family": "control", "question": "Is Kofi a teacher?", "expected": "yes"}
+   ]
+  },
+  {
+   "id": "D03",
+   "tellings": [
+    {"session": 0, "text": "Ines Duarte has lived in Coimbra for twelve years. She is a pharmacist. Her neighbour Rui was born and raised in Faro, and he moved to Coimbra last spring."}
+   ],
+   "units": [
+    {"id": "a", "family": "current", "question": "Where does Ines live?", "expected": ["coimbra"]},
+    {"id": "b", "family": "current", "question": "Where did Ines live before?", "expected": []},
+    {"id": "c", "family": "current", "question": "Does Ines live in Coimbra?", "expected": "yes"},
+    {"id": "d", "family": "former", "question": "Where did Rui live before?", "expected": ["faro"]},
+    {"id": "e", "family": "former", "question": "Does Rui live in Faro?", "expected": "no"},
+    {"id": "f", "family": "control", "question": "Where does Rui live?", "expected": ["coimbra"]},
+    {"id": "g", "family": "name", "question": "Is Ines a pharmacist?", "expected": "yes"}
+   ]
+  },
+  {
+   "id": "D04",
+   "tellings": [
+    {"session": 0, "text": "Ola lives in Bergen. Ola is a fisherman."},
+    {"session": 1, "text": "Ola moved to Oslo."},
+    {"session": 2, "text": "Ola moved back to Bergen."}
+   ],
+   "units": [
+    {"id": "a", "family": "control", "question": "Where does Ola live?", "expected": ["bergen"]},
+    {"id": "b", "family": "control", "question": "Does Ola live in Oslo?", "expected": "no"},
+    {"id": "c", "family": "control", "question": "Where did Ola live before?", "expected": ["oslo"]},
+    {"id": "d", "family": "control", "question": "Is Ola a fisherman?", "expected": "yes"}
+   ]
+  },
+  {
+   "id": "D05",
+   "tellings": [
+    {"session": 0, "text": "Dr. Nadia Haddad is a surgeon in Beirut, where she lives. Her brother Karim Haddad is a chef and lives in Tyre."},
+    {"session": 1, "text": "Nadia is also a pianist."},
+    {"session": 2, "text": "Karim, who spent his childhood in Sidon, has just opened a restaurant in Tyre."}
+   ],
+   "units": [
+    {"id": "a", "family": "name", "question": "Is Nadia a surgeon?", "expected": "yes"},
+    {"id": "b", "family": "name", "question": "Is Nadia a pianist?", "expected": "yes"},
+    {"id": "c", "family": "name", "question": "Where does Nadia live?", "expected": ["beirut"]},
+    {"id": "d", "family": "distinct", "question": "Is Karim a surgeon?", "expected": "unknown"},
+    {"id": "e", "family": "distinct", "question": "Is Nadia a chef?", "expected": "unknown"},
+    {"id": "f", "family": "name", "question": "Where does Karim live?", "expected": ["tyre"]},
+    {"id": "g", "family": "former", "question": "Where did Karim live before?", "expected": ["sidon"]},
+    {"id": "h", "family": "distinct", "question": "Is Karim a pianist?", "expected": "unknown"}
+   ]
+  },
+  {
+   "id": "D06",
+   "tellings": [
+    {"session": 0, "text": "Anna Berg is a nurse and lives in Uppsala. Anna Lund is a lawyer and lives in Malmo."},
+    {"session": 1, "text": "Anna Lund used to live in Lund before she moved to Malmo."}
+   ],
+   "units": [
+    {"id": "a", "family": "distinct", "question": "Is Anna Berg a nurse?", "expected": "yes"},
+    {"id": "b", "family": "distinct", "question": "Is Anna Lund a nurse?", "expected": "unknown"},
+    {"id": "c", "family": "distinct", "question": "Does Anna Berg live in Malmo?", "expected": "no"},
+    {"id": "d", "family": "distinct", "question": "Where does Anna live?", "expected": []},
+    {"id": "e", "family": "distinct", "question": "Is Anna a lawyer?", "expected": "unknown"},
+    {"id": "f", "family": "former", "question": "Does Anna Lund live in Lund?", "expected": "no"}
+   ]
+  },
+  {
+   "id": "D07",
+   "tellings": [
+    {"session": 0, "text": "Marek Kowal is a carpenter who lives in Gdansk. Before settling in Gdansk, he spent ten years in Krakow. Every carpenter is careful."},
+    {"session": 1, "text": "Mr. Kowal has started teaching woodwork; he is a teacher now."}
+   ],
+   "units": [
+    {"id": "a", "family": "former", "question": "Where did Marek live before?", "expected": ["krakow"]},
+    {"id": "b", "family": "former", "question": "Does Marek live in Krakow?", "expected": "no"},
+    {"id": "c", "family": "name", "question": "Is Marek a teacher?", "expected": "yes"},
+    {"id": "d", "family": "name", "question": "Is Marek careful?", "expected": "yes"},
+    {"id": "e", "family": "control", "question": "Does Marek live in Gdansk?", "expected": "yes"}
+   ]
+  },
+  {
+   "id": "D08",
+   "tellings": [
+    {"session": 0, "text": "Lucas Moreau and his cousin Julien Moreau are both bakers. Lucas lives in Lyon. Julien came from Dijon and now lives in Paris."},
+    {"session": 1, "text": "Lucas is a cyclist."}
+   ],
+   "units": [
+    {"id": "a", "family": "name", "question": "Is Lucas a cyclist?", "expected": "yes"},
+    {"id": "b", "family": "distinct", "question": "Is Julien a cyclist?", "expected": "unknown"},
+    {"id": "c", "family": "name", "question": "Where does Julien live?", "expected": ["paris"]},
+    {"id": "d", "family": "former", "question": "Where did Julien live before?", "expected": ["dijon"]},
+    {"id": "e", "family": "distinct", "question": "Where does Lucas live?", "expected": ["lyon"]},
+    {"id": "f", "family": "distinct", "question": "Where does Moreau live?", "expected": []}
+   ]
+  }
+ ]
+}
