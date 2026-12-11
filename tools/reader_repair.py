@@ -33,7 +33,7 @@ N175_SET = ROOT / "docs" / "sandbox" / "preview_eval_v1.json"
 N175_RUN = ROOT / "tests_lab" / "resultats" / "living" / "preview_eval_run_2026-12-11_140803.json"
 OUT = ROOT / "tests_lab" / "resultats" / "living"
 SYSTEMS = {"before": (3, 1), "after": (4, 2)}           # (ontology, repair)
-SYSTEM_DEFS = dict(SYSTEMS, after5=(5, 2))               # logbook 178: ontology 5 (childhood is not a former residence)
+SYSTEM_DEFS = dict(SYSTEMS, after5=(5, 2), after6=(6, 2))   # logbook 178: ontology 5; 184: ontology 6 (pronouns)
 PER_READING_USD = 0.009                                 # n°175: 10 readings $0.0903
 
 

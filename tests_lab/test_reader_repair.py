@@ -139,5 +139,11 @@ r = RR.run_story(s, "after5", programs=[f'grew_up_in(rosa_lind, kiel). @ "{t0}"\
 check("a later pronoun read as the other person gives an asserted error (the H22 mechanism)",
       r["rows"][0]["answer"] == ["jena"] and r["rows"][0]["verdict"] == "asserted")
 
+# 11. logbook 184: the pronoun trial's scoring on canned readings (after5 guesses, after6 abstains on two candidates)
+import pronoun_trial as PT  # noqa: E402
+t = PT.main(["--fake"])["table"]
+check("pronoun trial fake: after6 two candidates 3 right, after5 3 asserted",
+      t["after6 two"]["right"] == 3 and t["after5 two"]["asserted"] == 3 and t["after6 one"]["right"] == 3)
+
 print("FAIL: " + ", ".join(fails) if fails else "ALL OK")
 sys.exit(1 if fails else 0)

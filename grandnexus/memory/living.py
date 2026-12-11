@@ -239,9 +239,15 @@ ONTOLOGY_V5 = ONTOLOGY_V3 + """
   name (tariq_aziz for Tariq Aziz). A later mention of the same person (first name, surname, title, pronoun) reuses that
   same name, also from memory. Two different people who share a first name or a surname keep two different names
   (anna_berg, anna_lund)."""
+ONTOLOGY_V6 = ONTOLOGY_V5 + """
+- A pronoun (she, he, they) stands for a person named in the same text when one is. When the text names nobody it can
+  stand for, reuse a name from memory only if exactly ONE person in memory can be meant; if several could be meant
+  (two women for 'she'), do not guess: write no statement for it, only a line # cannot express: "<the sentence>"
+  (who is meant is unclear)."""
 ONTOLOGIES = {1: ONTOLOGY_V1, 2: ONTOLOGY_V2, 3: ONTOLOGY_V3,   # 3: logbook 120 (the n°119 diagnosis)
               4: ONTOLOGY_V4,                                   # 4: logbook 176 (sandbox: former residences, names)
-              5: ONTOLOGY_V5}                                   # 5: logbook 178 (childhood is not a former residence)
+              5: ONTOLOGY_V5,                                   # 5: logbook 178 (childhood is not a former residence)
+              6: ONTOLOGY_V6}                                   # 6: logbook 184 (a lone pronoun with several candidates)
 
 
 def _line_key(line: str) -> str:

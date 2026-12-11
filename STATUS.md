@@ -1,7 +1,7 @@
 # GrandNexus — status (2026-12-11, v7.10.0-rc)
 
 **An anchored translator and a reference engine that decide without inventing, and a laboratory to measure whether a loop learns.**
-Read this file first; `ROADMAP.md` holds the proposals for the next steps; `LOGBOOK.md` holds every hypothesis -> result -> decision (183 entries); `MODULES.md` gives the status of every module.
+Read this file first; `ROADMAP.md` holds the proposals for the next steps; `LOGBOOK.md` holds every hypothesis -> result -> decision (184 entries); `MODULES.md` gives the status of every module.
 
 ## The core (what is demonstrated)
 | Part | File |
