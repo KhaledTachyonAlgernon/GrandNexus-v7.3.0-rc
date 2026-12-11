@@ -148,7 +148,7 @@ def worlds_of(c: dict) -> list:
 # ----------------------------------------------------------------------------- the run
 def _boot(**kw):
     from grandnexus.boot import boot
-    return boot(log_level=logging.CRITICAL, llm="off", profile="living", **kw)
+    return boot(log_level=logging.CRITICAL, llm="off", profile="living", living_config="legacy", **kw)  # logbook 186
 
 
 def run_world(world: dict, tr_living, tr_concat, log=None, trace=False, ontology=ONTOLOGY, repair=REPAIR) -> list:

@@ -60,7 +60,8 @@ def boot_reader(reader: str, client=None, model: str = "claude-sonnet-5-5"):
         return boot(log_level=logging.CRITICAL, llm="off", profile="living"), None
     import living_world as LW
     tr = LW.make_translator(client, model)
-    gn = boot(log_level=logging.CRITICAL, llm="off", profile="living", living_reader="translator", nx_translator=tr)
+    gn = boot(log_level=logging.CRITICAL, llm="off", profile="living", living_reader="translator", nx_translator=tr,
+              living_config="legacy")   # logbook 186: the systems pin their own ontology / repair
     lm = gn.core_modules["living_memory"]
     lm.ontology, lm.question_note, lm.repair = LW.ONTOLOGY, LW.QUESTION_NOTE, LW.REPAIR
     return gn, tr

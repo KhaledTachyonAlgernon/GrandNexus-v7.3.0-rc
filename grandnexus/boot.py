@@ -188,7 +188,8 @@ def boot(db_file: Optional[str] = None, start_threads: bool = False,
          start_core: bool = False,
          llm: str = "auto", llm_model: str = "claude-sonnet-5-5",
          api_key: Optional[str] = None, reasoner_mode: Optional[str] = None,
-         profile: str = "full", nx_translator: Any = None, living_reader: str = "grammar") -> GrandNexusSystem:
+         profile: str = "full", nx_translator: Any = None, living_reader: str = "grammar",
+         living_config: str = "default") -> GrandNexusSystem:
     """Assemble GrandNexus.
     Default: LABORATORY mode - everything is created and wired, but NexusCore is not
     started (no background loop: deterministic results, ideal for measuring).
@@ -197,7 +198,11 @@ def boot(db_file: Optional[str] = None, start_threads: bool = False,
     profile="minimal": NexusCore as orchestrator only + the demonstrated core (logbook 64).
     profile="living": the minimal profile + the living memory as a core module, gn.tell / gn.ask / gn.save / gn.load
     (logbook 102); living_reader "grammar" (premise extractor, 0 call) or "translator" (the nx translator).
-    nx_translator: a translator_v5.Translator to use instead of creating one (tests, scripted readings)."""
+    nx_translator: a translator_v5.Translator to use instead of creating one (tests, scripted readings).
+    living_config (logbook 186, Khaled 2026-12-11): with living_reader "translator", "default" reads with ontology 6 /
+    repair 2 (former residences, names across variants, no guess on an ambiguous lone pronoun: n°176-185, established
+    within scope n°182); "legacy" keeps ontology 3 / repair 1 (n°120-175; the benches pin it). The grammar reader is
+    unchanged either way."""
     logging.basicConfig(level=log_level, format="%(asctime)s %(name)s %(levelname)s: %(message)s")
     logging.getLogger().setLevel(log_level)
     logging.getLogger("NexusCore").setLevel(log_level)
@@ -205,7 +210,7 @@ def boot(db_file: Optional[str] = None, start_threads: bool = False,
         return _boot_minimal(db_file, verbose, start_core, llm, llm_model, api_key, reasoner_mode, nx_translator)
     if profile == "living":
         return _boot_minimal(db_file, verbose, start_core, llm, llm_model, api_key, reasoner_mode, nx_translator,
-                             living_reader=living_reader)
+                             living_reader=living_reader, living_config=living_config)
     if profile != "full":
         raise ValueError(f"unknown profile {profile!r} (full, minimal or living)")
 
@@ -371,7 +376,7 @@ def _nx_translator(llm: str, llm_model: str, api_key: Optional[str]):
 
 
 def _boot_minimal(db_file, verbose, start_core, llm, llm_model, api_key, reasoner_mode, nx_translator,
-                  living_reader: Optional[str] = None) -> GrandNexusSystem:
+                  living_reader: Optional[str] = None, living_config: str = "default") -> GrandNexusSystem:
     """Minimal profile (logbook 64): NexusCore is the orchestrator only (it registers, starts and stops the modules);
     the modules are the demonstrated core: premise extractor, text reasoner (grammar and nx pathways), nexus_logic,
     translator_v5. Nothing of the 2025 ground is imported (no memories, graph, CognitionManager, 15/05 orchestrator,
@@ -401,8 +406,11 @@ def _boot_minimal(db_file, verbose, start_core, llm, llm_model, api_key, reasone
         gn.core_modules = {"premise_extractor": extractor, "text_reasoner": reasoner}
         if living_reader is not None:            # profile="living" (logbook 102): the structured memory, tell / ask
             from grandnexus.cognition.living import LivingMemory
+            if living_config not in ("default", "legacy"):
+                raise ValueError(f"unknown living_config {living_config!r} (default or legacy)")
+            cfg = {"ontology": 6, "repair": 2} if living_reader == "translator" and living_config == "default" else {}
             gn.core_modules["living_memory"] = LivingMemory(extractor=extractor, reasoner=reasoner,
-                                                            translator=gn.nx_translator, reader=living_reader)
+                                                            translator=gn.nx_translator, reader=living_reader, **cfg)
         if gn.core is not None:
             for name, mod in gn.core_modules.items():
                 gn.core.register_module(name, mod)

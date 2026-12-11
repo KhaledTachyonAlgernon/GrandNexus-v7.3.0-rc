@@ -145,5 +145,18 @@ t = PT.main(["--fake"])["table"]
 check("pronoun trial fake: after6 two candidates 3 right, after5 3 asserted",
       t["after6 two"]["right"] == 3 and t["after5 two"]["asserted"] == 3 and t["after6 one"]["right"] == 3)
 
+# 12. logbook 186: boot's living translator reads with ontology 6 / repair 2 by default; legacy and grammar unchanged
+from grandnexus.boot import boot as _b  # noqa: E402
+from grandnexus.llm_interface.translator_v5 import Translator as _Tr  # noqa: E402
+_cfg = {}
+for name, kw in (("default", {}), ("legacy", {"living_config": "legacy"})):
+    _g = _b(log_level=logging.CRITICAL, llm="off", profile="living", living_reader="translator",
+            nx_translator=_Tr(client=_FC([])), **kw)
+    _l = _g.core_modules["living_memory"]
+    _cfg[name] = (_l.ontology, _l.repair)
+_g = _b(log_level=logging.CRITICAL, llm="off", profile="living")
+_cfg["grammar"] = (_g.core_modules["living_memory"].ontology, _g.core_modules["living_memory"].repair)
+check("boot defaults: translator 6/2, legacy 3/1, grammar 3/1", _cfg == {"default": (6, 2), "legacy": (3, 1), "grammar": (3, 1)})
+
 print("FAIL: " + ", ".join(fails) if fails else "ALL OK")
 sys.exit(1 if fails else 0)

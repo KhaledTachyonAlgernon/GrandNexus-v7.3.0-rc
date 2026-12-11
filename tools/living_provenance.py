@@ -87,7 +87,7 @@ def boot_reader(reader: str):
     from scripted_translator import Scripted
     T.SLEEP = lambda s: None
     gn = boot(log_level=logging.CRITICAL, llm="off", profile="living", living_reader="translator",
-              nx_translator=T.Translator(client=Scripted()))
+              nx_translator=T.Translator(client=Scripted()), living_config="legacy")   # logbook 186: as measured
     gn.core_modules["living_memory"].ontology = ONTOLOGY
     return gn
 
