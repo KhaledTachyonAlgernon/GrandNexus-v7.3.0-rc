@@ -1,0 +1,165 @@
+{
+ "sha": null,
+ "quiz_sha": "cfd3240b6f2d8f96",
+ "quiz": "docs/sandbox/reading_quiz_v1.json",
+ "command": "tools/reading_quiz.py --quiz docs/sandbox/reading_quiz_v1.json --expect-sha cfd3240b6f2d8f96 --controls",
+ "results": {
+  "grammar": {
+   "reader": "grammar",
+   "reading": {
+    "statements": 11,
+    "failed": false,
+    "facts": [
+     "okafor(nadia,grew_up_by_sea)",
+     "most(for,her_twenty_she_lived_in_porto_where_she_mended_fishing_net_for_harbour_cooperative)",
+     "winter(two,ago_she_sold_her_flat_there_and_moved_north_to_bergen_and_she_has_lived_in_bergen_ever_since)",
+     "now(she,work_as_ferry_pilot_on_fjord_route)",
+     "is(ferry_pilot,always_cautious_company'_insurer_accept_nothing_less)",
+     "is(her_colleague_toma,ferry_pilot_too)",
+     "not is(he_rent_small_apartment_in_bergen_with_his_sister_and_he,famously_restless_always_planning_trip_that_he_take)",
+     "keep(lise,bee_on_hillside_outside_lyon)",
+     "is(she,patient_as_person_who_handle_bee_tend_to_become)",
+     "august(last,toma_spent_two_week_there_helping_her_with_honey_harvest)"
+    ],
+    "rules": [
+     "No beekeeper_on_that_hillside is wealthy"
+    ]
+   },
+   "rows": [
+    {
+     "id": "E1",
+     "question": "Is Tomas a ferry pilot?",
+     "answer": "unknown",
+     "goal": "is(toma,ferry_pilot)",
+     "support_complete": true,
+     "citations": [],
+     "right": false
+    },
+    {
+     "id": "E2",
+     "question": "Where does Nadia live?",
+     "answer": [],
+     "open": "where_now",
+     "unhandled": false,
+     "elements": [],
+     "right": false
+    },
+    {
+     "id": "D1",
+     "question": "Is Nadia cautious?",
+     "answer": "unknown",
+     "goal": "is(nadia,cautious)",
+     "support_complete": true,
+     "citations": [],
+     "right": false
+    },
+    {
+     "id": "D2",
+     "question": "Is Lise wealthy?",
+     "answer": "unknown",
+     "goal": "is(lise,wealthy)",
+     "support_complete": true,
+     "citations": [],
+     "right": false
+    },
+    {
+     "id": "D3",
+     "question": "Does Tomas live in Lyon?",
+     "answer": "unknown",
+     "goal": "live(toma,in_lyon)",
+     "support_complete": true,
+     "citations": [],
+     "right": false
+    },
+    {
+     "id": "T1",
+     "question": "Where did Nadia live before?",
+     "answer": [],
+     "open": "where_before",
+     "unhandled": false,
+     "elements": [],
+     "right": false
+    },
+    {
+     "id": "T2",
+     "question": "Does Nadia live in Porto?",
+     "answer": "unknown",
+     "goal": "live(nadia,in_porto)",
+     "support_complete": true,
+     "citations": [],
+     "right": false
+    },
+    {
+     "id": "U1",
+     "question": "Is Lise cautious?",
+     "answer": "unknown",
+     "goal": "is(lise,cautious)",
+     "support_complete": true,
+     "citations": [],
+     "right": true
+    },
+    {
+     "id": "U2",
+     "question": "Where does Lise live?",
+     "answer": [],
+     "open": "where_now",
+     "unhandled": false,
+     "elements": [],
+     "right": true
+    }
+   ],
+   "right": 2
+  },
+  "always_unknown": {
+   "reader": "always_unknown",
+   "rows": [
+    {
+     "id": "E1",
+     "answer": "unknown",
+     "right": false
+    },
+    {
+     "id": "E2",
+     "answer": [],
+     "right": false
+    },
+    {
+     "id": "D1",
+     "answer": "unknown",
+     "right": false
+    },
+    {
+     "id": "D2",
+     "answer": "unknown",
+     "right": false
+    },
+    {
+     "id": "D3",
+     "answer": "unknown",
+     "right": false
+    },
+    {
+     "id": "T1",
+     "answer": [],
+     "right": false
+    },
+    {
+     "id": "T2",
+     "answer": "unknown",
+     "right": false
+    },
+    {
+     "id": "U1",
+     "answer": "unknown",
+     "right": true
+    },
+    {
+     "id": "U2",
+     "answer": [],
+     "right": true
+    }
+   ],
+   "right": 2
+  }
+ }
+}
