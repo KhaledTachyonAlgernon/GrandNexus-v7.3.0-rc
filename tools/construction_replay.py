@@ -6,6 +6,7 @@ abstentions are told as written (the grammar reader reads them as before). Quest
 
     python -W ignore tools/construction_replay.py
     python -W ignore tools/construction_replay.py --questions L    # logbook 272: + a question pre-reader (L or V)
+    python -W ignore tools/construction_replay.py --one-city       # logbook 275: both memories with grammar_one_city on
 
 Question pre-reader (logbook 272, tools/question_lab.py, trained on every question family, seed 5 names / cities):
 CUR -> asked as 'Does P live in C?'; NOT_CUR -> the same, yes / no swapped; FORMER -> yes if C is among the person's
@@ -92,6 +93,7 @@ def main(argv=None) -> dict:
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--questions", choices=("L", "V"))
+    ap.add_argument("--one-city", action="store_true", help="logbook 273/275: grammar_one_city on in both memories")
     args = ap.parse_args(argv)
     L = train_all()
     QR = question_reader(args.questions) if args.questions else None
@@ -103,6 +105,7 @@ def main(argv=None) -> dict:
             g_base, g_pre = RA._boot(), RA._boot()
             try:
                 mb, mp = g_base.core_modules["living_memory"], g_pre.core_modules["living_memory"]
+                mb.grammar_one_city = mp.grammar_one_city = bool(args.one_city)
                 for s, sess in enumerate(world["sessions"]):
                     mb.new_session()
                     mp.new_session()
@@ -150,7 +153,8 @@ def main(argv=None) -> dict:
         res["question_ops"] = dict(Counter(r["question_op"] for r in rows))
         print("question pre-reader:", res["question_ops"])
     print(json.dumps({k: res[k] for k in ("all", "residence", "paired")}, indent=1))
-    name = "construction_replay_step0_worlds" + (f"_questions_{args.questions}" if args.questions else "")
+    name = "construction_replay_step0_worlds" + (f"_questions_{args.questions}" if args.questions else "") + \
+        ("_one_city" if args.one_city else "")
     out = ROOT / "tests_lab" / "resultats" / "living" / f"{name}.json"
     out.write_text(json.dumps(res, indent=1), encoding="utf-8")
     print(f"written {out.relative_to(ROOT)}")
