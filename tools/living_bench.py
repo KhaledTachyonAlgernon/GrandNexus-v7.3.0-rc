@@ -62,9 +62,9 @@ PIPELINES_V2 = PIPELINES + ("graph", "semantic")
 STOP = set("the a an is are does do every no not in of to live lives".split())
 # Seeds of the living bench (STATUS, handover): worlds of a measured seed are never read for a diagnosis nor printed,
 # and never measured again; debugging and offline tests use the debug seeds only.
-MEASURED_SEEDS = (7, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 71, 73, 79, 83, 97)   # logbook 80, 85, 89, 93, 94, 98, 113, 105, 133, 137, 145, 158, 163, 182, 191, 196, 204, 212, 268
+MEASURED_SEEDS = (7, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 71, 73, 79, 83, 97, 101)   # logbook 80, 85, 89, 93, 94, 98, 113, 105, 133, 137, 145, 158, 163, 182, 191, 196, 204, 212, 268, 272
 DEBUG_SEEDS = (5, 11)
-USED_SEEDS = (1, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 71, 73, 79, 83, 97)  # never the seed of a new measurement
+USED_SEEDS = (1, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 71, 73, 79, 83, 97, 101)  # never the seed of a new measurement
 
 
 def article(role: str) -> str:

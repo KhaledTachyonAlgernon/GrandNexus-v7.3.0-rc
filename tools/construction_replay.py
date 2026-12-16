@@ -5,6 +5,11 @@ as SET / MOVE / KEEP / CORRECT about (person, city) is told as 'P lives in C.'; 
 abstentions are told as written (the grammar reader reads them as before). Questions and engine unchanged.
 
     python -W ignore tools/construction_replay.py
+    python -W ignore tools/construction_replay.py --questions L    # logbook 272: + a question pre-reader (L or V)
+
+Question pre-reader (logbook 272, tools/question_lab.py, trained on every question family, seed 5 names / cities):
+CUR -> asked as 'Does P live in C?'; NOT_CUR -> the same, yes / no swapped; FORMER -> yes if C is among the person's
+former residences in the memory, otherwise unknown; NONE -> unknown; abstention -> the question as written.
 """
 from __future__ import annotations
 
@@ -51,8 +56,45 @@ def pre_read(L, sentence: str):
     return sentence, op
 
 
-def main() -> dict:
+def question_reader(kind: str):
+    import random
+    import question_lab as Q
+    Q.use_question_tables()
+    train = Q.sentences(Q.families(), random.Random(5), CL.NAMES[:18], CL.CITIES[:18])
+    return {"L": CL.Learned, "V": CL.VerbMod}[kind](train)
+
+
+def ask_pre(QR, lm, q: str, persons: set) -> tuple:
+    words = re.findall(r"\b[A-Z][a-z]+\b", q)[1:]
+    ps = [w for w in words if w in persons]
+    cs = [w for w in words if w not in persons and w not in ("These", "In")]
+    if not ps or len(cs) != 1:
+        return lm.ask(q), "ABSTAIN"
+    p, c = ps[0], cs[0]
+    op = QR.read({"text": q, "p": p, "c": c})
+    if op in ("CUR", "NOT_CUR"):
+        a = lm.ask(f"Does {p} live in {c}?")
+        if op == "NOT_CUR":
+            a = {"yes": "no", "no": "yes"}.get(a, a)
+        return a, op
+    if op == "FORMER":
+        g = lm.extractor.extract(f"Does {p} live in {c}?").goals
+        m = re.match(r"^live\((\w+),(\w+)\)$", g[0]) if g else None
+        if m and m.group(2) in lm._residence(m.group(1))[1]:
+            return "yes", op
+        return "unknown", op
+    if op == "NONE":
+        return "unknown", op
+    return lm.ask(q), op
+
+
+def main(argv=None) -> dict:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--questions", choices=("L", "V"))
+    args = ap.parse_args(argv)
     L = train_all()
+    QR = question_reader(args.questions) if args.questions else None
     exp, worlds = RA.load()
     corr = {f: {(w, s, i): g for w, s, i, g in exp["gold_corrections"].get(f, [])} for f in RA.FILES}
     rows, reads = [], []
@@ -67,6 +109,9 @@ def main() -> dict:
                     if sess["facts"]:
                         mb.tell(" ".join(sess["facts"]))
                         told = []
+                        persons = getattr(mp, "_persons", set())
+                        persons |= {sl[0] for sl in (slots(t) for t in sess["facts"]) if sl}
+                        mp._persons = persons
                         for t in sess["facts"]:
                             new, op = pre_read(L, t)
                             reads.append({"file": f, "world": w, "session": s, "sentence": t, "op": op, "told": new})
@@ -76,10 +121,14 @@ def main() -> dict:
                             mp.tell(" ".join(told))
                     for i, q in enumerate(sess["asks"]):
                         gold = corr[f].get((w, s, i), q["gold"])
-                        a, b = mb.ask(q["text"]), mp.ask(q["text"])
+                        a = mb.ask(q["text"])
+                        if QR is not None:
+                            b, qop = ask_pre(QR, mp, q["text"], getattr(mp, "_persons", set()))
+                        else:
+                            b, qop = mp.ask(q["text"]), None
                         fam = exp["files"][f][w]["sessions"][s]["asks"][i]["family"]
                         rows.append({"file": f, "world": w, "session": s, "index": i, "family": fam, "gold": gold,
-                                     "grammar": a, "pre_read": b})
+                                     "grammar": a, "pre_read": b, "question_op": qop})
             finally:
                 g_base.shutdown()
                 g_pre.shutdown()
@@ -93,10 +142,16 @@ def main() -> dict:
     w = sum(r["pre_read"] == r["gold"] and r["grammar"] != r["gold"] for r in rows)
     l = sum(r["grammar"] == r["gold"] and r["pre_read"] != r["gold"] for r in rows)
     res["paired"] = {"pre_read_only_right": w, "grammar_only_right": l, "p": CL.sign_test(w, l)}
-    for r in reads:
-        print(f"  {r['op']:8} {r['sentence']!r} -> {r['told']!r}")
+    if QR is None:
+        for r in reads:
+            print(f"  {r['op']:8} {r['sentence']!r} -> {r['told']!r}")
+    else:
+        from collections import Counter
+        res["question_ops"] = dict(Counter(r["question_op"] for r in rows))
+        print("question pre-reader:", res["question_ops"])
     print(json.dumps({k: res[k] for k in ("all", "residence", "paired")}, indent=1))
-    out = ROOT / "tests_lab" / "resultats" / "living" / "construction_replay_step0_worlds.json"
+    name = "construction_replay_step0_worlds" + (f"_questions_{args.questions}" if args.questions else "")
+    out = ROOT / "tests_lab" / "resultats" / "living" / f"{name}.json"
     out.write_text(json.dumps(res, indent=1), encoding="utf-8")
     print(f"written {out.relative_to(ROOT)}")
     return res
