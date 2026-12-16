@@ -15,7 +15,8 @@ one person + one city per sentence, `origin` = `dot`). Differences:
 - **NH** (candidate): the NLI model gives the class (current residence / past residence / nothing about residence),
   hand-written markers give the discourse operation inside 'current' (SET / MOVE / KEEP / CORRECT), else abstain.
 - **N+**: NLI with symbolic constraints only. **N**: plain NLI, the most entailed hypothesis decides (witness).
-- **L, V, G, A**: the n°268 readers (constructions, verb + modifier, grammar, always abstain).
+- **L, D, V, G, A**: the n°268 readers (constructions, whole-sentence dictionary, verb + modifier, grammar, always
+  abstain).
 
 ## Criteria (entities given; written before H4 exists)
 
@@ -23,8 +24,12 @@ one person + one city per sentence, `origin` = `dot`). Differences:
   and at most 10 % asserted errors.
 - **Q2**: NH right > L right, paired sign test by sentence, two-sided p < 0.05.
 - **Q3**: NH right on at least 50 % of the residence-operation sentences (SET, MOVE, KEEP, CORRECT, FORMER).
-- Retained if Q1, Q2 and Q3 pass. Reported, not deciding: Q4 (NH fewer asserted errors than N), NH vs N and NH vs V
-  sign tests, N+, the end-to-end setting (person and city found by a position heuristic), per operation, traps apart.
+- Retained if Q1, Q2 and Q3 pass.
+- **Q4, separate claim: what GrandNexus adds beyond the NLI model** (paired NH vs N, both Codex audits): NH right > N
+  right, paired sign test by sentence p < 0.05, AND NH asserted errors <= N's. Q4 does not decide retention; without
+  it, no contribution beyond the plain NLI model is claimed.
+- Reported, not deciding: NH vs V sign test, N+, D, the end-to-end setting (person and city found by a position
+  heuristic), per operation, traps apart.
 
 ## Running it (Dot, on Colab with a GPU runtime; seconds)
 

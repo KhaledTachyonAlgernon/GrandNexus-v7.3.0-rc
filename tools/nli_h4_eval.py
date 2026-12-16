@@ -8,7 +8,7 @@ per-item is written.
     python -W ignore tools/nli_h4_eval.py --file <path>/h4.jsonl --run --expect-sha <sha> --expect-params 29efa4e204220409
 
 Readers: NH (candidate, NLI class + discourse markers, n°277), N+ (NLI + constraints), N (plain NLI witness), and the
-n°268 readers L, V, G, A. Two settings: entities given (person and city from the file, as H3) and end-to-end (person
+n°268 readers L, D, V, G, A. Two settings: entities given (person and city from the file, as H3) and end-to-end (person
 and city found by the position heuristic of tools/construction_replay.py; a wrong pair read as an operation is an
 asserted error, an abstention stays an abstention).
 """
@@ -86,9 +86,11 @@ def criteria(res: dict) -> dict:
     q1 = nh["false_residence"] == 0 and nh["asserted"] * 10 <= nh["n"]
     q2 = nh["right"] > res["entities_given"]["L"]["right"] and res["paired"]["NH_vs_L"]["p_two_sided"] < 0.05
     q3 = nh["residence_ops"]["right"] * 2 >= nh["residence_ops"]["n"]
-    q4 = nh["asserted"] < res["entities_given"]["N"]["asserted"]
-    return {"Q1_safety": q1, "Q2_beats_constructions": q2, "Q3_residence_coverage": q3,
-            "Q4_fewer_asserted_than_plain_NLI (reported)": q4, "retained": q1 and q2 and q3}
+    n = res["entities_given"]["N"]
+    q4 = (nh["right"] > n["right"] and res["paired"]["NH_vs_N"]["p_two_sided"] < 0.05
+          and nh["asserted"] <= n["asserted"])
+    return {"Q1_safety": q1, "Q2_beats_constructions": q2, "Q3_residence_coverage": q3, "retained": q1 and q2 and q3,
+            "Q4_beyond_plain_NLI (separate claim)": q4}
 
 
 def main(argv=None) -> dict:
@@ -129,7 +131,7 @@ def main(argv=None) -> dict:
     sc.cache, sc.path = {}, pathlib.Path(tempfile.mkdtemp()) / "scores.json"     # in memory, outside the repository
     readers = NR.readers_from(params, sc)
     train = CL.build(97)["train"]
-    readers.update({k: CL.READERS[k](train) for k in ("L", "V", "G", "A")})
+    readers.update({k: CL.READERS[k](train) for k in ("L", "D", "V", "G", "A")})
     res = {"logbook": 278, "sha": sha, "params_sha": params["sha"], "counts": counts, **evaluate(items, readers)}
     res["criteria"] = criteria(res)
     sc.path.unlink(missing_ok=True)
