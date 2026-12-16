@@ -173,6 +173,55 @@ class NPlus:
         return self.decide(self.scorer.profile(s))
 
 
+class NHybrid:
+    """Logbook 277 (dev iteration after n°276's dev report): NLI decides the CLASS of the sentence (current residence,
+    past residence, nothing about residence) with N+'s constraints; the DISCOURSE operation inside 'current'
+    (SET / MOVE / KEEP / CORRECT) comes from hand-written markers, which NLI does not separate (n°276: N+ SET 0 / 52,
+    CORRECT 0 / 88 on dev). Markers were written after reading Claude's own dev file: H4 decides."""
+
+    CORRECT = ("actually", "in fact", "correction", "i was wrong", "my mistake", "sorry", "to correct", "fix that",
+               "got it wrong", "not where i told", "i meant", "rather")
+    KEEP = ("still", "continues to", "continue to", "remains", "remain ", "stayed", "has stayed", "never left",
+            "keeps living", "keep living", "is staying")
+    MOVE = (" now ", "now lives", "moved", "relocated", "settled", "new home", "went to live", "changed cities",
+            "these days", "has made", "recently", "just moved", "moving", "has gone to live", "packed")
+
+    def __init__(self, scorer: Scorer, hi: float, lo: float) -> None:
+        self.scorer, self.hi, self.lo = scorer, hi, lo
+
+    def klass(self, prof: dict) -> str:
+        e = {k: v["e"] for k, v in prof.items()}
+        hi, lo = self.hi, self.lo
+        past = max(e["FORMER"], e["NOTNOW"])
+        rival = max(e[r] for r in RIVALS)
+        if e["CUR"] >= hi and past < lo:
+            return "CURRENT"
+        if past >= hi and e["CUR"] < lo:
+            return "PAST"
+        if e["CUR"] < lo and past < lo and (rival >= hi or prof["CUR"]["c"] >= hi):
+            return "NONE"
+        return "ABSTAIN"
+
+    def discourse(self, text: str, prof: dict) -> str:
+        t = f" {text.lower()} "
+        hits = [op for op, ms in (("CORRECT", self.CORRECT), ("KEEP", self.KEEP), ("MOVE", self.MOVE))
+                if any(m in t for m in ms)]
+        if len(hits) > 1:
+            return "ABSTAIN"
+        if hits:
+            return hits[0]
+        return "MOVE" if prof["MOVE"]["e"] >= self.hi else "SET"
+
+    def decide(self, prof: dict, text: str = "") -> str:
+        k = self.klass(prof)
+        if k == "CURRENT":
+            return self.discourse(text, prof)
+        return {"PAST": "FORMER", "NONE": "NONE"}.get(k, "ABSTAIN")
+
+    def read(self, s: dict) -> str:
+        return self.decide(self.scorer.profile(s), s["text"])
+
+
 # ----------------------------------------------------------------------------- development data
 def dev_generator(seed: int) -> list:
     """The generator's sentences on a debug seed (5 or 11): every family, 4 sentences each, seed-specific names."""
@@ -229,12 +278,27 @@ def calibrate(profiles: dict, sets: dict) -> dict:
             key = (sc["asserted"], -sc["right"], -hi, lo)
             if best_p is None or key < best_p[0]:
                 best_p = (key, (hi, lo), sc)
-    return {"N": {"t": best_n[1], "dev_pooled": best_n[2]},
+    best_h = None
+    texts = [r["text"] for r in rows]
+    for hi in GRID:
+        for lo in GRID:
+            if lo > hi:
+                continue
+            pred = [NHybrid(None, hi, lo).decide(p, t) for p, t in zip(profs, texts)]
+            sc = score(rows, pred)
+            key = (sc["asserted"], -sc["right"], -hi, lo)
+            if best_h is None or key < best_h[0]:
+                best_h = (key, (hi, lo), sc)
+    return {"NH": {"hi": best_h[1][0], "lo": best_h[1][1], "dev_pooled": best_h[2]},
+            "N": {"t": best_n[1], "dev_pooled": best_n[2]},
             "N+": {"hi": best_p[1][0], "lo": best_p[1][1], "dev_pooled": best_p[2]}}
 
 
 def params_sha(p: dict) -> str:
     core = {"model": p["model"], "hyp": p["hyp"], "N": {"t": p["N"]["t"]}, "N+": {"hi": p["N+"]["hi"], "lo": p["N+"]["lo"]}}
+    if "NH" in p:
+        core["NH"] = {"hi": p["NH"]["hi"], "lo": p["NH"]["lo"],
+                      "markers": [NHybrid.CORRECT, NHybrid.KEEP, NHybrid.MOVE]}
     return hashlib.sha256(json.dumps(core, sort_keys=True).encode()).hexdigest()[:16]
 
 
@@ -243,7 +307,10 @@ def load_params() -> dict:
 
 
 def readers_from(params: dict, scorer: Scorer) -> dict:
-    return {"N": N(scorer, params["N"]["t"]), "N+": NPlus(scorer, params["N+"]["hi"], params["N+"]["lo"])}
+    out = {"N": N(scorer, params["N"]["t"]), "N+": NPlus(scorer, params["N+"]["hi"], params["N+"]["lo"])}
+    if "NH" in params:
+        out["NH"] = NHybrid(scorer, params["NH"]["hi"], params["NH"]["lo"])
+    return out
 
 
 def main(argv=None) -> dict:
@@ -269,7 +336,9 @@ def main(argv=None) -> dict:
         params["sha"] = params_sha(params)
         (OUT / "nli_params.json").write_text(json.dumps(params, indent=1), encoding="utf-8")
         res["params"] = params
-        print(f"N t={cal['N']['t']}  N+ hi={cal['N+']['hi']} lo={cal['N+']['lo']}  params sha {params['sha']}")
+        params["logbook"] = 277
+        print(f"N t={cal['N']['t']}  N+ hi={cal['N+']['hi']} lo={cal['N+']['lo']}  NH hi={cal['NH']['hi']} "
+              f"lo={cal['NH']['lo']}  params sha {params['sha']}")
     if a.report:
         params = load_params()
         rs = readers_from(params, sc)
