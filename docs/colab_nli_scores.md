@@ -1,9 +1,12 @@
 # Colab: NLI scores for the residence reader (logbook 276)
 
-0 paid API call: a local NLI model scores the development sentences only (no H3, no F / F'). One cell, CPU is enough
-(a GPU runtime is faster, about 2-5 min).
+0 paid API call: a local NLI model scores the development sentences only (no H3, no F / F'). One cell. Use a GPU runtime (T4 is enough):
+11,440 sentence x hypothesis pairs in batches of 128 on the GPU, about 1-3 min, with a progress bar.
+The first version (before 2026-12-16 23:00 UTC) kept the model on the CPU and scored 10 pairs at a time: stop it.
 
 ```python
+%cd /content
+!rm -rf gn
 !git clone -q -b claude/project-thread-2ayuv9 https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc.git gn
 %cd gn
 !pip -q install transformers sentencepiece protobuf

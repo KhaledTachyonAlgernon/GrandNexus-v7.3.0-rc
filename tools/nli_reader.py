@@ -84,7 +84,10 @@ class Scorer:
     def _load(self):
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
         self._tok = AutoTokenizer.from_pretrained(self.model_name)
-        self._m = AutoModelForSequenceClassification.from_pretrained(self.model_name).eval()
+        import torch
+        self._dev = "cuda" if torch.cuda.is_available() else "cpu"
+        self._m = AutoModelForSequenceClassification.from_pretrained(self.model_name).eval().to(self._dev)
+        print(f"NLI model on {self._dev}", flush=True)
         lab = {v.lower(): int(k) for k, v in self._m.config.id2label.items()}
         self._idx = {"e": lab["entailment"], "n": lab["neutral"], "c": lab["contradiction"]}
 
@@ -97,16 +100,22 @@ class Scorer:
             import torch
             if self._m is None:
                 self._load()
-            for i in range(0, len(todo), 32):
-                batch = todo[i:i + 32]
+            bs = 128 if self._dev == "cuda" else 32
+            try:
+                from tqdm.auto import tqdm
+            except ImportError:                                     # progress bar optional
+                def tqdm(x, **_k):
+                    return x
+            for i in tqdm(range(0, len(todo), bs), desc="NLI pairs", unit="batch", total=-(-len(todo) // bs)):
+                batch = todo[i:i + bs]
                 enc = self._tok([p for p, _ in batch], [h for _, h in batch], return_tensors="pt", padding=True,
-                                truncation=True)
+                                truncation=True).to(self._dev)
                 with torch.no_grad():
-                    prob = torch.softmax(self._m(**enc).logits, dim=-1).tolist()
+                    prob = torch.softmax(self._m(**enc).logits.float(), dim=-1).tolist()
                 for (p, h), row in zip(batch, prob):
                     self.cache[_key(p, h, self.model_name)] = {k: round(row[j], 5) for k, j in self._idx.items()}
                 self.computed += len(batch)
-            self.path.write_text(json.dumps(self.cache, sort_keys=True), encoding="utf-8")
+            self.path.write_text(json.dumps(self.cache, sort_keys=True), encoding="utf-8")   # once per call
         return [self.cache[_key(p, h, self.model_name)] for p, h in pairs]
 
     def profile(self, s: dict) -> dict:
@@ -246,6 +255,8 @@ def main(argv=None) -> dict:
     a = ap.parse_args(argv)
     sc = Scorer(a.model)
     sets = dev_sets()
+    pairs = [(r["text"], h) for v in sets.values() for r in v for h in hypotheses(r["p"], r["c"]).values()]
+    sc.score_many(pairs)                                   # one batched pass (logbook 276: was one call per sentence)
     profiles = {k: [sc.profile(r) for r in v] for k, v in sets.items()}
     res = {"model": a.model, "pairs_computed": sc.computed}
     if a.score:
