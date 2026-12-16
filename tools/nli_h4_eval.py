@@ -7,7 +7,7 @@ per-item is written.
     python -W ignore tools/nli_h4_eval.py --file <path>/h4.jsonl --check
     python -W ignore tools/nli_h4_eval.py --file <path>/h4.jsonl --run --expect-sha <sha> --expect-params 29efa4e204220409
 
-Readers: NH (candidate, NLI class + discourse markers, n°277), N+ (NLI + constraints), N (plain NLI witness), and the
+Readers: NH (candidate, NLI class + discourse markers, n°277), NA (candidate, axes, n°279), N+ (NLI + constraints), N (plain NLI witness), and the
 n°268 readers L, D, V, G, A. Two settings: entities given (person and city from the file, as H3) and end-to-end (person
 and city found by the position heuristic of tools/construction_replay.py; a wrong pair read as an operation is an
 asserted error, an abstention stays an abstention).
@@ -28,10 +28,12 @@ sys.path.insert(0, str(ROOT / "tools"))
 import construction_h3_eval as H3                                              # noqa: E402
 import construction_lab as CL                                                  # noqa: E402
 import construction_replay as R                                                # noqa: E402
+import nli_axes as NAX                                                         # noqa: E402
 import nli_reader as NR                                                        # noqa: E402
 
 RESIDENCE = ("SET", "MOVE", "KEEP", "CORRECT")
 PARAMS_SHA = "29efa4e204220409"
+NA_PARAMS_SHA = "347df0108f2e6834"          # logbook 279: NA (axes), declared before H4 exists
 
 
 def score(pairs: list) -> dict:
@@ -78,19 +80,26 @@ def evaluate(items: list, readers: dict) -> dict:
         right_rows.append({name: preds[name][i] == d["op"] for name in readers})
     return {"entities_given": given, "end_to_end": e2e,
             "paired": {"NH_vs_L": sign_p(right_rows, "NH", "L"), "NH_vs_N": sign_p(right_rows, "NH", "N"),
-                       "NH_vs_V": sign_p(right_rows, "NH", "V")}}
+                       "NH_vs_V": sign_p(right_rows, "NH", "V"), "NA_vs_L": sign_p(right_rows, "NA", "L"),
+                       "NA_vs_N": sign_p(right_rows, "NA", "N"), "NA_vs_NH": sign_p(right_rows, "NA", "NH")}}
+
+
+def criteria_for(res: dict, c: str) -> dict:
+    x, l_, n = (res["entities_given"][k] for k in (c, "L", "N"))
+    q1 = x["false_residence"] == 0 and x["asserted"] * 10 <= x["n"]
+    q2 = x["right"] > l_["right"] and res["paired"][f"{c}_vs_L"]["p_two_sided"] < 0.05
+    q3 = x["residence_ops"]["right"] * 2 >= x["residence_ops"]["n"]
+    q4 = x["right"] > n["right"] and res["paired"][f"{c}_vs_N"]["p_two_sided"] < 0.05 and x["asserted"] <= n["asserted"]
+    return {"Q1_safety": q1, "Q2_beats_constructions": q2, "Q3_residence_coverage": q3, "retained": q1 and q2 and q3,
+            "Q4_beyond_plain_NLI (separate claim)": q4}
 
 
 def criteria(res: dict) -> dict:
-    nh = res["entities_given"]["NH"]
-    q1 = nh["false_residence"] == 0 and nh["asserted"] * 10 <= nh["n"]
-    q2 = nh["right"] > res["entities_given"]["L"]["right"] and res["paired"]["NH_vs_L"]["p_two_sided"] < 0.05
-    q3 = nh["residence_ops"]["right"] * 2 >= nh["residence_ops"]["n"]
-    n = res["entities_given"]["N"]
-    q4 = (nh["right"] > n["right"] and res["paired"]["NH_vs_N"]["p_two_sided"] < 0.05
-          and nh["asserted"] <= n["asserted"])
-    return {"Q1_safety": q1, "Q2_beats_constructions": q2, "Q3_residence_coverage": q3, "retained": q1 and q2 and q3,
-            "Q4_beyond_plain_NLI (separate claim)": q4}
+    out = {c: criteria_for(res, c) for c in ("NH", "NA")}
+    na, nh = res["entities_given"]["NA"], res["entities_given"]["NH"]
+    out["Q5_NA_beyond_NH (separate claim)"] = (na["right"] > nh["right"] and na["asserted"] <= nh["asserted"]
+                                                and res["paired"]["NA_vs_NH"]["p_two_sided"] < 0.05)
+    return out
 
 
 def main(argv=None) -> dict:
@@ -124,15 +133,20 @@ def main(argv=None) -> dict:
         raise SystemExit(f"--expect-sha {a.expect_sha} does not match the content sha {sha}")
     if not (a.expect_params == params["sha"] == NR.params_sha(params) == PARAMS_SHA):
         raise SystemExit("NLI params do not match the frozen sha: stop")
+    nap = NAX.load_params()
+    if not (nap["sha"] == NAX.params_sha(nap) == NA_PARAMS_SHA):
+        raise SystemExit("NA params, lexicon or spaCy / model versions do not match the frozen sha: stop "
+                         "(install the spaCy and en_core_web_sm versions written in docs/h4_protocol.md)")
     out = ROOT / "tests_lab" / "resultats" / "living" / f"nli_h4_{sha}.json"
     if out.exists():
         raise SystemExit(f"already evaluated: {out.name}")
     sc = NR.Scorer(params["model"])
     sc.cache, sc.path = {}, pathlib.Path(tempfile.mkdtemp()) / "scores.json"     # in memory, outside the repository
     readers = NR.readers_from(params, sc)
+    readers["NA"] = NAX.NA(sc, nap["hi"], nap["lo"])
     train = CL.build(97)["train"]
     readers.update({k: CL.READERS[k](train) for k in ("L", "D", "V", "G", "A")})
-    res = {"logbook": 278, "sha": sha, "params_sha": params["sha"], "counts": counts, **evaluate(items, readers)}
+    res = {"logbook": 278, "sha": sha, "params_sha": params["sha"], "na_params_sha": nap["sha"], "counts": counts, **evaluate(items, readers)}
     res["criteria"] = criteria(res)
     sc.path.unlink(missing_ok=True)
     out.write_text(json.dumps(res, indent=1), encoding="utf-8")
