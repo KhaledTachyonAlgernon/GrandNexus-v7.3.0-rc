@@ -6,6 +6,7 @@ abstentions are told as written (the grammar reader reads them as before). Quest
 
     python -W ignore tools/construction_replay.py
     python -W ignore tools/construction_replay.py --questions L    # logbook 272: + a question pre-reader (L or V)
+    python -W ignore tools/construction_replay.py --strict         # logbook 276: abstention blocks every write
     python -W ignore tools/construction_replay.py --one-city       # logbook 275: both memories with grammar_one_city on
 
 Question pre-reader (logbook 272, tools/question_lab.py, trained on every question family, seed 5 names / cities):
@@ -44,17 +45,34 @@ def train_all(seed: int = 5) -> CL.Learned:
     return CL.Learned(CL.sentences(CL.families(), rng, CL.NAMES[:18], CL.CITIES[:18]))
 
 
+STRICT = False   # logbook 276: no fallback write of a residence after an abstention (or FORMER)
+_EXTRACTOR = None
+RES_FACT = re.compile(r"^(not )?live\(")
+
+
+def fallback(sentence: str):
+    """Strict mode: the grammar may still read an abstained sentence, unless it would write a residence from it."""
+    global _EXTRACTOR
+    if not STRICT:
+        return sentence
+    if _EXTRACTOR is None:
+        from grandnexus.cognition.living import LivingMemory
+        _EXTRACTOR = LivingMemory(reader="grammar").extractor
+    facts = _EXTRACTOR.extract(sentence).facts
+    return None if any(RES_FACT.match(f) for f in facts) else sentence
+
+
 def pre_read(L, sentence: str):
     sl = slots(sentence)
     if not sl:
-        return sentence, "ABSTAIN"
+        return fallback(sentence), "ABSTAIN"
     p, c = sl
     op = L.read({"text": sentence, "p": p, "c": c})
     if op in ("SET", "MOVE", "KEEP", "CORRECT"):
         return f"{p} lives in {c}.", op
     if op == "NONE":
         return None, op
-    return sentence, op
+    return fallback(sentence), op
 
 
 def question_reader(kind: str):
@@ -93,8 +111,12 @@ def main(argv=None) -> dict:
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--questions", choices=("L", "V"))
+    ap.add_argument("--strict", action="store_true",
+                    help="logbook 276: an abstained / FORMER sentence from which the grammar would write a residence is held")
     ap.add_argument("--one-city", action="store_true", help="logbook 273/275: grammar_one_city on in both memories")
     args = ap.parse_args(argv)
+    global STRICT
+    STRICT = bool(args.strict)
     L = train_all()
     QR = question_reader(args.questions) if args.questions else None
     exp, worlds = RA.load()
@@ -154,7 +176,7 @@ def main(argv=None) -> dict:
         print("question pre-reader:", res["question_ops"])
     print(json.dumps({k: res[k] for k in ("all", "residence", "paired")}, indent=1))
     name = "construction_replay_step0_worlds" + (f"_questions_{args.questions}" if args.questions else "") + \
-        ("_one_city" if args.one_city else "")
+        ("_one_city" if args.one_city else "") + ("_strict" if args.strict else "")
     out = ROOT / "tests_lab" / "resultats" / "living" / f"{name}.json"
     out.write_text(json.dumps(res, indent=1), encoding="utf-8")
     print(f"written {out.relative_to(ROOT)}")

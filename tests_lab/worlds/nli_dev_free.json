@@ -1,0 +1,578 @@
+[
+{
+"id": "d00",
+"origin": "claude_dev",
+"sentence": "Elena lives in Rome.",
+"person": "Elena",
+"city": "Rome",
+"op": "SET"
+},
+{
+"id": "d01",
+"origin": "claude_dev",
+"sentence": "Martin calls Porto home.",
+"person": "Martin",
+"city": "Porto",
+"op": "SET"
+},
+{
+"id": "d02",
+"origin": "claude_dev",
+"sentence": "Aisha's flat is her home, and it is in Leeds.",
+"person": "Aisha",
+"city": "Leeds",
+"op": "SET"
+},
+{
+"id": "d03",
+"origin": "claude_dev",
+"sentence": "Tomas has his home in Bergen.",
+"person": "Tomas",
+"city": "Bergen",
+"op": "SET"
+},
+{
+"id": "d04",
+"origin": "claude_dev",
+"sentence": "Greta resides in Bonn.",
+"person": "Greta",
+"city": "Bonn",
+"op": "SET"
+},
+{
+"id": "d05",
+"origin": "claude_dev",
+"sentence": "Ravi's address is in Pune, where he lives with his family.",
+"person": "Ravi",
+"city": "Pune",
+"op": "SET"
+},
+{
+"id": "d06",
+"origin": "claude_dev",
+"sentence": "Ines lives in Cadiz with her two cats.",
+"person": "Ines",
+"city": "Cadiz",
+"op": "SET"
+},
+{
+"id": "d07",
+"origin": "claude_dev",
+"sentence": "Jonah is a resident of Austin.",
+"person": "Jonah",
+"city": "Austin",
+"op": "SET"
+},
+{
+"id": "d08",
+"origin": "claude_dev",
+"sentence": "Mei's home town is Osaka and she lives there.",
+"person": "Mei",
+"city": "Osaka",
+"op": "SET"
+},
+{
+"id": "d09",
+"origin": "claude_dev",
+"sentence": "Pavel lives with his parents in Brno.",
+"person": "Pavel",
+"city": "Brno",
+"op": "SET"
+},
+{
+"id": "d10",
+"origin": "claude_dev",
+"sentence": "Olga is living in Riga.",
+"person": "Olga",
+"city": "Riga",
+"op": "SET"
+},
+{
+"id": "d11",
+"origin": "claude_dev",
+"sentence": "Kofi's house is in Accra.",
+"person": "Kofi",
+"city": "Accra",
+"op": "SET"
+},
+{
+"id": "d12",
+"origin": "claude_dev",
+"sentence": "Elena moved to Milan.",
+"person": "Elena",
+"city": "Milan",
+"op": "MOVE"
+},
+{
+"id": "d13",
+"origin": "claude_dev",
+"sentence": "After several years abroad, Martin has made Lisbon his new home.",
+"person": "Martin",
+"city": "Lisbon",
+"op": "MOVE"
+},
+{
+"id": "d14",
+"origin": "claude_dev",
+"sentence": "Aisha packed her things and went to live in York.",
+"person": "Aisha",
+"city": "York",
+"op": "MOVE"
+},
+{
+"id": "d15",
+"origin": "claude_dev",
+"sentence": "Tomas left his old flat and now lives in Oslo.",
+"person": "Tomas",
+"city": "Oslo",
+"op": "MOVE"
+},
+{
+"id": "d16",
+"origin": "claude_dev",
+"sentence": "Greta has relocated to Cologne.",
+"person": "Greta",
+"city": "Cologne",
+"op": "MOVE"
+},
+{
+"id": "d17",
+"origin": "claude_dev",
+"sentence": "Ravi recently settled in Delhi.",
+"person": "Ravi",
+"city": "Delhi",
+"op": "MOVE"
+},
+{
+"id": "d18",
+"origin": "claude_dev",
+"sentence": "Ines changed cities and now lives in Seville.",
+"person": "Ines",
+"city": "Seville",
+"op": "MOVE"
+},
+{
+"id": "d19",
+"origin": "claude_dev",
+"sentence": "Jonah moved house to Denver last spring.",
+"person": "Jonah",
+"city": "Denver",
+"op": "MOVE"
+},
+{
+"id": "d20",
+"origin": "claude_dev",
+"sentence": "Mei is now living in Kyoto.",
+"person": "Mei",
+"city": "Kyoto",
+"op": "MOVE"
+},
+{
+"id": "d21",
+"origin": "claude_dev",
+"sentence": "Pavel's new home is in Prague.",
+"person": "Pavel",
+"city": "Prague",
+"op": "MOVE"
+},
+{
+"id": "d22",
+"origin": "claude_dev",
+"sentence": "Olga went to live in Tallinn this year.",
+"person": "Olga",
+"city": "Tallinn",
+"op": "MOVE"
+},
+{
+"id": "d23",
+"origin": "claude_dev",
+"sentence": "Kofi has just moved to Kumasi.",
+"person": "Kofi",
+"city": "Kumasi",
+"op": "MOVE"
+},
+{
+"id": "d24",
+"origin": "claude_dev",
+"sentence": "Elena still lives in Rome.",
+"person": "Elena",
+"city": "Rome",
+"op": "KEEP"
+},
+{
+"id": "d25",
+"origin": "claude_dev",
+"sentence": "Martin continues to live in Porto.",
+"person": "Martin",
+"city": "Porto",
+"op": "KEEP"
+},
+{
+"id": "d26",
+"origin": "claude_dev",
+"sentence": "Aisha has stayed in Leeds.",
+"person": "Aisha",
+"city": "Leeds",
+"op": "KEEP"
+},
+{
+"id": "d27",
+"origin": "claude_dev",
+"sentence": "Tomas never left Bergen and still lives there.",
+"person": "Tomas",
+"city": "Bergen",
+"op": "KEEP"
+},
+{
+"id": "d28",
+"origin": "claude_dev",
+"sentence": "Greta remains a resident of Bonn.",
+"person": "Greta",
+"city": "Bonn",
+"op": "KEEP"
+},
+{
+"id": "d29",
+"origin": "claude_dev",
+"sentence": "Ravi is still living in Pune.",
+"person": "Ravi",
+"city": "Pune",
+"op": "KEEP"
+},
+{
+"id": "d30",
+"origin": "claude_dev",
+"sentence": "Ines keeps living in Cadiz.",
+"person": "Ines",
+"city": "Cadiz",
+"op": "KEEP"
+},
+{
+"id": "d31",
+"origin": "claude_dev",
+"sentence": "Jonah still has his home in Austin.",
+"person": "Jonah",
+"city": "Austin",
+"op": "KEEP"
+},
+{
+"id": "d32",
+"origin": "claude_dev",
+"sentence": "Elena used to live in Naples.",
+"person": "Elena",
+"city": "Naples",
+"op": "FORMER"
+},
+{
+"id": "d33",
+"origin": "claude_dev",
+"sentence": "Martin lived in Braga years ago.",
+"person": "Martin",
+"city": "Braga",
+"op": "FORMER"
+},
+{
+"id": "d34",
+"origin": "claude_dev",
+"sentence": "Aisha no longer lives in Hull.",
+"person": "Aisha",
+"city": "Hull",
+"op": "FORMER"
+},
+{
+"id": "d35",
+"origin": "claude_dev",
+"sentence": "Tomas once had his home in Tromso.",
+"person": "Tomas",
+"city": "Tromso",
+"op": "FORMER"
+},
+{
+"id": "d36",
+"origin": "claude_dev",
+"sentence": "Greta left Kassel a long time ago.",
+"person": "Greta",
+"city": "Kassel",
+"op": "FORMER"
+},
+{
+"id": "d37",
+"origin": "claude_dev",
+"sentence": "Ravi's family lived in Agra until he was twenty, and he lived there with them.",
+"person": "Ravi",
+"city": "Agra",
+"op": "FORMER"
+},
+{
+"id": "d38",
+"origin": "claude_dev",
+"sentence": "Ines was a resident of Malaga before.",
+"person": "Ines",
+"city": "Malaga",
+"op": "FORMER"
+},
+{
+"id": "d39",
+"origin": "claude_dev",
+"sentence": "Jonah moved away from Dallas.",
+"person": "Jonah",
+"city": "Dallas",
+"op": "FORMER"
+},
+{
+"id": "d40",
+"origin": "claude_dev",
+"sentence": "Mei does not live in Nagoya anymore.",
+"person": "Mei",
+"city": "Nagoya",
+"op": "FORMER"
+},
+{
+"id": "d41",
+"origin": "claude_dev",
+"sentence": "Pavel lived in Ostrava for a while.",
+"person": "Pavel",
+"city": "Ostrava",
+"op": "FORMER"
+},
+{
+"id": "d42",
+"origin": "claude_dev",
+"sentence": "Actually, Elena lives in Rome.",
+"person": "Elena",
+"city": "Rome",
+"op": "CORRECT"
+},
+{
+"id": "d43",
+"origin": "claude_dev",
+"sentence": "Sorry, I was wrong: Martin lives in Porto.",
+"person": "Martin",
+"city": "Porto",
+"op": "CORRECT"
+},
+{
+"id": "d44",
+"origin": "claude_dev",
+"sentence": "To correct what I said, Aisha lives in Leeds.",
+"person": "Aisha",
+"city": "Leeds",
+"op": "CORRECT"
+},
+{
+"id": "d45",
+"origin": "claude_dev",
+"sentence": "In fact, Tomas lives in Bergen, not where I told you.",
+"person": "Tomas",
+"city": "Bergen",
+"op": "CORRECT"
+},
+{
+"id": "d46",
+"origin": "claude_dev",
+"sentence": "My mistake, Greta's home is in Bonn.",
+"person": "Greta",
+"city": "Bonn",
+"op": "CORRECT"
+},
+{
+"id": "d47",
+"origin": "claude_dev",
+"sentence": "Let me fix that: Ravi lives in Pune.",
+"person": "Ravi",
+"city": "Pune",
+"op": "CORRECT"
+},
+{
+"id": "d48",
+"origin": "claude_dev",
+"sentence": "I got it wrong earlier, Ines lives in Cadiz.",
+"person": "Ines",
+"city": "Cadiz",
+"op": "CORRECT"
+},
+{
+"id": "d49",
+"origin": "claude_dev",
+"sentence": "Correction: Jonah lives in Austin.",
+"person": "Jonah",
+"city": "Austin",
+"op": "CORRECT"
+},
+{
+"id": "d50",
+"origin": "claude_dev",
+"sentence": "Elena works in Turin.",
+"person": "Elena",
+"city": "Turin",
+"op": "NONE"
+},
+{
+"id": "d51",
+"origin": "claude_dev",
+"sentence": "Martin spent a weekend in Faro.",
+"person": "Martin",
+"city": "Faro",
+"op": "NONE"
+},
+{
+"id": "d52",
+"origin": "claude_dev",
+"sentence": "Aisha studies in Bath.",
+"person": "Aisha",
+"city": "Bath",
+"op": "NONE"
+},
+{
+"id": "d53",
+"origin": "claude_dev",
+"sentence": "Tomas was born in Narvik.",
+"person": "Tomas",
+"city": "Narvik",
+"op": "NONE"
+},
+{
+"id": "d54",
+"origin": "claude_dev",
+"sentence": "Greta grew up in Essen.",
+"person": "Greta",
+"city": "Essen",
+"op": "NONE"
+},
+{
+"id": "d55",
+"origin": "claude_dev",
+"sentence": "Ravi went on holiday to Goa.",
+"person": "Ravi",
+"city": "Goa",
+"op": "NONE"
+},
+{
+"id": "d56",
+"origin": "claude_dev",
+"sentence": "Ines has an office in Ronda.",
+"person": "Ines",
+"city": "Ronda",
+"op": "NONE"
+},
+{
+"id": "d57",
+"origin": "claude_dev",
+"sentence": "Jonah travels to Boston every month.",
+"person": "Jonah",
+"city": "Boston",
+"op": "NONE"
+},
+{
+"id": "d58",
+"origin": "claude_dev",
+"sentence": "Mei has a flat in Kobe that she rents out.",
+"person": "Mei",
+"city": "Kobe",
+"op": "NONE"
+},
+{
+"id": "d59",
+"origin": "claude_dev",
+"sentence": "Pavel visited Vienna last week.",
+"person": "Pavel",
+"city": "Vienna",
+"op": "NONE"
+},
+{
+"id": "d60",
+"origin": "claude_dev",
+"sentence": "Olga flies to Vilnius for meetings.",
+"person": "Olga",
+"city": "Vilnius",
+"op": "NONE"
+},
+{
+"id": "d61",
+"origin": "claude_dev",
+"sentence": "Kofi has a work address in Lagos.",
+"person": "Kofi",
+"city": "Lagos",
+"op": "NONE"
+},
+{
+"id": "d62",
+"origin": "claude_dev",
+"sentence": "Elena would love to live in Bari one day.",
+"person": "Elena",
+"city": "Bari",
+"op": "NONE"
+},
+{
+"id": "d63",
+"origin": "claude_dev",
+"sentence": "Martin is thinking about moving to Evora.",
+"person": "Martin",
+"city": "Evora",
+"op": "NONE"
+},
+{
+"id": "d64",
+"origin": "claude_dev",
+"sentence": "Aisha's sister lives in Derby.",
+"person": "Aisha",
+"city": "Derby",
+"op": "NONE"
+},
+{
+"id": "d65",
+"origin": "claude_dev",
+"sentence": "Tomas got a postal address in Bodo.",
+"person": "Tomas",
+"city": "Bodo",
+"op": "NONE"
+},
+{
+"id": "d66",
+"origin": "claude_dev",
+"sentence": "Greta commutes to Mainz.",
+"person": "Greta",
+"city": "Mainz",
+"op": "NONE"
+},
+{
+"id": "d67",
+"origin": "claude_dev",
+"sentence": "Ravi does business in Surat.",
+"person": "Ravi",
+"city": "Surat",
+"op": "NONE"
+},
+{
+"id": "d68",
+"origin": "claude_dev",
+"sentence": "Ines is visiting Toledo.",
+"person": "Ines",
+"city": "Toledo",
+"op": "NONE"
+},
+{
+"id": "d69",
+"origin": "claude_dev",
+"sentence": "Jonah plays football in Tulsa on Sundays.",
+"person": "Jonah",
+"city": "Tulsa",
+"op": "NONE"
+},
+{
+"id": "d70",
+"origin": "claude_dev",
+"sentence": "Mei's company is based in Sendai.",
+"person": "Mei",
+"city": "Sendai",
+"op": "NONE"
+},
+{
+"id": "d71",
+"origin": "claude_dev",
+"sentence": "Pavel stayed in a hotel in Graz.",
+"person": "Pavel",
+"city": "Graz",
+"op": "NONE"
+}
+]
