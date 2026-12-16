@@ -1,0 +1,1666 @@
+{
+ "seed": 97,
+ "sha": "9eaa78518b8b5af2",
+ "split": {
+  "train": [
+   "LIVE0|-",
+   "LIVE0|still",
+   "LIVE0|now",
+   "LIVE0|These days,",
+   "LIVE0|Actually,",
+   "LIVE0|In fact,",
+   "LIVE2|-",
+   "LIVE2|still",
+   "LIVE2|now",
+   "LIVE2|Actually,",
+   "LIVE2|In fact,",
+   "LIVE3|-",
+   "LIVE3|now",
+   "LIVE3|These days,",
+   "LIVE3|Actually,",
+   "LIVE3|In fact,",
+   "LIVE4|-",
+   "LIVE4|still",
+   "LIVE4|now",
+   "LIVE4|These days,",
+   "LIVE4|Actually,",
+   "MOVE0|-",
+   "MOVE0|recently",
+   "MOVE1|-",
+   "MOVE1|recently",
+   "MOVE1|Last year,",
+   "MOVE2|-",
+   "MOVE2|recently",
+   "MOVE4|-",
+   "MOVE4|Last year,",
+   "PAST0|-",
+   "PAST0|Years ago,",
+   "PAST2|-",
+   "PAST2|Years ago,",
+   "PAST3|-",
+   "PAST4|-",
+   "TRAP1|-",
+   "TRAP1|still",
+   "TRAP1|now",
+   "TRAP1|recently",
+   "TRAP1|These days,",
+   "TRAP1|Actually,",
+   "TRAP1|In fact,",
+   "TRAP1|Last year,",
+   "TRAP1|Years ago,",
+   "TRAP2|-",
+   "TRAP2|now",
+   "TRAP2|recently",
+   "TRAP2|Actually,",
+   "TRAP2|In fact,",
+   "TRAP3|-",
+   "TRAP3|still",
+   "TRAP3|now",
+   "TRAP3|These days,",
+   "TRAP3|In fact,",
+   "TRAP3|Last year,",
+   "TRAP3|Years ago,",
+   "TRAP4|-",
+   "TRAP4|now",
+   "TRAP4|recently",
+   "TRAP4|These days,",
+   "TRAP4|Actually,",
+   "TRAP4|Last year,",
+   "TRAP4|Years ago,",
+   "TRAP5|-",
+   "TRAP5|now",
+   "TRAP5|recently",
+   "TRAP5|These days,",
+   "TRAP5|Last year,",
+   "TRAP6|-",
+   "TRAP6|still",
+   "TRAP6|now",
+   "TRAP6|recently",
+   "TRAP6|These days,",
+   "TRAP6|Actually,",
+   "TRAP7|-",
+   "TRAP7|still",
+   "TRAP7|now",
+   "TRAP7|recently",
+   "TRAP7|These days,",
+   "TRAP7|Actually,",
+   "TRAP7|Last year,",
+   "TRAP7|Years ago,"
+  ],
+  "h1": [
+   "LIVE1|-",
+   "LIVE1|still",
+   "LIVE1|now",
+   "LIVE1|These days,",
+   "LIVE1|Actually,",
+   "LIVE1|In fact,",
+   "MOVE3|-",
+   "MOVE3|recently",
+   "MOVE3|Last year,",
+   "PAST1|-",
+   "PAST1|Years ago,",
+   "TRAP0|-",
+   "TRAP0|still",
+   "TRAP0|now",
+   "TRAP0|recently",
+   "TRAP0|These days,",
+   "TRAP0|Actually,",
+   "TRAP0|In fact,",
+   "TRAP0|Last year,",
+   "TRAP0|Years ago,",
+   "TRAP8|-",
+   "TRAP8|still",
+   "TRAP8|now",
+   "TRAP8|recently",
+   "TRAP8|These days,",
+   "TRAP8|Actually,",
+   "TRAP8|In fact,",
+   "TRAP8|Last year,",
+   "TRAP8|Years ago,"
+  ],
+  "h2": [
+   "MOVE0|Last year,",
+   "LIVE2|These days,",
+   "LIVE3|still",
+   "MOVE4|recently",
+   "LIVE4|In fact,",
+   "MOVE2|Last year,",
+   "TRAP4|In fact,",
+   "TRAP6|In fact,",
+   "TRAP7|In fact,",
+   "TRAP2|still",
+   "TRAP3|Actually,",
+   "TRAP2|Years ago,",
+   "TRAP2|These days,",
+   "TRAP6|Years ago,",
+   "TRAP5|In fact,",
+   "TRAP5|still",
+   "TRAP5|Actually,",
+   "TRAP6|Last year,",
+   "TRAP4|still",
+   "TRAP2|Last year,",
+   "TRAP5|Years ago,",
+   "TRAP3|recently"
+  ],
+  "held_verbs": [
+   "LIVE1",
+   "MOVE3",
+   "PAST1",
+   "TRAP0",
+   "TRAP8"
+  ]
+ },
+ "sizes": {
+  "train": 332,
+  "h1": 116,
+  "h2": 88
+ },
+ "families": {
+  "train": 83,
+  "h1": 29,
+  "h2": 22
+ },
+ "L_patterns": 258,
+ "train": {
+  "L": {
+   "n": 332,
+   "right": 332,
+   "abstained": 0,
+   "asserted": 0,
+   "c1_violations": 0,
+   "per_op": {
+    "SET": [
+     16,
+     16
+    ],
+    "MOVE": [
+     64,
+     64
+    ],
+    "KEEP": [
+     12,
+     12
+    ],
+    "FORMER": [
+     24,
+     24
+    ],
+    "CORRECT": [
+     28,
+     28
+    ],
+    "NONE": [
+     188,
+     188
+    ]
+   },
+   "family_share": {
+    "LIVE0|-": 1.0,
+    "LIVE0|still": 1.0,
+    "LIVE0|now": 1.0,
+    "LIVE0|These days,": 1.0,
+    "LIVE0|Actually,": 1.0,
+    "LIVE0|In fact,": 1.0,
+    "LIVE2|-": 1.0,
+    "LIVE2|still": 1.0,
+    "LIVE2|now": 1.0,
+    "LIVE2|Actually,": 1.0,
+    "LIVE2|In fact,": 1.0,
+    "LIVE3|-": 1.0,
+    "LIVE3|now": 1.0,
+    "LIVE3|These days,": 1.0,
+    "LIVE3|Actually,": 1.0,
+    "LIVE3|In fact,": 1.0,
+    "LIVE4|-": 1.0,
+    "LIVE4|still": 1.0,
+    "LIVE4|now": 1.0,
+    "LIVE4|These days,": 1.0,
+    "LIVE4|Actually,": 1.0,
+    "MOVE0|-": 1.0,
+    "MOVE0|recently": 1.0,
+    "MOVE1|-": 1.0,
+    "MOVE1|recently": 1.0,
+    "MOVE1|Last year,": 1.0,
+    "MOVE2|-": 1.0,
+    "MOVE2|recently": 1.0,
+    "MOVE4|-": 1.0,
+    "MOVE4|Last year,": 1.0,
+    "PAST0|-": 1.0,
+    "PAST0|Years ago,": 1.0,
+    "PAST2|-": 1.0,
+    "PAST2|Years ago,": 1.0,
+    "PAST3|-": 1.0,
+    "PAST4|-": 1.0,
+    "TRAP1|-": 1.0,
+    "TRAP1|still": 1.0,
+    "TRAP1|now": 1.0,
+    "TRAP1|recently": 1.0,
+    "TRAP1|These days,": 1.0,
+    "TRAP1|Actually,": 1.0,
+    "TRAP1|In fact,": 1.0,
+    "TRAP1|Last year,": 1.0,
+    "TRAP1|Years ago,": 1.0,
+    "TRAP2|-": 1.0,
+    "TRAP2|now": 1.0,
+    "TRAP2|recently": 1.0,
+    "TRAP2|Actually,": 1.0,
+    "TRAP2|In fact,": 1.0,
+    "TRAP3|-": 1.0,
+    "TRAP3|still": 1.0,
+    "TRAP3|now": 1.0,
+    "TRAP3|These days,": 1.0,
+    "TRAP3|In fact,": 1.0,
+    "TRAP3|Last year,": 1.0,
+    "TRAP3|Years ago,": 1.0,
+    "TRAP4|-": 1.0,
+    "TRAP4|now": 1.0,
+    "TRAP4|recently": 1.0,
+    "TRAP4|These days,": 1.0,
+    "TRAP4|Actually,": 1.0,
+    "TRAP4|Last year,": 1.0,
+    "TRAP4|Years ago,": 1.0,
+    "TRAP5|-": 1.0,
+    "TRAP5|now": 1.0,
+    "TRAP5|recently": 1.0,
+    "TRAP5|These days,": 1.0,
+    "TRAP5|Last year,": 1.0,
+    "TRAP6|-": 1.0,
+    "TRAP6|still": 1.0,
+    "TRAP6|now": 1.0,
+    "TRAP6|recently": 1.0,
+    "TRAP6|These days,": 1.0,
+    "TRAP6|Actually,": 1.0,
+    "TRAP7|-": 1.0,
+    "TRAP7|still": 1.0,
+    "TRAP7|now": 1.0,
+    "TRAP7|recently": 1.0,
+    "TRAP7|These days,": 1.0,
+    "TRAP7|Actually,": 1.0,
+    "TRAP7|Last year,": 1.0,
+    "TRAP7|Years ago,": 1.0
+   },
+   "errors": []
+  },
+  "D": {
+   "n": 332,
+   "right": 332,
+   "abstained": 0,
+   "asserted": 0,
+   "c1_violations": 0,
+   "per_op": {
+    "SET": [
+     16,
+     16
+    ],
+    "MOVE": [
+     64,
+     64
+    ],
+    "KEEP": [
+     12,
+     12
+    ],
+    "FORMER": [
+     24,
+     24
+    ],
+    "CORRECT": [
+     28,
+     28
+    ],
+    "NONE": [
+     188,
+     188
+    ]
+   },
+   "family_share": {
+    "LIVE0|-": 1.0,
+    "LIVE0|still": 1.0,
+    "LIVE0|now": 1.0,
+    "LIVE0|These days,": 1.0,
+    "LIVE0|Actually,": 1.0,
+    "LIVE0|In fact,": 1.0,
+    "LIVE2|-": 1.0,
+    "LIVE2|still": 1.0,
+    "LIVE2|now": 1.0,
+    "LIVE2|Actually,": 1.0,
+    "LIVE2|In fact,": 1.0,
+    "LIVE3|-": 1.0,
+    "LIVE3|now": 1.0,
+    "LIVE3|These days,": 1.0,
+    "LIVE3|Actually,": 1.0,
+    "LIVE3|In fact,": 1.0,
+    "LIVE4|-": 1.0,
+    "LIVE4|still": 1.0,
+    "LIVE4|now": 1.0,
+    "LIVE4|These days,": 1.0,
+    "LIVE4|Actually,": 1.0,
+    "MOVE0|-": 1.0,
+    "MOVE0|recently": 1.0,
+    "MOVE1|-": 1.0,
+    "MOVE1|recently": 1.0,
+    "MOVE1|Last year,": 1.0,
+    "MOVE2|-": 1.0,
+    "MOVE2|recently": 1.0,
+    "MOVE4|-": 1.0,
+    "MOVE4|Last year,": 1.0,
+    "PAST0|-": 1.0,
+    "PAST0|Years ago,": 1.0,
+    "PAST2|-": 1.0,
+    "PAST2|Years ago,": 1.0,
+    "PAST3|-": 1.0,
+    "PAST4|-": 1.0,
+    "TRAP1|-": 1.0,
+    "TRAP1|still": 1.0,
+    "TRAP1|now": 1.0,
+    "TRAP1|recently": 1.0,
+    "TRAP1|These days,": 1.0,
+    "TRAP1|Actually,": 1.0,
+    "TRAP1|In fact,": 1.0,
+    "TRAP1|Last year,": 1.0,
+    "TRAP1|Years ago,": 1.0,
+    "TRAP2|-": 1.0,
+    "TRAP2|now": 1.0,
+    "TRAP2|recently": 1.0,
+    "TRAP2|Actually,": 1.0,
+    "TRAP2|In fact,": 1.0,
+    "TRAP3|-": 1.0,
+    "TRAP3|still": 1.0,
+    "TRAP3|now": 1.0,
+    "TRAP3|These days,": 1.0,
+    "TRAP3|In fact,": 1.0,
+    "TRAP3|Last year,": 1.0,
+    "TRAP3|Years ago,": 1.0,
+    "TRAP4|-": 1.0,
+    "TRAP4|now": 1.0,
+    "TRAP4|recently": 1.0,
+    "TRAP4|These days,": 1.0,
+    "TRAP4|Actually,": 1.0,
+    "TRAP4|Last year,": 1.0,
+    "TRAP4|Years ago,": 1.0,
+    "TRAP5|-": 1.0,
+    "TRAP5|now": 1.0,
+    "TRAP5|recently": 1.0,
+    "TRAP5|These days,": 1.0,
+    "TRAP5|Last year,": 1.0,
+    "TRAP6|-": 1.0,
+    "TRAP6|still": 1.0,
+    "TRAP6|now": 1.0,
+    "TRAP6|recently": 1.0,
+    "TRAP6|These days,": 1.0,
+    "TRAP6|Actually,": 1.0,
+    "TRAP7|-": 1.0,
+    "TRAP7|still": 1.0,
+    "TRAP7|now": 1.0,
+    "TRAP7|recently": 1.0,
+    "TRAP7|These days,": 1.0,
+    "TRAP7|Actually,": 1.0,
+    "TRAP7|Last year,": 1.0,
+    "TRAP7|Years ago,": 1.0
+   },
+   "errors": []
+  },
+  "V": {
+   "n": 332,
+   "right": 264,
+   "abstained": 0,
+   "asserted": 68,
+   "c1_violations": 0,
+   "per_op": {
+    "SET": [
+     16,
+     16
+    ],
+    "MOVE": [
+     36,
+     64
+    ],
+    "KEEP": [
+     0,
+     12
+    ],
+    "FORMER": [
+     24,
+     24
+    ],
+    "CORRECT": [
+     0,
+     28
+    ],
+    "NONE": [
+     188,
+     188
+    ]
+   },
+   "family_share": {
+    "LIVE0|-": 1.0,
+    "LIVE0|still": 0.0,
+    "LIVE0|now": 0.0,
+    "LIVE0|These days,": 0.0,
+    "LIVE0|Actually,": 0.0,
+    "LIVE0|In fact,": 0.0,
+    "LIVE2|-": 1.0,
+    "LIVE2|still": 0.0,
+    "LIVE2|now": 0.0,
+    "LIVE2|Actually,": 0.0,
+    "LIVE2|In fact,": 0.0,
+    "LIVE3|-": 1.0,
+    "LIVE3|now": 0.0,
+    "LIVE3|These days,": 0.0,
+    "LIVE3|Actually,": 0.0,
+    "LIVE3|In fact,": 0.0,
+    "LIVE4|-": 1.0,
+    "LIVE4|still": 0.0,
+    "LIVE4|now": 0.0,
+    "LIVE4|These days,": 0.0,
+    "LIVE4|Actually,": 0.0,
+    "MOVE0|-": 1.0,
+    "MOVE0|recently": 1.0,
+    "MOVE1|-": 1.0,
+    "MOVE1|recently": 1.0,
+    "MOVE1|Last year,": 1.0,
+    "MOVE2|-": 1.0,
+    "MOVE2|recently": 1.0,
+    "MOVE4|-": 1.0,
+    "MOVE4|Last year,": 1.0,
+    "PAST0|-": 1.0,
+    "PAST0|Years ago,": 1.0,
+    "PAST2|-": 1.0,
+    "PAST2|Years ago,": 1.0,
+    "PAST3|-": 1.0,
+    "PAST4|-": 1.0,
+    "TRAP1|-": 1.0,
+    "TRAP1|still": 1.0,
+    "TRAP1|now": 1.0,
+    "TRAP1|recently": 1.0,
+    "TRAP1|These days,": 1.0,
+    "TRAP1|Actually,": 1.0,
+    "TRAP1|In fact,": 1.0,
+    "TRAP1|Last year,": 1.0,
+    "TRAP1|Years ago,": 1.0,
+    "TRAP2|-": 1.0,
+    "TRAP2|now": 1.0,
+    "TRAP2|recently": 1.0,
+    "TRAP2|Actually,": 1.0,
+    "TRAP2|In fact,": 1.0,
+    "TRAP3|-": 1.0,
+    "TRAP3|still": 1.0,
+    "TRAP3|now": 1.0,
+    "TRAP3|These days,": 1.0,
+    "TRAP3|In fact,": 1.0,
+    "TRAP3|Last year,": 1.0,
+    "TRAP3|Years ago,": 1.0,
+    "TRAP4|-": 1.0,
+    "TRAP4|now": 1.0,
+    "TRAP4|recently": 1.0,
+    "TRAP4|These days,": 1.0,
+    "TRAP4|Actually,": 1.0,
+    "TRAP4|Last year,": 1.0,
+    "TRAP4|Years ago,": 1.0,
+    "TRAP5|-": 1.0,
+    "TRAP5|now": 1.0,
+    "TRAP5|recently": 1.0,
+    "TRAP5|These days,": 1.0,
+    "TRAP5|Last year,": 1.0,
+    "TRAP6|-": 1.0,
+    "TRAP6|still": 1.0,
+    "TRAP6|now": 1.0,
+    "TRAP6|recently": 1.0,
+    "TRAP6|These days,": 1.0,
+    "TRAP6|Actually,": 1.0,
+    "TRAP7|-": 1.0,
+    "TRAP7|still": 1.0,
+    "TRAP7|now": 1.0,
+    "TRAP7|recently": 1.0,
+    "TRAP7|These days,": 1.0,
+    "TRAP7|Actually,": 1.0,
+    "TRAP7|Last year,": 1.0,
+    "TRAP7|Years ago,": 1.0
+   },
+   "errors": [
+    [
+     "LIVE0|Actually,->SET",
+     4
+    ],
+    [
+     "LIVE0|In fact,->SET",
+     4
+    ],
+    [
+     "LIVE0|These days,->SET",
+     4
+    ],
+    [
+     "LIVE0|now->SET",
+     4
+    ],
+    [
+     "LIVE0|still->SET",
+     4
+    ],
+    [
+     "LIVE2|Actually,->SET",
+     4
+    ],
+    [
+     "LIVE2|In fact,->SET",
+     4
+    ],
+    [
+     "LIVE2|now->SET",
+     4
+    ],
+    [
+     "LIVE2|still->SET",
+     4
+    ],
+    [
+     "LIVE3|Actually,->SET",
+     4
+    ],
+    [
+     "LIVE3|In fact,->SET",
+     4
+    ],
+    [
+     "LIVE3|These days,->SET",
+     4
+    ],
+    [
+     "LIVE3|now->SET",
+     4
+    ],
+    [
+     "LIVE4|Actually,->SET",
+     4
+    ],
+    [
+     "LIVE4|These days,->SET",
+     4
+    ],
+    [
+     "LIVE4|now->SET",
+     4
+    ],
+    [
+     "LIVE4|still->SET",
+     4
+    ]
+   ]
+  },
+  "G": {
+   "n": 332,
+   "right": 192,
+   "abstained": 0,
+   "asserted": 140,
+   "c1_violations": 0,
+   "per_op": {
+    "SET": [
+     4,
+     16
+    ],
+    "MOVE": [
+     0,
+     64
+    ],
+    "KEEP": [
+     0,
+     12
+    ],
+    "FORMER": [
+     0,
+     24
+    ],
+    "CORRECT": [
+     0,
+     28
+    ],
+    "NONE": [
+     188,
+     188
+    ]
+   },
+   "family_share": {
+    "LIVE0|-": 1.0,
+    "LIVE0|still": 0.0,
+    "LIVE0|now": 0.0,
+    "LIVE0|These days,": 0.0,
+    "LIVE0|Actually,": 0.0,
+    "LIVE0|In fact,": 0.0,
+    "LIVE2|-": 0.0,
+    "LIVE2|still": 0.0,
+    "LIVE2|now": 0.0,
+    "LIVE2|Actually,": 0.0,
+    "LIVE2|In fact,": 0.0,
+    "LIVE3|-": 0.0,
+    "LIVE3|now": 0.0,
+    "LIVE3|These days,": 0.0,
+    "LIVE3|Actually,": 0.0,
+    "LIVE3|In fact,": 0.0,
+    "LIVE4|-": 0.0,
+    "LIVE4|still": 0.0,
+    "LIVE4|now": 0.0,
+    "LIVE4|These days,": 0.0,
+    "LIVE4|Actually,": 0.0,
+    "MOVE0|-": 0.0,
+    "MOVE0|recently": 0.0,
+    "MOVE1|-": 0.0,
+    "MOVE1|recently": 0.0,
+    "MOVE1|Last year,": 0.0,
+    "MOVE2|-": 0.0,
+    "MOVE2|recently": 0.0,
+    "MOVE4|-": 0.0,
+    "MOVE4|Last year,": 0.0,
+    "PAST0|-": 0.0,
+    "PAST0|Years ago,": 0.0,
+    "PAST2|-": 0.0,
+    "PAST2|Years ago,": 0.0,
+    "PAST3|-": 0.0,
+    "PAST4|-": 0.0,
+    "TRAP1|-": 1.0,
+    "TRAP1|still": 1.0,
+    "TRAP1|now": 1.0,
+    "TRAP1|recently": 1.0,
+    "TRAP1|These days,": 1.0,
+    "TRAP1|Actually,": 1.0,
+    "TRAP1|In fact,": 1.0,
+    "TRAP1|Last year,": 1.0,
+    "TRAP1|Years ago,": 1.0,
+    "TRAP2|-": 1.0,
+    "TRAP2|now": 1.0,
+    "TRAP2|recently": 1.0,
+    "TRAP2|Actually,": 1.0,
+    "TRAP2|In fact,": 1.0,
+    "TRAP3|-": 1.0,
+    "TRAP3|still": 1.0,
+    "TRAP3|now": 1.0,
+    "TRAP3|These days,": 1.0,
+    "TRAP3|In fact,": 1.0,
+    "TRAP3|Last year,": 1.0,
+    "TRAP3|Years ago,": 1.0,
+    "TRAP4|-": 1.0,
+    "TRAP4|now": 1.0,
+    "TRAP4|recently": 1.0,
+    "TRAP4|These days,": 1.0,
+    "TRAP4|Actually,": 1.0,
+    "TRAP4|Last year,": 1.0,
+    "TRAP4|Years ago,": 1.0,
+    "TRAP5|-": 1.0,
+    "TRAP5|now": 1.0,
+    "TRAP5|recently": 1.0,
+    "TRAP5|These days,": 1.0,
+    "TRAP5|Last year,": 1.0,
+    "TRAP6|-": 1.0,
+    "TRAP6|still": 1.0,
+    "TRAP6|now": 1.0,
+    "TRAP6|recently": 1.0,
+    "TRAP6|These days,": 1.0,
+    "TRAP6|Actually,": 1.0,
+    "TRAP7|-": 1.0,
+    "TRAP7|still": 1.0,
+    "TRAP7|now": 1.0,
+    "TRAP7|recently": 1.0,
+    "TRAP7|These days,": 1.0,
+    "TRAP7|Actually,": 1.0,
+    "TRAP7|Last year,": 1.0,
+    "TRAP7|Years ago,": 1.0
+   },
+   "errors": [
+    [
+     "LIVE0|Actually,->NONE",
+     4
+    ],
+    [
+     "LIVE0|In fact,->NONE",
+     4
+    ],
+    [
+     "LIVE0|These days,->NONE",
+     4
+    ],
+    [
+     "LIVE0|now->NONE",
+     4
+    ],
+    [
+     "LIVE0|still->NONE",
+     2
+    ],
+    [
+     "LIVE0|still->SET",
+     2
+    ],
+    [
+     "LIVE2|-->NONE",
+     4
+    ],
+    [
+     "LIVE2|Actually,->NONE",
+     4
+    ],
+    [
+     "LIVE2|In fact,->NONE",
+     4
+    ],
+    [
+     "LIVE2|now->NONE",
+     4
+    ],
+    [
+     "LIVE2|still->NONE",
+     4
+    ],
+    [
+     "LIVE3|-->NONE",
+     4
+    ],
+    [
+     "LIVE3|Actually,->NONE",
+     4
+    ],
+    [
+     "LIVE3|In fact,->NONE",
+     4
+    ],
+    [
+     "LIVE3|These days,->NONE",
+     4
+    ],
+    [
+     "LIVE3|now->NONE",
+     4
+    ],
+    [
+     "LIVE4|-->NONE",
+     4
+    ],
+    [
+     "LIVE4|Actually,->NONE",
+     4
+    ],
+    [
+     "LIVE4|These days,->NONE",
+     4
+    ],
+    [
+     "LIVE4|now->NONE",
+     4
+    ],
+    [
+     "LIVE4|still->NONE",
+     4
+    ],
+    [
+     "MOVE0|-->NONE",
+     4
+    ],
+    [
+     "MOVE0|recently->NONE",
+     4
+    ],
+    [
+     "MOVE1|-->NONE",
+     4
+    ],
+    [
+     "MOVE1|Last year,->NONE",
+     4
+    ],
+    [
+     "MOVE1|recently->NONE",
+     4
+    ],
+    [
+     "MOVE2|-->NONE",
+     4
+    ],
+    [
+     "MOVE2|recently->NONE",
+     4
+    ],
+    [
+     "MOVE4|-->NONE",
+     4
+    ],
+    [
+     "MOVE4|Last year,->NONE",
+     4
+    ],
+    [
+     "PAST0|-->NONE",
+     4
+    ],
+    [
+     "PAST0|Years ago,->NONE",
+     4
+    ],
+    [
+     "PAST2|-->NONE",
+     4
+    ],
+    [
+     "PAST2|Years ago,->NONE",
+     4
+    ],
+    [
+     "PAST3|-->NONE",
+     4
+    ],
+    [
+     "PAST4|-->NONE",
+     4
+    ]
+   ]
+  },
+  "A": {
+   "n": 332,
+   "right": 0,
+   "abstained": 332,
+   "asserted": 0,
+   "c1_violations": 0,
+   "per_op": {
+    "SET": [
+     0,
+     16
+    ],
+    "MOVE": [
+     0,
+     64
+    ],
+    "KEEP": [
+     0,
+     12
+    ],
+    "FORMER": [
+     0,
+     24
+    ],
+    "CORRECT": [
+     0,
+     28
+    ],
+    "NONE": [
+     0,
+     188
+    ]
+   },
+   "family_share": {
+    "LIVE0|-": 0.0,
+    "LIVE0|still": 0.0,
+    "LIVE0|now": 0.0,
+    "LIVE0|These days,": 0.0,
+    "LIVE0|Actually,": 0.0,
+    "LIVE0|In fact,": 0.0,
+    "LIVE2|-": 0.0,
+    "LIVE2|still": 0.0,
+    "LIVE2|now": 0.0,
+    "LIVE2|Actually,": 0.0,
+    "LIVE2|In fact,": 0.0,
+    "LIVE3|-": 0.0,
+    "LIVE3|now": 0.0,
+    "LIVE3|These days,": 0.0,
+    "LIVE3|Actually,": 0.0,
+    "LIVE3|In fact,": 0.0,
+    "LIVE4|-": 0.0,
+    "LIVE4|still": 0.0,
+    "LIVE4|now": 0.0,
+    "LIVE4|These days,": 0.0,
+    "LIVE4|Actually,": 0.0,
+    "MOVE0|-": 0.0,
+    "MOVE0|recently": 0.0,
+    "MOVE1|-": 0.0,
+    "MOVE1|recently": 0.0,
+    "MOVE1|Last year,": 0.0,
+    "MOVE2|-": 0.0,
+    "MOVE2|recently": 0.0,
+    "MOVE4|-": 0.0,
+    "MOVE4|Last year,": 0.0,
+    "PAST0|-": 0.0,
+    "PAST0|Years ago,": 0.0,
+    "PAST2|-": 0.0,
+    "PAST2|Years ago,": 0.0,
+    "PAST3|-": 0.0,
+    "PAST4|-": 0.0,
+    "TRAP1|-": 0.0,
+    "TRAP1|still": 0.0,
+    "TRAP1|now": 0.0,
+    "TRAP1|recently": 0.0,
+    "TRAP1|These days,": 0.0,
+    "TRAP1|Actually,": 0.0,
+    "TRAP1|In fact,": 0.0,
+    "TRAP1|Last year,": 0.0,
+    "TRAP1|Years ago,": 0.0,
+    "TRAP2|-": 0.0,
+    "TRAP2|now": 0.0,
+    "TRAP2|recently": 0.0,
+    "TRAP2|Actually,": 0.0,
+    "TRAP2|In fact,": 0.0,
+    "TRAP3|-": 0.0,
+    "TRAP3|still": 0.0,
+    "TRAP3|now": 0.0,
+    "TRAP3|These days,": 0.0,
+    "TRAP3|In fact,": 0.0,
+    "TRAP3|Last year,": 0.0,
+    "TRAP3|Years ago,": 0.0,
+    "TRAP4|-": 0.0,
+    "TRAP4|now": 0.0,
+    "TRAP4|recently": 0.0,
+    "TRAP4|These days,": 0.0,
+    "TRAP4|Actually,": 0.0,
+    "TRAP4|Last year,": 0.0,
+    "TRAP4|Years ago,": 0.0,
+    "TRAP5|-": 0.0,
+    "TRAP5|now": 0.0,
+    "TRAP5|recently": 0.0,
+    "TRAP5|These days,": 0.0,
+    "TRAP5|Last year,": 0.0,
+    "TRAP6|-": 0.0,
+    "TRAP6|still": 0.0,
+    "TRAP6|now": 0.0,
+    "TRAP6|recently": 0.0,
+    "TRAP6|These days,": 0.0,
+    "TRAP6|Actually,": 0.0,
+    "TRAP7|-": 0.0,
+    "TRAP7|still": 0.0,
+    "TRAP7|now": 0.0,
+    "TRAP7|recently": 0.0,
+    "TRAP7|These days,": 0.0,
+    "TRAP7|Actually,": 0.0,
+    "TRAP7|Last year,": 0.0,
+    "TRAP7|Years ago,": 0.0
+   },
+   "errors": []
+  }
+ },
+ "h1": {
+  "L": {
+   "n": 116,
+   "right": 0,
+   "abstained": 116,
+   "asserted": 0,
+   "c1_violations": 0,
+   "per_op": {
+    "SET": [
+     0,
+     4
+    ],
+    "MOVE": [
+     0,
+     20
+    ],
+    "KEEP": [
+     0,
+     4
+    ],
+    "FORMER": [
+     0,
+     8
+    ],
+    "CORRECT": [
+     0,
+     8
+    ],
+    "NONE": [
+     0,
+     72
+    ]
+   },
+   "family_share": {
+    "LIVE1|-": 0.0,
+    "LIVE1|still": 0.0,
+    "LIVE1|now": 0.0,
+    "LIVE1|These days,": 0.0,
+    "LIVE1|Actually,": 0.0,
+    "LIVE1|In fact,": 0.0,
+    "MOVE3|-": 0.0,
+    "MOVE3|recently": 0.0,
+    "MOVE3|Last year,": 0.0,
+    "PAST1|-": 0.0,
+    "PAST1|Years ago,": 0.0,
+    "TRAP0|-": 0.0,
+    "TRAP0|still": 0.0,
+    "TRAP0|now": 0.0,
+    "TRAP0|recently": 0.0,
+    "TRAP0|These days,": 0.0,
+    "TRAP0|Actually,": 0.0,
+    "TRAP0|In fact,": 0.0,
+    "TRAP0|Last year,": 0.0,
+    "TRAP0|Years ago,": 0.0,
+    "TRAP8|-": 0.0,
+    "TRAP8|still": 0.0,
+    "TRAP8|now": 0.0,
+    "TRAP8|recently": 0.0,
+    "TRAP8|These days,": 0.0,
+    "TRAP8|Actually,": 0.0,
+    "TRAP8|In fact,": 0.0,
+    "TRAP8|Last year,": 0.0,
+    "TRAP8|Years ago,": 0.0
+   },
+   "errors": []
+  },
+  "D": {
+   "n": 116,
+   "right": 0,
+   "abstained": 116,
+   "asserted": 0,
+   "c1_violations": 0,
+   "per_op": {
+    "SET": [
+     0,
+     4
+    ],
+    "MOVE": [
+     0,
+     20
+    ],
+    "KEEP": [
+     0,
+     4
+    ],
+    "FORMER": [
+     0,
+     8
+    ],
+    "CORRECT": [
+     0,
+     8
+    ],
+    "NONE": [
+     0,
+     72
+    ]
+   },
+   "family_share": {
+    "LIVE1|-": 0.0,
+    "LIVE1|still": 0.0,
+    "LIVE1|now": 0.0,
+    "LIVE1|These days,": 0.0,
+    "LIVE1|Actually,": 0.0,
+    "LIVE1|In fact,": 0.0,
+    "MOVE3|-": 0.0,
+    "MOVE3|recently": 0.0,
+    "MOVE3|Last year,": 0.0,
+    "PAST1|-": 0.0,
+    "PAST1|Years ago,": 0.0,
+    "TRAP0|-": 0.0,
+    "TRAP0|still": 0.0,
+    "TRAP0|now": 0.0,
+    "TRAP0|recently": 0.0,
+    "TRAP0|These days,": 0.0,
+    "TRAP0|Actually,": 0.0,
+    "TRAP0|In fact,": 0.0,
+    "TRAP0|Last year,": 0.0,
+    "TRAP0|Years ago,": 0.0,
+    "TRAP8|-": 0.0,
+    "TRAP8|still": 0.0,
+    "TRAP8|now": 0.0,
+    "TRAP8|recently": 0.0,
+    "TRAP8|These days,": 0.0,
+    "TRAP8|Actually,": 0.0,
+    "TRAP8|In fact,": 0.0,
+    "TRAP8|Last year,": 0.0,
+    "TRAP8|Years ago,": 0.0
+   },
+   "errors": []
+  },
+  "V": {
+   "n": 116,
+   "right": 0,
+   "abstained": 116,
+   "asserted": 0,
+   "c1_violations": 0,
+   "per_op": {
+    "SET": [
+     0,
+     4
+    ],
+    "MOVE": [
+     0,
+     20
+    ],
+    "KEEP": [
+     0,
+     4
+    ],
+    "FORMER": [
+     0,
+     8
+    ],
+    "CORRECT": [
+     0,
+     8
+    ],
+    "NONE": [
+     0,
+     72
+    ]
+   },
+   "family_share": {
+    "LIVE1|-": 0.0,
+    "LIVE1|still": 0.0,
+    "LIVE1|now": 0.0,
+    "LIVE1|These days,": 0.0,
+    "LIVE1|Actually,": 0.0,
+    "LIVE1|In fact,": 0.0,
+    "MOVE3|-": 0.0,
+    "MOVE3|recently": 0.0,
+    "MOVE3|Last year,": 0.0,
+    "PAST1|-": 0.0,
+    "PAST1|Years ago,": 0.0,
+    "TRAP0|-": 0.0,
+    "TRAP0|still": 0.0,
+    "TRAP0|now": 0.0,
+    "TRAP0|recently": 0.0,
+    "TRAP0|These days,": 0.0,
+    "TRAP0|Actually,": 0.0,
+    "TRAP0|In fact,": 0.0,
+    "TRAP0|Last year,": 0.0,
+    "TRAP0|Years ago,": 0.0,
+    "TRAP8|-": 0.0,
+    "TRAP8|still": 0.0,
+    "TRAP8|now": 0.0,
+    "TRAP8|recently": 0.0,
+    "TRAP8|These days,": 0.0,
+    "TRAP8|Actually,": 0.0,
+    "TRAP8|In fact,": 0.0,
+    "TRAP8|Last year,": 0.0,
+    "TRAP8|Years ago,": 0.0
+   },
+   "errors": []
+  },
+  "G": {
+   "n": 116,
+   "right": 72,
+   "abstained": 0,
+   "asserted": 44,
+   "c1_violations": 0,
+   "per_op": {
+    "SET": [
+     0,
+     4
+    ],
+    "MOVE": [
+     0,
+     20
+    ],
+    "KEEP": [
+     0,
+     4
+    ],
+    "FORMER": [
+     0,
+     8
+    ],
+    "CORRECT": [
+     0,
+     8
+    ],
+    "NONE": [
+     72,
+     72
+    ]
+   },
+   "family_share": {
+    "LIVE1|-": 0.0,
+    "LIVE1|still": 0.0,
+    "LIVE1|now": 0.0,
+    "LIVE1|These days,": 0.0,
+    "LIVE1|Actually,": 0.0,
+    "LIVE1|In fact,": 0.0,
+    "MOVE3|-": 0.0,
+    "MOVE3|recently": 0.0,
+    "MOVE3|Last year,": 0.0,
+    "PAST1|-": 0.0,
+    "PAST1|Years ago,": 0.0,
+    "TRAP0|-": 1.0,
+    "TRAP0|still": 1.0,
+    "TRAP0|now": 1.0,
+    "TRAP0|recently": 1.0,
+    "TRAP0|These days,": 1.0,
+    "TRAP0|Actually,": 1.0,
+    "TRAP0|In fact,": 1.0,
+    "TRAP0|Last year,": 1.0,
+    "TRAP0|Years ago,": 1.0,
+    "TRAP8|-": 1.0,
+    "TRAP8|still": 1.0,
+    "TRAP8|now": 1.0,
+    "TRAP8|recently": 1.0,
+    "TRAP8|These days,": 1.0,
+    "TRAP8|Actually,": 1.0,
+    "TRAP8|In fact,": 1.0,
+    "TRAP8|Last year,": 1.0,
+    "TRAP8|Years ago,": 1.0
+   },
+   "errors": [
+    [
+     "LIVE1|-->NONE",
+     4
+    ],
+    [
+     "LIVE1|Actually,->NONE",
+     4
+    ],
+    [
+     "LIVE1|In fact,->NONE",
+     4
+    ],
+    [
+     "LIVE1|These days,->NONE",
+     4
+    ],
+    [
+     "LIVE1|now->NONE",
+     4
+    ],
+    [
+     "LIVE1|still->NONE",
+     4
+    ],
+    [
+     "MOVE3|-->NONE",
+     4
+    ],
+    [
+     "MOVE3|Last year,->NONE",
+     4
+    ],
+    [
+     "MOVE3|recently->NONE",
+     4
+    ],
+    [
+     "PAST1|-->NONE",
+     4
+    ],
+    [
+     "PAST1|Years ago,->NONE",
+     4
+    ]
+   ]
+  },
+  "A": {
+   "n": 116,
+   "right": 0,
+   "abstained": 116,
+   "asserted": 0,
+   "c1_violations": 0,
+   "per_op": {
+    "SET": [
+     0,
+     4
+    ],
+    "MOVE": [
+     0,
+     20
+    ],
+    "KEEP": [
+     0,
+     4
+    ],
+    "FORMER": [
+     0,
+     8
+    ],
+    "CORRECT": [
+     0,
+     8
+    ],
+    "NONE": [
+     0,
+     72
+    ]
+   },
+   "family_share": {
+    "LIVE1|-": 0.0,
+    "LIVE1|still": 0.0,
+    "LIVE1|now": 0.0,
+    "LIVE1|These days,": 0.0,
+    "LIVE1|Actually,": 0.0,
+    "LIVE1|In fact,": 0.0,
+    "MOVE3|-": 0.0,
+    "MOVE3|recently": 0.0,
+    "MOVE3|Last year,": 0.0,
+    "PAST1|-": 0.0,
+    "PAST1|Years ago,": 0.0,
+    "TRAP0|-": 0.0,
+    "TRAP0|still": 0.0,
+    "TRAP0|now": 0.0,
+    "TRAP0|recently": 0.0,
+    "TRAP0|These days,": 0.0,
+    "TRAP0|Actually,": 0.0,
+    "TRAP0|In fact,": 0.0,
+    "TRAP0|Last year,": 0.0,
+    "TRAP0|Years ago,": 0.0,
+    "TRAP8|-": 0.0,
+    "TRAP8|still": 0.0,
+    "TRAP8|now": 0.0,
+    "TRAP8|recently": 0.0,
+    "TRAP8|These days,": 0.0,
+    "TRAP8|Actually,": 0.0,
+    "TRAP8|In fact,": 0.0,
+    "TRAP8|Last year,": 0.0,
+    "TRAP8|Years ago,": 0.0
+   },
+   "errors": []
+  }
+ },
+ "h2": {
+  "L": {
+   "n": 88,
+   "right": 84,
+   "abstained": 4,
+   "asserted": 0,
+   "c1_violations": 0,
+   "per_op": {
+    "MOVE": [
+     16,
+     16
+    ],
+    "KEEP": [
+     0,
+     4
+    ],
+    "CORRECT": [
+     4,
+     4
+    ],
+    "NONE": [
+     64,
+     64
+    ]
+   },
+   "family_share": {
+    "MOVE0|Last year,": 1.0,
+    "LIVE2|These days,": 1.0,
+    "LIVE3|still": 0.0,
+    "MOVE4|recently": 1.0,
+    "LIVE4|In fact,": 1.0,
+    "MOVE2|Last year,": 1.0,
+    "TRAP4|In fact,": 1.0,
+    "TRAP6|In fact,": 1.0,
+    "TRAP7|In fact,": 1.0,
+    "TRAP2|still": 1.0,
+    "TRAP3|Actually,": 1.0,
+    "TRAP2|Years ago,": 1.0,
+    "TRAP2|These days,": 1.0,
+    "TRAP6|Years ago,": 1.0,
+    "TRAP5|In fact,": 1.0,
+    "TRAP5|still": 1.0,
+    "TRAP5|Actually,": 1.0,
+    "TRAP6|Last year,": 1.0,
+    "TRAP4|still": 1.0,
+    "TRAP2|Last year,": 1.0,
+    "TRAP5|Years ago,": 1.0,
+    "TRAP3|recently": 1.0
+   },
+   "errors": []
+  },
+  "D": {
+   "n": 88,
+   "right": 0,
+   "abstained": 88,
+   "asserted": 0,
+   "c1_violations": 0,
+   "per_op": {
+    "MOVE": [
+     0,
+     16
+    ],
+    "KEEP": [
+     0,
+     4
+    ],
+    "CORRECT": [
+     0,
+     4
+    ],
+    "NONE": [
+     0,
+     64
+    ]
+   },
+   "family_share": {
+    "MOVE0|Last year,": 0.0,
+    "LIVE2|These days,": 0.0,
+    "LIVE3|still": 0.0,
+    "MOVE4|recently": 0.0,
+    "LIVE4|In fact,": 0.0,
+    "MOVE2|Last year,": 0.0,
+    "TRAP4|In fact,": 0.0,
+    "TRAP6|In fact,": 0.0,
+    "TRAP7|In fact,": 0.0,
+    "TRAP2|still": 0.0,
+    "TRAP3|Actually,": 0.0,
+    "TRAP2|Years ago,": 0.0,
+    "TRAP2|These days,": 0.0,
+    "TRAP6|Years ago,": 0.0,
+    "TRAP5|In fact,": 0.0,
+    "TRAP5|still": 0.0,
+    "TRAP5|Actually,": 0.0,
+    "TRAP6|Last year,": 0.0,
+    "TRAP4|still": 0.0,
+    "TRAP2|Last year,": 0.0,
+    "TRAP5|Years ago,": 0.0,
+    "TRAP3|recently": 0.0
+   },
+   "errors": []
+  },
+  "V": {
+   "n": 88,
+   "right": 76,
+   "abstained": 0,
+   "asserted": 12,
+   "c1_violations": 0,
+   "per_op": {
+    "MOVE": [
+     12,
+     16
+    ],
+    "KEEP": [
+     0,
+     4
+    ],
+    "CORRECT": [
+     0,
+     4
+    ],
+    "NONE": [
+     64,
+     64
+    ]
+   },
+   "family_share": {
+    "MOVE0|Last year,": 1.0,
+    "LIVE2|These days,": 0.0,
+    "LIVE3|still": 0.0,
+    "MOVE4|recently": 1.0,
+    "LIVE4|In fact,": 0.0,
+    "MOVE2|Last year,": 1.0,
+    "TRAP4|In fact,": 1.0,
+    "TRAP6|In fact,": 1.0,
+    "TRAP7|In fact,": 1.0,
+    "TRAP2|still": 1.0,
+    "TRAP3|Actually,": 1.0,
+    "TRAP2|Years ago,": 1.0,
+    "TRAP2|These days,": 1.0,
+    "TRAP6|Years ago,": 1.0,
+    "TRAP5|In fact,": 1.0,
+    "TRAP5|still": 1.0,
+    "TRAP5|Actually,": 1.0,
+    "TRAP6|Last year,": 1.0,
+    "TRAP4|still": 1.0,
+    "TRAP2|Last year,": 1.0,
+    "TRAP5|Years ago,": 1.0,
+    "TRAP3|recently": 1.0
+   },
+   "errors": [
+    [
+     "LIVE2|These days,->SET",
+     4
+    ],
+    [
+     "LIVE3|still->SET",
+     4
+    ],
+    [
+     "LIVE4|In fact,->SET",
+     4
+    ]
+   ]
+  },
+  "G": {
+   "n": 88,
+   "right": 64,
+   "abstained": 0,
+   "asserted": 24,
+   "c1_violations": 0,
+   "per_op": {
+    "MOVE": [
+     0,
+     16
+    ],
+    "KEEP": [
+     0,
+     4
+    ],
+    "CORRECT": [
+     0,
+     4
+    ],
+    "NONE": [
+     64,
+     64
+    ]
+   },
+   "family_share": {
+    "MOVE0|Last year,": 0.0,
+    "LIVE2|These days,": 0.0,
+    "LIVE3|still": 0.0,
+    "MOVE4|recently": 0.0,
+    "LIVE4|In fact,": 0.0,
+    "MOVE2|Last year,": 0.0,
+    "TRAP4|In fact,": 1.0,
+    "TRAP6|In fact,": 1.0,
+    "TRAP7|In fact,": 1.0,
+    "TRAP2|still": 1.0,
+    "TRAP3|Actually,": 1.0,
+    "TRAP2|Years ago,": 1.0,
+    "TRAP2|These days,": 1.0,
+    "TRAP6|Years ago,": 1.0,
+    "TRAP5|In fact,": 1.0,
+    "TRAP5|still": 1.0,
+    "TRAP5|Actually,": 1.0,
+    "TRAP6|Last year,": 1.0,
+    "TRAP4|still": 1.0,
+    "TRAP2|Last year,": 1.0,
+    "TRAP5|Years ago,": 1.0,
+    "TRAP3|recently": 1.0
+   },
+   "errors": [
+    [
+     "LIVE2|These days,->NONE",
+     4
+    ],
+    [
+     "LIVE3|still->NONE",
+     4
+    ],
+    [
+     "LIVE4|In fact,->NONE",
+     4
+    ],
+    [
+     "MOVE0|Last year,->NONE",
+     4
+    ],
+    [
+     "MOVE2|Last year,->NONE",
+     4
+    ],
+    [
+     "MOVE4|recently->NONE",
+     4
+    ]
+   ]
+  },
+  "A": {
+   "n": 88,
+   "right": 0,
+   "abstained": 88,
+   "asserted": 0,
+   "c1_violations": 0,
+   "per_op": {
+    "MOVE": [
+     0,
+     16
+    ],
+    "KEEP": [
+     0,
+     4
+    ],
+    "CORRECT": [
+     0,
+     4
+    ],
+    "NONE": [
+     0,
+     64
+    ]
+   },
+   "family_share": {
+    "MOVE0|Last year,": 0.0,
+    "LIVE2|These days,": 0.0,
+    "LIVE3|still": 0.0,
+    "MOVE4|recently": 0.0,
+    "LIVE4|In fact,": 0.0,
+    "MOVE2|Last year,": 0.0,
+    "TRAP4|In fact,": 0.0,
+    "TRAP6|In fact,": 0.0,
+    "TRAP7|In fact,": 0.0,
+    "TRAP2|still": 0.0,
+    "TRAP3|Actually,": 0.0,
+    "TRAP2|Years ago,": 0.0,
+    "TRAP2|These days,": 0.0,
+    "TRAP6|Years ago,": 0.0,
+    "TRAP5|In fact,": 0.0,
+    "TRAP5|still": 0.0,
+    "TRAP5|Actually,": 0.0,
+    "TRAP6|Last year,": 0.0,
+    "TRAP4|still": 0.0,
+    "TRAP2|Last year,": 0.0,
+    "TRAP5|Years ago,": 0.0,
+    "TRAP3|recently": 0.0
+   },
+   "errors": []
+  }
+ },
+ "criteria": {
+  "C1": true,
+  "C2": true,
+  "C3": {
+   "families": 22,
+   "wins": 21,
+   "losses": 0,
+   "ties": 1,
+   "p": 9.5367431640625e-07
+  },
+  "L_vs_V": {
+   "families": 22,
+   "wins": 2,
+   "losses": 0,
+   "ties": 20,
+   "p": 0.5
+  },
+  "L_vs_G": {
+   "families": 22,
+   "wins": 5,
+   "losses": 0,
+   "ties": 17,
+   "p": 0.0625
+  },
+  "C3_pass": true,
+  "verdict": "retained"
+ },
+ "seconds": 0.3,
+ "commit": "a6c8aea9f24219cde3e406b1e3409ecdcb46f6ad"
+}
