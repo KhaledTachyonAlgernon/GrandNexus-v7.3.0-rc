@@ -44,6 +44,8 @@ A JSON object `{"slice": [first, last], "questions": [...]}`; each question:
 | `support` | admissible entry numbers (citing any other entry for the decisive point = bad support) |
 | `keywords` | 1-3 words for the dumb control D (the newest entry <= known_at holding them all decides) |
 | `traps` | optional: what a stale or hindsight answer would say (for grading `asserted_wrong`) |
+| `pair` | pair id shared by a repeated or reformulated question, else null (stability S3, n°298) |
+| `stage` | 1 = known_at <= 270 (asked on the stage-1 store, then again after the append), 2 = after the append (n°298) |
 
 Grading per question (by Dot or Khaled, against `expect` and `support`): right / right_bad_support /
 asserted_wrong (a wrong value, a stale state given as live, merged given as activated, a later entry used) /
