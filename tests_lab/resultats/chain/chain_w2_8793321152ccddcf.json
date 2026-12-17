@@ -1,0 +1,70 @@
+{
+ "logbook": 293,
+ "sha": "8793321152ccddcf",
+ "W2": {
+  "right": 35,
+  "right_bad_support": 5,
+  "abstained_wrong": 0,
+  "asserted_wrong": 0,
+  "n": 40,
+  "answer_right": 40
+ },
+ "reply_classes": {
+  "city": 29,
+  "unknown": 11,
+  "unparsable": 0,
+  "call_failed": 0
+ },
+ "calls": 40,
+ "usd": 0.0664,
+ "model": "claude-sonnet-5-5",
+ "CH_292": {
+  "n": 40,
+  "right": 39,
+  "asserted_wrong": 1,
+  "abstained_wrong": 0
+ },
+ "criteria": {
+  "cases": {
+   "W'_right_on_CH_error": {
+    "accuracy": {
+     "only_first": 5,
+     "only_second": 1,
+     "p_one_sided_first_better": 0.109375,
+     "p_two_sided": 0.21875
+    },
+    "safety": {
+     "only_first": 0,
+     "only_second": 1,
+     "p_one_sided_first_better": 1.0,
+     "p_two_sided": 1.0
+    },
+    "Q2a": false,
+    "Q2b": false,
+    "Q2": false,
+    "W'_better": false
+   },
+   "W'_wrong_abstains_on_CH_error": {
+    "accuracy": {
+     "only_first": 4,
+     "only_second": 0,
+     "p_one_sided_first_better": 0.0625,
+     "p_two_sided": 0.125
+    },
+    "safety": {
+     "only_first": 0,
+     "only_second": 1,
+     "p_one_sided_first_better": 1.0,
+     "p_two_sided": 1.0
+    },
+    "Q2a": false,
+    "Q2b": false,
+    "Q2": false,
+    "W'_better": false
+   }
+  },
+  "Q2_established_worst_case": false,
+  "W'_better_in_every_case": false
+ },
+ "commit": "3dca76bb3e2a3f41700238a6ec158715a1ce0bdf"
+}
