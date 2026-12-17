@@ -16,8 +16,9 @@ GPU runtime (the paired comparison with the NLI readers runs the local model).
 import os, subprocess
 from google.colab import userdata
 env = dict(os.environ, ANTHROPIC_API_KEY=userdata.get("GRANDNEXUS_API_KEY"), PYTHONUTF8="1")
-print(subprocess.run(["python", "-W", "ignore", "tools/llm_h4_eval.py", "--dev", "--max-usd", "0.40"],
-                     env=env, capture_output=True, text=True).stdout[-3000:])
+r = subprocess.run(["python", "-W", "ignore", "tools/llm_h4_eval.py", "--dev", "--max-usd", "0.40"],
+                   env=env, capture_output=True, text=True)
+print(r.stdout[-3000:], r.stderr[-1500:])
 ```
 
 Send the printed output (no H4 in it). Claude checks the adapter before cell B.
@@ -27,9 +28,9 @@ Send the printed output (no H4 in it). Claude checks the adapter before cell B.
 Upload `h4.jsonl` to `/content/h4.jsonl` (outside the repository), then:
 
 ```python
-print(subprocess.run(["python", "-W", "ignore", "tools/llm_h4_eval.py", "--file", "/content/h4.jsonl", "--run",
-                      "--expect-sha", "e47f3ba05109f649", "--max-usd", "1.10"],
-                     env=env, capture_output=True, text=True).stdout[-4000:])
+r = subprocess.run(["python", "-W", "ignore", "tools/llm_h4_eval.py", "--file", "/content/h4.jsonl", "--run",
+                    "--expect-sha", "e47f3ba05109f649", "--max-usd", "1.10"], env=env, capture_output=True, text=True)
+print(r.stdout[-4000:], r.stderr[-1500:])
 from google.colab import files
 files.download("tests_lab/resultats/living/llm_h4_e47f3ba05109f649.json")
 ```
