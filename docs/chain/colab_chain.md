@@ -38,7 +38,7 @@ Send the printed output (dev stories only, they are Claude's). Claude checks the
 
 ## Cell B: the frozen set (after the sha is in the logbook and Claude's go on cell A)
 
-Upload Dot's file to `/content/chain_v1.json` (outside the repository), then, with the sha of n°290:
+Upload Dot's file to `/content/chain_v1.json` (outside the repository), then, with the sha of n°291 (do not run this cell before Dot's file is uploaded and its sha is in the logbook):
 
 ```python
 SHA = "<sha from the logbook>"
