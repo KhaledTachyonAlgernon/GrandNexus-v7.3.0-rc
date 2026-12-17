@@ -312,7 +312,37 @@ def main(argv=None) -> int:
     b.add_argument("--known-at", type=int, required=True)
     b.add_argument("--without", type=int, nargs="*", default=[])
     sub.add_parser("info")
+    ob = sub.add_parser("objects")
+    ob.add_argument("--known-at", type=int, required=True)
+    ob.add_argument("--grep", default="")
+    cu = sub.add_parser("cut")
+    cu.add_argument("--logbook", required=True)
+    cu.add_argument("--upto", type=int, required=True)
+    cu.add_argument("--out", required=True)
+    ap.add_argument("--log", help="append one line per query (command, output bytes, seconds) to this file")
     a = ap.parse_args(argv)
+    if a.cmd == "cut":
+        rows = [t for n, t in parse_logbook(a.logbook) if n <= a.upto]
+        with open(a.out, "w", encoding="utf-8") as fh:
+            fh.write("\n".join(rows) + "\n")
+        print(f"{len(rows)} entries <= n°{a.upto} written to {a.out}")
+        return 0
+    import io
+    import time
+    from contextlib import redirect_stdout
+    t0, buf = time.time(), io.StringIO()
+    with redirect_stdout(buf):
+        rc = _query(a)
+    out = buf.getvalue()
+    sys.stdout.write(out)
+    if a.log:
+        with open(a.log, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"argv": sys.argv[1:] if argv is None else argv, "bytes": len(out.encode("utf-8")),
+                                 "seconds": round(time.time() - t0, 3)}, ensure_ascii=False) + "\n")
+    return rc
+
+
+def _query(a) -> int:
     st = Store(a.store)
     if a.cmd == "ingest":
         r = ingest(st, a.logbook, a.upto, a.cursors)
@@ -320,6 +350,15 @@ def main(argv=None) -> int:
                           "content_sha": st.content_sha()}, ensure_ascii=False))
         for f in r["flags"]:
             print("WARNING", f"n°{f['n']}: {f['flag']}")
+        return 0
+    if a.cmd == "objects":
+        seen = {}
+        for c in st.journal:
+            if c["entry"] <= a.known_at and a.grep.lower() in c["object"].lower():
+                f, l, k = seen.get(c["object"], (c["entry"], c["entry"], 0))
+                seen[c["object"]] = (f, c["entry"], k + 1)
+        for o, (f, l, k) in sorted(seen.items()):
+            print(f"{o}  (cursors {k}, n°{f}-n°{l})")
         return 0
     if a.cmd == "info":
         print(json.dumps({"last_n": st.state["last_n"], "entries": len(st.entries), "journal": len(st.journal),

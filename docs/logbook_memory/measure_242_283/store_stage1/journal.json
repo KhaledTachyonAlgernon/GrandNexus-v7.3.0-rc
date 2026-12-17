@@ -1,0 +1,2518 @@
+[
+ {
+  "id": "c242.1",
+  "entry": 242,
+  "op": "ASSERT",
+  "object": "scaleup/protocol",
+  "value": "protocol v2 validated by Khaled; trial up to 3,000 premises, seeds 5 and 11, 0 API call, cloud only",
+  "kind": "protocol",
+  "actor": "Khaled",
+  "evidence": "Khaled 2026-12-15 07:53 UTC validated protocol v2 (project files reports/montee_en_charge_protocole_fr.md, after Codex's and Dot's review) and gave the go for the trial up to 3,000 premises"
+ },
+ {
+  "id": "c242.2",
+  "entry": 242,
+  "op": "FORBID",
+  "object": "scaleup/trial_rules",
+  "value": "no activation, no optimisation during the trial; seeds 67 and 89 reserved; option off by default",
+  "kind": "norm",
+  "actor": "Khaled",
+  "scope": [
+   "activation of premise_selection",
+   "optimisation during the trial",
+   "seeds 67 and 89",
+   "API calls"
+  ],
+  "condition": "during the trial; 10,000 reserved for a later decision",
+  "evidence": "cloud container only, 0 API call, development seeds 5 and 11 only (67 and 89 reserved), Dot's bench intact, `premise_selection` OFF by default, no activation and no optimisation during the trial; 10,000 reserved for a later decision"
+ },
+ {
+  "id": "c242.3",
+  "entry": 242,
+  "op": "ASSERT",
+  "object": "scaleup/sequence_sha",
+  "value": "261cc9d04facc99e",
+  "kind": "protocol",
+  "evidence": "Sequence shas printed by `--dry-run`, aggregate **261cc9d04facc99e**; the run refuses another. Command: `python -W ignore tools/memory_scale.py --run --expect-sha 261cc9d04facc99e`."
+ },
+ {
+  "id": "c242.4",
+  "entry": 242,
+  "op": "ASSERT",
+  "object": "scaleup/budget_rule",
+  "value": "3 reps per cell; rep1 > 5 min -> 1/3 rep; cap 15 min per rep = budget exceeded, larger sizes not executed",
+  "kind": "protocol",
+  "actor": "Khaled",
+  "links": [
+   {
+    "rel": "about",
+    "to": "c242.1"
+   }
+  ],
+  "evidence": "3 repetitions per cell; if repetition 1 lasts more than 5 minutes, repetitions 2-3 are not run and the cell is marked '1/3 repetition, variability not measured'"
+ },
+ {
+  "id": "c242.5",
+  "entry": 242,
+  "op": "ASSERT",
+  "object": "scaleup/criteria",
+  "value": "S1 ON=FULL; S2 p50<=1/5; S3 total<=1/2; S5 RSS<=2; S6 retract/reload<=3; S8 ON/FULL>1 means exhaustive path needs repair; S4, S7 not evaluated (need 10,000)",
+  "kind": "protocol",
+  "links": [
+   {
+    "rel": "about",
+    "to": "c242.1"
+   }
+  ],
+  "evidence": "**Criteria (thresholds of v2 unchanged):** S1 ON verdict = FULL on every available verdict, all cells, 0 masked contradiction"
+ },
+ {
+  "id": "c242.6",
+  "entry": 242,
+  "op": "ASSERT",
+  "object": "scaleup/probe",
+  "value": "grammar FULL will hit the cap from N=300; NX FULL fast; smoke at 150 ON correct, OFF 113 differences",
+  "kind": "result",
+  "evidence": "so grammar FULL will hit the cap from N = 300 and its verdicts will be partial"
+ },
+ {
+  "id": "c242.7",
+  "entry": 242,
+  "op": "ASSERT",
+  "object": "scaleup/status",
+  "value": "not run; freeze then run once",
+  "kind": "decision",
+  "links": [
+   {
+    "rel": "follows",
+    "to": "c242.1"
+   }
+  ],
+  "evidence": "Freeze (this record), then run once"
+ },
+ {
+  "id": "c242.8",
+  "entry": 242,
+  "op": "ASSERT",
+  "object": "premise_selection/activated",
+  "value": "no",
+  "kind": "lifecycle",
+  "evidence": "`premise_selection` OFF by default"
+ },
+ {
+  "id": "c243.1",
+  "entry": 243,
+  "op": "CHANGE",
+  "object": "scaleup/status",
+  "target": "c242.7",
+  "value": "slice 1 executed, killed by the 2 h background-task limit; 30 finished, 1 over budget, 1 interrupted, 88 not executed",
+  "kind": "result",
+  "evidence": "the container's background-task limit (2 h) killed it at about 10:12 UTC. This limit was not anticipated in n°242."
+ },
+ {
+  "id": "c243.2",
+  "entry": 243,
+  "op": "ASSERT",
+  "object": "scaleup/denominator",
+  "value": "120 cell-strategy runs (the '31/96' figure was wrong)",
+  "kind": "info",
+  "evidence": "'96' wrongly counted 4 conditions with one reader each"
+ },
+ {
+  "id": "c243.3",
+  "entry": 243,
+  "op": "ALLOW",
+  "object": "scaleup/resumption",
+  "value": "one further 2 h slice, same command, option A",
+  "kind": "norm",
+  "actor": "Khaled",
+  "scope": [
+   "one further 2 h slice with the same command and parameters"
+  ],
+  "condition": "After the slice: an interim report and Khaled's agreement before any further slice.",
+  "links": [
+   {
+    "rel": "follows",
+    "to": "c243.1"
+   }
+  ],
+  "evidence": "**Resumption (Khaled 2026-12-15 10:42 UTC, option A, ONE further 2 h slice):** the same command and parameters"
+ },
+ {
+  "id": "c243.4",
+  "entry": 243,
+  "op": "FORBID",
+  "object": "scaleup/further_slices",
+  "value": "no further slice without interim report and Khaled's agreement",
+  "kind": "norm",
+  "actor": "Khaled",
+  "scope": [
+   "any further slice after slice 2"
+  ],
+  "condition": "an interim report and Khaled's agreement",
+  "evidence": "After the slice: an interim report and Khaled's agreement before any further slice."
+ },
+ {
+  "id": "c243.5",
+  "entry": 243,
+  "op": "ASSERT",
+  "object": "scaleup/results_100",
+  "value": "S1, S1-HX, S1-trig, S5, S6 PASS at 100; S2, S3, S8 not reached",
+  "kind": "result",
+  "links": [
+   {
+    "rel": "tests",
+    "to": "c242.5"
+   }
+  ],
+  "evidence": "Slice 1 interim (size 100): S1 PASS (0 mismatch, 0 masked); S1-HX PASS; S1-trig PASS; S5 PASS (ratios 1.02-1.12); S6 PASS at 100; S2, S3, S8 not reached (N >= 1,000)."
+ },
+ {
+  "id": "c243.6",
+  "entry": 243,
+  "op": "ASSERT",
+  "object": "scaleup/s6",
+  "value": "S6 applies from N=100; PASS at 100 (correction of the interim message which said not reached)",
+  "kind": "result",
+  "evidence": "**S6 (correction of the interim message, which said S6 was not reached):** S6 applies from N = 100"
+ },
+ {
+  "id": "c243.7",
+  "entry": 243,
+  "op": "ASSERT",
+  "object": "scaleup/signals",
+  "value": "H ON totals ~12-18 s vs FULL ~1.3-2.4 s at 100; grammar FULL capped at 300 (signals, not conclusions)",
+  "kind": "result",
+  "evidence": "Signals (not conclusions): H ON totals ~12-18 s vs FULL ~1.3-2.4 s at 100 (exhaustive checks); grammar FULL capped at 300."
+ },
+ {
+  "id": "c244.1",
+  "entry": 244,
+  "op": "CHANGE",
+  "object": "scaleup/status",
+  "target": "c243.1",
+  "value": "slice 2 executed, killed by 2 h limit; 40 finished, 6 over budget, 1 interrupted, 73 not run yet",
+  "kind": "result",
+  "evidence": "**State (120 runs):** 40 finished"
+ },
+ {
+  "id": "c244.2",
+  "entry": 244,
+  "op": "ASSERT",
+  "object": "scaleup/grammar_large_sizes",
+  "value": "F-grammar 1,000 and 3,000 (12 runs) not executed because F-grammar-300 over budget",
+  "kind": "result",
+  "links": [
+   {
+    "rel": "applies",
+    "to": "c242.4"
+   }
+  ],
+  "evidence": "by n°242 their sizes 1,000 and 3,000 (12 runs) become 'not executed'"
+ },
+ {
+  "id": "c244.3",
+  "entry": 244,
+  "op": "ASSERT",
+  "object": "scaleup/s1",
+  "value": "0 mismatch, 0 masked on every available verdict up to 300",
+  "kind": "result",
+  "links": [
+   {
+    "rel": "tests",
+    "to": "c242.5"
+   }
+  ],
+  "evidence": "S1: 0 mismatch and 0 masked on every available verdict"
+ },
+ {
+  "id": "c244.4",
+  "entry": 244,
+  "op": "CHANGE",
+  "object": "scaleup/s6",
+  "target": "c243.6",
+  "value": "S6 FAIL at 300 (F-nx 4.05 / 4.04 > 3); F-grammar-300 inconclusive",
+  "kind": "result",
+  "evidence": "**S6 FAIL at 300 (F-nx, complete cells 3/3): ON/OFF retract + reload 4.05 (s5), 4.04 (s11) > 3**"
+ },
+ {
+  "id": "c244.5",
+  "entry": 244,
+  "op": "ASSERT",
+  "object": "scaleup/s5",
+  "value": "PASS at 300 (1.05-1.25)",
+  "kind": "result",
+  "evidence": "S5 at 300: 1.05-1.25, PASS."
+ },
+ {
+  "id": "c244.6",
+  "entry": 244,
+  "op": "ASSERT",
+  "object": "scaleup/grammar_bottleneck",
+  "value": "all three strategies hit the cap at 300 on grammar; bottleneck not the selection alone; not diagnosed",
+  "kind": "result",
+  "evidence": "Grammar reader: all three strategies hit the cap at 300 (OFF too), so the bottleneck at 300 is not the selection alone (not diagnosed: no optimisation during the trial)."
+ },
+ {
+  "id": "c244.7",
+  "entry": 244,
+  "op": "CONFIRM",
+  "object": "scaleup/further_slices",
+  "target": "c243.4",
+  "value": "no further slice without Khaled's agreement",
+  "kind": "norm",
+  "evidence": "Interim report to Khaled; no further slice without his agreement"
+ },
+ {
+  "id": "c244.8",
+  "entry": 244,
+  "op": "ASSERT",
+  "object": "scaleup/signals_300",
+  "value": "H1-nx-s5 at 300: ON 116 s vs FULL 6.7 s; 15,928 exhaustive checks",
+  "kind": "result",
+  "evidence": "H1-nx-s5 ON 116 s, OFF 0.6 s, FULL 6.7 s (S8 is judged only at 1,000 and 3,000)"
+ },
+ {
+  "id": "c245.1",
+  "entry": 245,
+  "op": "CHANGE",
+  "object": "scaleup/status",
+  "target": "c244.1",
+  "value": "slice 3 executed (Khaled go 14:00), killed by 2 h limit; 57 finished, 6 over budget, 6 not executed by cap rule, 1 interrupted, 50 not run yet",
+  "kind": "result",
+  "actor": "Khaled",
+  "evidence": "**State (120 runs):** 57 finished"
+ },
+ {
+  "id": "c245.2",
+  "entry": 245,
+  "op": "ASSERT",
+  "object": "scaleup/report_tool_fix",
+  "value": "memory_scale_report.py reads a 'not executed' cell as 'no verdicts' (IndexError fixed); bench untouched",
+  "kind": "decision",
+  "evidence": "Report tool fix (tools/memory_scale_report.py, not the bench): a 'not executed' cell has an empty repetition list (IndexError); now read as 'no verdicts'."
+ },
+ {
+  "id": "c245.3",
+  "entry": 245,
+  "op": "CONFIRM",
+  "object": "scaleup/s1",
+  "target": "c244.3",
+  "value": "0 mismatch, 0 masked everywhere incl. F-nx-1000-s5; S1-HX PASS at 300",
+  "kind": "result",
+  "evidence": "S1: 0 mismatch, 0 masked everywhere"
+ },
+ {
+  "id": "c245.4",
+  "entry": 245,
+  "op": "CHANGE",
+  "object": "scaleup/s6",
+  "target": "c244.4",
+  "value": "S6 FAIL F-nx-300 (4.05, 4.04) and F-nx-1000-s5 (10.36)",
+  "kind": "result",
+  "evidence": "S6 FAIL F-nx-300 (4.05, 4.04) and F-nx-1000-s5 (10.36)."
+ },
+ {
+  "id": "c245.5",
+  "entry": 245,
+  "op": "ASSERT",
+  "object": "scaleup/s2",
+  "value": "PASS F-nx-1000-s5 (p50 ratio 0.0053)",
+  "kind": "result",
+  "links": [
+   {
+    "rel": "tests",
+    "to": "c242.5"
+   }
+  ],
+  "evidence": "S2 PASS (strict question p50 ON/FULL 0.0053)"
+ },
+ {
+  "id": "c245.6",
+  "entry": 245,
+  "op": "ASSERT",
+  "object": "scaleup/s3",
+  "value": "FAIL F-nx-1000-s5 (0.73 > 0.5); read gain eaten by index rebuilds at retracts and reload",
+  "kind": "result",
+  "links": [
+   {
+    "rel": "tests",
+    "to": "c242.5"
+   }
+  ],
+  "evidence": "S3 FAIL (total ON/FULL 0.73 > 0.5: ON 16.7 s, FULL 22.8 s, OFF 1.8 s; the read gain is eaten by index rebuilds at retracts and reload)"
+ },
+ {
+  "id": "c245.7",
+  "entry": 245,
+  "op": "CHANGE",
+  "object": "scaleup/s5",
+  "target": "c244.5",
+  "value": "PASS (300: 1.05-1.25; F-nx-1000-s5 1.62)",
+  "kind": "result",
+  "evidence": "S5 PASS (300: 1.05-1.25; F-nx-1000-s5 1.62)."
+ },
+ {
+  "id": "c245.8",
+  "entry": 245,
+  "op": "CONFIRM",
+  "object": "scaleup/further_slices",
+  "target": "c243.4",
+  "value": "next slice only with Khaled's agreement",
+  "kind": "norm",
+  "evidence": "Interim report to Khaled; next slice only with his agreement"
+ },
+ {
+  "id": "c246.1",
+  "entry": 246,
+  "op": "CHANGE",
+  "object": "scaleup/status",
+  "target": "c245.1",
+  "value": "slice 4 (size 1,000 only) executed; 72 finished, 12 over budget, 12 not executed, 24 not run (size 3,000)",
+  "kind": "result",
+  "actor": "Khaled",
+  "evidence": "**State (120 runs):** 72 finished"
+ },
+ {
+  "id": "c246.2",
+  "entry": 246,
+  "op": "ASSERT",
+  "object": "scaleup/size3000_stop",
+  "value": "watcher stopped F-nx-3000-5-FULL at start because size 3,000 not covered by the go; run not counted",
+  "kind": "info",
+  "evidence": "a watcher script stopped the run a few seconds later (19:12:17 UTC) because size 3,000 is not covered by the go"
+ },
+ {
+  "id": "c246.3",
+  "entry": 246,
+  "op": "CHANGE",
+  "object": "scaleup/s3",
+  "target": "c245.6",
+  "value": "FAIL F-nx-1000 both seeds (0.73, 0.81)",
+  "kind": "result",
+  "evidence": "S3 FAIL (0.73, 0.81)"
+ },
+ {
+  "id": "c246.4",
+  "entry": 246,
+  "op": "CHANGE",
+  "object": "scaleup/s2",
+  "target": "c245.5",
+  "value": "PASS F-nx-1000 both seeds (0.0053, 0.0034)",
+  "kind": "result",
+  "evidence": "S2 PASS (0.0053, 0.0034)"
+ },
+ {
+  "id": "c246.5",
+  "entry": 246,
+  "op": "CHANGE",
+  "object": "scaleup/s6",
+  "target": "c245.4",
+  "value": "FAIL F-nx-1000 both seeds (10.36, 10.59), and F-nx-300",
+  "kind": "result",
+  "evidence": "S6 FAIL (10.36, 10.59)"
+ },
+ {
+  "id": "c246.6",
+  "entry": 246,
+  "op": "ASSERT",
+  "object": "scaleup/s8",
+  "value": "inconclusive at 1,000 (ON hit 900 s cap); ON/FULL > 39 lower bound, indicative",
+  "kind": "result",
+  "links": [
+   {
+    "rel": "tests",
+    "to": "c242.5"
+   }
+  ],
+  "evidence": "**S8 at 1,000 (H1, H10, HX, both seeds): inconclusive by n°242 (ON hit the 900 s cap); FULL totals 19.2-22.7 s, so ON/FULL > 39 as a lower bound (indicative only).**"
+ },
+ {
+  "id": "c246.7",
+  "entry": 246,
+  "op": "ASSERT",
+  "object": "scaleup/s1_hx",
+  "value": "at 1,000: before and conflict checks right; removal and reload not reached: inconclusive",
+  "kind": "result",
+  "evidence": "S1-HX at 1,000: before and conflict checks right, removal and reload checks not reached by ON before the cap: inconclusive."
+ },
+ {
+  "id": "c246.8",
+  "entry": 246,
+  "op": "FORBID",
+  "object": "scaleup/slice5",
+  "value": "slice 5 (size 3,000) only with Khaled's agreement",
+  "kind": "norm",
+  "scope": [
+   "slice 5 (size 3,000)"
+  ],
+  "condition": "Khaled's agreement",
+  "evidence": "slice 5 (size 3,000) only with his agreement"
+ },
+ {
+  "id": "c247.1",
+  "entry": 247,
+  "op": "CHANGE",
+  "object": "scaleup/status",
+  "target": "c246.1",
+  "value": "closed by Khaled, no slice 5; size 3,000 not run; final 72 finished, 12 over budget, 12 not executed, 24 not run",
+  "kind": "decision",
+  "actor": "Khaled",
+  "evidence": "CLOSED by Khaled 2026-12-15 21:49 UTC 'Oui on clôture' with no slice 5"
+ },
+ {
+  "id": "c247.2",
+  "entry": 247,
+  "op": "ASSERT",
+  "object": "scaleup/cost_cause",
+  "value": "ON total dominated by index rebuild at each retraction; exhaustive check per re-added premise in mixed memory",
+  "kind": "result",
+  "evidence": "ON's total is dominated by retractions, i.e. the index rebuild after each journal replay"
+ },
+ {
+  "id": "c247.3",
+  "entry": 247,
+  "op": "ASSERT",
+  "object": "scaleup/correctness",
+  "value": "correctness held everywhere measured: S1 0 mismatch, 0 masked; S5 PASS (<=1.62)",
+  "kind": "result",
+  "links": [
+   {
+    "rel": "tests",
+    "to": "c242.5"
+   }
+  ],
+  "evidence": "**Correctness held everywhere it was measured:**"
+ },
+ {
+  "id": "c247.4",
+  "entry": 247,
+  "op": "ASSERT",
+  "object": "scaleup/verdict",
+  "value": "S2 PASS; S3 FAIL; S6 FAIL from 300; S8 inconclusive; S4, S7 not evaluated",
+  "kind": "result",
+  "evidence": "**Cost criteria:** S2 PASS (F-nx-1000: 0.0053, 0.0034); **S3 FAIL** (F-nx-1000: 0.73, 0.81); **S6 FAIL** from 300"
+ },
+ {
+  "id": "c247.5",
+  "entry": 247,
+  "op": "ASSERT",
+  "object": "premise_selection/status",
+  "value": "experimental and OFF; write path too costly for activation",
+  "kind": "decision",
+  "actor": "Khaled",
+  "links": [
+   {
+    "rel": "because",
+    "to": "c247.2"
+   }
+  ],
+  "evidence": "its write path (index rebuild at each retraction, exhaustive check per write in mixed memory) is too costly for activation; it stays experimental and OFF"
+ },
+ {
+  "id": "c247.6",
+  "entry": 247,
+  "op": "CONFIRM",
+  "object": "premise_selection/activated",
+  "target": "c242.8",
+  "value": "no",
+  "kind": "lifecycle",
+  "evidence": "it stays experimental and OFF"
+ },
+ {
+  "id": "c247.7",
+  "entry": 247,
+  "op": "FORBID",
+  "object": "writepath_repair/code",
+  "value": "no code before Khaled's choice and criteria written",
+  "kind": "norm",
+  "actor": "Khaled",
+  "scope": [
+   "code for write-path repair"
+  ],
+  "condition": "Khaled's choice and criteria written here",
+  "evidence": "Next: repair proposals for the write path (no code before Khaled's choice and criteria written here)"
+ },
+ {
+  "id": "c247.8",
+  "entry": 247,
+  "op": "ASSERT",
+  "object": "writepath_repair/next",
+  "value": "repair proposals for the write path",
+  "kind": "decision",
+  "evidence": "Next: repair proposals for the write path"
+ },
+ {
+  "id": "c248.1",
+  "entry": 248,
+  "op": "CONFIRM",
+  "object": "scaleup/verdict",
+  "target": "c247.4",
+  "value": "Codex recomputed: S3 and S6 FAIL, S2 PASS on F-nx; S8, S1-HX inconclusive at 1,000",
+  "kind": "result",
+  "actor": "Codex",
+  "evidence": "Codex recomputed the archived 1,000-premise results and confirms S3 and S6 FAIL and S2 PASS on F-nx; no new run"
+ },
+ {
+  "id": "c248.2",
+  "entry": 248,
+  "op": "ASSERT",
+  "object": "scaleup/scope",
+  "value": "only the n°242 hypothesis on synthetic memories, seeds 5 and 11; ON global gain 26.8% / 18.7%, objective 50% missed",
+  "kind": "lesson",
+  "evidence": "S3 missed, nothing more is concluded"
+ },
+ {
+  "id": "c248.3",
+  "entry": 248,
+  "op": "CONFIRM",
+  "object": "scaleup/cost_cause",
+  "target": "c247.2",
+  "value": "retractions incl. index rebuild absorb ~95% of ON's total",
+  "kind": "result",
+  "evidence": "retractions, index rebuild included, absorb about 95% of ON's total on both seeds"
+ },
+ {
+  "id": "c248.4",
+  "entry": 248,
+  "op": "ASSERT",
+  "object": "scaleup/mixed_coverage_1000",
+  "value": "ON coverage 1,438 of 2,108 verdicts (68.2%), 0 divergence; 670 unknown",
+  "kind": "result",
+  "evidence": "correctness on the remaining 670 verdicts is unknown"
+ },
+ {
+  "id": "c248.5",
+  "entry": 248,
+  "op": "ASSERT",
+  "object": "scaleup/run_accounting",
+  "value": "72 finished, 12 over budget, 12 not executed (cap rule), 24 abandoned by closure (size 3,000)",
+  "kind": "info",
+  "evidence": "24 abandoned by the closure decision (size 3,000"
+ },
+ {
+  "id": "c248.6",
+  "entry": 248,
+  "op": "ASSERT",
+  "object": "writepath_repair/next",
+  "value": "diagnosis + technical repair proposal for Dot and Codex review",
+  "kind": "decision",
+  "links": [
+   {
+    "rel": "follows",
+    "to": "c247.8"
+   }
+  ],
+  "evidence": "next: diagnosis + technical repair proposal for review by Dot and Codex, no development or measurement before validation"
+ },
+ {
+  "id": "c248.7",
+  "entry": 248,
+  "op": "FORBID",
+  "object": "writepath_repair/dev",
+  "value": "no development or measurement before validation",
+  "kind": "norm",
+  "scope": [
+   "development",
+   "measurement"
+  ],
+  "condition": "validation of the repair proposal by Dot and Codex",
+  "evidence": "no development or measurement before validation"
+ },
+ {
+  "id": "c249.1",
+  "entry": 249,
+  "op": "ASSERT",
+  "object": "s0_safety/fault",
+  "value": "an overflowed check (fact limit 50000) counted as a consistency certificate in the premise index",
+  "kind": "hypothesis",
+  "evidence": "so a check that overflowed counted as a consistency certificate"
+ },
+ {
+  "id": "c249.2",
+  "entry": 249,
+  "op": "ASSERT",
+  "object": "s0_safety/authorised",
+  "value": "yes (step 1 only, branch claude/s0-safety-registry)",
+  "kind": "lifecycle",
+  "actor": "Khaled",
+  "evidence": "Khaled's go 2026-12-15 22:52 UTC for step 1 ONLY (safety fix S0)"
+ },
+ {
+  "id": "c249.3",
+  "entry": 249,
+  "op": "FORBID",
+  "object": "s0_safety/constraints",
+  "value": "engine unchanged, 0 API call, option OFF, bench untouched, no optimisation, seeds 67/89 reserved, no run on Dell",
+  "kind": "norm",
+  "actor": "Khaled",
+  "scope": [
+   "engine nexus_logic change",
+   "API calls",
+   "Dot's bench",
+   "optimisation",
+   "seeds 67 and 89",
+   "run on Khaled's Dell"
+  ],
+  "condition": "step 1 (S0)",
+  "evidence": "engine `nexus_logic` unchanged; 0 API call; option OFF by default; Dot's bench untouched; no optimisation; seeds 67 and 89 reserved; no run on Khaled's Dell"
+ },
+ {
+  "id": "c249.4",
+  "entry": 249,
+  "op": "ASSERT",
+  "object": "s0_safety/design",
+  "value": "tri-state check (contradictory/consistent/undetermined), sticky undetermined, fallback_undetermined route, unknown_reason resource_limit",
+  "kind": "protocol",
+  "links": [
+   {
+    "rel": "because",
+    "to": "c249.1"
+   }
+  ],
+  "evidence": "a check returns one of 'contradictory', 'consistent', 'undetermined'"
+ },
+ {
+  "id": "c249.5",
+  "entry": 249,
+  "op": "ASSERT",
+  "object": "s0_safety/criteria",
+  "value": "S0a-S0g in tests_lab/test_s0_safety.py; positive controls must FAIL on b8db8b7",
+  "kind": "protocol",
+  "evidence": "**Criteria S0 (all must pass; tests_lab/test_s0_safety.py):**"
+ },
+ {
+  "id": "c249.6",
+  "entry": 249,
+  "op": "ASSERT",
+  "object": "s0_safety/proposed",
+  "value": "yes (proposal v2, after Codex audit and Dot's recommendations)",
+  "kind": "lifecycle",
+  "evidence": "after Codex's audit of proposal v2 (project files reports/reparation_chemin_ecriture_proposition_v2_fr.md) and Dot's recommendations"
+ },
+ {
+  "id": "c249.7",
+  "entry": 249,
+  "op": "ASSERT",
+  "object": "disjunction_anomaly/diagnosis",
+  "value": "separate diagnosis by code reading only (core.py leaves()); pending",
+  "kind": "protocol",
+  "actor": "Codex",
+  "evidence": "Codex's disjunction anomaly (core.py leaves(): inconsistent and overflow both return [], then decide() may conclude 'contradictory'): scope and reachability from the living memory"
+ },
+ {
+  "id": "c249.8",
+  "entry": 249,
+  "op": "ASSERT",
+  "object": "s0_safety/tested",
+  "value": "pending",
+  "kind": "lifecycle",
+  "evidence": "| (pending) | (pending) |"
+ },
+ {
+  "id": "c250.1",
+  "entry": 250,
+  "op": "ASSERT",
+  "object": "s0_safety/result",
+  "value": "S0 PASS: test_s0_safety 19/19; positive controls fail on b8db8b7 (5/19); S0f non-regression PASS",
+  "kind": "result",
+  "links": [
+   {
+    "rel": "tests",
+    "to": "c249.5"
+   }
+  ],
+  "evidence": "**S0 PASS:** test_s0_safety.py 19/19"
+ },
+ {
+  "id": "c250.2",
+  "entry": 250,
+  "op": "CHANGE",
+  "object": "s0_safety/tested",
+  "target": "c249.8",
+  "value": "yes (S0 PASS on branch)",
+  "kind": "lifecycle",
+  "evidence": "**S0 PASS:** test_s0_safety.py 19/19"
+ },
+ {
+  "id": "c250.3",
+  "entry": 250,
+  "op": "ASSERT",
+  "object": "s0_safety/merged",
+  "value": "no (step 1 done on its branch, not merged)",
+  "kind": "lifecycle",
+  "evidence": "Step 1 done on its branch (not merged)."
+ },
+ {
+  "id": "c250.4",
+  "entry": 250,
+  "op": "ASSERT",
+  "object": "memory_scale/consistency_counters",
+  "value": "would read 0 if reused (times _inconsistent, no longer called); to fix in step 2; n°242 results unaffected",
+  "kind": "need",
+  "evidence": "so its consistency counters would read 0 if reused: to fix in the profiling bench (step 2), the n°242 archived results are not affected"
+ },
+ {
+  "id": "c250.5",
+  "entry": 250,
+  "op": "CHANGE",
+  "object": "disjunction_anomaly/diagnosis",
+  "target": "c249.7",
+  "value": "confirmed in core.py; not reachable from the living memory today; reachable by other decide() users; to be treated later",
+  "kind": "result",
+  "evidence": "Reachability from the living memory: none today"
+ },
+ {
+  "id": "c250.6",
+  "entry": 250,
+  "op": "ASSERT",
+  "object": "profiling/protocol",
+  "value": "protocol v3 amended (40-50 min); waiting for Khaled before step 2",
+  "kind": "protocol",
+  "evidence": "Profiling protocol amended (v3, project files reports/profilage_protocole_v3_fr.md"
+ },
+ {
+  "id": "c250.7",
+  "entry": 250,
+  "op": "ASSERT",
+  "object": "profiling/authorised",
+  "value": "no (waiting for Khaled before step 2)",
+  "kind": "lifecycle",
+  "evidence": "Waiting for Khaled before step 2"
+ },
+ {
+  "id": "c250.8",
+  "entry": 250,
+  "op": "ASSERT",
+  "object": "s0_safety/bench_regression",
+  "value": "Dot's bench grammar 126/126, NX 134/134, 0 wrong; arch_compare unchanged vs n°241",
+  "kind": "result",
+  "links": [
+   {
+    "rel": "tests",
+    "to": "c249.5"
+   }
+  ],
+  "evidence": "grammar 126/126, NX 134/134 equal to the full engine, 0 wrong yes/no, 0 masked"
+ },
+ {
+  "id": "c251.1",
+  "entry": 251,
+  "op": "CHANGE",
+  "object": "profiling/authorised",
+  "target": "c250.7",
+  "value": "yes (Khaled go 23:09 for protocol v3)",
+  "kind": "lifecycle",
+  "actor": "Khaled",
+  "evidence": "Khaled's go 2026-12-15 23:09 UTC 'oui vas y' for the profiling protocol v3"
+ },
+ {
+  "id": "c251.2",
+  "entry": 251,
+  "op": "ASSERT",
+  "object": "profiling/bench",
+  "value": "tools/memory_profile.py; F-nx and H1-nx at 300 and 1,000, seeds 5 and 11, ON, 1 rep, cap 900 s; wraps _check_state",
+  "kind": "protocol",
+  "evidence": "Memory._check_state is wrapped, not _inconsistent, per the n°250 Graphify finding"
+ },
+ {
+  "id": "c251.3",
+  "entry": 251,
+  "op": "CHANGE",
+  "object": "memory_scale/consistency_counters",
+  "target": "c250.4",
+  "value": "addressed in the profiling bench: wraps _check_state",
+  "kind": "decision",
+  "links": [
+   {
+    "rel": "follows",
+    "to": "c250.4"
+   }
+  ],
+  "evidence": "Memory._check_state is wrapped, not _inconsistent, per the n°250 Graphify finding"
+ },
+ {
+  "id": "c251.4",
+  "entry": 251,
+  "op": "ASSERT",
+  "object": "profiling/validity",
+  "value": "unattributed <= 1% AND wrapper checks = registries' engine_checks",
+  "kind": "protocol",
+  "evidence": "**Validity of a profile:** unattributed <= 1% of the total AND checks counted by the wrapper (minus the c_final calls) = sum of the registries' engine_checks over every index built."
+ },
+ {
+  "id": "c251.5",
+  "entry": 251,
+  "op": "ASSERT",
+  "object": "profiling/decision_rules",
+  "value": "grouped rebuild then A (stop if delta_A<=0 on all complete cells); B oriented iff B share >= 25% in an H cell on each seed; B authorised only on measured cost after A and Khaled's agreement",
+  "kind": "protocol",
+  "evidence": "(2b) B is authorised only on the measured cost after A and Khaled's agreement"
+ },
+ {
+  "id": "c251.6",
+  "entry": 251,
+  "op": "FORBID",
+  "object": "repair_b/authorised",
+  "value": "B not authorised before measured cost after A and Khaled's agreement",
+  "kind": "norm",
+  "scope": [
+   "repair B"
+  ],
+  "condition": "the measured cost after A and Khaled's agreement",
+  "evidence": "B is authorised only on the measured cost after A and Khaled's agreement"
+ },
+ {
+  "id": "c251.7",
+  "entry": 251,
+  "op": "ASSERT",
+  "object": "profiling/status",
+  "value": "not run; freeze then run once",
+  "kind": "decision",
+  "evidence": "Freeze (this commit), then run once"
+ },
+ {
+  "id": "c251.8",
+  "entry": 251,
+  "op": "ASSERT",
+  "object": "profiling/bench_check_150",
+  "value": "N=150 check: F valid (0.84%), H1 valid (0.05%) after labelling parse, save_file, journal_select",
+  "kind": "result",
+  "evidence": "F valid (unattributed 0.84%, checks match), H1 valid (0.05%, checks match)"
+ },
+ {
+  "id": "c252.1",
+  "entry": 252,
+  "op": "CHANGE",
+  "object": "profiling/status",
+  "target": "c251.7",
+  "value": "executed (one container restart, H1-nx-1000-11 redone from start); step 2 done",
+  "kind": "result",
+  "evidence": "**Deviation:** the cloud container restarted at about 23:43 UTC during H1-nx-1000-11"
+ },
+ {
+  "id": "c252.2",
+  "entry": 252,
+  "op": "ASSERT",
+  "object": "profiling/validity_result",
+  "value": "all 8 profiles valid; H1-nx 1,000 partial (cap)",
+  "kind": "result",
+  "links": [
+   {
+    "rel": "tests",
+    "to": "c251.4"
+   }
+  ],
+  "evidence": "**All 8 profiles valid** (unattributed 0.01-0.57% of the total, checks counted = registries' engine_checks)."
+ },
+ {
+  "id": "c252.3",
+  "entry": 252,
+  "op": "ASSERT",
+  "object": "profiling/f_nx",
+  "value": "rebuild after retract 91-96% of ON total, mostly Python closure traversal; E_group(retract) negative; delta_A positive",
+  "kind": "result",
+  "evidence": "E_group(retract) is NEGATIVE (-1.1 s at 300, -5.0 s at 1,000)"
+ },
+ {
+  "id": "c252.4",
+  "entry": 252,
+  "op": "ASSERT",
+  "object": "profiling/h1_nx",
+  "value": "exhaustive checks 98-99% of rebuild; B share 53% / 51% at 300",
+  "kind": "result",
+  "evidence": "ordinary-write exhaustive checks 2.5-2.6 s = **B share 53% / 51%**"
+ },
+ {
+  "id": "c252.5",
+  "entry": 252,
+  "op": "ASSERT",
+  "object": "profiling/rule1",
+  "value": "keep order grouped rebuild (step 3) then A (step 4)",
+  "kind": "decision",
+  "links": [
+   {
+    "rel": "applies",
+    "to": "c251.5"
+   }
+  ],
+  "evidence": "rule 1: keep the order grouped rebuild (step 3) then A (step 4) (delta_A > 0 on every complete cell)"
+ },
+ {
+  "id": "c252.6",
+  "entry": 252,
+  "op": "ASSERT",
+  "object": "repair_b/proposed",
+  "value": "yes (oriented towards B by rule 2a, to be confirmed after A)",
+  "kind": "lifecycle",
+  "links": [
+   {
+    "rel": "applies",
+    "to": "c251.5"
+   }
+  ],
+  "evidence": "rule 2a: oriented towards B (share >= 25% on a complete H cell on each seed), to be confirmed on the measured cost after A (2b) and Khaled's agreement"
+ },
+ {
+  "id": "c252.7",
+  "entry": 252,
+  "op": "ASSERT",
+  "object": "step3/authorised",
+  "value": "no (stop before step 3, waiting for Khaled)",
+  "kind": "lifecycle",
+  "evidence": "Step 2 done; stop before step 3 (Khaled's agreement)"
+ },
+ {
+  "id": "c252.8",
+  "entry": 252,
+  "op": "ASSERT",
+  "object": "profiling/observation_grouped",
+  "value": "in fragment-only memories the grouped rebuild (one global check) is slower than current; A's gain mostly Python index work",
+  "kind": "lesson",
+  "evidence": "in fragment-only memories the grouped rebuild as specified (one global engine check) is slower than the current rebuild"
+ },
+ {
+  "id": "c253.1",
+  "entry": 253,
+  "op": "ASSERT",
+  "object": "profiling/e_group_model",
+  "value": "Codex reservation confirmed: E_group counted engine checks only; with closure traversal and bookkeeping, E_group'(retract) F-nx-1000 +10.75 / +11.56 s",
+  "kind": "result",
+  "actor": "Codex",
+  "evidence": "**Confirmed.** Adding them, with c_final unchanged"
+ },
+ {
+  "id": "c253.2",
+  "entry": 253,
+  "op": "CORRECT",
+  "object": "profiling/observation_grouped",
+  "target": "c252.8",
+  "value": "withdrawn: projection from incomplete cost model; grouped rebuild projected FASTER in F (~54% of F-nx-1000 ON total)",
+  "kind": "lesson",
+  "links": [
+   {
+    "rel": "because",
+    "to": "c253.1"
+   }
+  ],
+  "evidence": "is a projection from an incomplete cost model and is withdrawn as an observation; with the complete model the grouped rebuild is projected FASTER in F"
+ },
+ {
+  "id": "c253.3",
+  "entry": 253,
+  "op": "CONFIRM",
+  "object": "profiling/rule1",
+  "target": "c252.5",
+  "value": "unchanged: grouped rebuild then A (delta_A' still > 0)",
+  "kind": "decision",
+  "evidence": "rule 1's decision (keep the order grouped rebuild then A) is unchanged (it rested on delta_A > 0, which still holds)"
+ },
+ {
+  "id": "c253.4",
+  "entry": 253,
+  "op": "ASSERT",
+  "object": "need/grouped_rebuild/closure_final_check_cost",
+  "value": "open (closure-based final check not measured; step 3 measures it in n°254)",
+  "kind": "need",
+  "evidence": "the closure-based final check of proposal v2 §3 (one closure and at most one engine check per individual, plus the rules alone and the non-unary facts) has NOT been measured"
+ },
+ {
+  "id": "c253.5",
+  "entry": 253,
+  "op": "ASSERT",
+  "object": "need/repair_a/touched_retract",
+  "value": "open (r_touche = 0 in all profiles; A's cost on a touched retract never exercised)",
+  "kind": "need",
+  "evidence": "so A's cost on a touched retract (r_touche x c_final) was never exercised"
+ },
+ {
+  "id": "c253.6",
+  "entry": 253,
+  "op": "ASSERT",
+  "object": "profiling/projections_limit",
+  "value": "E_A, delta_A and B share 51-53% are projections, not measurements",
+  "kind": "lesson",
+  "evidence": "E_A, delta_A and the 51-53% B share are projections, not measurements"
+ },
+ {
+  "id": "c253.7",
+  "entry": 253,
+  "op": "ASSERT",
+  "object": "step3/criteria_location",
+  "value": "criteria of step 3 in n°254",
+  "kind": "info",
+  "actor": "Khaled",
+  "evidence": "E_group requalified; rule 1 unchanged; criteria of step 3 in n°254"
+ },
+ {
+  "id": "c254.1",
+  "entry": 254,
+  "op": "CHANGE",
+  "object": "step3/authorised",
+  "target": "c252.7",
+  "value": "yes (step 3 ONLY; Khaled go 2026-12-16 08:55)",
+  "kind": "lifecycle",
+  "actor": "Khaled",
+  "evidence": "Khaled's go 2026-12-16 08:55 UTC for step 3 ONLY"
+ },
+ {
+  "id": "c254.2",
+  "entry": 254,
+  "op": "FORBID",
+  "object": "step3/constraints",
+  "value": "PR 88 draft, no merge, no default activation, engine unchanged, bench intact, seeds 5/11 only, 0 API, cloud only, no size above 1,000; no A, no B",
+  "kind": "norm",
+  "actor": "Khaled",
+  "scope": [
+   "merge of PR 88",
+   "default activation",
+   "engine nexus_logic change",
+   "seeds 67 and 89",
+   "API calls",
+   "runs on Khaled's Dell",
+   "sizes above 1,000",
+   "repair A",
+   "repair B"
+  ],
+  "condition": "step 3",
+  "evidence": "PR 88 stays draft, no merge, no default activation, reference engine nexus_logic unchanged, Dot's frozen bench intact, seeds 5 and 11 only (67 and 89 reserved), 0 API call, cloud only (nothing on Khaled's Dell), no size above 1,000"
+ },
+ {
+  "id": "c254.3",
+  "entry": 254,
+  "op": "ASSERT",
+  "object": "grouped_rebuild/proposed",
+  "value": "yes: option premise_rebuild = per_write (default) or grouped; checks suspended during rebuild, one final check (closure route or exhaustive_fallback)",
+  "kind": "lifecycle",
+  "evidence": "option `LivingMemory.premise_rebuild` = 'per_write' (default, current behaviour byte for byte) or 'grouped'"
+ },
+ {
+  "id": "c254.4",
+  "entry": 254,
+  "op": "ASSERT",
+  "object": "grouped_rebuild/criteria",
+  "value": "G1 verdicts, G2 registry, G3 coverage, G4 V1 equivalence, G5 proofs, G6 non-regression, G7 controls C1-C6 + Khaled's r_touche control",
+  "kind": "protocol",
+  "evidence": "**Criteria (G1-G7), fixed now:**"
+ },
+ {
+  "id": "c254.5",
+  "entry": 254,
+  "op": "ASSERT",
+  "object": "grouped_rebuild/measurement",
+  "value": "tools/memory_step3.py on frozen n°242 sequences, F-nx and H1-nx at 300 and 1,000, 4 strategies; performance reported with no new threshold",
+  "kind": "protocol",
+  "evidence": "**Performance, reported per cell (no new threshold):**"
+ },
+ {
+  "id": "c254.6",
+  "entry": 254,
+  "op": "ASSERT",
+  "object": "grouped_rebuild/khaled_control",
+  "value": "retract of a witness premise (r_touche > 0): no old proof, witness or certificate kept",
+  "kind": "protocol",
+  "actor": "Khaled",
+  "links": [
+   {
+    "rel": "about",
+    "to": "c253.5"
+   }
+  ],
+  "evidence": "plus Khaled's targeted control (r_touche > 0)"
+ },
+ {
+  "id": "c254.7",
+  "entry": 254,
+  "op": "ASSERT",
+  "object": "step3/status",
+  "value": "not run; build, tests, freeze, then run once",
+  "kind": "decision",
+  "evidence": "Build, tests, freeze, then run once"
+ },
+ {
+  "id": "c254.8",
+  "entry": 254,
+  "op": "ASSERT",
+  "object": "pr88/merged",
+  "value": "no (stays draft)",
+  "kind": "lifecycle",
+  "evidence": "PR 88 stays draft, no merge"
+ },
+ {
+  "id": "c255.1",
+  "entry": 255,
+  "op": "ASSERT",
+  "object": "grouped_rebuild/freeze",
+  "value": "code and bench frozen at 84f76e6; addition: pure-literal elimination before the trivial filter (decided before any trial-size run)",
+  "kind": "protocol",
+  "evidence": "the final check applies a pure-literal elimination (satisfiability-preserving) to each part before the trivial filter"
+ },
+ {
+  "id": "c255.2",
+  "entry": 255,
+  "op": "ASSERT",
+  "object": "grouped_rebuild/tested",
+  "value": "yes (unit/correctness): test_step3_grouped 35/35, G5 byte-identical trace, G6 non-regression PASS; trial-size run not yet",
+  "kind": "lifecycle",
+  "links": [
+   {
+    "rel": "tests",
+    "to": "c254.4"
+   }
+  ],
+  "evidence": "tests_lab/test_step3_grouped.py 35/35"
+ },
+ {
+  "id": "c255.3",
+  "entry": 255,
+  "op": "ASSERT",
+  "object": "grouped_rebuild/g5",
+  "value": "grouped vs per_write trace byte-identical; 6,907/6,907 check_answer",
+  "kind": "result",
+  "evidence": "grouped vs per_write: byte-identical (sha 12ca88706d, 6,907/6,907 check_answer pass)"
+ },
+ {
+  "id": "c255.4",
+  "entry": 255,
+  "op": "ASSERT",
+  "object": "engine/non_horn_incompleteness",
+  "value": "engine does not derive every consequence on non-Horn NX rules; stays the reference; no change",
+  "kind": "lesson",
+  "evidence": "on non-Horn NX rules ('not b(X) => c(X)') the engine does not derive every consequence"
+ },
+ {
+  "id": "c255.5",
+  "entry": 255,
+  "op": "ASSERT",
+  "object": "grouped_rebuild/bench_check",
+  "value": "first CHECK FAIL (unattributed 1.36%), labelled index_structures, then CHECK PASS",
+  "kind": "result",
+  "evidence": "first attempt CHECK FAIL (grouped F profile unattributed 1.36%"
+ },
+ {
+  "id": "c255.6",
+  "entry": 255,
+  "op": "CHANGE",
+  "object": "step3/status",
+  "target": "c254.7",
+  "value": "built, tested, frozen at 84f76e6; not run; run once",
+  "kind": "decision",
+  "evidence": "| Not run | Run once |"
+ },
+ {
+  "id": "c256.1",
+  "entry": 256,
+  "op": "CHANGE",
+  "object": "step3/status",
+  "target": "c255.6",
+  "value": "executed in one run, no deviation; G1-G7 PASS; S2, S3, S5, S6, S8 PASS with grouped at <= 1,000",
+  "kind": "result",
+  "evidence": "**Step 3: G1-G7 PASS; S2, S3, S5, S6, S8 PASS with grouped at <= 1,000 (F-nx, H1-nx)**"
+ },
+ {
+  "id": "c256.2",
+  "entry": 256,
+  "op": "CHANGE",
+  "object": "grouped_rebuild/tested",
+  "target": "c255.2",
+  "value": "yes: trial-size run G1 PASS (2,800/2,800 = FULL), S2/S3/S5/S6/S8 PASS on F-nx and H1-nx <= 1,000",
+  "kind": "lifecycle",
+  "links": [
+   {
+    "rel": "tests",
+    "to": "c254.4"
+   }
+  ],
+  "evidence": "**G1 PASS:** ON-grouped = FULL on 2,800/2,800 questions"
+ },
+ {
+  "id": "c256.3",
+  "entry": 256,
+  "op": "ASSERT",
+  "object": "grouped_rebuild/g1_limit",
+  "value": "sequences hold no contradiction and r_touche = 0; contradiction and touched-retract paths rest on n°255 tests",
+  "kind": "lesson",
+  "evidence": "limit: these F and H1 sequences hold no contradiction (FULL answered 'contradictory' 0 times) and r_touche = 0 again"
+ },
+ {
+  "id": "c256.4",
+  "entry": 256,
+  "op": "ASSERT",
+  "object": "grouped_rebuild/criteria_n242",
+  "value": "S3 F-1000 grouped 0.117/0.105 PASS (per_write FAIL); S6 PASS; S8 H1-1000 0.642 PASS",
+  "kind": "result",
+  "links": [
+   {
+    "rel": "tests",
+    "to": "c242.5"
+   }
+  ],
+  "evidence": "S3 F-1000 grouped 0.117 / 0.105 PASS (per_write 0.790 / 0.756 FAIL)"
+ },
+ {
+  "id": "c256.5",
+  "entry": 256,
+  "op": "ASSERT",
+  "object": "grouped_rebuild/losses",
+  "value": "grouped costs 1.3-1.7x OFF on retract + reload and 1.5x OFF total at F-1000; some index_structures noise",
+  "kind": "result",
+  "evidence": "grouped still costs 1.3-1.7x OFF on retract + reload and 1.5x OFF in total at F-1000 (replay and storing are not avoided)"
+ },
+ {
+  "id": "c256.6",
+  "entry": 256,
+  "op": "ASSERT",
+  "object": "grouped_rebuild/not_measured",
+  "value": "H10, HX, grammar reader, 3,000 not measured",
+  "kind": "need",
+  "evidence": "Not measured here: H10, HX, grammar reader, 3,000."
+ },
+ {
+  "id": "c256.7",
+  "entry": 256,
+  "op": "ASSERT",
+  "object": "writepath_repair/recommendation",
+  "value": "stop after step 3 (no A, no B now); no merge, no default activation",
+  "kind": "decision",
+  "actor": "Claude",
+  "evidence": "recommended: stop after step 3 (no A, no B now); no merge, no default activation"
+ },
+ {
+  "id": "c256.8",
+  "entry": 256,
+  "op": "ASSERT",
+  "object": "writepath_repair/remaining_targets",
+  "value": "A: journal replay + storing (~2.7 s of F-1000's 3 s); B: ordinary-write exhaustive check (52-57% of H1-1000 grouped), no longer required by S8",
+  "kind": "result",
+  "evidence": "A's remaining target is now the journal replay + storing (about 2.7 s of F-1000's 3 s); B's target is the ordinary-write exhaustive check (52-57% of H1-1000's grouped total), which S8 no longer requires"
+ },
+ {
+  "id": "c257.1",
+  "entry": 257,
+  "op": "ASSERT",
+  "object": "s0g_desync/risk",
+  "value": "confirmed: after a desync the full route forwards only the index's (incomplete) keys; S0g tests could not fail on this; desync detected by count only",
+  "kind": "result",
+  "actor": "Codex",
+  "evidence": "So the 'full route' after a desync omits exactly the premises the index has not seen."
+ },
+ {
+  "id": "c257.2",
+  "entry": 257,
+  "op": "ASSERT",
+  "object": "typical_merge/risk",
+  "value": "confirmed (pre-existing since n°237): typical_x vs x not merged by the index -> masked contradiction (per_write and grouped), history-dependent verdicts in grouped",
+  "kind": "result",
+  "actor": "Codex",
+  "evidence": "**Risk 2 (typical_), CONFIRMED by reading (pre-existing since n°237):**"
+ },
+ {
+  "id": "c257.3",
+  "entry": 257,
+  "op": "FORBID",
+  "object": "writepath_repair/a_b",
+  "value": "A and B suspended",
+  "kind": "norm",
+  "actor": "Khaled",
+  "scope": [
+   "repair A",
+   "repair B",
+   "engine change",
+   "scale-up run",
+   "merge of PR 88",
+   "default activation"
+  ],
+  "condition": "",
+  "evidence": "A and B suspended (Khaled); no engine change, no scale-up run, results of n°242-256 unchanged, PR 88 draft, no merge, no default activation"
+ },
+ {
+  "id": "c257.4",
+  "entry": 257,
+  "op": "ASSERT",
+  "object": "targeted_fix/authorised",
+  "value": "yes (Khaled 'oui' 11:58, after this record)",
+  "kind": "lifecycle",
+  "actor": "Khaled",
+  "evidence": "Khaled's 'oui' 11:58 UTC authorises the targeted fix after this record"
+ },
+ {
+  "id": "c257.5",
+  "entry": 257,
+  "op": "ASSERT",
+  "object": "targeted_fix/proposed",
+  "value": "yes: F1 full routes forward complete store; F2 build index locally, install when complete; F3 typical_/variable constant -> merge_risk, exhaustive check and fallback_constant_merge",
+  "kind": "lifecycle",
+  "links": [
+   {
+    "rel": "because",
+    "to": "c257.1"
+   },
+   {
+    "rel": "because",
+    "to": "c257.2"
+   }
+  ],
+  "evidence": "**Fix (planned):** (F1) select(..., everything=)"
+ },
+ {
+  "id": "c257.6",
+  "entry": 257,
+  "op": "ASSERT",
+  "object": "targeted_fix/criteria",
+  "value": "K1-K7; K1 and K3 must FAIL on fbb11ff; K7 no measurement and no scale run",
+  "kind": "protocol",
+  "evidence": "**Criteria K1-K7 (fixed now):**"
+ },
+ {
+  "id": "c257.7",
+  "entry": 257,
+  "op": "CORRECT",
+  "object": "grouped_rebuild/criteria",
+  "target": "c254.4",
+  "value": "G3 for rules-only contradictions is equivalence with the engine only, not logical detection",
+  "kind": "lesson",
+  "evidence": "for rules-only contradictions it is equivalence with the engine only (see K4)"
+ },
+ {
+  "id": "c257.8",
+  "entry": 257,
+  "op": "CHANGE",
+  "object": "memory_scale/consistency_counters",
+  "target": "c251.3",
+  "value": "memory_scale.py counters read 0 in n°256 strategy files and are NOT valid; valid instrumentation = the 16 n°256 profiles",
+  "kind": "lesson",
+  "evidence": "read 0 in the n°256 strategy files and are NOT valid"
+ },
+ {
+  "id": "c257.9",
+  "entry": 257,
+  "op": "ASSERT",
+  "object": "step3/run_times",
+  "value": "run 09:44-11:21:58 UTC (n°256's '09:50-11:28' was an estimate wrong by ~6 min)",
+  "kind": "info",
+  "evidence": "'09:50-11:28' in n°256 was my own estimate, wrong by about 6 minutes"
+ },
+ {
+  "id": "c257.10",
+  "entry": 257,
+  "op": "ASSERT",
+  "object": "off_route/lost_answers",
+  "value": "OFF leaves 470 determined FULL answers unknown on the 2,800 n°256 questions",
+  "kind": "result",
+  "actor": "Codex",
+  "evidence": "i.e. 470 determined answers of FULL (241 yes, 229 no) that OFF leaves unknown"
+ },
+ {
+  "id": "c257.11",
+  "entry": 257,
+  "op": "ASSERT",
+  "object": "targeted_fix/status",
+  "value": "not run; fix, controls, non-regression, then report",
+  "kind": "decision",
+  "evidence": "Fix, controls, non-regression, then report"
+ },
+ {
+  "id": "c258.1",
+  "entry": 258,
+  "op": "CHANGE",
+  "object": "targeted_fix/status",
+  "target": "c257.11",
+  "value": "executed: F1, F2, F3 coded; K1-K7 PASS",
+  "kind": "result",
+  "evidence": "| **K1-K7 PASS** |"
+ },
+ {
+  "id": "c258.2",
+  "entry": 258,
+  "op": "ASSERT",
+  "object": "targeted_fix/tested",
+  "value": "yes: test_safety_257 29/29; on fbb11ff 7/29 with every K1-K3 positive control failing",
+  "kind": "lifecycle",
+  "links": [
+   {
+    "rel": "tests",
+    "to": "c257.6"
+   }
+  ],
+  "evidence": "**Controls tests_lab/test_safety_257.py: 29/29**"
+ },
+ {
+  "id": "c258.3",
+  "entry": 258,
+  "op": "ASSERT",
+  "object": "targeted_fix/k6",
+  "value": "non-regression PASS; under grouped step 3 34/35 (the FAIL is the default per_write test, by design)",
+  "kind": "result",
+  "evidence": "step 3 34/35, the one FAIL being 'default: premise_rebuild is per_write', which the wrapper changes by design"
+ },
+ {
+  "id": "c258.4",
+  "entry": 258,
+  "op": "CHANGE",
+  "object": "s0g_desync/risk",
+  "target": "c257.1",
+  "value": "fixed: full routes forward the whole store; interrupted construction leaves no index; desync still detected by count only (in-place replacement outside contract)",
+  "kind": "result",
+  "evidence": "once detected, or whenever a full route is taken, the engine sees the memory's whole store; an interrupted construction leaves no index"
+ },
+ {
+  "id": "c258.5",
+  "entry": 258,
+  "op": "CHANGE",
+  "object": "typical_merge/risk",
+  "target": "c257.2",
+  "value": "fixed: merge_risk -> exhaustive check per write, route fallback_constant_merge (K3 PASS)",
+  "kind": "result",
+  "evidence": "F3 PremiseIndex.merge_risk (typical_constant, variable_in_fact; also a typical_ constant in an out-of-fragment rule)"
+ },
+ {
+  "id": "c258.6",
+  "entry": 258,
+  "op": "ASSERT",
+  "object": "need/pr88_merge/graphify_review",
+  "value": "open (Graphify impact review not yet run; required before any merge)",
+  "kind": "need",
+  "evidence": "Graphify impact review not yet run (required before any merge)."
+ },
+ {
+  "id": "c258.7",
+  "entry": 258,
+  "op": "CONFIRM",
+  "object": "pr88/merged",
+  "target": "c254.8",
+  "value": "no (draft, no activation)",
+  "kind": "lifecycle",
+  "evidence": "Report to Khaled; PR 88 draft, no merge, no activation"
+ },
+ {
+  "id": "c258.8",
+  "entry": 258,
+  "op": "ASSERT",
+  "object": "targeted_fix/merged",
+  "value": "no",
+  "kind": "lifecycle",
+  "evidence": "PR 88 draft, no merge, no activation"
+ },
+ {
+  "id": "c259.1",
+  "entry": 259,
+  "op": "ASSERT",
+  "object": "fix2/exit_criterion",
+  "value": "a yes/no rests on active premises and their sources even after an interrupted write; ordinary read does not traverse the whole memory",
+  "kind": "protocol",
+  "actor": "Khaled",
+  "evidence": "**Exit criterion (Khaled):** a yes / no rests on the active premises and their sources, even after an interrupted write; an ordinary read does not traverse the whole memory to get there."
+ },
+ {
+  "id": "c259.2",
+  "entry": 259,
+  "op": "ASSERT",
+  "object": "fix2/d1_regression",
+  "value": "F1 regression: ordinary read is O(n) in the store on both readers at d301849; n°256 timings do not describe d301849",
+  "kind": "result",
+  "links": [
+   {
+    "rel": "about",
+    "to": "c258.1"
+   }
+  ],
+  "evidence": "an ordinary read is O(n) in the store on both readers (absent at fbb11ff)"
+ },
+ {
+  "id": "c259.3",
+  "entry": 259,
+  "op": "CHANGE",
+  "object": "typical_merge/risk",
+  "target": "c258.5",
+  "value": "F3 incomplete: question-only typical_ (NX lost answer) and grammar typical_ category (masked contradiction reachable by tell) not covered",
+  "kind": "result",
+  "evidence": "univ categories never: F3 misses it"
+ },
+ {
+  "id": "c259.4",
+  "entry": 259,
+  "op": "ASSERT",
+  "object": "fix2/d3_interrupted_write",
+  "value": "D3a synced incremented before add; D3b source recorded before journal entry (dangling citation, silent loss after save+load); D3c no in-place replacement path in grandnexus/",
+  "kind": "result",
+  "actor": "Codex",
+  "evidence": "An interruption in between leaves active premises whose source points to a journal position that does not exist"
+ },
+ {
+  "id": "c259.5",
+  "entry": 259,
+  "op": "ASSERT",
+  "object": "fix2/authorised",
+  "value": "yes (Khaled 'oui vas y' 12:52: record criteria then fix)",
+  "kind": "lifecycle",
+  "actor": "Khaled",
+  "evidence": "Khaled's 'oui vas y' 12:52 UTC authorises recording these criteria then fixing"
+ },
+ {
+  "id": "c259.6",
+  "entry": 259,
+  "op": "ASSERT",
+  "object": "fix2/proposed",
+  "value": "yes: E1 lazy everything + store_traversed; E2 question-constant merge route and grammar category merge_reason; E3 synced last; E4 transactional tell with incomplete flag",
+  "kind": "lifecycle",
+  "evidence": "**Fix (planned, local):** (E1) `everything` becomes a callable evaluated only inside the full-route branches"
+ },
+ {
+  "id": "c259.7",
+  "entry": 259,
+  "op": "ASSERT",
+  "object": "fix2/criteria",
+  "value": "L1-L6 in test_safety_259.py; positive controls must FAIL at d301849; no timing presented as step-3 performance",
+  "kind": "protocol",
+  "evidence": "**L5:** every positive control of L1-L3 is run first at d301849 (worktree) and must FAIL there"
+ },
+ {
+  "id": "c259.8",
+  "entry": 259,
+  "op": "FORBID",
+  "object": "writepath_repair/a_b",
+  "value": "keep grouped, A and B not reopened, no merge, no scale run",
+  "kind": "norm",
+  "actor": "Khaled",
+  "scope": [
+   "repair A",
+   "repair B",
+   "merge",
+   "default activation",
+   "scale run",
+   "engine change"
+  ],
+  "condition": "",
+  "evidence": "keep grouped, A and B not reopened, no merge"
+ },
+ {
+  "id": "c259.9",
+  "entry": 259,
+  "op": "ASSERT",
+  "object": "fix2/status",
+  "value": "not run; run L1-L3 at d301849 first, fix E1-E4, then report",
+  "kind": "decision",
+  "evidence": "Run L1-L3 at d301849 (must fail), fix E1-E4, controls + non-regression, then report"
+ },
+ {
+  "id": "c260.1",
+  "entry": 260,
+  "op": "CHANGE",
+  "object": "fix2/status",
+  "target": "c259.9",
+  "value": "executed: E1-E4 coded at ca78a5e; L1-L5 PASS, L6 respected",
+  "kind": "result",
+  "evidence": "| **L1-L5 PASS, L6 respected** |"
+ },
+ {
+  "id": "c260.2",
+  "entry": 260,
+  "op": "ASSERT",
+  "object": "fix2/tested",
+  "value": "yes: test_safety_259 122/122 after fix; 30/122 at d301849 with every positive control failing; 30 non-discriminating reported",
+  "kind": "lifecycle",
+  "links": [
+   {
+    "rel": "tests",
+    "to": "c259.7"
+   }
+  ],
+  "evidence": "**After the fix: 122/122** (default and under --grouped-run)"
+ },
+ {
+  "id": "c260.3",
+  "entry": 260,
+  "op": "ASSERT",
+  "object": "fix2/harness_correction",
+  "value": "harness corrected before the fix after a first run at d301849 (38/122): injection on index instance; next-write check reads new source",
+  "kind": "info",
+  "evidence": "Harness corrections made BEFORE the fix, after a first run at d301849 (38/122 then)"
+ },
+ {
+  "id": "c260.4",
+  "entry": 260,
+  "op": "CHANGE",
+  "object": "fix2/d1_regression",
+  "target": "c259.2",
+  "value": "fixed: ordinary selection reads index only, no store traversal",
+  "kind": "result",
+  "evidence": "an ordinary selection reads the index only (no store traversal, no materialisation)"
+ },
+ {
+  "id": "c260.5",
+  "entry": 260,
+  "op": "CHANGE",
+  "object": "typical_merge/risk",
+  "target": "c259.3",
+  "value": "fixed: a constant the engine merges, stored or only asked, takes the labelled full route",
+  "kind": "result",
+  "evidence": "a constant the engine merges, stored or only asked, takes the labelled full route"
+ },
+ {
+  "id": "c260.6",
+  "entry": 260,
+  "op": "CHANGE",
+  "object": "fix2/d3_interrupted_write",
+  "target": "c259.4",
+  "value": "fixed: interrupted tell undone completely or memory flagged incomplete",
+  "kind": "result",
+  "evidence": "an interrupted tell is undone completely or the memory says it is incomplete"
+ },
+ {
+  "id": "c260.7",
+  "entry": 260,
+  "op": "ASSERT",
+  "object": "fix2/limits",
+  "value": "count-based desync detection; restore replays whole journal; direct Memory/Structured writes get E3 only",
+  "kind": "lesson",
+  "evidence": "direct writes to Memory / Structured outside LivingMemory get E3 only (undetermined, not restored)"
+ },
+ {
+  "id": "c260.8",
+  "entry": 260,
+  "op": "CHANGE",
+  "object": "need/pr88_merge/graphify_review",
+  "target": "c258.6",
+  "value": "open: graph at ea68852 only, branch reviewed by hand; automatic PR review not run; old graph not a validation",
+  "kind": "need",
+  "evidence": "automatic PR review not run; the old graph is not a validation of this branch"
+ },
+ {
+  "id": "c260.9",
+  "entry": 260,
+  "op": "CONFIRM",
+  "object": "pr88/merged",
+  "target": "c254.8",
+  "value": "no",
+  "kind": "lifecycle",
+  "evidence": "Report to Khaled; PR 88 draft, no merge, no activation"
+ },
+ {
+  "id": "c261.1",
+  "entry": 261,
+  "op": "ASSERT",
+  "object": "writepath_repair/status",
+  "value": "closed at ac69ce1 (code ca78a5e); no further diagnosis cycle",
+  "kind": "decision",
+  "actor": "Khaled",
+  "evidence": "The premise-index write-path repair is CLOSED at ac69ce1 (code ca78a5e): no further diagnosis cycle; development of GrandNexus resumes elsewhere."
+ },
+ {
+  "id": "c261.2",
+  "entry": 261,
+  "op": "ASSERT",
+  "object": "codex_consolidation/status",
+  "value": "recommendation, not a rule",
+  "kind": "decision",
+  "actor": "Khaled",
+  "evidence": "A Codex 'final consolidation' message relayed by Khaled is taken as a recommendation, not a rule"
+ },
+ {
+  "id": "c261.3",
+  "entry": 261,
+  "op": "ASSERT",
+  "object": "grouped_rebuild/activated",
+  "value": "no (opt-in; default per_write)",
+  "kind": "lifecycle",
+  "evidence": "grouped rebuild opt-in (default per_write)"
+ },
+ {
+  "id": "c261.4",
+  "entry": 261,
+  "op": "CONFIRM",
+  "object": "premise_selection/activated",
+  "target": "c242.8",
+  "value": "no (OFF)",
+  "kind": "lifecycle",
+  "evidence": "premise_selection OFF, A and B suspended, no scale run"
+ },
+ {
+  "id": "c261.5",
+  "entry": 261,
+  "op": "CONFIRM",
+  "object": "writepath_repair/a_b",
+  "target": "c257.3",
+  "value": "A and B suspended, no scale run",
+  "kind": "norm",
+  "actor": "Khaled",
+  "evidence": "A and B suspended, no scale run"
+ },
+ {
+  "id": "c261.6",
+  "entry": 261,
+  "op": "ASSERT",
+  "object": "step3/timings_validity",
+  "value": "step-3 timings valid for fbb11ff only",
+  "kind": "lesson",
+  "evidence": "step-3 timings valid for fbb11ff only"
+ },
+ {
+  "id": "c261.7",
+  "entry": 261,
+  "op": "CONFIRM",
+  "object": "need/pr88_merge/graphify_review",
+  "target": "c260.8",
+  "value": "open: Graphify only at ea68852, automatic PR review not run (required before any merge)",
+  "kind": "need",
+  "evidence": "Graphify graph only at ea68852 and automatic PR review not run (required before any merge)"
+ },
+ {
+  "id": "c261.8",
+  "entry": 261,
+  "op": "CONFIRM",
+  "object": "pr88/merged",
+  "target": "c254.8",
+  "value": "no (draft until Khaled decides on a merge)",
+  "kind": "lifecycle",
+  "evidence": "PR 88 stays a draft until Khaled decides on a merge."
+ },
+ {
+  "id": "c262.1",
+  "entry": 262,
+  "op": "CHANGE",
+  "object": "pr88/merged",
+  "target": "c261.8",
+  "value": "yes (merged into main on Khaled's explicit go, manual review only)",
+  "kind": "lifecycle",
+  "actor": "Khaled",
+  "evidence": "PR 88 merged into main on Khaled's explicit go, with the MANUAL impact review only"
+ },
+ {
+  "id": "c262.2",
+  "entry": 262,
+  "op": "CHANGE",
+  "object": "need/pr88_merge/graphify_review",
+  "target": "c261.7",
+  "value": "not met; automatic review not run (quota back on 1 January); manual review accepted by Khaled in its place",
+  "kind": "need",
+  "actor": "Khaled",
+  "evidence": "The automatic Graphify review on the current commit was NOT run (quota back on 1 January); Khaled accepted the manual review in its place for this experimental merge."
+ },
+ {
+  "id": "c262.3",
+  "entry": 262,
+  "op": "CONFIRM",
+  "object": "premise_selection/activated",
+  "target": "c242.8",
+  "value": "no (default False after merge)",
+  "kind": "lifecycle",
+  "evidence": "LivingMemory.premise_selection = False (OFF)"
+ },
+ {
+  "id": "c262.4",
+  "entry": 262,
+  "op": "CONFIRM",
+  "object": "grouped_rebuild/activated",
+  "target": "c261.3",
+  "value": "no (default per_write after merge)",
+  "kind": "lifecycle",
+  "evidence": "premise_rebuild = \"per_write\""
+ },
+ {
+  "id": "c262.5",
+  "entry": 262,
+  "op": "ASSERT",
+  "object": "grouped_rebuild/merged",
+  "value": "yes (with PR 88)",
+  "kind": "lifecycle",
+  "evidence": "**Merged (manual review only)**"
+ },
+ {
+  "id": "c262.6",
+  "entry": 262,
+  "op": "ASSERT",
+  "object": "targeted_fix/merged",
+  "value": "yes (with PR 88)",
+  "kind": "lifecycle",
+  "evidence": "**Merged (manual review only)**"
+ },
+ {
+  "id": "c263.1",
+  "entry": 263,
+  "op": "ASSERT",
+  "object": "constructions/question",
+  "value": "can the reader learn constructions that read held-out wordings better than a phrase dictionary, never turning a non-residence into a residence?",
+  "kind": "hypothesis",
+  "evidence": "**Question: can the reader LEARN constructions (word pattern with slots -> operation on the memory's state) that read held-out wordings better than a phrase dictionary built from the same examples, without ever turning a non-residence into a residence?**"
+ },
+ {
+  "id": "c263.2",
+  "entry": 263,
+  "op": "ASSERT",
+  "object": "constructions/dot_amendment",
+  "value": "adopted: anchor a construction on its effect on memory state; give operations, never trigger forms; abstain when ambiguous",
+  "kind": "decision",
+  "actor": "Dot",
+  "evidence": "Dot's amendment adopted: anchor a construction on its EFFECT on the memory"
+ },
+ {
+  "id": "c263.3",
+  "entry": 263,
+  "op": "ASSERT",
+  "object": "constructions/step0",
+  "value": "diagnosis on 3 seen debug worlds, grammar reader, 0 API: classify non-gold answers RETRIEVAL / READING / REASONING; gate: step 1 only if READING >= half",
+  "kind": "protocol",
+  "evidence": "Gate fixed now: step 1 is proposed only if READING accounts for at least half of the grammar reader's non-gold answers"
+ },
+ {
+  "id": "c263.4",
+  "entry": 263,
+  "op": "ASSERT",
+  "object": "constructions/step1_protocol",
+  "value": "sandbox residence family, ops SET/MOVE/KEEP/FORMER/CORRECT/NONE; readers L, D, G, A; held-out H1, H2 (seed 97), H3 by Khaled or Dot",
+  "kind": "protocol",
+  "evidence": "**STEP 1 (sandbox, one family: residence, 0 API call).**"
+ },
+ {
+  "id": "c263.5",
+  "entry": 263,
+  "op": "ASSERT",
+  "object": "constructions/criteria",
+  "value": "C1 0 trap made residence; C2 L asserted errors <= D; C3 L right > D on H2 sign test p<0.05; C4 reported",
+  "kind": "protocol",
+  "evidence": "**Criteria (fixed now):** C1 safety: L makes 0 NONE-trap sentence into a residence on H1+H2+H3 (any one = FAIL)"
+ },
+ {
+  "id": "c263.6",
+  "entry": 263,
+  "op": "FORBID",
+  "object": "constructions/run",
+  "value": "nothing executed before Khaled's go; worlds_F files never read; seeds 67, 89 reserved",
+  "kind": "norm",
+  "actor": "Khaled",
+  "scope": [
+   "any execution of this plan",
+   "worlds_F.txt",
+   "worlds_F_Khaled.txt",
+   "seeds 67 and 89",
+   "FOLIO",
+   "engine change"
+  ],
+  "condition": "Khaled's go on this record",
+  "evidence": "nothing below is executed before Khaled's go on this record"
+ },
+ {
+  "id": "c263.7",
+  "entry": 263,
+  "op": "ASSERT",
+  "object": "constructions/proposed",
+  "value": "yes (recorded, nothing run)",
+  "kind": "lifecycle",
+  "evidence": "**Recorded, nothing run**"
+ },
+ {
+  "id": "c263.8",
+  "entry": 263,
+  "op": "ASSERT",
+  "object": "constructions/paraphraser_limit",
+  "value": "seeded paraphraser too poor for step 1 (about ten residence forms)",
+  "kind": "info",
+  "evidence": "too poor for step 1 as it stands"
+ },
+ {
+  "id": "c264.1",
+  "entry": 264,
+  "op": "ASSERT",
+  "object": "constructions/step0/authorised",
+  "value": "yes (step 0 ONLY, offline, 0 API, debug files)",
+  "kind": "lifecycle",
+  "actor": "Khaled",
+  "evidence": "Authorised now: step 0 ONLY, offline in the cloud, 0 API call, on the debug files"
+ },
+ {
+  "id": "c264.2",
+  "entry": 264,
+  "op": "FORBID",
+  "object": "constructions/step1_run",
+  "value": "no learned reader, no step 1 run before Khaled's go; no FOLIO, F/F' files, seeds 67/89/97; engine unchanged; PR 89 draft",
+  "kind": "norm",
+  "actor": "Khaled",
+  "scope": [
+   "learned reader",
+   "step 1 run",
+   "FOLIO",
+   "F / F' files",
+   "seeds 67, 89, 97",
+   "engine change",
+   "merge of PR 89"
+  ],
+  "condition": "Khaled's go",
+  "evidence": "no learned reader, no step 1 run before Khaled's go; no FOLIO, no F / F' file, no seed 67 / 89 / 97, reference engine unchanged, PR 89 stays draft"
+ },
+ {
+  "id": "c264.3",
+  "entry": 264,
+  "op": "CHANGE",
+  "object": "constructions/step0",
+  "target": "c263.3",
+  "value": "precised: 6 worlds, 55 questions; factorial cells own/EXPECTED facts and question, OFF/FULL; attribution FACT READING / QUESTION READING / RETRIEVAL / MIXED / MEMORY UPDATE / REASONING; ON not a cause",
+  "kind": "protocol",
+  "actor": "Dot",
+  "evidence": "**STEP 0, made precise.** Material: the three seen debug files = **6 worlds, 55 questions**"
+ },
+ {
+  "id": "c264.4",
+  "entry": 264,
+  "op": "CHANGE",
+  "object": "constructions/gate",
+  "target": "c263.3",
+  "value": "step 1 recommended only if FACT READING alone >= 50% of residence non-gold answers; inconclusive if denominator < 8 or MIXED+undetermined > 1/4",
+  "kind": "protocol",
+  "evidence": "Step 1 is recommended only if numerator >= 50% of the denominator; the diagnosis is INCONCLUSIVE (no step-1 recommendation from it) if the denominator is < 8 or if MIXED + undetermined exceed a quarter of it."
+ },
+ {
+  "id": "c264.5",
+  "entry": 264,
+  "op": "ASSERT",
+  "object": "constructions/planted_label",
+  "value": "deb507d3 session 5 Lucas label scored against corrected label (yes, n°116); file not edited",
+  "kind": "protocol",
+  "evidence": "Scored against the CORRECTED label (yes) in the step-0 figures; the as-written score is reported beside it; the file is not edited"
+ },
+ {
+  "id": "c264.6",
+  "entry": 264,
+  "op": "CHANGE",
+  "object": "constructions/criteria",
+  "target": "c263.5",
+  "value": "C1 blocking on H1,H2,H3; C2 decisional on H1,H2 (if C2 fails L not retained); C3 on H2 by family (>= 15 families); witnesses D whole-sentence, V verb+modifier",
+  "kind": "protocol",
+  "evidence": "**If C2 fails, the learned reader is NOT retained, whatever its accuracy gain.**"
+ },
+ {
+  "id": "c264.7",
+  "entry": 264,
+  "op": "FORBID",
+  "object": "constructions/h3_blind",
+  "value": "Claude never sees H3 sentences or annotations; blind evaluator returns aggregates only",
+  "kind": "norm",
+  "scope": [
+   "H3 sentences and annotations"
+  ],
+  "condition": "",
+  "evidence": "Claude never sees the sentences or annotations, before or during the evaluation"
+ },
+ {
+  "id": "c264.8",
+  "entry": 264,
+  "op": "ASSERT",
+  "object": "constructions/step0_status",
+  "value": "recorded, nothing run; build, freeze, run once offline, report",
+  "kind": "decision",
+  "evidence": "Build step 0 (expected readings + tool), freeze, run once offline, report"
+ },
+ {
+  "id": "c265.1",
+  "entry": 265,
+  "op": "CHANGE",
+  "object": "constructions/step0_status",
+  "target": "c264.8",
+  "value": "executed once at 9824ff8, no deviation",
+  "kind": "result",
+  "evidence": "`python -W ignore tools/reader_attribution.py --run` once at 9824ff8 (uncommitted: none)"
+ },
+ {
+  "id": "c265.2",
+  "entry": 265,
+  "op": "ASSERT",
+  "object": "constructions/step0_result",
+  "value": "grammar reader 19/55 right (corrected label), 36 misses, 8 asserted; attribution fact reading 24, mixed 9, reasoning 3",
+  "kind": "result",
+  "links": [
+   {
+    "rel": "tests",
+    "to": "c264.3"
+   }
+  ],
+  "evidence": "**Grammar reader (the system: own facts, own question, OFF): 19/55 right with the corrected n°116 label (20/55 as written), 36 misses, 8 asserted errors.**"
+ },
+ {
+  "id": "c265.3",
+  "entry": 265,
+  "op": "ASSERT",
+  "object": "constructions/asserted_errors_cause",
+  "value": "all 8 asserted errors are a former residence answered yes: move forms read as another relation",
+  "kind": "result",
+  "evidence": "**All 8 asserted errors are a former residence answered yes, all attributed to fact reading"
+ },
+ {
+  "id": "c265.4",
+  "entry": 265,
+  "op": "ASSERT",
+  "object": "constructions/gate_result",
+  "value": "residence: fact reading 16/24 = 66.7% >= 50%, mixed 5 <= 6: step 1 recommended by the rule",
+  "kind": "result",
+  "links": [
+   {
+    "rel": "applies",
+    "to": "c264.4"
+   }
+  ],
+  "evidence": "denominator 24 residence misses, fact reading alone 16 = 66.7% >= 50%; mixed 5 <= 24/4: not inconclusive -> step 1 recommended by the rule"
+ },
+ {
+  "id": "c265.5",
+  "entry": 265,
+  "op": "ASSERT",
+  "object": "constructions/step1/authorised",
+  "value": "no (recommended, NOT started; Khaled's go needed, freeze entry first)",
+  "kind": "lifecycle",
+  "evidence": "Step 1 recommended by the pre-set rule, NOT started (Khaled's go needed)."
+ },
+ {
+  "id": "c265.6",
+  "entry": 265,
+  "op": "ASSERT",
+  "object": "grammar/one_city_rule",
+  "value": "grammar path does not apply the one-city-at-a-time rule (3 'reasoning' cases)",
+  "kind": "result",
+  "evidence": "the grammar path does not apply the one-city-at-a-time rule (n°123 applied it to the LLM reader's Memory only)"
+ },
+ {
+  "id": "c265.7",
+  "entry": 265,
+  "op": "ASSERT",
+  "object": "need/constructions_conventions/flat_in",
+  "value": "open: 'has a flat in' labelled residence in F2 but listed as NONE trap in n°263; conventions must settle it",
+  "kind": "need",
+  "evidence": "the conventions must settle it"
+ },
+ {
+  "id": "c265.8",
+  "entry": 265,
+  "op": "ASSERT",
+  "object": "constructions/step0_limits",
+  "value": "seen debug worlds, two written by Claude; shares describe these worlds, not F/F'; EXPECTED forms by Claude",
+  "kind": "lesson",
+  "evidence": "so the shares describe these worlds, not F / F'"
+ },
+ {
+  "id": "c266.1",
+  "entry": 266,
+  "op": "CHANGE",
+  "object": "constructions/step1/authorised",
+  "target": "c265.5",
+  "value": "yes for build + dev seeds 5/11 (Khaled 21:09); seed 97 only after a separate go",
+  "kind": "lifecycle",
+  "actor": "Khaled",
+  "evidence": "Khaled 2026-12-16 21:09 UTC 'ou vas y on va avancer' after n°265's recommendation"
+ },
+ {
+  "id": "c266.2",
+  "entry": 266,
+  "op": "FORBID",
+  "object": "constructions/seed97",
+  "value": "seed 97 used only for the measurement, after a separate go",
+  "kind": "norm",
+  "actor": "Khaled",
+  "scope": [
+   "seed 97"
+  ],
+  "condition": "a separate go from Khaled",
+  "evidence": "seed 97 used ONLY for the measurement, after a separate go"
+ },
+ {
+  "id": "c266.3",
+  "entry": 266,
+  "op": "ASSERT",
+  "object": "constructions/step1_freeze",
+  "value": "generator 136 families (LIVE/MOVE/PAST/TRAP x modifiers); split H1 held-out verb forms, H2 25% modified families; readers L, D, V, G, A in tools/construction_lab.py",
+  "kind": "protocol",
+  "evidence": "136 families (30 + 15 + 10 + 81)"
+ },
+ {
+  "id": "c266.4",
+  "entry": 266,
+  "op": "CONFIRM",
+  "object": "constructions/criteria",
+  "target": "c264.6",
+  "value": "C1, C2, C3 on seed 97 unchanged from n°263-264",
+  "kind": "protocol",
+  "evidence": "**Criteria on seed 97 (unchanged from n°263-264):**"
+ },
+ {
+  "id": "c266.5",
+  "entry": 266,
+  "op": "ASSERT",
+  "object": "constructions/dev_gate",
+  "value": "self-checks pass and readers run end to end on seeds 5 and 11; dev figures decide nothing",
+  "kind": "protocol",
+  "evidence": "dev figures are reported, they decide nothing and no rule is tuned on seed 97"
+ },
+ {
+  "id": "c266.6",
+  "entry": 266,
+  "op": "ASSERT",
+  "object": "flat_in/proposed",
+  "value": "yes: 'has a flat in' = NONE (trap); alternative AMBIGUOUS; needs Khaled's approval",
+  "kind": "lifecycle",
+  "links": [
+   {
+    "rel": "about",
+    "to": "c265.7"
+   }
+  ],
+  "evidence": "**'has a flat in' (PROPOSED, needs Khaled's approval):** NONE (a trap)"
+ },
+ {
+  "id": "c266.7",
+  "entry": 266,
+  "op": "ASSERT",
+  "object": "flat_in/authorised",
+  "value": "no (needs Khaled's approval)",
+  "kind": "lifecycle",
+  "evidence": "needs Khaled's approval"
+ },
+ {
+  "id": "c266.8",
+  "entry": 266,
+  "op": "ASSERT",
+  "object": "constructions/step1_status",
+  "value": "frozen, nothing generated; build, dev seeds 5/11, report",
+  "kind": "decision",
+  "evidence": "Build tools/construction_lab.py, dev seeds 5 / 11, report; seed 97 only after Khaled's go"
+ },
+ {
+  "id": "c267.1",
+  "entry": 267,
+  "op": "ALLOW",
+  "object": "reader_track/carte_blanche",
+  "value": "free hand on the reader track, sandbox, no per-step approval",
+  "kind": "norm",
+  "actor": "Khaled",
+  "scope": [
+   "reader track sandbox steps without per-step approval"
+  ],
+  "condition": "paid calls, F / F', seeds 67 / 89 and the engine still excluded",
+  "evidence": "Khaled 2026-12-16 21:10 UTC gave a free hand on the reader track ('carte blanche', sandbox: no per-step approval; paid calls, F / F', seeds 67 / 89 and the engine still excluded)"
+ },
+ {
+  "id": "c267.2",
+  "entry": 267,
+  "op": "FORBID",
+  "object": "reader_track/exclusions",
+  "value": "paid calls, F / F', seeds 67 / 89, engine still excluded",
+  "kind": "norm",
+  "actor": "Khaled",
+  "scope": [
+   "paid API calls",
+   "F / F' files",
+   "seeds 67 and 89",
+   "engine change"
+  ],
+  "condition": "",
+  "evidence": "paid calls, F / F', seeds 67 / 89 and the engine still excluded"
+ },
+ {
+  "id": "c267.3",
+  "entry": 267,
+  "op": "CHANGE",
+  "object": "flat_in/authorised",
+  "target": "c266.7",
+  "value": "yes: NONE adopted (under the carte blanche)",
+  "kind": "lifecycle",
+  "actor": "Khaled",
+  "links": [
+   {
+    "rel": "because",
+    "to": "c267.1"
+   }
+  ],
+  "evidence": "so n°266's 'has a flat in' proposal (NONE) is ADOPTED"
+ },
+ {
+  "id": "c267.4",
+  "entry": 267,
+  "op": "CHANGE",
+  "object": "need/constructions_conventions/flat_in",
+  "target": "c265.7",
+  "value": "met: 'has a flat in' = NONE adopted",
+  "kind": "need",
+  "evidence": "so n°266's 'has a flat in' proposal (NONE) is ADOPTED"
+ },
+ {
+  "id": "c267.5",
+  "entry": 267,
+  "op": "CORRECT",
+  "object": "constructions/step1_freeze",
+  "target": "c266.3",
+  "value": "134 families instead of 136 ('Years ago,' not combined with 'no longer' forms)",
+  "kind": "info",
+  "evidence": "134 families instead of 136"
+ },
+ {
+  "id": "c267.6",
+  "entry": 267,
+  "op": "ASSERT",
+  "object": "constructions/l_versions",
+  "value": "v1 global classes C2 FAIL on seed 11 (4 asserted); v2 op-local classes; v3 = v2 + fewest slots tie-break, frozen for seed 97",
+  "kind": "result",
+  "evidence": "v3 frozen for seed 97"
+ },
+ {
+  "id": "c267.7",
+  "entry": 267,
+  "op": "ASSERT",
+  "object": "constructions/dev_result",
+  "value": "v3 dev: C1 0 violation, C2 PASS, C3 L vs D p=9.5e-07 / 1.5e-05; L vs V p=0.125 / 1.0 (not beyond V); L 0 asserted",
+  "kind": "result",
+  "links": [
+   {
+    "rel": "tests",
+    "to": "c264.6"
+   }
+  ],
+  "evidence": "C3 (family unit) L vs D 21-0-1 p = 9.5e-07 and 17-0-5 p = 1.5e-05; L vs V 4-0-18 p = 0.125 and 3-4-15 p = 1.0"
+ },
+ {
+  "id": "c267.8",
+  "entry": 267,
+  "op": "ASSERT",
+  "object": "constructions/c3_reading",
+  "value": "C3 easy (D cannot read unseen skeletons); informative comparison is L vs V",
+  "kind": "lesson",
+  "evidence": "D cannot read any unseen skeleton by construction, so C3 is easy; the informative comparison is L vs V"
+ },
+ {
+  "id": "c267.9",
+  "entry": 267,
+  "op": "CHANGE",
+  "object": "constructions/step1_status",
+  "target": "c266.8",
+  "value": "dev gate passed; next run seed 97 once with v3",
+  "kind": "decision",
+  "evidence": "| Dev gate passed | Run seed 97 once with v3:"
+ },
+ {
+  "id": "c268.1",
+  "entry": 268,
+  "op": "CHANGE",
+  "object": "constructions/step1_status",
+  "target": "c267.9",
+  "value": "seed 97 measured once at a6c8aea, no deviation; seed 97 used",
+  "kind": "result",
+  "evidence": "`python -W ignore tools/construction_lab.py --seed 97 --measure` at a6c8aea (uncommitted: none)"
+ },
+ {
+  "id": "c268.2",
+  "entry": 268,
+  "op": "ASSERT",
+  "object": "constructions/measure_result",
+  "value": "C1 PASS, C2 PASS, C3 PASS (L vs D 21-0-1, p=9.5e-07); H2 L 84/88, 0 asserted; V 76/88, 12 asserted",
+  "kind": "result",
+  "links": [
+   {
+    "rel": "tests",
+    "to": "c266.4"
+   }
+  ],
+  "evidence": "**C1 PASS, C2 PASS (L 0 <= D 0 on H1 and H2), C3 PASS: families L vs D 21-0-1, p = 9.5e-07.**"
+ },
+ {
+  "id": "c268.3",
+  "entry": 268,
+  "op": "ASSERT",
+  "object": "constructions/beyond_v",
+  "value": "not established (L vs V 2-0-20, p=0.5); difference is safety (0 vs 12 asserted) on 6 residence families, descriptive",
+  "kind": "result",
+  "evidence": "L vs V by family 2-0-20, p = 0.5: 'beyond verb + modifier' NOT established."
+ },
+ {
+  "id": "c268.4",
+  "entry": 268,
+  "op": "ASSERT",
+  "object": "constructions/verdict",
+  "value": "learned constructions RETAINED as a sandbox result",
+  "kind": "decision",
+  "links": [
+   {
+    "rel": "because",
+    "to": "c268.2"
+   }
+  ],
+  "evidence": "**Verdict of n°266: learned constructions RETAINED as a sandbox result** (C1, C2, C3 pass)"
+ },
+ {
+  "id": "c268.5",
+  "entry": 268,
+  "op": "ASSERT",
+  "object": "constructions/step1/tested",
+  "value": "yes (seed 97 measurement, C1-C3 PASS)",
+  "kind": "lifecycle",
+  "evidence": "Seed 97 USED"
+ },
+ {
+  "id": "c268.6",
+  "entry": 268,
+  "op": "ASSERT",
+  "object": "constructions/measure_limits",
+  "value": "synthetic generator by Claude; C3 vs D easy by construction; vs V equal right share",
+  "kind": "lesson",
+  "evidence": "Limits: synthetic generator written by Claude; C3 against D is easy by construction"
+ },
+ {
+  "id": "c268.7",
+  "entry": 268,
+  "op": "ASSERT",
+  "object": "seed97/status",
+  "value": "used",
+  "kind": "info",
+  "evidence": "Seed 97 USED"
+ },
+ {
+  "id": "c269.1",
+  "entry": 269,
+  "op": "ASSERT",
+  "object": "construction_replay/question",
+  "value": "does L as pre-reader in front of the grammar reader change the step-0 debug worlds? (sandbox, not a test)",
+  "kind": "hypothesis",
+  "evidence": "Question: does the learned reader, put in front of the grammar reader, change the step-0 debug worlds?"
+ },
+ {
+  "id": "c269.2",
+  "entry": 269,
+  "op": "ASSERT",
+  "object": "construction_replay/result",
+  "value": "19/55 -> 31/55 right, 8 -> 1 asserted; residence 10 -> 22; paired 12-0, p=0.00049",
+  "kind": "result",
+  "links": [
+   {
+    "rel": "about",
+    "to": "c265.2"
+   }
+  ],
+  "evidence": "**Grammar alone 19 / 55 right, 8 asserted; with the pre-reader 31 / 55, 1 asserted. Residence questions: 10 -> 22 right, 8 -> 1 asserted.**"
+ },
+ {
+  "id": "c269.3",
+  "entry": 269,
+  "op": "ASSERT",
+  "object": "construction_replay/limit",
+  "value": "NOT evidence of generalisation: several debug wordings are generator templates (same author, Claude)",
+  "kind": "lesson",
+  "evidence": "but this is NOT evidence of generalisation: several debug wordings are generator templates (same author, Claude)"
+ },
+ {
+  "id": "c269.4",
+  "entry": 269,
+  "op": "ASSERT",
+  "object": "need/constructions_generalisation/independent_check",
+  "value": "open: H3 (Dot), then real wordings",
+  "kind": "need",
+  "evidence": "The independent check is H3 (Dot), then real wordings."
+ },
+ {
+  "id": "c269.5",
+  "entry": 269,
+  "op": "ASSERT",
+  "object": "teacher_loop/proposed",
+  "value": "yes (possible next step: LLM reader labels unknown sentences; paid, needs Khaled's OK with a cost)",
+  "kind": "lifecycle",
+  "evidence": "(3) a teacher loop where the LLM reader labels unknown sentences (paid, needs Khaled's OK with a cost)"
+ },
+ {
+  "id": "c269.6",
+  "entry": 269,
+  "op": "FORBID",
+  "object": "teacher_loop/paid",
+  "value": "paid teacher loop needs Khaled's OK with a cost",
+  "kind": "norm",
+  "scope": [
+   "teacher loop with paid LLM calls"
+  ],
+  "condition": "Khaled's OK with a cost",
+  "evidence": "paid, needs Khaled's OK with a cost"
+ },
+ {
+  "id": "c269.7",
+  "entry": 269,
+  "op": "ASSERT",
+  "object": "construction_replay/next",
+  "value": "possible next: H3 conventions + blind evaluator; question reading; teacher loop",
+  "kind": "decision",
+  "evidence": "Possible next steps, sandbox: (1) H3 conventions + blind evaluator for Dot; (2) the second lever of n°265, question reading, with the same method"
+ },
+ {
+  "id": "c270.1",
+  "entry": 270,
+  "op": "ASSERT",
+  "object": "h3_eval/authorised",
+  "value": "yes (Khaled 'oui vas y' 21:18 for H3 conventions + blind evaluator, then question reading)",
+  "kind": "lifecycle",
+  "actor": "Khaled",
+  "links": [
+   {
+    "rel": "follows",
+    "to": "c269.7"
+   }
+  ],
+  "evidence": "Khaled 2026-12-16 21:18 UTC 'oui vas y' for the next steps of n°269: H3 conventions + blind evaluator, then the same method on question reading"
+ },
+ {
+  "id": "c270.2",
+  "entry": 270,
+  "op": "ASSERT",
+  "object": "h3_eval/built",
+  "value": "docs/h3_conventions.md and tools/construction_h3_eval.py built; aggregates only; one evaluation per sha; test ALL OK",
+  "kind": "result",
+  "evidence": "tests_lab/test_construction_h3_eval.py: ALL OK (no sentence, name, city or id leaks into the result; a file inside the repository is refused)"
+ },
+ {
+  "id": "c270.3",
+  "entry": 270,
+  "op": "FORBID",
+  "object": "h3_eval/run_by",
+  "value": "evaluator run by Dot or Khaled, never by Claude; file outside the repository",
+  "kind": "norm",
+  "scope": [
+   "running tools/construction_h3_eval.py by Claude",
+   "H3 file inside the repository"
+  ],
+  "condition": "",
+  "evidence": "tools/construction_h3_eval.py (run by Dot or Khaled, never by Claude): refuses a file inside the repository"
+ },
+ {
+  "id": "c270.4",
+  "entry": 270,
+  "op": "ASSERT",
+  "object": "h3_eval/criteria",
+  "value": "C1 (L) blocking, rest descriptive; readers as measured in n°268",
+  "kind": "protocol",
+  "links": [
+   {
+    "rel": "applies",
+    "to": "c264.6"
+   }
+  ],
+  "evidence": "C1 (L) BLOCKING, the rest descriptive (n°264)."
+ },
+ {
+  "id": "c270.5",
+  "entry": 270,
+  "op": "ASSERT",
+  "object": "h3_eval/status",
+  "value": "built, nothing evaluated; Dot writes H3, sha recorded in LOGBOOK, then --run",
+  "kind": "decision",
+  "evidence": "| Built, nothing evaluated | Dot writes H3 outside the repository, Khaled or Dot records the sha in the LOGBOOK, then `--run`."
+ },
+ {
+  "id": "c270.6",
+  "entry": 270,
+  "op": "CHANGE",
+  "object": "need/constructions_generalisation/independent_check",
+  "target": "c269.4",
+  "value": "open: H3 material built, nothing evaluated yet",
+  "kind": "need",
+  "evidence": "Built, nothing evaluated"
+ },
+ {
+  "id": "c270.7",
+  "entry": 270,
+  "op": "ASSERT",
+  "object": "question_reading/next",
+  "value": "Claude moves to question reading (n°271)",
+  "kind": "decision",
+  "actor": "Claude",
+  "evidence": "Claude moves to question reading (n°271)"
+ }
+]

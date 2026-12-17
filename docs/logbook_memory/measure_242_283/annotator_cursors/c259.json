@@ -1,0 +1,103 @@
+[
+ {
+  "id": "c259.1",
+  "entry": 259,
+  "op": "ASSERT",
+  "object": "fix2/exit_criterion",
+  "value": "a yes/no rests on active premises and their sources even after an interrupted write; ordinary read does not traverse the whole memory",
+  "kind": "protocol",
+  "actor": "Khaled",
+  "evidence": "**Exit criterion (Khaled):** a yes / no rests on the active premises and their sources, even after an interrupted write; an ordinary read does not traverse the whole memory to get there."
+ },
+ {
+  "id": "c259.2",
+  "entry": 259,
+  "op": "ASSERT",
+  "object": "fix2/d1_regression",
+  "value": "F1 regression: ordinary read is O(n) in the store on both readers at d301849; n\u00b0256 timings do not describe d301849",
+  "kind": "result",
+  "links": [
+   {
+    "rel": "about",
+    "to": "c258.1"
+   }
+  ],
+  "evidence": "an ordinary read is O(n) in the store on both readers (absent at fbb11ff)"
+ },
+ {
+  "id": "c259.3",
+  "entry": 259,
+  "op": "CHANGE",
+  "object": "typical_merge/risk",
+  "target": "c258.5",
+  "value": "F3 incomplete: question-only typical_ (NX lost answer) and grammar typical_ category (masked contradiction reachable by tell) not covered",
+  "kind": "result",
+  "evidence": "univ categories never: F3 misses it"
+ },
+ {
+  "id": "c259.4",
+  "entry": 259,
+  "op": "ASSERT",
+  "object": "fix2/d3_interrupted_write",
+  "value": "D3a synced incremented before add; D3b source recorded before journal entry (dangling citation, silent loss after save+load); D3c no in-place replacement path in grandnexus/",
+  "kind": "result",
+  "actor": "Codex",
+  "evidence": "An interruption in between leaves active premises whose source points to a journal position that does not exist"
+ },
+ {
+  "id": "c259.5",
+  "entry": 259,
+  "op": "ASSERT",
+  "object": "fix2/authorised",
+  "value": "yes (Khaled 'oui vas y' 12:52: record criteria then fix)",
+  "kind": "lifecycle",
+  "actor": "Khaled",
+  "evidence": "Khaled's 'oui vas y' 12:52 UTC authorises recording these criteria then fixing"
+ },
+ {
+  "id": "c259.6",
+  "entry": 259,
+  "op": "ASSERT",
+  "object": "fix2/proposed",
+  "value": "yes: E1 lazy everything + store_traversed; E2 question-constant merge route and grammar category merge_reason; E3 synced last; E4 transactional tell with incomplete flag",
+  "kind": "lifecycle",
+  "evidence": "**Fix (planned, local):** (E1) `everything` becomes a callable evaluated only inside the full-route branches"
+ },
+ {
+  "id": "c259.7",
+  "entry": 259,
+  "op": "ASSERT",
+  "object": "fix2/criteria",
+  "value": "L1-L6 in test_safety_259.py; positive controls must FAIL at d301849; no timing presented as step-3 performance",
+  "kind": "protocol",
+  "evidence": "**L5:** every positive control of L1-L3 is run first at d301849 (worktree) and must FAIL there"
+ },
+ {
+  "id": "c259.8",
+  "entry": 259,
+  "op": "FORBID",
+  "object": "writepath_repair/a_b",
+  "value": "keep grouped, A and B not reopened, no merge, no scale run",
+  "kind": "norm",
+  "actor": "Khaled",
+  "scope": [
+   "repair A",
+   "repair B",
+   "merge",
+   "default activation",
+   "scale run",
+   "engine change"
+  ],
+  "condition": "",
+  "evidence": "keep grouped, A and B not reopened, no merge"
+ },
+ {
+  "id": "c259.9",
+  "entry": 259,
+  "op": "ASSERT",
+  "object": "fix2/status",
+  "value": "not run; run L1-L3 at d301849 first, fix E1-E4, then report",
+  "kind": "decision",
+  "evidence": "Run L1-L3 at d301849 (must fail), fix E1-E4, controls + non-regression, then report"
+ }
+]
