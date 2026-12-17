@@ -706,9 +706,9 @@
   ]
  },
  "T9_cost_ms": {
-  "tell_off": 0.051,
-  "tell_on": 0.064,
-  "path_conjecture": 1.68
+  "tell_off": 0.097,
+  "tell_on": 0.06,
+  "path_conjecture": 2.47
  },
  "checks": {
   "T2_off_by_default": true,
