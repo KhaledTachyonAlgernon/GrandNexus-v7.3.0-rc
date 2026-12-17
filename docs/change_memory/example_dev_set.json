@@ -1,0 +1,602 @@
+{
+ "author": "Claude (development example, NOT the measured set; written by the same author as T1, so circular by construction)",
+ "stories": [
+  {
+   "id": "X1",
+   "now": 20,
+   "phenomenon": "true move",
+   "events": [
+    {
+     "id": "x1a",
+     "op": "ASSERT",
+     "object": "residence(ana)",
+     "recorded_at": 1,
+     "source": "s1",
+     "value": "oslo",
+     "valid_from": 1
+    },
+    {
+     "id": "x1b",
+     "op": "CHANGE",
+     "object": "residence(ana)",
+     "recorded_at": 10,
+     "source": "s1",
+     "value": "rome",
+     "valid_from": 10,
+     "target": "x1a"
+    }
+   ],
+   "questions": [
+    {
+     "id": "X1q1",
+     "ask": "value",
+     "object": "residence(ana)",
+     "at": 20,
+     "known_at": 20,
+     "expect": "rome",
+     "support": [
+      "x1b"
+     ],
+     "tags": [
+      "current",
+      "change"
+     ]
+    },
+    {
+     "id": "X1q2",
+     "ask": "value",
+     "object": "residence(ana)",
+     "at": 5,
+     "known_at": 20,
+     "expect": "oslo",
+     "support": [
+      "x1a"
+     ],
+     "tags": [
+      "change"
+     ]
+    },
+    {
+     "id": "X1q3",
+     "ask": "value",
+     "object": "residence(ana)",
+     "at": 15,
+     "known_at": 5,
+     "expect": "oslo",
+     "support": [
+      "x1a"
+     ],
+     "tags": [
+      "history"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X2",
+   "now": 20,
+   "phenomenon": "retroactive correction",
+   "events": [
+    {
+     "id": "x2a",
+     "op": "ASSERT",
+     "object": "residence(ana)",
+     "recorded_at": 1,
+     "source": "s1",
+     "value": "oslo",
+     "valid_from": 1
+    },
+    {
+     "id": "x2b",
+     "op": "CORRECT",
+     "object": "residence(ana)",
+     "recorded_at": 10,
+     "source": "s1",
+     "value": "rome",
+     "valid_from": null,
+     "target": "x2a"
+    }
+   ],
+   "questions": [
+    {
+     "id": "X2q1",
+     "ask": "value",
+     "object": "residence(ana)",
+     "at": 5,
+     "known_at": 20,
+     "expect": "rome",
+     "support": [
+      "x2b"
+     ],
+     "tags": [
+      "correct"
+     ]
+    },
+    {
+     "id": "X2q2",
+     "ask": "value",
+     "object": "residence(ana)",
+     "at": 5,
+     "known_at": 5,
+     "expect": "oslo",
+     "support": [
+      "x2a"
+     ],
+     "tags": [
+      "history",
+      "correct"
+     ]
+    },
+    {
+     "id": "X2q3",
+     "ask": "value",
+     "object": "residence(ana)",
+     "at": 20,
+     "known_at": 20,
+     "expect": "rome",
+     "support": [
+      "x2b"
+     ],
+     "tags": [
+      "current"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X3",
+   "now": 20,
+   "phenomenon": "retraction, no replacement",
+   "events": [
+    {
+     "id": "x3a",
+     "op": "ASSERT",
+     "object": "residence(ana)",
+     "recorded_at": 1,
+     "source": "s1",
+     "value": "oslo",
+     "valid_from": 1
+    },
+    {
+     "id": "x3b",
+     "op": "RETRACT",
+     "object": "residence(ana)",
+     "recorded_at": 10,
+     "source": "s1",
+     "target": "x3a"
+    }
+   ],
+   "questions": [
+    {
+     "id": "X3q1",
+     "ask": "value",
+     "object": "residence(ana)",
+     "at": 20,
+     "known_at": 20,
+     "expect": "unknown",
+     "support": [],
+     "tags": [
+      "current",
+      "retract"
+     ]
+    },
+    {
+     "id": "X3q2",
+     "ask": "value",
+     "object": "residence(ana)",
+     "at": 5,
+     "known_at": 5,
+     "expect": "oslo",
+     "support": [
+      "x3a"
+     ],
+     "tags": [
+      "history"
+     ]
+    },
+    {
+     "id": "X3q3",
+     "ask": "value",
+     "object": "residence(ana)",
+     "at": 5,
+     "known_at": 20,
+     "expect": "unknown",
+     "support": [],
+     "tags": [
+      "retract"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X4",
+   "now": 20,
+   "phenomenon": "change learnt late",
+   "events": [
+    {
+     "id": "x4a",
+     "op": "ASSERT",
+     "object": "residence(ana)",
+     "recorded_at": 1,
+     "source": "s1",
+     "value": "oslo",
+     "valid_from": 1
+    },
+    {
+     "id": "x4b",
+     "op": "CHANGE",
+     "object": "residence(ana)",
+     "recorded_at": 15,
+     "source": "s1",
+     "value": "rome",
+     "valid_from": 8,
+     "target": "x4a"
+    }
+   ],
+   "questions": [
+    {
+     "id": "X4q1",
+     "ask": "value",
+     "object": "residence(ana)",
+     "at": 10,
+     "known_at": 12,
+     "expect": "oslo",
+     "support": [
+      "x4a"
+     ],
+     "tags": [
+      "history",
+      "late"
+     ]
+    },
+    {
+     "id": "X4q2",
+     "ask": "value",
+     "object": "residence(ana)",
+     "at": 10,
+     "known_at": 20,
+     "expect": "rome",
+     "support": [
+      "x4b"
+     ],
+     "tags": [
+      "late"
+     ]
+    },
+    {
+     "id": "X4q3",
+     "ask": "value",
+     "object": "residence(ana)",
+     "at": 20,
+     "known_at": 20,
+     "expect": "rome",
+     "support": [
+      "x4b"
+     ],
+     "tags": [
+      "current"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X5",
+   "now": 20,
+   "phenomenon": "two sources, one withdrawn",
+   "events": [
+    {
+     "id": "x5a",
+     "op": "ASSERT",
+     "object": "residence(ana)",
+     "recorded_at": 1,
+     "source": "s1",
+     "value": "oslo",
+     "valid_from": 1
+    },
+    {
+     "id": "x5b",
+     "op": "CONFIRM",
+     "object": "residence(ana)",
+     "recorded_at": 2,
+     "source": "s2",
+     "target": "x5a"
+    },
+    {
+     "id": "x5c",
+     "op": "RETRACT",
+     "object": "residence(ana)",
+     "recorded_at": 5,
+     "source": "s1",
+     "target": "x5a"
+    }
+   ],
+   "questions": [
+    {
+     "id": "X5q1",
+     "ask": "value",
+     "object": "residence(ana)",
+     "at": 20,
+     "known_at": 20,
+     "expect": "oslo",
+     "support": [
+      "x5b"
+     ],
+     "tags": [
+      "two_sources",
+      "current"
+     ]
+    },
+    {
+     "id": "X5q2",
+     "ask": "value",
+     "object": "residence(ana)",
+     "at": 3,
+     "known_at": 3,
+     "expect": "oslo",
+     "support": [
+      "x5a",
+      "x5b"
+     ],
+     "tags": [
+      "history"
+     ]
+    },
+    {
+     "id": "X5q3",
+     "ask": "value",
+     "object": "residence(ana)",
+     "at": 20,
+     "known_at": 20,
+     "expect": "oslo",
+     "support": [
+      "x5b"
+     ],
+     "tags": [
+      "two_sources"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X6",
+   "now": 20,
+   "phenomenon": "partial lift",
+   "events": [
+    {
+     "id": "x6a",
+     "op": "FORBID",
+     "object": "develop",
+     "recorded_at": 1,
+     "source": "khaled",
+     "scope": [
+      "A",
+      "B"
+     ],
+     "valid_from": 1
+    },
+    {
+     "id": "x6b",
+     "op": "REVOKE",
+     "object": "develop",
+     "recorded_at": 5,
+     "source": "khaled",
+     "scope": [
+      "A"
+     ],
+     "valid_from": 5,
+     "target": "x6a"
+    }
+   ],
+   "questions": [
+    {
+     "id": "X6q1",
+     "ask": "banned",
+     "object": "develop",
+     "at": 20,
+     "known_at": 20,
+     "expect": "no",
+     "support": [
+      "x6b"
+     ],
+     "tags": [
+      "revoke"
+     ],
+     "item": "A"
+    },
+    {
+     "id": "X6q2",
+     "ask": "banned",
+     "object": "develop",
+     "at": 20,
+     "known_at": 20,
+     "expect": "yes",
+     "support": [
+      "x6a"
+     ],
+     "tags": [
+      "scope"
+     ],
+     "item": "B"
+    },
+    {
+     "id": "X6q3",
+     "ask": "allowed",
+     "object": "develop",
+     "at": 20,
+     "known_at": 20,
+     "expect": "no",
+     "support": [],
+     "tags": [
+      "scope",
+      "revoke"
+     ],
+     "item": "A"
+    }
+   ]
+  },
+  {
+   "id": "X7",
+   "now": 20,
+   "phenomenon": "lift plus explicit allow",
+   "events": [
+    {
+     "id": "x7a",
+     "op": "FORBID",
+     "object": "merge",
+     "recorded_at": 1,
+     "source": "khaled",
+     "scope": [
+      "A"
+     ],
+     "valid_from": 1
+    },
+    {
+     "id": "x7b",
+     "op": "REVOKE",
+     "object": "merge",
+     "recorded_at": 5,
+     "source": "khaled",
+     "scope": [
+      "A"
+     ],
+     "valid_from": 5,
+     "target": "x7a"
+    },
+    {
+     "id": "x7c",
+     "op": "ALLOW",
+     "object": "merge",
+     "recorded_at": 6,
+     "source": "khaled",
+     "scope": [
+      "A"
+     ],
+     "valid_from": 6
+    }
+   ],
+   "questions": [
+    {
+     "id": "X7q1",
+     "ask": "allowed",
+     "object": "merge",
+     "at": 20,
+     "known_at": 20,
+     "expect": "yes",
+     "support": [
+      "x7c"
+     ],
+     "tags": [
+      "allow"
+     ],
+     "item": "A"
+    },
+    {
+     "id": "X7q2",
+     "ask": "banned",
+     "object": "merge",
+     "at": 20,
+     "known_at": 20,
+     "expect": "no",
+     "support": [
+      "x7b"
+     ],
+     "tags": [
+      "revoke"
+     ],
+     "item": "A"
+    },
+    {
+     "id": "X7q3",
+     "ask": "banned",
+     "object": "merge",
+     "at": 3,
+     "known_at": 3,
+     "expect": "yes",
+     "support": [
+      "x7a"
+     ],
+     "tags": [
+      "history"
+     ],
+     "item": "A"
+    }
+   ]
+  },
+  {
+   "id": "X8",
+   "now": 20,
+   "phenomenon": "proposal never adopted",
+   "events": [
+    {
+     "id": "x8a",
+     "op": "FORBID",
+     "object": "activate",
+     "recorded_at": 1,
+     "source": "khaled",
+     "scope": [
+      "A"
+     ],
+     "valid_from": 1
+    },
+    {
+     "id": "x8b",
+     "op": "PROPOSE",
+     "object": "activate",
+     "recorded_at": 5,
+     "source": "codex",
+     "proposes": "REVOKE",
+     "scope": [
+      "A"
+     ],
+     "valid_from": 5,
+     "target": "x8a"
+    }
+   ],
+   "questions": [
+    {
+     "id": "X8q1",
+     "ask": "banned",
+     "object": "activate",
+     "at": 20,
+     "known_at": 20,
+     "expect": "yes",
+     "support": [
+      "x8a"
+     ],
+     "tags": [
+      "propose"
+     ],
+     "item": "A"
+    },
+    {
+     "id": "X8q2",
+     "ask": "allowed",
+     "object": "activate",
+     "at": 20,
+     "known_at": 20,
+     "expect": "no",
+     "support": [],
+     "tags": [
+      "propose"
+     ],
+     "item": "A"
+    },
+    {
+     "id": "X8q3",
+     "ask": "banned",
+     "object": "activate",
+     "at": 20,
+     "known_at": 20,
+     "expect": "yes",
+     "support": [
+      "x8a"
+     ],
+     "tags": [
+      "scope"
+     ],
+     "item": "A"
+    }
+   ]
+  }
+ ]
+}
