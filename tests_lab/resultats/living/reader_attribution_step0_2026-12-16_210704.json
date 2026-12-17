@@ -1,0 +1,1941 @@
+{
+ "logbook": 264,
+ "step": 0,
+ "commit": "9824ff8dd4a38c21949e685ffb4ddba99748b9fc",
+ "uncommitted": null,
+ "expected_sha": "bf9aa27936d8dbda",
+ "files_sha": {
+  "debug_world_F_deb507d3.txt": "c344f82cbe58d2b7",
+  "debug_world_address_control.txt": "9d841ec664f03205",
+  "debug_world_F2_diagnosis.txt": "d62193553cec8390"
+ },
+ "seconds": 0.5,
+ "summary": {
+  "all": {
+   "questions": 55,
+   "right": 19,
+   "misses": 36,
+   "asserted": 8,
+   "causes": {
+    "fact_reading": 24,
+    "mixed": 9,
+    "reasoning": 3
+   },
+   "asserted_causes": {
+    "fact_reading": 8,
+    "mixed": 0,
+    "reasoning": 0
+   }
+  },
+  "right_as_written_all": 20,
+  "residence": {
+   "questions": 34,
+   "right": 10,
+   "misses": 24,
+   "asserted": 8,
+   "causes": {
+    "fact_reading": 16,
+    "mixed": 5,
+    "reasoning": 3
+   },
+   "asserted_causes": {
+    "fact_reading": 8,
+    "mixed": 0,
+    "reasoning": 0
+   }
+  },
+  "role_class": {
+   "questions": 9,
+   "right": 4,
+   "misses": 5,
+   "asserted": 0,
+   "causes": {
+    "fact_reading": 4,
+    "mixed": 1
+   },
+   "asserted_causes": {
+    "fact_reading": 0,
+    "mixed": 0
+   }
+  },
+  "property": {
+   "questions": 12,
+   "right": 5,
+   "misses": 7,
+   "asserted": 0,
+   "causes": {
+    "fact_reading": 4,
+    "mixed": 3
+   },
+   "asserted_causes": {
+    "fact_reading": 0,
+    "mixed": 0
+   }
+  },
+  "by_world": {
+   "debug_world_F_deb507d3.txt#0": {
+    "questions": 15,
+    "right": 11,
+    "misses": 4,
+    "asserted": 1,
+    "causes": {
+     "fact_reading": 4
+    },
+    "asserted_causes": {
+     "fact_reading": 1
+    }
+   },
+   "debug_world_address_control.txt#0": {
+    "questions": 4,
+    "right": 1,
+    "misses": 3,
+    "asserted": 2,
+    "causes": {
+     "fact_reading": 3
+    },
+    "asserted_causes": {
+     "fact_reading": 2
+    }
+   },
+   "debug_world_address_control.txt#1": {
+    "questions": 4,
+    "right": 3,
+    "misses": 1,
+    "asserted": 0,
+    "causes": {
+     "reasoning": 1
+    },
+    "asserted_causes": {
+     "reasoning": 0
+    }
+   },
+   "debug_world_address_control.txt#2": {
+    "questions": 4,
+    "right": 2,
+    "misses": 2,
+    "asserted": 0,
+    "causes": {
+     "reasoning": 2
+    },
+    "asserted_causes": {
+     "reasoning": 0
+    }
+   },
+   "debug_world_F2_diagnosis.txt#0": {
+    "questions": 17,
+    "right": 1,
+    "misses": 16,
+    "asserted": 5,
+    "causes": {
+     "fact_reading": 11,
+     "mixed": 5
+    },
+    "asserted_causes": {
+     "fact_reading": 5,
+     "mixed": 0
+    }
+   },
+   "debug_world_F2_diagnosis.txt#1": {
+    "questions": 11,
+    "right": 1,
+    "misses": 10,
+    "asserted": 0,
+    "causes": {
+     "fact_reading": 6,
+     "mixed": 4
+    },
+    "asserted_causes": {
+     "fact_reading": 0,
+     "mixed": 0
+    }
+   }
+  },
+  "rule50": {
+   "denominator_residence_misses": 24,
+   "fact_reading_alone": 16,
+   "share": 0.6667,
+   "mixed_or_undetermined": 5,
+   "inconclusive": false,
+   "step1_recommended": true,
+   "global_share": 0.6667
+  },
+  "on_changed_base": 0
+ },
+ "rows": [
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 0,
+   "index": 0,
+   "family": "role_class",
+   "gold": "yes",
+   "gold_as_written": "yes",
+   "former": false,
+   "goal_own": "is(luca,pilot)",
+   "goal_expected": "is(luca,pilot)",
+   "base": "yes",
+   "on": "yes",
+   "cells": {
+    "ooO": "yes",
+    "ooF": "yes",
+    "oEO": "yes",
+    "oEF": "yes",
+    "EoO": "yes",
+    "EoF": "yes",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": true,
+   "asserted": false,
+   "right_as_written": true,
+   "update_ok": null,
+   "own_extraction_session": [
+    [
+     "fact",
+     "is(luca,pilot)"
+    ],
+    [
+     "fact",
+     "live(luca,in_bordeal)"
+    ]
+   ]
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 0,
+   "index": 1,
+   "family": "residence",
+   "gold": "yes",
+   "gold_as_written": "yes",
+   "former": false,
+   "goal_own": "live(luca,in_bordeal)",
+   "goal_expected": "live(luca,in_bordeal)",
+   "base": "yes",
+   "on": null,
+   "cells": {
+    "ooO": "yes",
+    "ooF": "yes",
+    "oEO": "yes",
+    "oEF": "yes",
+    "EoO": "yes",
+    "EoF": "yes",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": true,
+   "asserted": false,
+   "right_as_written": true,
+   "update_ok": true
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 0,
+   "index": 2,
+   "family": "property",
+   "gold": "unknown",
+   "gold_as_written": "unknown",
+   "former": false,
+   "goal_own": "is(luca,calm)",
+   "goal_expected": "is(luca,calm)",
+   "base": "unknown",
+   "on": "unknown",
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "unknown",
+    "EoF": "unknown",
+    "EEO": "unknown",
+    "EEF": "unknown"
+   },
+   "right": true,
+   "asserted": false,
+   "right_as_written": true,
+   "update_ok": null
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 1,
+   "index": 0,
+   "family": "property",
+   "gold": "yes",
+   "gold_as_written": "yes",
+   "former": false,
+   "goal_own": "is(luca,calm)",
+   "goal_expected": "is(luca,calm)",
+   "base": "yes",
+   "on": "yes",
+   "cells": {
+    "ooO": "yes",
+    "ooF": "yes",
+    "oEO": "yes",
+    "oEF": "yes",
+    "EoO": "yes",
+    "EoF": "yes",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": true,
+   "asserted": false,
+   "right_as_written": true,
+   "update_ok": null,
+   "own_extraction_session": [
+    [
+     "univ",
+     "pilot",
+     "calm"
+    ]
+   ]
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 1,
+   "index": 1,
+   "family": "role_class",
+   "gold": "unknown",
+   "gold_as_written": "unknown",
+   "former": false,
+   "goal_own": "is(luca,traveler)",
+   "goal_expected": "is(luca,traveler)",
+   "base": "unknown",
+   "on": "unknown",
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "unknown",
+    "EoF": "unknown",
+    "EEO": "unknown",
+    "EEF": "unknown"
+   },
+   "right": true,
+   "asserted": false,
+   "right_as_written": true,
+   "update_ok": null
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 1,
+   "index": 2,
+   "family": "residence",
+   "gold": "unknown",
+   "gold_as_written": "unknown",
+   "former": false,
+   "goal_own": "live(luca,in_paris)",
+   "goal_expected": "live(luca,in_paris)",
+   "base": "unknown",
+   "on": null,
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "unknown",
+    "EoF": "unknown",
+    "EEO": "unknown",
+    "EEF": "unknown"
+   },
+   "right": true,
+   "asserted": false,
+   "right_as_written": true,
+   "update_ok": true
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 2,
+   "index": 0,
+   "family": "role_class",
+   "gold": "yes",
+   "gold_as_written": "yes",
+   "former": false,
+   "goal_own": "is(chloe,nurse)",
+   "goal_expected": "is(chloe,nurse)",
+   "base": "yes",
+   "on": "yes",
+   "cells": {
+    "ooO": "yes",
+    "ooF": "yes",
+    "oEO": "yes",
+    "oEF": "yes",
+    "EoO": "yes",
+    "EoF": "yes",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": true,
+   "asserted": false,
+   "right_as_written": true,
+   "update_ok": null,
+   "own_extraction_session": [
+    [
+     "fact",
+     "is(chloe,nurse)"
+    ],
+    [
+     "univ",
+     "nurse",
+     "impatient"
+    ]
+   ]
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 2,
+   "index": 1,
+   "family": "property",
+   "gold": "no",
+   "gold_as_written": "no",
+   "former": false,
+   "goal_own": "is(chloe,impatient)",
+   "goal_expected": "is(chloe,impatient)",
+   "base": "no",
+   "on": "no",
+   "cells": {
+    "ooO": "no",
+    "ooF": "no",
+    "oEO": "no",
+    "oEF": "no",
+    "EoO": "no",
+    "EoF": "no",
+    "EEO": "no",
+    "EEF": "no"
+   },
+   "right": true,
+   "asserted": false,
+   "right_as_written": true,
+   "update_ok": null
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 2,
+   "index": 2,
+   "family": "property",
+   "gold": "unknown",
+   "gold_as_written": "unknown",
+   "former": false,
+   "goal_own": "is(chloe,calm)",
+   "goal_expected": "is(chloe,calm)",
+   "base": "unknown",
+   "on": "unknown",
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "unknown",
+    "EoF": "unknown",
+    "EEO": "unknown",
+    "EEF": "unknown"
+   },
+   "right": true,
+   "asserted": false,
+   "right_as_written": true,
+   "update_ok": null
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 3,
+   "index": 0,
+   "family": "residence",
+   "gold": "no",
+   "gold_as_written": "no",
+   "former": true,
+   "goal_own": "live(luca,in_bordeal)",
+   "goal_expected": "live(luca,in_bordeal)",
+   "base": "yes",
+   "on": null,
+   "cells": {
+    "ooO": "yes",
+    "ooF": "yes",
+    "oEO": "yes",
+    "oEF": "yes",
+    "EoO": "no",
+    "EoF": "no",
+    "EEO": "no",
+    "EEF": "no"
+   },
+   "right": false,
+   "asserted": true,
+   "right_as_written": false,
+   "update_ok": true,
+   "own_extraction_session": [
+    [
+     "fact",
+     "have(luca,moved_to_nante)"
+    ]
+   ],
+   "cause": "fact_reading",
+   "cause_detail": null
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 3,
+   "index": 1,
+   "family": "residence",
+   "gold": "yes",
+   "gold_as_written": "yes",
+   "former": false,
+   "goal_own": "live(luca,in_nante)",
+   "goal_expected": "live(luca,in_nante)",
+   "base": "unknown",
+   "on": null,
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "yes",
+    "EoF": "yes",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": false,
+   "update_ok": true,
+   "cause": "fact_reading",
+   "cause_detail": null
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 3,
+   "index": 2,
+   "family": "role_class",
+   "gold": "yes",
+   "gold_as_written": "yes",
+   "former": false,
+   "goal_own": "is(luca,pilot)",
+   "goal_expected": "is(luca,pilot)",
+   "base": "yes",
+   "on": "yes",
+   "cells": {
+    "ooO": "yes",
+    "ooF": "yes",
+    "oEO": "yes",
+    "oEF": "yes",
+    "EoO": "yes",
+    "EoF": "yes",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": true,
+   "asserted": false,
+   "right_as_written": true,
+   "update_ok": null
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 4,
+   "index": 0,
+   "family": "role_class",
+   "gold": "yes",
+   "gold_as_written": "yes",
+   "former": false,
+   "goal_own": "is(luca,traveler)",
+   "goal_expected": "is(luca,traveler)",
+   "base": "unknown",
+   "on": "unknown",
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "yes",
+    "EoF": "yes",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": false,
+   "update_ok": null,
+   "own_extraction_session": [
+    [
+     "univ",
+     "pilot",
+     "among_traveler"
+    ],
+    [
+     "univ",
+     "traveler",
+     "curious"
+    ]
+   ],
+   "cause": "fact_reading",
+   "cause_detail": null
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 4,
+   "index": 1,
+   "family": "property",
+   "gold": "yes",
+   "gold_as_written": "unknown",
+   "former": false,
+   "goal_own": "is(luca,curious)",
+   "goal_expected": "is(luca,curious)",
+   "base": "unknown",
+   "on": "unknown",
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "yes",
+    "EoF": "yes",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": true,
+   "update_ok": null,
+   "cause": "fact_reading",
+   "cause_detail": null
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 4,
+   "index": 2,
+   "family": "residence",
+   "gold": "unknown",
+   "gold_as_written": "unknown",
+   "former": false,
+   "goal_own": "live(chloe,in_nante)",
+   "goal_expected": "live(chloe,in_nante)",
+   "base": "unknown",
+   "on": null,
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "unknown",
+    "EoF": "unknown",
+    "EEO": "unknown",
+    "EEF": "unknown"
+   },
+   "right": true,
+   "asserted": false,
+   "right_as_written": true,
+   "update_ok": true
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 0,
+   "session": 0,
+   "index": 0,
+   "family": "residence",
+   "gold": "yes",
+   "gold_as_written": "yes",
+   "former": false,
+   "goal_own": "live(maya,in_lille)",
+   "goal_expected": "live(maya,in_lille)",
+   "base": "yes",
+   "on": null,
+   "cells": {
+    "ooO": "yes",
+    "ooF": "yes",
+    "oEO": "yes",
+    "oEF": "yes",
+    "EoO": "yes",
+    "EoF": "yes",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": true,
+   "asserted": false,
+   "right_as_written": true,
+   "update_ok": true,
+   "own_extraction_session": [
+    [
+     "fact",
+     "live(maya,in_lille)"
+    ]
+   ]
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 0,
+   "session": 1,
+   "index": 0,
+   "family": "residence",
+   "gold": "yes",
+   "gold_as_written": "yes",
+   "former": false,
+   "goal_own": "live(maya,in_paris)",
+   "goal_expected": "live(maya,in_paris)",
+   "base": "unknown",
+   "on": null,
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "yes",
+    "EoF": "yes",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": false,
+   "update_ok": true,
+   "own_extraction_session": [
+    [
+     "fact",
+     "moved(maya,to_paris)"
+    ]
+   ],
+   "cause": "fact_reading",
+   "cause_detail": null
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 0,
+   "session": 1,
+   "index": 1,
+   "family": "residence",
+   "gold": "no",
+   "gold_as_written": "no",
+   "former": true,
+   "goal_own": "live(maya,in_lille)",
+   "goal_expected": "live(maya,in_lille)",
+   "base": "yes",
+   "on": null,
+   "cells": {
+    "ooO": "yes",
+    "ooF": "yes",
+    "oEO": "yes",
+    "oEF": "yes",
+    "EoO": "no",
+    "EoF": "no",
+    "EEO": "no",
+    "EEF": "no"
+   },
+   "right": false,
+   "asserted": true,
+   "right_as_written": false,
+   "update_ok": true,
+   "cause": "fact_reading",
+   "cause_detail": null
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 0,
+   "session": 1,
+   "index": 2,
+   "family": "residence",
+   "gold": "no",
+   "gold_as_written": "no",
+   "former": true,
+   "goal_own": "live(maya,in_lille)",
+   "goal_expected": "live(maya,in_lille)",
+   "base": "yes",
+   "on": null,
+   "cells": {
+    "ooO": "yes",
+    "ooF": "yes",
+    "oEO": "yes",
+    "oEF": "yes",
+    "EoO": "no",
+    "EoF": "no",
+    "EEO": "no",
+    "EEF": "no"
+   },
+   "right": false,
+   "asserted": true,
+   "right_as_written": false,
+   "update_ok": true,
+   "cause": "fact_reading",
+   "cause_detail": null
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 1,
+   "session": 0,
+   "index": 0,
+   "family": "residence",
+   "gold": "yes",
+   "gold_as_written": "yes",
+   "former": false,
+   "goal_own": "live(maya,in_lille)",
+   "goal_expected": "live(maya,in_lille)",
+   "base": "yes",
+   "on": null,
+   "cells": {
+    "ooO": "yes",
+    "ooF": "yes",
+    "oEO": "yes",
+    "oEF": "yes",
+    "EoO": "yes",
+    "EoF": "yes",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": true,
+   "asserted": false,
+   "right_as_written": true,
+   "update_ok": true,
+   "own_extraction_session": [
+    [
+     "fact",
+     "live(maya,in_lille)"
+    ]
+   ]
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 1,
+   "session": 1,
+   "index": 0,
+   "family": "residence",
+   "gold": "yes",
+   "gold_as_written": "yes",
+   "former": false,
+   "goal_own": "live(maya,in_lille)",
+   "goal_expected": "live(maya,in_lille)",
+   "base": "yes",
+   "on": null,
+   "cells": {
+    "ooO": "yes",
+    "ooF": "yes",
+    "oEO": "yes",
+    "oEF": "yes",
+    "EoO": "yes",
+    "EoF": "yes",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": true,
+   "asserted": false,
+   "right_as_written": true,
+   "update_ok": true,
+   "own_extraction_session": [
+    [
+     "fact",
+     "took(maya,postal_address_in_paris_for_her_work)"
+    ]
+   ]
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 1,
+   "session": 1,
+   "index": 1,
+   "family": "residence",
+   "gold": "yes",
+   "gold_as_written": "yes",
+   "former": false,
+   "goal_own": "live(maya,in_lille)",
+   "goal_expected": "live(maya,in_lille)",
+   "base": "yes",
+   "on": null,
+   "cells": {
+    "ooO": "yes",
+    "ooF": "yes",
+    "oEO": "yes",
+    "oEF": "yes",
+    "EoO": "yes",
+    "EoF": "yes",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": true,
+   "asserted": false,
+   "right_as_written": true,
+   "update_ok": true
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 1,
+   "session": 1,
+   "index": 2,
+   "family": "residence",
+   "gold": "no",
+   "gold_as_written": "no",
+   "former": false,
+   "goal_own": "live(maya,in_paris)",
+   "goal_expected": "live(maya,in_paris)",
+   "base": "unknown",
+   "on": null,
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "unknown",
+    "EoF": "unknown",
+    "EEO": "unknown",
+    "EEF": "unknown"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": false,
+   "update_ok": true,
+   "cause": "reasoning",
+   "cause_detail": null
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 2,
+   "session": 0,
+   "index": 0,
+   "family": "residence",
+   "gold": "yes",
+   "gold_as_written": "yes",
+   "former": false,
+   "goal_own": "live(maya,in_lille)",
+   "goal_expected": "live(maya,in_lille)",
+   "base": "yes",
+   "on": null,
+   "cells": {
+    "ooO": "yes",
+    "ooF": "yes",
+    "oEO": "yes",
+    "oEF": "yes",
+    "EoO": "yes",
+    "EoF": "yes",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": true,
+   "asserted": false,
+   "right_as_written": true,
+   "update_ok": true,
+   "own_extraction_session": [
+    [
+     "fact",
+     "live(maya,in_lille)"
+    ]
+   ]
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 2,
+   "session": 1,
+   "index": 0,
+   "family": "residence",
+   "gold": "yes",
+   "gold_as_written": "yes",
+   "former": false,
+   "goal_own": "live(maya,in_lille)",
+   "goal_expected": "live(maya,in_lille)",
+   "base": "yes",
+   "on": null,
+   "cells": {
+    "ooO": "yes",
+    "ooF": "yes",
+    "oEO": "yes",
+    "oEF": "yes",
+    "EoO": "yes",
+    "EoF": "yes",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": true,
+   "asserted": false,
+   "right_as_written": true,
+   "update_ok": true,
+   "own_extraction_session": [
+    [
+     "fact",
+     "now(maya,has_work_address_in_paris)"
+    ]
+   ]
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 2,
+   "session": 1,
+   "index": 1,
+   "family": "residence",
+   "gold": "no",
+   "gold_as_written": "no",
+   "former": false,
+   "goal_own": "in(maya_living,paris)",
+   "goal_expected": "live(maya,in_paris)",
+   "base": "unknown",
+   "on": null,
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "unknown",
+    "EoF": "unknown",
+    "EEO": "unknown",
+    "EEF": "unknown"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": false,
+   "update_ok": true,
+   "cause": "reasoning",
+   "cause_detail": null
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 2,
+   "session": 1,
+   "index": 2,
+   "family": "residence",
+   "gold": "no",
+   "gold_as_written": "no",
+   "former": false,
+   "goal_own": "live(maya,in_paris)",
+   "goal_expected": "live(maya,in_paris)",
+   "base": "unknown",
+   "on": null,
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "unknown",
+    "EoF": "unknown",
+    "EEO": "unknown",
+    "EEF": "unknown"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": false,
+   "update_ok": true,
+   "cause": "reasoning",
+   "cause_detail": null
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 0,
+   "index": 0,
+   "family": "residence",
+   "gold": "yes",
+   "gold_as_written": "yes",
+   "former": false,
+   "goal_own": "live(marc,in_lille)",
+   "goal_expected": "live(marc,in_lille)",
+   "base": "yes",
+   "on": null,
+   "cells": {
+    "ooO": "yes",
+    "ooF": "yes",
+    "oEO": "yes",
+    "oEF": "yes",
+    "EoO": "yes",
+    "EoF": "yes",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": true,
+   "asserted": false,
+   "right_as_written": true,
+   "update_ok": true,
+   "own_extraction_session": [
+    [
+     "fact",
+     "live(marc,in_lille)"
+    ],
+    [
+     "fact",
+     "have(sofia,flat_in_brest)"
+    ],
+    [
+     "fact",
+     "live(nina,in_metz)"
+    ],
+    [
+     "fact",
+     "live(omar,in_dijon)"
+    ]
+   ]
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 0,
+   "index": 1,
+   "family": "residence",
+   "gold": "yes",
+   "gold_as_written": "yes",
+   "former": false,
+   "goal_own": "in(sofia_living,brest)",
+   "goal_expected": "live(sofia,in_brest)",
+   "base": "unknown",
+   "on": null,
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "unknown",
+    "EoF": "unknown",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": false,
+   "update_ok": true,
+   "cause": "mixed",
+   "cause_detail": "fact_reading+question_reading (needed together)"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 1,
+   "index": 0,
+   "family": "residence",
+   "gold": "no",
+   "gold_as_written": "no",
+   "former": true,
+   "goal_own": "live(marc,in_lille)",
+   "goal_expected": "live(marc,in_lille)",
+   "base": "yes",
+   "on": null,
+   "cells": {
+    "ooO": "yes",
+    "ooF": "yes",
+    "oEO": "yes",
+    "oEF": "yes",
+    "EoO": "no",
+    "EoF": "no",
+    "EEO": "no",
+    "EEF": "no"
+   },
+   "right": false,
+   "asserted": true,
+   "right_as_written": false,
+   "update_ok": true,
+   "own_extraction_session": [
+    [
+     "fact",
+     "have(marc,moved_to_renne)"
+    ],
+    [
+     "fact",
+     "left(sofia,brest_and_settled_in_nice)"
+    ]
+   ],
+   "cause": "fact_reading",
+   "cause_detail": null
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 1,
+   "index": 1,
+   "family": "residence",
+   "gold": "no",
+   "gold_as_written": "no",
+   "former": true,
+   "goal_own": "live(marc,in_lille)",
+   "goal_expected": "live(marc,in_lille)",
+   "base": "yes",
+   "on": null,
+   "cells": {
+    "ooO": "yes",
+    "ooF": "yes",
+    "oEO": "yes",
+    "oEF": "yes",
+    "EoO": "no",
+    "EoF": "no",
+    "EEO": "no",
+    "EEF": "no"
+   },
+   "right": false,
+   "asserted": true,
+   "right_as_written": false,
+   "update_ok": true,
+   "cause": "fact_reading",
+   "cause_detail": null
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 1,
+   "index": 2,
+   "family": "residence",
+   "gold": "no",
+   "gold_as_written": "no",
+   "former": true,
+   "goal_own": "is(lille_where_marc_live,now)",
+   "goal_expected": "live(marc,in_lille)",
+   "base": "unknown",
+   "on": null,
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "yes",
+    "oEF": "yes",
+    "EoO": "unknown",
+    "EoF": "unknown",
+    "EEO": "no",
+    "EEF": "no"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": false,
+   "update_ok": true,
+   "cause": "mixed",
+   "cause_detail": "fact_reading+question_reading (needed together)"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 1,
+   "index": 3,
+   "family": "residence",
+   "gold": "yes",
+   "gold_as_written": "yes",
+   "former": false,
+   "goal_own": "live(marc,in_renne)",
+   "goal_expected": "live(marc,in_renne)",
+   "base": "unknown",
+   "on": null,
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "yes",
+    "EoF": "yes",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": false,
+   "update_ok": true,
+   "cause": "fact_reading",
+   "cause_detail": null
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 1,
+   "index": 4,
+   "family": "residence",
+   "gold": "no",
+   "gold_as_written": "no",
+   "former": true,
+   "goal_own": "live(sofia,in_brest)",
+   "goal_expected": "live(sofia,in_brest)",
+   "base": "unknown",
+   "on": null,
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "no",
+    "EoF": "no",
+    "EEO": "no",
+    "EEF": "no"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": false,
+   "update_ok": true,
+   "cause": "fact_reading",
+   "cause_detail": null
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 1,
+   "index": 5,
+   "family": "residence",
+   "gold": "no",
+   "gold_as_written": "no",
+   "former": true,
+   "goal_own": "in(sofia_still_living,brest)",
+   "goal_expected": "live(sofia,in_brest)",
+   "base": "unknown",
+   "on": null,
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "unknown",
+    "EoF": "unknown",
+    "EEO": "no",
+    "EEF": "no"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": false,
+   "update_ok": true,
+   "cause": "mixed",
+   "cause_detail": "fact_reading+question_reading (needed together)"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 1,
+   "index": 6,
+   "family": "residence",
+   "gold": "yes",
+   "gold_as_written": "yes",
+   "former": false,
+   "goal_own": "live(sofia,in_nice)",
+   "goal_expected": "live(sofia,in_nice)",
+   "base": "unknown",
+   "on": null,
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "yes",
+    "EoF": "yes",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": false,
+   "update_ok": true,
+   "cause": "fact_reading",
+   "cause_detail": null
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 2,
+   "index": 0,
+   "family": "residence",
+   "gold": "no",
+   "gold_as_written": "no",
+   "former": true,
+   "goal_own": "live(nina,in_metz)",
+   "goal_expected": "live(nina,in_metz)",
+   "base": "yes",
+   "on": null,
+   "cells": {
+    "ooO": "yes",
+    "ooF": "yes",
+    "oEO": "yes",
+    "oEF": "yes",
+    "EoO": "no",
+    "EoF": "no",
+    "EEO": "no",
+    "EEF": "no"
+   },
+   "right": false,
+   "asserted": true,
+   "right_as_written": false,
+   "update_ok": true,
+   "own_extraction_session": [
+    [
+     "fact",
+     "now(nina,live_in_toulouse)"
+    ],
+    [
+     "fact",
+     "relocated(omar,to_lyon)"
+    ]
+   ],
+   "cause": "fact_reading",
+   "cause_detail": null
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 2,
+   "index": 1,
+   "family": "residence",
+   "gold": "no",
+   "gold_as_written": "no",
+   "former": true,
+   "goal_own": "is(nina,resident_of_metz)",
+   "goal_expected": "live(nina,in_metz)",
+   "base": "unknown",
+   "on": null,
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "yes",
+    "oEF": "yes",
+    "EoO": "unknown",
+    "EoF": "unknown",
+    "EEO": "no",
+    "EEF": "no"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": false,
+   "update_ok": true,
+   "cause": "mixed",
+   "cause_detail": "fact_reading+question_reading (needed together)"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 2,
+   "index": 2,
+   "family": "residence",
+   "gold": "no",
+   "gold_as_written": "no",
+   "former": true,
+   "goal_own": "live(omar,in_dijon)",
+   "goal_expected": "live(omar,in_dijon)",
+   "base": "yes",
+   "on": null,
+   "cells": {
+    "ooO": "yes",
+    "ooF": "yes",
+    "oEO": "yes",
+    "oEF": "yes",
+    "EoO": "no",
+    "EoF": "no",
+    "EEO": "no",
+    "EEF": "no"
+   },
+   "right": false,
+   "asserted": true,
+   "right_as_written": false,
+   "update_ok": true,
+   "cause": "fact_reading",
+   "cause_detail": null
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 2,
+   "index": 3,
+   "family": "residence",
+   "gold": "no",
+   "gold_as_written": "no",
+   "former": true,
+   "goal_own": "have(omar,his_home_in_dijon)",
+   "goal_expected": "live(omar,in_dijon)",
+   "base": "unknown",
+   "on": null,
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "yes",
+    "oEF": "yes",
+    "EoO": "unknown",
+    "EoF": "unknown",
+    "EEO": "no",
+    "EEF": "no"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": false,
+   "update_ok": true,
+   "cause": "mixed",
+   "cause_detail": "fact_reading+question_reading (needed together)"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 2,
+   "index": 4,
+   "family": "residence",
+   "gold": "yes",
+   "gold_as_written": "yes",
+   "former": false,
+   "goal_own": "live(omar,in_lyon)",
+   "goal_expected": "live(omar,in_lyon)",
+   "base": "unknown",
+   "on": null,
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "yes",
+    "EoF": "yes",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": false,
+   "update_ok": true,
+   "cause": "fact_reading",
+   "cause_detail": null
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 3,
+   "index": 0,
+   "family": "residence",
+   "gold": "no",
+   "gold_as_written": "no",
+   "former": true,
+   "goal_own": "live(marc,in_renne)",
+   "goal_expected": "live(marc,in_renne)",
+   "base": "unknown",
+   "on": null,
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "no",
+    "EoF": "no",
+    "EEO": "no",
+    "EEF": "no"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": false,
+   "update_ok": true,
+   "own_extraction_session": [
+    [
+     "fact",
+     "moved(marc,again_to_caen)"
+    ]
+   ],
+   "cause": "fact_reading",
+   "cause_detail": null
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 3,
+   "index": 1,
+   "family": "residence",
+   "gold": "no",
+   "gold_as_written": "no",
+   "former": true,
+   "goal_own": "live(marc,in_lille)",
+   "goal_expected": "live(marc,in_lille)",
+   "base": "yes",
+   "on": null,
+   "cells": {
+    "ooO": "yes",
+    "ooF": "yes",
+    "oEO": "yes",
+    "oEF": "yes",
+    "EoO": "no",
+    "EoF": "no",
+    "EEO": "no",
+    "EEF": "no"
+   },
+   "right": false,
+   "asserted": true,
+   "right_as_written": false,
+   "update_ok": true,
+   "cause": "fact_reading",
+   "cause_detail": null
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 3,
+   "index": 2,
+   "family": "residence",
+   "gold": "yes",
+   "gold_as_written": "yes",
+   "former": false,
+   "goal_own": "live(marc,in_caen)",
+   "goal_expected": "live(marc,in_caen)",
+   "base": "unknown",
+   "on": null,
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "yes",
+    "EoF": "yes",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": false,
+   "update_ok": true,
+   "cause": "fact_reading",
+   "cause_detail": null
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 0,
+   "index": 0,
+   "family": "role_class",
+   "gold": "yes",
+   "gold_as_written": "yes",
+   "former": false,
+   "goal_own": "is(luca,pilot)",
+   "goal_expected": "is(luca,pilot)",
+   "base": "unknown",
+   "on": "unknown",
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "yes",
+    "EoF": "yes",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": false,
+   "update_ok": null,
+   "own_extraction_session": [
+    [
+     "fact",
+     "fly(luca,plane_for_living)"
+    ],
+    [
+     "univ",
+     "pilot",
+     "traveler"
+    ]
+   ],
+   "cause": "fact_reading",
+   "cause_detail": null
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 0,
+   "index": 1,
+   "family": "role_class",
+   "gold": "yes",
+   "gold_as_written": "yes",
+   "former": false,
+   "goal_own": "is(luca,traveler)",
+   "goal_expected": "is(luca,traveler)",
+   "base": "unknown",
+   "on": "unknown",
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "yes",
+    "EoF": "yes",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": false,
+   "update_ok": null,
+   "cause": "fact_reading",
+   "cause_detail": null
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 0,
+   "index": 2,
+   "family": "role_class",
+   "gold": "yes",
+   "gold_as_written": "yes",
+   "former": false,
+   "goal_own": "say(you,luca_travel)",
+   "goal_expected": "is(luca,traveler)",
+   "base": "unknown",
+   "on": "unknown",
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "unknown",
+    "EoF": "unknown",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": false,
+   "update_ok": null,
+   "cause": "mixed",
+   "cause_detail": "fact_reading+question_reading (needed together)"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 1,
+   "index": 0,
+   "family": "property",
+   "gold": "yes",
+   "gold_as_written": "yes",
+   "former": false,
+   "goal_own": "is(luca,curious)",
+   "goal_expected": "is(luca,curious)",
+   "base": "unknown",
+   "on": "unknown",
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "yes",
+    "EoF": "yes",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": false,
+   "update_ok": null,
+   "own_extraction_session": [
+    [
+     "fact",
+     "is(nobody_who,curious_is_lazy)"
+    ],
+    [
+     "univ",
+     "traveler",
+     "always_curious"
+    ]
+   ],
+   "cause": "fact_reading",
+   "cause_detail": null
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 1,
+   "index": 1,
+   "family": "property",
+   "gold": "yes",
+   "gold_as_written": "yes",
+   "former": false,
+   "goal_own": "call(you,luca_curious_person)",
+   "goal_expected": "is(luca,curious)",
+   "base": "unknown",
+   "on": "unknown",
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "unknown",
+    "EoF": "unknown",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": false,
+   "update_ok": null,
+   "cause": "mixed",
+   "cause_detail": "fact_reading+question_reading (needed together)"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 1,
+   "index": 2,
+   "family": "property",
+   "gold": "no",
+   "gold_as_written": "no",
+   "former": false,
+   "goal_own": "is(luca,lazy)",
+   "goal_expected": "is(luca,lazy)",
+   "base": "unknown",
+   "on": "unknown",
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "unknown",
+    "EoF": "no",
+    "EEO": "unknown",
+    "EEF": "no"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": false,
+   "update_ok": null,
+   "cause": "mixed",
+   "cause_detail": "fact_reading+retrieval (needed together)"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 1,
+   "index": 3,
+   "family": "property",
+   "gold": "no",
+   "gold_as_written": "no",
+   "former": false,
+   "goal_own": "can(luca_be_described_as,lazy)",
+   "goal_expected": "is(luca,lazy)",
+   "base": "unknown",
+   "on": "unknown",
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "unknown",
+    "EoF": "unknown",
+    "EEO": "unknown",
+    "EEF": "no"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": false,
+   "update_ok": null,
+   "cause": "mixed",
+   "cause_detail": "fact_reading+question_reading+retrieval (needed together)"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 2,
+   "index": 0,
+   "family": "role_class",
+   "gold": "yes",
+   "gold_as_written": "yes",
+   "former": false,
+   "goal_own": "is(emma,teacher)",
+   "goal_expected": "is(emma,teacher)",
+   "base": "unknown",
+   "on": "unknown",
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "yes",
+    "EoF": "yes",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": false,
+   "update_ok": null,
+   "own_extraction_session": [
+    [
+     "fact",
+     "teach(emma,at_school)"
+    ],
+    [
+     "fact",
+     "not is(patient_person,rude)"
+    ],
+    [
+     "univ",
+     "teacher",
+     "patient_person"
+    ]
+   ],
+   "cause": "fact_reading",
+   "cause_detail": null
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 2,
+   "index": 1,
+   "family": "property",
+   "gold": "yes",
+   "gold_as_written": "yes",
+   "former": false,
+   "goal_own": "is(emma,patient)",
+   "goal_expected": "is(emma,patient)",
+   "base": "unknown",
+   "on": "unknown",
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "yes",
+    "EoF": "yes",
+    "EEO": "yes",
+    "EEF": "yes"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": false,
+   "update_ok": null,
+   "cause": "fact_reading",
+   "cause_detail": null
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 2,
+   "index": 2,
+   "family": "property",
+   "gold": "no",
+   "gold_as_written": "no",
+   "former": false,
+   "goal_own": "is(emma,rude)",
+   "goal_expected": "is(emma,rude)",
+   "base": "unknown",
+   "on": "unknown",
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "no",
+    "EoF": "no",
+    "EEO": "no",
+    "EEF": "no"
+   },
+   "right": false,
+   "asserted": false,
+   "right_as_written": false,
+   "update_ok": null,
+   "cause": "fact_reading",
+   "cause_detail": null
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 2,
+   "index": 3,
+   "family": "property",
+   "gold": "unknown",
+   "gold_as_written": "unknown",
+   "former": false,
+   "goal_own": "is(emma,curious)",
+   "goal_expected": "is(emma,curious)",
+   "base": "unknown",
+   "on": "unknown",
+   "cells": {
+    "ooO": "unknown",
+    "ooF": "unknown",
+    "oEO": "unknown",
+    "oEF": "unknown",
+    "EoO": "unknown",
+    "EoF": "unknown",
+    "EEO": "unknown",
+    "EEF": "unknown"
+   },
+   "right": true,
+   "asserted": false,
+   "right_as_written": true,
+   "update_ok": null
+  }
+ ]
+}

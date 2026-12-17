@@ -1,0 +1,113 @@
+{
+ "seed": 103,
+ "worlds": 40,
+ "sha": "7ecc7577556842ee",
+ "questions": 4092,
+ "off": {
+  "right": 2603,
+  "asserted": 0,
+  "per_kind": {
+   "current": [
+    960,
+    960
+   ],
+   "former": [
+    907,
+    907
+   ],
+   "work_with_current": [
+    0,
+    529
+   ],
+   "untold_with_current": [
+    0,
+    960
+   ],
+   "work_no_current": [
+    256,
+    256
+   ],
+   "untold_no_current": [
+    480,
+    480
+   ]
+  }
+ },
+ "on": {
+  "right": 4092,
+  "asserted": 0,
+  "per_kind": {
+   "current": [
+    960,
+    960
+   ],
+   "former": [
+    907,
+    907
+   ],
+   "work_with_current": [
+    529,
+    529
+   ],
+   "untold_with_current": [
+    960,
+    960
+   ],
+   "work_no_current": [
+    256,
+    256
+   ],
+   "untold_no_current": [
+    480,
+    480
+   ]
+  }
+ },
+ "w": {
+  "right": 4092,
+  "asserted": 0,
+  "per_kind": {
+   "current": [
+    960,
+    960
+   ],
+   "former": [
+    907,
+    907
+   ],
+   "work_with_current": [
+    529,
+    529
+   ],
+   "untold_with_current": [
+    960,
+    960
+   ],
+   "work_no_current": [
+    256,
+    256
+   ],
+   "untold_no_current": [
+    480,
+    480
+   ]
+  }
+ },
+ "always_unknown": 736,
+ "criteria": {
+  "K1": true,
+  "K2": true,
+  "K2_counts": [
+   1489,
+   1489
+  ],
+  "K3": true,
+  "K3_diff": 0,
+  "K4": true,
+  "K4_rule_answers": 1489,
+  "K4_bad": 0,
+  "W_equals_ON": 4092
+ },
+ "seconds": 2.8,
+ "commit": "a39fe24d4c588bbee743554180c6811d461edc84"
+}

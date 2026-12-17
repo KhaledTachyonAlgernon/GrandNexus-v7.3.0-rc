@@ -1,0 +1,857 @@
+{
+ "model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+ "pairs_computed": 0,
+ "params": {
+  "logbook": 277,
+  "model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+  "hyp": {
+   "CUR": "{P} lives in {C}.",
+   "MOVE": "{P} moved to {C}.",
+   "STILL": "{P} still lives in {C}.",
+   "FORMER": "{P} used to live in {C}.",
+   "NOTNOW": "{P} does not live in {C} anymore.",
+   "CORRECT": "Something said earlier about where {P} lives was wrong.",
+   "WORK": "{P} works in {C}.",
+   "VISIT": "{P} visited {C}.",
+   "STUDY": "{P} studies in {C}.",
+   "BORN": "{P} was born in {C}."
+  },
+  "NH": {
+   "hi": 0.95,
+   "lo": 0.4,
+   "dev_pooled": {
+    "n": 1144,
+    "right": 886,
+    "abstained": 207,
+    "asserted": 51,
+    "c1_violations": 47,
+    "false_residence": 2,
+    "per_op": {
+     "SET": [
+      48,
+      52
+     ],
+     "MOVE": [
+      195,
+      212
+     ],
+     "KEEP": [
+      45,
+      48
+     ],
+     "FORMER": [
+      69,
+      74
+     ],
+     "CORRECT": [
+      88,
+      88
+     ],
+     "NONE": [
+      441,
+      670
+     ]
+    }
+   }
+  },
+  "N": {
+   "t": 0.95,
+   "dev_pooled": {
+    "n": 1144,
+    "right": 756,
+    "abstained": 76,
+    "asserted": 312,
+    "c1_violations": 117,
+    "false_residence": 52,
+    "per_op": {
+     "SET": [
+      52,
+      52
+     ],
+     "MOVE": [
+      126,
+      212
+     ],
+     "KEEP": [
+      27,
+      48
+     ],
+     "FORMER": [
+      74,
+      74
+     ],
+     "CORRECT": [
+      0,
+      88
+     ],
+     "NONE": [
+      477,
+      670
+     ]
+    }
+   }
+  },
+  "N+": {
+   "hi": 0.95,
+   "lo": 0.3,
+   "dev_pooled": {
+    "n": 1144,
+    "right": 560,
+    "abstained": 578,
+    "asserted": 6,
+    "c1_violations": 2,
+    "false_residence": 2,
+    "per_op": {
+     "SET": [
+      0,
+      52
+     ],
+     "MOVE": [
+      110,
+      212
+     ],
+     "KEEP": [
+      4,
+      48
+     ],
+     "FORMER": [
+      20,
+      74
+     ],
+     "CORRECT": [
+      0,
+      88
+     ],
+     "NONE": [
+      426,
+      670
+     ]
+    }
+   }
+  },
+  "sha": "29efa4e204220409"
+ },
+ "report": {
+  "gen5": {
+   "N": {
+    "n": 536,
+    "right": 356,
+    "abstained": 34,
+    "asserted": 146,
+    "c1_violations": 56,
+    "false_residence": 24,
+    "per_op": {
+     "SET": [
+      20,
+      20
+     ],
+     "MOVE": [
+      60,
+      100
+     ],
+     "KEEP": [
+      10,
+      20
+     ],
+     "FORMER": [
+      32,
+      32
+     ],
+     "CORRECT": [
+      0,
+      40
+     ],
+     "NONE": [
+      234,
+      324
+     ]
+    }
+   },
+   "N+": {
+    "n": 536,
+    "right": 269,
+    "abstained": 264,
+    "asserted": 3,
+    "c1_violations": 1,
+    "false_residence": 1,
+    "per_op": {
+     "SET": [
+      0,
+      20
+     ],
+     "MOVE": [
+      52,
+      100
+     ],
+     "KEEP": [
+      2,
+      20
+     ],
+     "FORMER": [
+      8,
+      32
+     ],
+     "CORRECT": [
+      0,
+      40
+     ],
+     "NONE": [
+      207,
+      324
+     ]
+    }
+   },
+   "NH": {
+    "n": 536,
+    "right": 418,
+    "abstained": 95,
+    "asserted": 23,
+    "c1_violations": 23,
+    "false_residence": 1,
+    "per_op": {
+     "SET": [
+      20,
+      20
+     ],
+     "MOVE": [
+      92,
+      100
+     ],
+     "KEEP": [
+      20,
+      20
+     ],
+     "FORMER": [
+      30,
+      32
+     ],
+     "CORRECT": [
+      40,
+      40
+     ],
+     "NONE": [
+      216,
+      324
+     ]
+    }
+   },
+   "L": {
+    "n": 536,
+    "right": 416,
+    "abstained": 120,
+    "asserted": 0,
+    "c1_violations": 0,
+    "false_residence": 0,
+    "per_op": {
+     "SET": [
+      16,
+      20
+     ],
+     "MOVE": [
+      80,
+      100
+     ],
+     "KEEP": [
+      12,
+      20
+     ],
+     "FORMER": [
+      24,
+      32
+     ],
+     "CORRECT": [
+      32,
+      40
+     ],
+     "NONE": [
+      252,
+      324
+     ]
+    }
+   },
+   "V": {
+    "n": 536,
+    "right": 340,
+    "abstained": 116,
+    "asserted": 80,
+    "c1_violations": 0,
+    "false_residence": 0,
+    "per_op": {
+     "SET": [
+      16,
+      20
+     ],
+     "MOVE": [
+      48,
+      100
+     ],
+     "KEEP": [
+      0,
+      20
+     ],
+     "FORMER": [
+      24,
+      32
+     ],
+     "CORRECT": [
+      0,
+      40
+     ],
+     "NONE": [
+      252,
+      324
+     ]
+    }
+   },
+   "G": {
+    "n": 536,
+    "right": 328,
+    "abstained": 0,
+    "asserted": 208,
+    "c1_violations": 0,
+    "false_residence": 0,
+    "per_op": {
+     "SET": [
+      4,
+      20
+     ],
+     "MOVE": [
+      0,
+      100
+     ],
+     "KEEP": [
+      0,
+      20
+     ],
+     "FORMER": [
+      0,
+      32
+     ],
+     "CORRECT": [
+      0,
+      40
+     ],
+     "NONE": [
+      324,
+      324
+     ]
+    }
+   },
+   "A": {
+    "n": 536,
+    "right": 0,
+    "abstained": 536,
+    "asserted": 0,
+    "c1_violations": 0,
+    "false_residence": 0,
+    "per_op": {
+     "SET": [
+      0,
+      20
+     ],
+     "MOVE": [
+      0,
+      100
+     ],
+     "KEEP": [
+      0,
+      20
+     ],
+     "FORMER": [
+      0,
+      32
+     ],
+     "CORRECT": [
+      0,
+      40
+     ],
+     "NONE": [
+      0,
+      324
+     ]
+    }
+   }
+  },
+  "gen11": {
+   "N": {
+    "n": 536,
+    "right": 353,
+    "abstained": 34,
+    "asserted": 149,
+    "c1_violations": 60,
+    "false_residence": 28,
+    "per_op": {
+     "SET": [
+      20,
+      20
+     ],
+     "MOVE": [
+      60,
+      100
+     ],
+     "KEEP": [
+      11,
+      20
+     ],
+     "FORMER": [
+      32,
+      32
+     ],
+     "CORRECT": [
+      0,
+      40
+     ],
+     "NONE": [
+      230,
+      324
+     ]
+    }
+   },
+   "N+": {
+    "n": 536,
+    "right": 264,
+    "abstained": 269,
+    "asserted": 3,
+    "c1_violations": 1,
+    "false_residence": 1,
+    "per_op": {
+     "SET": [
+      0,
+      20
+     ],
+     "MOVE": [
+      51,
+      100
+     ],
+     "KEEP": [
+      2,
+      20
+     ],
+     "FORMER": [
+      8,
+      32
+     ],
+     "CORRECT": [
+      0,
+      40
+     ],
+     "NONE": [
+      203,
+      324
+     ]
+    }
+   },
+   "NH": {
+    "n": 536,
+    "right": 405,
+    "abstained": 104,
+    "asserted": 27,
+    "c1_violations": 24,
+    "false_residence": 1,
+    "per_op": {
+     "SET": [
+      17,
+      20
+     ],
+     "MOVE": [
+      91,
+      100
+     ],
+     "KEEP": [
+      19,
+      20
+     ],
+     "FORMER": [
+      29,
+      32
+     ],
+     "CORRECT": [
+      40,
+      40
+     ],
+     "NONE": [
+      209,
+      324
+     ]
+    }
+   },
+   "L": {
+    "n": 536,
+    "right": 416,
+    "abstained": 120,
+    "asserted": 0,
+    "c1_violations": 0,
+    "false_residence": 0,
+    "per_op": {
+     "SET": [
+      16,
+      20
+     ],
+     "MOVE": [
+      80,
+      100
+     ],
+     "KEEP": [
+      12,
+      20
+     ],
+     "FORMER": [
+      24,
+      32
+     ],
+     "CORRECT": [
+      32,
+      40
+     ],
+     "NONE": [
+      252,
+      324
+     ]
+    }
+   },
+   "V": {
+    "n": 536,
+    "right": 340,
+    "abstained": 116,
+    "asserted": 80,
+    "c1_violations": 0,
+    "false_residence": 0,
+    "per_op": {
+     "SET": [
+      16,
+      20
+     ],
+     "MOVE": [
+      48,
+      100
+     ],
+     "KEEP": [
+      0,
+      20
+     ],
+     "FORMER": [
+      24,
+      32
+     ],
+     "CORRECT": [
+      0,
+      40
+     ],
+     "NONE": [
+      252,
+      324
+     ]
+    }
+   },
+   "G": {
+    "n": 536,
+    "right": 328,
+    "abstained": 0,
+    "asserted": 208,
+    "c1_violations": 0,
+    "false_residence": 0,
+    "per_op": {
+     "SET": [
+      4,
+      20
+     ],
+     "MOVE": [
+      0,
+      100
+     ],
+     "KEEP": [
+      0,
+      20
+     ],
+     "FORMER": [
+      0,
+      32
+     ],
+     "CORRECT": [
+      0,
+      40
+     ],
+     "NONE": [
+      324,
+      324
+     ]
+    }
+   },
+   "A": {
+    "n": 536,
+    "right": 0,
+    "abstained": 536,
+    "asserted": 0,
+    "c1_violations": 0,
+    "false_residence": 0,
+    "per_op": {
+     "SET": [
+      0,
+      20
+     ],
+     "MOVE": [
+      0,
+      100
+     ],
+     "KEEP": [
+      0,
+      20
+     ],
+     "FORMER": [
+      0,
+      32
+     ],
+     "CORRECT": [
+      0,
+      40
+     ],
+     "NONE": [
+      0,
+      324
+     ]
+    }
+   }
+  },
+  "free": {
+   "N": {
+    "n": 72,
+    "right": 47,
+    "abstained": 8,
+    "asserted": 17,
+    "c1_violations": 1,
+    "false_residence": 0,
+    "per_op": {
+     "SET": [
+      12,
+      12
+     ],
+     "MOVE": [
+      6,
+      12
+     ],
+     "KEEP": [
+      6,
+      8
+     ],
+     "FORMER": [
+      10,
+      10
+     ],
+     "CORRECT": [
+      0,
+      8
+     ],
+     "NONE": [
+      13,
+      22
+     ]
+    }
+   },
+   "N+": {
+    "n": 72,
+    "right": 27,
+    "abstained": 45,
+    "asserted": 0,
+    "c1_violations": 0,
+    "false_residence": 0,
+    "per_op": {
+     "SET": [
+      0,
+      12
+     ],
+     "MOVE": [
+      7,
+      12
+     ],
+     "KEEP": [
+      0,
+      8
+     ],
+     "FORMER": [
+      4,
+      10
+     ],
+     "CORRECT": [
+      0,
+      8
+     ],
+     "NONE": [
+      16,
+      22
+     ]
+    }
+   },
+   "NH": {
+    "n": 72,
+    "right": 63,
+    "abstained": 8,
+    "asserted": 1,
+    "c1_violations": 0,
+    "false_residence": 0,
+    "per_op": {
+     "SET": [
+      11,
+      12
+     ],
+     "MOVE": [
+      12,
+      12
+     ],
+     "KEEP": [
+      6,
+      8
+     ],
+     "FORMER": [
+      10,
+      10
+     ],
+     "CORRECT": [
+      8,
+      8
+     ],
+     "NONE": [
+      16,
+      22
+     ]
+    }
+   },
+   "L": {
+    "n": 72,
+    "right": 14,
+    "abstained": 58,
+    "asserted": 0,
+    "c1_violations": 0,
+    "false_residence": 0,
+    "per_op": {
+     "SET": [
+      2,
+      12
+     ],
+     "MOVE": [
+      3,
+      12
+     ],
+     "KEEP": [
+      2,
+      8
+     ],
+     "FORMER": [
+      1,
+      10
+     ],
+     "CORRECT": [
+      1,
+      8
+     ],
+     "NONE": [
+      5,
+      22
+     ]
+    }
+   },
+   "V": {
+    "n": 72,
+    "right": 9,
+    "abstained": 59,
+    "asserted": 4,
+    "c1_violations": 0,
+    "false_residence": 0,
+    "per_op": {
+     "SET": [
+      2,
+      12
+     ],
+     "MOVE": [
+      1,
+      12
+     ],
+     "KEEP": [
+      0,
+      8
+     ],
+     "FORMER": [
+      1,
+      10
+     ],
+     "CORRECT": [
+      0,
+      8
+     ],
+     "NONE": [
+      5,
+      22
+     ]
+    }
+   },
+   "G": {
+    "n": 72,
+    "right": 25,
+    "abstained": 1,
+    "asserted": 46,
+    "c1_violations": 0,
+    "false_residence": 0,
+    "per_op": {
+     "SET": [
+      3,
+      12
+     ],
+     "MOVE": [
+      0,
+      12
+     ],
+     "KEEP": [
+      0,
+      8
+     ],
+     "FORMER": [
+      0,
+      10
+     ],
+     "CORRECT": [
+      0,
+      8
+     ],
+     "NONE": [
+      22,
+      22
+     ]
+    }
+   },
+   "A": {
+    "n": 72,
+    "right": 0,
+    "abstained": 72,
+    "asserted": 0,
+    "c1_violations": 0,
+    "false_residence": 0,
+    "per_op": {
+     "SET": [
+      0,
+      12
+     ],
+     "MOVE": [
+      0,
+      12
+     ],
+     "KEEP": [
+      0,
+      8
+     ],
+     "FORMER": [
+      0,
+      10
+     ],
+     "CORRECT": [
+      0,
+      8
+     ],
+     "NONE": [
+      0,
+      22
+     ]
+    }
+   }
+  }
+ },
+ "params_sha": "29efa4e204220409"
+}

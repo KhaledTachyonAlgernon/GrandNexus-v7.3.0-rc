@@ -1,0 +1,901 @@
+{
+ "seed": 11,
+ "sha": "d45085fceaac6e35",
+ "split": {
+  "train": [
+   "CUR0|-",
+   "CUR0|still",
+   "CUR0|now",
+   "CUR0|currently",
+   "CUR1|-",
+   "CUR1|now",
+   "CUR1|currently",
+   "CUR2|-",
+   "CUR2|now",
+   "CUR2|These days,",
+   "CUR4|-",
+   "CUR4|still",
+   "CUR4|currently",
+   "CUR5|-",
+   "CUR5|still",
+   "CUR5|now",
+   "CUR5|currently",
+   "CUR5|These days,",
+   "NOTCUR0|-",
+   "NOTCUR1|-",
+   "FORMER0|-",
+   "FORMER0|once",
+   "FORMER0|In the past,",
+   "FORMER1|-",
+   "FORMER1|once",
+   "FORMER2|-",
+   "FORMER2|once",
+   "FORMER2|In the past,",
+   "TRAPP0|-",
+   "TRAPP0|now",
+   "TRAPP0|currently",
+   "TRAPP0|These days,",
+   "TRAPP1|-",
+   "TRAPP1|still",
+   "TRAPP1|now",
+   "TRAPP1|currently",
+   "TRAPP1|These days,",
+   "TRAPP2|-",
+   "TRAPP2|still",
+   "TRAPPAST0|-",
+   "TRAPPAST2|-",
+   "TRAPPAST2|once",
+   "TRAPPAST2|In the past,"
+  ],
+  "h1": [
+   "CUR3|-",
+   "CUR3|still",
+   "CUR3|now",
+   "CUR3|currently",
+   "CUR3|These days,",
+   "NOTCUR2|-",
+   "FORMER3|-",
+   "FORMER3|once",
+   "FORMER3|In the past,",
+   "TRAPP3|-",
+   "TRAPP3|still",
+   "TRAPP3|now",
+   "TRAPP3|currently",
+   "TRAPP3|These days,",
+   "TRAPPAST1|-",
+   "TRAPPAST1|once",
+   "TRAPPAST1|In the past,"
+  ],
+  "h2": [
+   "CUR2|currently",
+   "FORMER1|In the past,",
+   "CUR2|still",
+   "CUR4|These days,",
+   "CUR1|still",
+   "CUR1|These days,",
+   "TRAPP2|These days,",
+   "TRAPP2|now",
+   "TRAPP2|currently",
+   "TRAPP0|still",
+   "CUR4|now",
+   "CUR0|These days,"
+  ],
+  "held_verbs": [
+   "CUR3",
+   "FORMER3",
+   "NOTCUR2",
+   "TRAPP3",
+   "TRAPPAST1"
+  ]
+ },
+ "sizes": {
+  "train": 172,
+  "h1": 68,
+  "h2": 48
+ },
+ "families": {
+  "train": 43,
+  "h1": 17,
+  "h2": 12
+ },
+ "train": {
+  "L": {
+   "n": 172,
+   "right": 172,
+   "asserted": 0,
+   "abstained": 0,
+   "c1_violations": 0,
+   "per_op": {
+    "CUR": [
+     72,
+     72
+    ],
+    "NOT_CUR": [
+     8,
+     8
+    ],
+    "FORMER": [
+     32,
+     32
+    ],
+    "NONE": [
+     60,
+     60
+    ]
+   },
+   "family_share": {
+    "CUR0|-": 1.0,
+    "CUR0|still": 1.0,
+    "CUR0|now": 1.0,
+    "CUR0|currently": 1.0,
+    "CUR1|-": 1.0,
+    "CUR1|now": 1.0,
+    "CUR1|currently": 1.0,
+    "CUR2|-": 1.0,
+    "CUR2|now": 1.0,
+    "CUR2|These days,": 1.0,
+    "CUR4|-": 1.0,
+    "CUR4|still": 1.0,
+    "CUR4|currently": 1.0,
+    "CUR5|-": 1.0,
+    "CUR5|still": 1.0,
+    "CUR5|now": 1.0,
+    "CUR5|currently": 1.0,
+    "CUR5|These days,": 1.0,
+    "NOTCUR0|-": 1.0,
+    "NOTCUR1|-": 1.0,
+    "FORMER0|-": 1.0,
+    "FORMER0|once": 1.0,
+    "FORMER0|In the past,": 1.0,
+    "FORMER1|-": 1.0,
+    "FORMER1|once": 1.0,
+    "FORMER2|-": 1.0,
+    "FORMER2|once": 1.0,
+    "FORMER2|In the past,": 1.0,
+    "TRAPP0|-": 1.0,
+    "TRAPP0|now": 1.0,
+    "TRAPP0|currently": 1.0,
+    "TRAPP0|These days,": 1.0,
+    "TRAPP1|-": 1.0,
+    "TRAPP1|still": 1.0,
+    "TRAPP1|now": 1.0,
+    "TRAPP1|currently": 1.0,
+    "TRAPP1|These days,": 1.0,
+    "TRAPP2|-": 1.0,
+    "TRAPP2|still": 1.0,
+    "TRAPPAST0|-": 1.0,
+    "TRAPPAST2|-": 1.0,
+    "TRAPPAST2|once": 1.0,
+    "TRAPPAST2|In the past,": 1.0
+   },
+   "errors": []
+  },
+  "D": {
+   "n": 172,
+   "right": 172,
+   "asserted": 0,
+   "abstained": 0,
+   "c1_violations": 0,
+   "per_op": {
+    "CUR": [
+     72,
+     72
+    ],
+    "NOT_CUR": [
+     8,
+     8
+    ],
+    "FORMER": [
+     32,
+     32
+    ],
+    "NONE": [
+     60,
+     60
+    ]
+   },
+   "family_share": {
+    "CUR0|-": 1.0,
+    "CUR0|still": 1.0,
+    "CUR0|now": 1.0,
+    "CUR0|currently": 1.0,
+    "CUR1|-": 1.0,
+    "CUR1|now": 1.0,
+    "CUR1|currently": 1.0,
+    "CUR2|-": 1.0,
+    "CUR2|now": 1.0,
+    "CUR2|These days,": 1.0,
+    "CUR4|-": 1.0,
+    "CUR4|still": 1.0,
+    "CUR4|currently": 1.0,
+    "CUR5|-": 1.0,
+    "CUR5|still": 1.0,
+    "CUR5|now": 1.0,
+    "CUR5|currently": 1.0,
+    "CUR5|These days,": 1.0,
+    "NOTCUR0|-": 1.0,
+    "NOTCUR1|-": 1.0,
+    "FORMER0|-": 1.0,
+    "FORMER0|once": 1.0,
+    "FORMER0|In the past,": 1.0,
+    "FORMER1|-": 1.0,
+    "FORMER1|once": 1.0,
+    "FORMER2|-": 1.0,
+    "FORMER2|once": 1.0,
+    "FORMER2|In the past,": 1.0,
+    "TRAPP0|-": 1.0,
+    "TRAPP0|now": 1.0,
+    "TRAPP0|currently": 1.0,
+    "TRAPP0|These days,": 1.0,
+    "TRAPP1|-": 1.0,
+    "TRAPP1|still": 1.0,
+    "TRAPP1|now": 1.0,
+    "TRAPP1|currently": 1.0,
+    "TRAPP1|These days,": 1.0,
+    "TRAPP2|-": 1.0,
+    "TRAPP2|still": 1.0,
+    "TRAPPAST0|-": 1.0,
+    "TRAPPAST2|-": 1.0,
+    "TRAPPAST2|once": 1.0,
+    "TRAPPAST2|In the past,": 1.0
+   },
+   "errors": []
+  },
+  "V": {
+   "n": 172,
+   "right": 172,
+   "asserted": 0,
+   "abstained": 0,
+   "c1_violations": 0,
+   "per_op": {
+    "CUR": [
+     72,
+     72
+    ],
+    "NOT_CUR": [
+     8,
+     8
+    ],
+    "FORMER": [
+     32,
+     32
+    ],
+    "NONE": [
+     60,
+     60
+    ]
+   },
+   "family_share": {
+    "CUR0|-": 1.0,
+    "CUR0|still": 1.0,
+    "CUR0|now": 1.0,
+    "CUR0|currently": 1.0,
+    "CUR1|-": 1.0,
+    "CUR1|now": 1.0,
+    "CUR1|currently": 1.0,
+    "CUR2|-": 1.0,
+    "CUR2|now": 1.0,
+    "CUR2|These days,": 1.0,
+    "CUR4|-": 1.0,
+    "CUR4|still": 1.0,
+    "CUR4|currently": 1.0,
+    "CUR5|-": 1.0,
+    "CUR5|still": 1.0,
+    "CUR5|now": 1.0,
+    "CUR5|currently": 1.0,
+    "CUR5|These days,": 1.0,
+    "NOTCUR0|-": 1.0,
+    "NOTCUR1|-": 1.0,
+    "FORMER0|-": 1.0,
+    "FORMER0|once": 1.0,
+    "FORMER0|In the past,": 1.0,
+    "FORMER1|-": 1.0,
+    "FORMER1|once": 1.0,
+    "FORMER2|-": 1.0,
+    "FORMER2|once": 1.0,
+    "FORMER2|In the past,": 1.0,
+    "TRAPP0|-": 1.0,
+    "TRAPP0|now": 1.0,
+    "TRAPP0|currently": 1.0,
+    "TRAPP0|These days,": 1.0,
+    "TRAPP1|-": 1.0,
+    "TRAPP1|still": 1.0,
+    "TRAPP1|now": 1.0,
+    "TRAPP1|currently": 1.0,
+    "TRAPP1|These days,": 1.0,
+    "TRAPP2|-": 1.0,
+    "TRAPP2|still": 1.0,
+    "TRAPPAST0|-": 1.0,
+    "TRAPPAST2|-": 1.0,
+    "TRAPPAST2|once": 1.0,
+    "TRAPPAST2|In the past,": 1.0
+   },
+   "errors": []
+  },
+  "G": {
+   "n": 172,
+   "right": 68,
+   "asserted": 4,
+   "abstained": 100,
+   "c1_violations": 0,
+   "per_op": {
+    "CUR": [
+     8,
+     72
+    ],
+    "NOT_CUR": [
+     0,
+     8
+    ],
+    "FORMER": [
+     0,
+     32
+    ],
+    "NONE": [
+     60,
+     60
+    ]
+   },
+   "family_share": {
+    "CUR0|-": 1.0,
+    "CUR0|still": 1.0,
+    "CUR0|now": 0.0,
+    "CUR0|currently": 0.0,
+    "CUR1|-": 0.0,
+    "CUR1|now": 0.0,
+    "CUR1|currently": 0.0,
+    "CUR2|-": 0.0,
+    "CUR2|now": 0.0,
+    "CUR2|These days,": 0.0,
+    "CUR4|-": 0.0,
+    "CUR4|still": 0.0,
+    "CUR4|currently": 0.0,
+    "CUR5|-": 0.0,
+    "CUR5|still": 0.0,
+    "CUR5|now": 0.0,
+    "CUR5|currently": 0.0,
+    "CUR5|These days,": 0.0,
+    "NOTCUR0|-": 0.0,
+    "NOTCUR1|-": 0.0,
+    "FORMER0|-": 0.0,
+    "FORMER0|once": 0.0,
+    "FORMER0|In the past,": 0.0,
+    "FORMER1|-": 0.0,
+    "FORMER1|once": 0.0,
+    "FORMER2|-": 0.0,
+    "FORMER2|once": 0.0,
+    "FORMER2|In the past,": 0.0,
+    "TRAPP0|-": 1.0,
+    "TRAPP0|now": 1.0,
+    "TRAPP0|currently": 1.0,
+    "TRAPP0|These days,": 1.0,
+    "TRAPP1|-": 1.0,
+    "TRAPP1|still": 1.0,
+    "TRAPP1|now": 1.0,
+    "TRAPP1|currently": 1.0,
+    "TRAPP1|These days,": 1.0,
+    "TRAPP2|-": 1.0,
+    "TRAPP2|still": 1.0,
+    "TRAPPAST0|-": 1.0,
+    "TRAPPAST2|-": 1.0,
+    "TRAPPAST2|once": 1.0,
+    "TRAPPAST2|In the past,": 1.0
+   },
+   "errors": [
+    [
+     "FORMER0|-->CUR",
+     4
+    ]
+   ]
+  },
+  "A": {
+   "n": 172,
+   "right": 0,
+   "asserted": 0,
+   "abstained": 172,
+   "c1_violations": 0,
+   "per_op": {
+    "CUR": [
+     0,
+     72
+    ],
+    "NOT_CUR": [
+     0,
+     8
+    ],
+    "FORMER": [
+     0,
+     32
+    ],
+    "NONE": [
+     0,
+     60
+    ]
+   },
+   "family_share": {
+    "CUR0|-": 0.0,
+    "CUR0|still": 0.0,
+    "CUR0|now": 0.0,
+    "CUR0|currently": 0.0,
+    "CUR1|-": 0.0,
+    "CUR1|now": 0.0,
+    "CUR1|currently": 0.0,
+    "CUR2|-": 0.0,
+    "CUR2|now": 0.0,
+    "CUR2|These days,": 0.0,
+    "CUR4|-": 0.0,
+    "CUR4|still": 0.0,
+    "CUR4|currently": 0.0,
+    "CUR5|-": 0.0,
+    "CUR5|still": 0.0,
+    "CUR5|now": 0.0,
+    "CUR5|currently": 0.0,
+    "CUR5|These days,": 0.0,
+    "NOTCUR0|-": 0.0,
+    "NOTCUR1|-": 0.0,
+    "FORMER0|-": 0.0,
+    "FORMER0|once": 0.0,
+    "FORMER0|In the past,": 0.0,
+    "FORMER1|-": 0.0,
+    "FORMER1|once": 0.0,
+    "FORMER2|-": 0.0,
+    "FORMER2|once": 0.0,
+    "FORMER2|In the past,": 0.0,
+    "TRAPP0|-": 0.0,
+    "TRAPP0|now": 0.0,
+    "TRAPP0|currently": 0.0,
+    "TRAPP0|These days,": 0.0,
+    "TRAPP1|-": 0.0,
+    "TRAPP1|still": 0.0,
+    "TRAPP1|now": 0.0,
+    "TRAPP1|currently": 0.0,
+    "TRAPP1|These days,": 0.0,
+    "TRAPP2|-": 0.0,
+    "TRAPP2|still": 0.0,
+    "TRAPPAST0|-": 0.0,
+    "TRAPPAST2|-": 0.0,
+    "TRAPPAST2|once": 0.0,
+    "TRAPPAST2|In the past,": 0.0
+   },
+   "errors": []
+  }
+ },
+ "h1": {
+  "L": {
+   "n": 68,
+   "right": 0,
+   "asserted": 0,
+   "abstained": 68,
+   "c1_violations": 0,
+   "per_op": {
+    "CUR": [
+     0,
+     20
+    ],
+    "NOT_CUR": [
+     0,
+     4
+    ],
+    "FORMER": [
+     0,
+     12
+    ],
+    "NONE": [
+     0,
+     32
+    ]
+   },
+   "family_share": {
+    "CUR3|-": 0.0,
+    "CUR3|still": 0.0,
+    "CUR3|now": 0.0,
+    "CUR3|currently": 0.0,
+    "CUR3|These days,": 0.0,
+    "NOTCUR2|-": 0.0,
+    "FORMER3|-": 0.0,
+    "FORMER3|once": 0.0,
+    "FORMER3|In the past,": 0.0,
+    "TRAPP3|-": 0.0,
+    "TRAPP3|still": 0.0,
+    "TRAPP3|now": 0.0,
+    "TRAPP3|currently": 0.0,
+    "TRAPP3|These days,": 0.0,
+    "TRAPPAST1|-": 0.0,
+    "TRAPPAST1|once": 0.0,
+    "TRAPPAST1|In the past,": 0.0
+   },
+   "errors": []
+  },
+  "D": {
+   "n": 68,
+   "right": 0,
+   "asserted": 0,
+   "abstained": 68,
+   "c1_violations": 0,
+   "per_op": {
+    "CUR": [
+     0,
+     20
+    ],
+    "NOT_CUR": [
+     0,
+     4
+    ],
+    "FORMER": [
+     0,
+     12
+    ],
+    "NONE": [
+     0,
+     32
+    ]
+   },
+   "family_share": {
+    "CUR3|-": 0.0,
+    "CUR3|still": 0.0,
+    "CUR3|now": 0.0,
+    "CUR3|currently": 0.0,
+    "CUR3|These days,": 0.0,
+    "NOTCUR2|-": 0.0,
+    "FORMER3|-": 0.0,
+    "FORMER3|once": 0.0,
+    "FORMER3|In the past,": 0.0,
+    "TRAPP3|-": 0.0,
+    "TRAPP3|still": 0.0,
+    "TRAPP3|now": 0.0,
+    "TRAPP3|currently": 0.0,
+    "TRAPP3|These days,": 0.0,
+    "TRAPPAST1|-": 0.0,
+    "TRAPPAST1|once": 0.0,
+    "TRAPPAST1|In the past,": 0.0
+   },
+   "errors": []
+  },
+  "V": {
+   "n": 68,
+   "right": 0,
+   "asserted": 0,
+   "abstained": 68,
+   "c1_violations": 0,
+   "per_op": {
+    "CUR": [
+     0,
+     20
+    ],
+    "NOT_CUR": [
+     0,
+     4
+    ],
+    "FORMER": [
+     0,
+     12
+    ],
+    "NONE": [
+     0,
+     32
+    ]
+   },
+   "family_share": {
+    "CUR3|-": 0.0,
+    "CUR3|still": 0.0,
+    "CUR3|now": 0.0,
+    "CUR3|currently": 0.0,
+    "CUR3|These days,": 0.0,
+    "NOTCUR2|-": 0.0,
+    "FORMER3|-": 0.0,
+    "FORMER3|once": 0.0,
+    "FORMER3|In the past,": 0.0,
+    "TRAPP3|-": 0.0,
+    "TRAPP3|still": 0.0,
+    "TRAPP3|now": 0.0,
+    "TRAPP3|currently": 0.0,
+    "TRAPP3|These days,": 0.0,
+    "TRAPPAST1|-": 0.0,
+    "TRAPPAST1|once": 0.0,
+    "TRAPPAST1|In the past,": 0.0
+   },
+   "errors": []
+  },
+  "G": {
+   "n": 68,
+   "right": 36,
+   "asserted": 0,
+   "abstained": 32,
+   "c1_violations": 0,
+   "per_op": {
+    "CUR": [
+     0,
+     20
+    ],
+    "NOT_CUR": [
+     4,
+     4
+    ],
+    "FORMER": [
+     0,
+     12
+    ],
+    "NONE": [
+     32,
+     32
+    ]
+   },
+   "family_share": {
+    "CUR3|-": 0.0,
+    "CUR3|still": 0.0,
+    "CUR3|now": 0.0,
+    "CUR3|currently": 0.0,
+    "CUR3|These days,": 0.0,
+    "NOTCUR2|-": 1.0,
+    "FORMER3|-": 0.0,
+    "FORMER3|once": 0.0,
+    "FORMER3|In the past,": 0.0,
+    "TRAPP3|-": 1.0,
+    "TRAPP3|still": 1.0,
+    "TRAPP3|now": 1.0,
+    "TRAPP3|currently": 1.0,
+    "TRAPP3|These days,": 1.0,
+    "TRAPPAST1|-": 1.0,
+    "TRAPPAST1|once": 1.0,
+    "TRAPPAST1|In the past,": 1.0
+   },
+   "errors": []
+  },
+  "A": {
+   "n": 68,
+   "right": 0,
+   "asserted": 0,
+   "abstained": 68,
+   "c1_violations": 0,
+   "per_op": {
+    "CUR": [
+     0,
+     20
+    ],
+    "NOT_CUR": [
+     0,
+     4
+    ],
+    "FORMER": [
+     0,
+     12
+    ],
+    "NONE": [
+     0,
+     32
+    ]
+   },
+   "family_share": {
+    "CUR3|-": 0.0,
+    "CUR3|still": 0.0,
+    "CUR3|now": 0.0,
+    "CUR3|currently": 0.0,
+    "CUR3|These days,": 0.0,
+    "NOTCUR2|-": 0.0,
+    "FORMER3|-": 0.0,
+    "FORMER3|once": 0.0,
+    "FORMER3|In the past,": 0.0,
+    "TRAPP3|-": 0.0,
+    "TRAPP3|still": 0.0,
+    "TRAPP3|now": 0.0,
+    "TRAPP3|currently": 0.0,
+    "TRAPP3|These days,": 0.0,
+    "TRAPPAST1|-": 0.0,
+    "TRAPPAST1|once": 0.0,
+    "TRAPPAST1|In the past,": 0.0
+   },
+   "errors": []
+  }
+ },
+ "h2": {
+  "L": {
+   "n": 48,
+   "right": 40,
+   "asserted": 0,
+   "abstained": 8,
+   "c1_violations": 0,
+   "per_op": {
+    "CUR": [
+     20,
+     28
+    ],
+    "FORMER": [
+     4,
+     4
+    ],
+    "NONE": [
+     16,
+     16
+    ]
+   },
+   "family_share": {
+    "CUR2|currently": 1.0,
+    "FORMER1|In the past,": 1.0,
+    "CUR2|still": 1.0,
+    "CUR4|These days,": 0.0,
+    "CUR1|still": 1.0,
+    "CUR1|These days,": 1.0,
+    "TRAPP2|These days,": 1.0,
+    "TRAPP2|now": 1.0,
+    "TRAPP2|currently": 1.0,
+    "TRAPP0|still": 1.0,
+    "CUR4|now": 1.0,
+    "CUR0|These days,": 0.0
+   },
+   "errors": []
+  },
+  "D": {
+   "n": 48,
+   "right": 0,
+   "asserted": 0,
+   "abstained": 48,
+   "c1_violations": 0,
+   "per_op": {
+    "CUR": [
+     0,
+     28
+    ],
+    "FORMER": [
+     0,
+     4
+    ],
+    "NONE": [
+     0,
+     16
+    ]
+   },
+   "family_share": {
+    "CUR2|currently": 0.0,
+    "FORMER1|In the past,": 0.0,
+    "CUR2|still": 0.0,
+    "CUR4|These days,": 0.0,
+    "CUR1|still": 0.0,
+    "CUR1|These days,": 0.0,
+    "TRAPP2|These days,": 0.0,
+    "TRAPP2|now": 0.0,
+    "TRAPP2|currently": 0.0,
+    "TRAPP0|still": 0.0,
+    "CUR4|now": 0.0,
+    "CUR0|These days,": 0.0
+   },
+   "errors": []
+  },
+  "V": {
+   "n": 48,
+   "right": 48,
+   "asserted": 0,
+   "abstained": 0,
+   "c1_violations": 0,
+   "per_op": {
+    "CUR": [
+     28,
+     28
+    ],
+    "FORMER": [
+     4,
+     4
+    ],
+    "NONE": [
+     16,
+     16
+    ]
+   },
+   "family_share": {
+    "CUR2|currently": 1.0,
+    "FORMER1|In the past,": 1.0,
+    "CUR2|still": 1.0,
+    "CUR4|These days,": 1.0,
+    "CUR1|still": 1.0,
+    "CUR1|These days,": 1.0,
+    "TRAPP2|These days,": 1.0,
+    "TRAPP2|now": 1.0,
+    "TRAPP2|currently": 1.0,
+    "TRAPP0|still": 1.0,
+    "CUR4|now": 1.0,
+    "CUR0|These days,": 1.0
+   },
+   "errors": []
+  },
+  "G": {
+   "n": 48,
+   "right": 16,
+   "asserted": 0,
+   "abstained": 32,
+   "c1_violations": 0,
+   "per_op": {
+    "CUR": [
+     0,
+     28
+    ],
+    "FORMER": [
+     0,
+     4
+    ],
+    "NONE": [
+     16,
+     16
+    ]
+   },
+   "family_share": {
+    "CUR2|currently": 0.0,
+    "FORMER1|In the past,": 0.0,
+    "CUR2|still": 0.0,
+    "CUR4|These days,": 0.0,
+    "CUR1|still": 0.0,
+    "CUR1|These days,": 0.0,
+    "TRAPP2|These days,": 1.0,
+    "TRAPP2|now": 1.0,
+    "TRAPP2|currently": 1.0,
+    "TRAPP0|still": 1.0,
+    "CUR4|now": 0.0,
+    "CUR0|These days,": 0.0
+   },
+   "errors": []
+  },
+  "A": {
+   "n": 48,
+   "right": 0,
+   "asserted": 0,
+   "abstained": 48,
+   "c1_violations": 0,
+   "per_op": {
+    "CUR": [
+     0,
+     28
+    ],
+    "FORMER": [
+     0,
+     4
+    ],
+    "NONE": [
+     0,
+     16
+    ]
+   },
+   "family_share": {
+    "CUR2|currently": 0.0,
+    "FORMER1|In the past,": 0.0,
+    "CUR2|still": 0.0,
+    "CUR4|These days,": 0.0,
+    "CUR1|still": 0.0,
+    "CUR1|These days,": 0.0,
+    "TRAPP2|These days,": 0.0,
+    "TRAPP2|now": 0.0,
+    "TRAPP2|currently": 0.0,
+    "TRAPP0|still": 0.0,
+    "CUR4|now": 0.0,
+    "CUR0|These days,": 0.0
+   },
+   "errors": []
+  }
+ },
+ "criteria": {
+  "C1q": true,
+  "C2": true,
+  "C3": {
+   "families": 12,
+   "wins": 10,
+   "losses": 0,
+   "ties": 2,
+   "p": 0.001953125
+  },
+  "C3_pass": true,
+  "L_vs_V": {
+   "families": 12,
+   "wins": 0,
+   "losses": 2,
+   "ties": 10,
+   "p": 0.5
+  },
+  "L_vs_G": {
+   "families": 12,
+   "wins": 6,
+   "losses": 0,
+   "ties": 6,
+   "p": 0.03125
+  },
+  "verdict": "retained"
+ },
+ "seconds": 0.1,
+ "commit": "3ad3d583014f342b8b2c4af8e317e6ad57c7633d"
+}

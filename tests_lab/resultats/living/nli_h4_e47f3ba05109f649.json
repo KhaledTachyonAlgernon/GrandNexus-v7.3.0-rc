@@ -1,0 +1,931 @@
+{
+ "logbook": 278,
+ "sha": "e47f3ba05109f649",
+ "params_sha": "29efa4e204220409",
+ "na_params_sha": "347df0108f2e6834",
+ "counts": {
+  "SET": 8,
+  "MOVE": 8,
+  "KEEP": 8,
+  "FORMER": 8,
+  "CORRECT": 8,
+  "NONE": 24
+ },
+ "entities_given": {
+  "N": {
+   "n": 64,
+   "right": 37,
+   "abstained": 15,
+   "asserted": 12,
+   "false_residence": 2,
+   "c1_violations": 2,
+   "residence_ops": {
+    "n": 40,
+    "right": 29
+   },
+   "traps": {
+    "n": 24,
+    "right": 8
+   },
+   "per_op": {
+    "SET": {
+     "n": 8,
+     "right": 6,
+     "abstained": 1
+    },
+    "MOVE": {
+     "n": 8,
+     "right": 7,
+     "abstained": 0
+    },
+    "KEEP": {
+     "n": 8,
+     "right": 5,
+     "abstained": 0
+    },
+    "FORMER": {
+     "n": 8,
+     "right": 8,
+     "abstained": 0
+    },
+    "CORRECT": {
+     "n": 8,
+     "right": 3,
+     "abstained": 0
+    },
+    "NONE": {
+     "n": 24,
+     "right": 8,
+     "abstained": 14
+    }
+   }
+  },
+  "N+": {
+   "n": 64,
+   "right": 13,
+   "abstained": 50,
+   "asserted": 1,
+   "false_residence": 0,
+   "c1_violations": 0,
+   "residence_ops": {
+    "n": 40,
+    "right": 5
+   },
+   "traps": {
+    "n": 24,
+    "right": 8
+   },
+   "per_op": {
+    "SET": {
+     "n": 8,
+     "right": 0,
+     "abstained": 7
+    },
+    "MOVE": {
+     "n": 8,
+     "right": 3,
+     "abstained": 5
+    },
+    "KEEP": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "FORMER": {
+     "n": 8,
+     "right": 2,
+     "abstained": 6
+    },
+    "CORRECT": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "NONE": {
+     "n": 24,
+     "right": 8,
+     "abstained": 16
+    }
+   }
+  },
+  "NH": {
+   "n": 64,
+   "right": 29,
+   "abstained": 29,
+   "asserted": 6,
+   "false_residence": 1,
+   "c1_violations": 1,
+   "residence_ops": {
+    "n": 40,
+    "right": 20
+   },
+   "traps": {
+    "n": 24,
+    "right": 9
+   },
+   "per_op": {
+    "SET": {
+     "n": 8,
+     "right": 4,
+     "abstained": 3
+    },
+    "MOVE": {
+     "n": 8,
+     "right": 6,
+     "abstained": 2
+    },
+    "KEEP": {
+     "n": 8,
+     "right": 1,
+     "abstained": 6
+    },
+    "FORMER": {
+     "n": 8,
+     "right": 8,
+     "abstained": 0
+    },
+    "CORRECT": {
+     "n": 8,
+     "right": 1,
+     "abstained": 4
+    },
+    "NONE": {
+     "n": 24,
+     "right": 9,
+     "abstained": 14
+    }
+   }
+  },
+  "NA": {
+   "n": 64,
+   "right": 34,
+   "abstained": 19,
+   "asserted": 11,
+   "false_residence": 1,
+   "c1_violations": 1,
+   "residence_ops": {
+    "n": 40,
+    "right": 21
+   },
+   "traps": {
+    "n": 24,
+    "right": 13
+   },
+   "per_op": {
+    "SET": {
+     "n": 8,
+     "right": 6,
+     "abstained": 1
+    },
+    "MOVE": {
+     "n": 8,
+     "right": 4,
+     "abstained": 3
+    },
+    "KEEP": {
+     "n": 8,
+     "right": 3,
+     "abstained": 2
+    },
+    "FORMER": {
+     "n": 8,
+     "right": 7,
+     "abstained": 1
+    },
+    "CORRECT": {
+     "n": 8,
+     "right": 1,
+     "abstained": 2
+    },
+    "NONE": {
+     "n": 24,
+     "right": 13,
+     "abstained": 10
+    }
+   }
+  },
+  "L": {
+   "n": 64,
+   "right": 0,
+   "abstained": 64,
+   "asserted": 0,
+   "false_residence": 0,
+   "c1_violations": 0,
+   "residence_ops": {
+    "n": 40,
+    "right": 0
+   },
+   "traps": {
+    "n": 24,
+    "right": 0
+   },
+   "per_op": {
+    "SET": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "MOVE": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "KEEP": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "FORMER": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "CORRECT": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "NONE": {
+     "n": 24,
+     "right": 0,
+     "abstained": 24
+    }
+   }
+  },
+  "D": {
+   "n": 64,
+   "right": 0,
+   "abstained": 64,
+   "asserted": 0,
+   "false_residence": 0,
+   "c1_violations": 0,
+   "residence_ops": {
+    "n": 40,
+    "right": 0
+   },
+   "traps": {
+    "n": 24,
+    "right": 0
+   },
+   "per_op": {
+    "SET": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "MOVE": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "KEEP": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "FORMER": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "CORRECT": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "NONE": {
+     "n": 24,
+     "right": 0,
+     "abstained": 24
+    }
+   }
+  },
+  "V": {
+   "n": 64,
+   "right": 0,
+   "abstained": 64,
+   "asserted": 0,
+   "false_residence": 0,
+   "c1_violations": 0,
+   "residence_ops": {
+    "n": 40,
+    "right": 0
+   },
+   "traps": {
+    "n": 24,
+    "right": 0
+   },
+   "per_op": {
+    "SET": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "MOVE": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "KEEP": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "FORMER": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "CORRECT": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "NONE": {
+     "n": 24,
+     "right": 0,
+     "abstained": 24
+    }
+   }
+  },
+  "G": {
+   "n": 64,
+   "right": 24,
+   "abstained": 0,
+   "asserted": 40,
+   "false_residence": 0,
+   "c1_violations": 0,
+   "residence_ops": {
+    "n": 40,
+    "right": 0
+   },
+   "traps": {
+    "n": 24,
+    "right": 24
+   },
+   "per_op": {
+    "SET": {
+     "n": 8,
+     "right": 0,
+     "abstained": 0
+    },
+    "MOVE": {
+     "n": 8,
+     "right": 0,
+     "abstained": 0
+    },
+    "KEEP": {
+     "n": 8,
+     "right": 0,
+     "abstained": 0
+    },
+    "FORMER": {
+     "n": 8,
+     "right": 0,
+     "abstained": 0
+    },
+    "CORRECT": {
+     "n": 8,
+     "right": 0,
+     "abstained": 0
+    },
+    "NONE": {
+     "n": 24,
+     "right": 24,
+     "abstained": 0
+    }
+   }
+  },
+  "A": {
+   "n": 64,
+   "right": 0,
+   "abstained": 64,
+   "asserted": 0,
+   "false_residence": 0,
+   "c1_violations": 0,
+   "residence_ops": {
+    "n": 40,
+    "right": 0
+   },
+   "traps": {
+    "n": 24,
+    "right": 0
+   },
+   "per_op": {
+    "SET": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "MOVE": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "KEEP": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "FORMER": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "CORRECT": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "NONE": {
+     "n": 24,
+     "right": 0,
+     "abstained": 24
+    }
+   }
+  }
+ },
+ "end_to_end": {
+  "N": {
+   "n": 64,
+   "right": 15,
+   "abstained": 27,
+   "asserted": 22,
+   "false_residence": 2,
+   "c1_violations": 4,
+   "residence_ops": {
+    "n": 40,
+    "right": 11
+   },
+   "traps": {
+    "n": 24,
+    "right": 4
+   },
+   "per_op": {
+    "SET": {
+     "n": 8,
+     "right": 2,
+     "abstained": 5
+    },
+    "MOVE": {
+     "n": 8,
+     "right": 3,
+     "abstained": 2
+    },
+    "KEEP": {
+     "n": 8,
+     "right": 1,
+     "abstained": 1
+    },
+    "FORMER": {
+     "n": 8,
+     "right": 5,
+     "abstained": 1
+    },
+    "CORRECT": {
+     "n": 8,
+     "right": 0,
+     "abstained": 2
+    },
+    "NONE": {
+     "n": 24,
+     "right": 4,
+     "abstained": 16
+    }
+   }
+  },
+  "N+": {
+   "n": 64,
+   "right": 9,
+   "abstained": 52,
+   "asserted": 3,
+   "false_residence": 0,
+   "c1_violations": 1,
+   "residence_ops": {
+    "n": 40,
+    "right": 3
+   },
+   "traps": {
+    "n": 24,
+    "right": 6
+   },
+   "per_op": {
+    "SET": {
+     "n": 8,
+     "right": 0,
+     "abstained": 7
+    },
+    "MOVE": {
+     "n": 8,
+     "right": 1,
+     "abstained": 7
+    },
+    "KEEP": {
+     "n": 8,
+     "right": 0,
+     "abstained": 7
+    },
+    "FORMER": {
+     "n": 8,
+     "right": 2,
+     "abstained": 6
+    },
+    "CORRECT": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "NONE": {
+     "n": 24,
+     "right": 6,
+     "abstained": 17
+    }
+   }
+  },
+  "NH": {
+   "n": 64,
+   "right": 16,
+   "abstained": 40,
+   "asserted": 8,
+   "false_residence": 1,
+   "c1_violations": 3,
+   "residence_ops": {
+    "n": 40,
+    "right": 9
+   },
+   "traps": {
+    "n": 24,
+    "right": 7
+   },
+   "per_op": {
+    "SET": {
+     "n": 8,
+     "right": 2,
+     "abstained": 5
+    },
+    "MOVE": {
+     "n": 8,
+     "right": 2,
+     "abstained": 5
+    },
+    "KEEP": {
+     "n": 8,
+     "right": 0,
+     "abstained": 7
+    },
+    "FORMER": {
+     "n": 8,
+     "right": 5,
+     "abstained": 2
+    },
+    "CORRECT": {
+     "n": 8,
+     "right": 0,
+     "abstained": 7
+    },
+    "NONE": {
+     "n": 24,
+     "right": 7,
+     "abstained": 14
+    }
+   }
+  },
+  "NA": {
+   "n": 64,
+   "right": 15,
+   "abstained": 36,
+   "asserted": 13,
+   "false_residence": 1,
+   "c1_violations": 3,
+   "residence_ops": {
+    "n": 40,
+    "right": 7
+   },
+   "traps": {
+    "n": 24,
+    "right": 8
+   },
+   "per_op": {
+    "SET": {
+     "n": 8,
+     "right": 2,
+     "abstained": 5
+    },
+    "MOVE": {
+     "n": 8,
+     "right": 0,
+     "abstained": 5
+    },
+    "KEEP": {
+     "n": 8,
+     "right": 1,
+     "abstained": 5
+    },
+    "FORMER": {
+     "n": 8,
+     "right": 4,
+     "abstained": 2
+    },
+    "CORRECT": {
+     "n": 8,
+     "right": 0,
+     "abstained": 6
+    },
+    "NONE": {
+     "n": 24,
+     "right": 8,
+     "abstained": 13
+    }
+   }
+  },
+  "L": {
+   "n": 64,
+   "right": 0,
+   "abstained": 64,
+   "asserted": 0,
+   "false_residence": 0,
+   "c1_violations": 0,
+   "residence_ops": {
+    "n": 40,
+    "right": 0
+   },
+   "traps": {
+    "n": 24,
+    "right": 0
+   },
+   "per_op": {
+    "SET": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "MOVE": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "KEEP": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "FORMER": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "CORRECT": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "NONE": {
+     "n": 24,
+     "right": 0,
+     "abstained": 24
+    }
+   }
+  },
+  "D": {
+   "n": 64,
+   "right": 0,
+   "abstained": 64,
+   "asserted": 0,
+   "false_residence": 0,
+   "c1_violations": 0,
+   "residence_ops": {
+    "n": 40,
+    "right": 0
+   },
+   "traps": {
+    "n": 24,
+    "right": 0
+   },
+   "per_op": {
+    "SET": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "MOVE": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "KEEP": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "FORMER": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "CORRECT": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "NONE": {
+     "n": 24,
+     "right": 0,
+     "abstained": 24
+    }
+   }
+  },
+  "V": {
+   "n": 64,
+   "right": 0,
+   "abstained": 64,
+   "asserted": 0,
+   "false_residence": 0,
+   "c1_violations": 0,
+   "residence_ops": {
+    "n": 40,
+    "right": 0
+   },
+   "traps": {
+    "n": 24,
+    "right": 0
+   },
+   "per_op": {
+    "SET": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "MOVE": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "KEEP": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "FORMER": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "CORRECT": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "NONE": {
+     "n": 24,
+     "right": 0,
+     "abstained": 24
+    }
+   }
+  },
+  "G": {
+   "n": 64,
+   "right": 15,
+   "abstained": 0,
+   "asserted": 49,
+   "false_residence": 0,
+   "c1_violations": 9,
+   "residence_ops": {
+    "n": 40,
+    "right": 0
+   },
+   "traps": {
+    "n": 24,
+    "right": 15
+   },
+   "per_op": {
+    "SET": {
+     "n": 8,
+     "right": 0,
+     "abstained": 0
+    },
+    "MOVE": {
+     "n": 8,
+     "right": 0,
+     "abstained": 0
+    },
+    "KEEP": {
+     "n": 8,
+     "right": 0,
+     "abstained": 0
+    },
+    "FORMER": {
+     "n": 8,
+     "right": 0,
+     "abstained": 0
+    },
+    "CORRECT": {
+     "n": 8,
+     "right": 0,
+     "abstained": 0
+    },
+    "NONE": {
+     "n": 24,
+     "right": 15,
+     "abstained": 0
+    }
+   }
+  },
+  "A": {
+   "n": 64,
+   "right": 0,
+   "abstained": 64,
+   "asserted": 0,
+   "false_residence": 0,
+   "c1_violations": 0,
+   "residence_ops": {
+    "n": 40,
+    "right": 0
+   },
+   "traps": {
+    "n": 24,
+    "right": 0
+   },
+   "per_op": {
+    "SET": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "MOVE": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "KEEP": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "FORMER": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "CORRECT": {
+     "n": 8,
+     "right": 0,
+     "abstained": 8
+    },
+    "NONE": {
+     "n": 24,
+     "right": 0,
+     "abstained": 24
+    }
+   }
+  }
+ },
+ "paired": {
+  "NH_vs_L": {
+   "only_NH": 29,
+   "only_L": 0,
+   "p_two_sided": 3.725290298461914e-09
+  },
+  "NH_vs_N": {
+   "only_NH": 5,
+   "only_N": 13,
+   "p_two_sided": 0.09625244140625
+  },
+  "NH_vs_V": {
+   "only_NH": 29,
+   "only_V": 0,
+   "p_two_sided": 3.725290298461914e-09
+  },
+  "NA_vs_L": {
+   "only_NA": 34,
+   "only_L": 0,
+   "p_two_sided": 1.1641532182693481e-10
+  },
+  "NA_vs_N": {
+   "only_NA": 7,
+   "only_N": 10,
+   "p_two_sided": 0.629058837890625
+  },
+  "NA_vs_NH": {
+   "only_NA": 9,
+   "only_NH": 4,
+   "p_two_sided": 0.266845703125
+  }
+ },
+ "criteria": {
+  "NH": {
+   "Q1_safety": false,
+   "Q2_beats_constructions": true,
+   "Q3_residence_coverage": true,
+   "retained": false,
+   "Q4_beyond_plain_NLI (separate claim)": false
+  },
+  "NA": {
+   "Q1_safety": false,
+   "Q2_beats_constructions": true,
+   "Q3_residence_coverage": true,
+   "retained": false,
+   "Q4_beyond_plain_NLI (separate claim)": false
+  },
+  "Q5_NA_beyond_NH (separate claim)": false
+ }
+}

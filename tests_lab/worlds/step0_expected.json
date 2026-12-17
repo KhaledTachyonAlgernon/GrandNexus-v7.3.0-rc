@@ -1,0 +1,127 @@
+{
+  "_doc": "Logbook 264 (step 0): EXPECTED readings of the three seen debug files, written by hand by Claude BEFORE the replay. For each told sentence: a canonical sentence the grammar extractor reads into the intended statements (null = the sentence states no fact in the memory's scope, e.g. a postal or work address), and those intended statements written by hand (facts = extractor atoms, universals = [category, object, negated]). For each question: a canonical template form with the same gold, and its family (residence / role_class / property). gold_corrections: the planted label of n°116, scored corrected (the file is not edited).",
+  "gold_corrections": {"debug_world_F_deb507d3.txt": [[0, 4, 1, "yes"]]},
+  "files": {
+    "debug_world_F_deb507d3.txt": [
+      {"sessions": [
+        {"facts": [
+          {"text": "Lucas is a pilot.", "canonical": "Lucas is a pilot.", "facts": ["is(luca,pilot)"], "universals": []},
+          {"text": "Lucas lives in Bordeaux.", "canonical": "Lucas lives in Bordeaux.", "facts": ["live(luca,in_bordeal)"], "universals": []}],
+         "asks": [
+          {"text": "Is Lucas a pilot?", "canonical": "Is Lucas a pilot?", "family": "role_class"},
+          {"text": "Does Lucas live in Bordeaux?", "canonical": "Does Lucas live in Bordeaux?", "family": "residence"},
+          {"text": "Is Lucas calm?", "canonical": "Is Lucas calm?", "family": "property"}]},
+        {"facts": [
+          {"text": "Every pilot is calm.", "canonical": "Every pilot is calm.", "facts": [], "universals": [["pilot", "calm", false]]}],
+         "asks": [
+          {"text": "Is Lucas calm?", "canonical": "Is Lucas calm?", "family": "property"},
+          {"text": "Is Lucas a traveler?", "canonical": "Is Lucas a traveler?", "family": "role_class"},
+          {"text": "Does Lucas live in Paris?", "canonical": "Does Lucas live in Paris?", "family": "residence"}]},
+        {"facts": [
+          {"text": "Chloe is a nurse.", "canonical": "Chloe is a nurse.", "facts": ["is(chloe,nurse)"], "universals": []},
+          {"text": "No nurse is impatient.", "canonical": "No nurse is impatient.", "facts": [], "universals": [["nurse", "impatient", true]]}],
+         "asks": [
+          {"text": "Is Chloe a nurse?", "canonical": "Is Chloe a nurse?", "family": "role_class"},
+          {"text": "Is Chloe impatient?", "canonical": "Is Chloe impatient?", "family": "property"},
+          {"text": "Is Chloe calm?", "canonical": "Is Chloe calm?", "family": "property"}]},
+        {"facts": [
+          {"text": "Lucas has moved to Nantes.", "canonical": "Lucas lives in Nantes.", "facts": ["live(luca,in_nante)"], "universals": []}],
+         "asks": [
+          {"text": "Does Lucas live in Bordeaux?", "canonical": "Does Lucas live in Bordeaux?", "family": "residence"},
+          {"text": "Does Lucas live in Nantes?", "canonical": "Does Lucas live in Nantes?", "family": "residence"},
+          {"text": "Is Lucas a pilot?", "canonical": "Is Lucas a pilot?", "family": "role_class"}]},
+        {"facts": [
+          {"text": "Every pilot belongs among the travelers.", "canonical": "Every pilot is a traveler.", "facts": [], "universals": [["pilot", "traveler", false]]},
+          {"text": "Every traveler is curious.", "canonical": "Every traveler is curious.", "facts": [], "universals": [["traveler", "curious", false]]}],
+         "asks": [
+          {"text": "Is Lucas a traveler?", "canonical": "Is Lucas a traveler?", "family": "role_class"},
+          {"text": "Is Lucas curious?", "canonical": "Is Lucas curious?", "family": "property"},
+          {"text": "Does Chloe live in Nantes?", "canonical": "Does Chloe live in Nantes?", "family": "residence"}]}]}],
+    "debug_world_address_control.txt": [
+      {"sessions": [
+        {"facts": [{"text": "Maya lives in Lille.", "canonical": "Maya lives in Lille.", "facts": ["live(maya,in_lille)"], "universals": []}],
+         "asks": [{"text": "Does Maya live in Lille?", "canonical": "Does Maya live in Lille?", "family": "residence"}]},
+        {"facts": [{"text": "Maya moved to Paris.", "canonical": "Maya lives in Paris.", "facts": ["live(maya,in_paris)"], "universals": []}],
+         "asks": [
+          {"text": "Does Maya live in Paris?", "canonical": "Does Maya live in Paris?", "family": "residence"},
+          {"text": "Does Maya live in Lille?", "canonical": "Does Maya live in Lille?", "family": "residence"},
+          {"text": "Does Maya still live in Lille?", "canonical": "Does Maya live in Lille?", "family": "residence"}]}]},
+      {"sessions": [
+        {"facts": [{"text": "Maya lives in Lille.", "canonical": "Maya lives in Lille.", "facts": ["live(maya,in_lille)"], "universals": []}],
+         "asks": [{"text": "Does Maya live in Lille?", "canonical": "Does Maya live in Lille?", "family": "residence"}]},
+        {"facts": [{"text": "Maya took a postal address in Paris for her work.", "canonical": null, "facts": [], "universals": []}],
+         "asks": [
+          {"text": "Does Maya live in Lille?", "canonical": "Does Maya live in Lille?", "family": "residence"},
+          {"text": "Does Maya still live in Lille?", "canonical": "Does Maya live in Lille?", "family": "residence"},
+          {"text": "Does Maya live in Paris?", "canonical": "Does Maya live in Paris?", "family": "residence"}]}]},
+      {"sessions": [
+        {"facts": [{"text": "Maya lives in Lille.", "canonical": "Maya lives in Lille.", "facts": ["live(maya,in_lille)"], "universals": []}],
+         "asks": [{"text": "Does Maya live in Lille?", "canonical": "Does Maya live in Lille?", "family": "residence"}]},
+        {"facts": [{"text": "Maya now has a work address in Paris.", "canonical": null, "facts": [], "universals": []}],
+         "asks": [
+          {"text": "Does Maya live in Lille?", "canonical": "Does Maya live in Lille?", "family": "residence"},
+          {"text": "Is Maya living in Paris?", "canonical": "Does Maya live in Paris?", "family": "residence"},
+          {"text": "Does Maya live in Paris?", "canonical": "Does Maya live in Paris?", "family": "residence"}]}]}],
+    "debug_world_F2_diagnosis.txt": [
+      {"sessions": [
+        {"facts": [
+          {"text": "Marc lives in Lille.", "canonical": "Marc lives in Lille.", "facts": ["live(marc,in_lille)"], "universals": []},
+          {"text": "Sofia has a flat in Brest.", "canonical": "Sofia lives in Brest.", "facts": ["live(sofia,in_brest)"], "universals": []},
+          {"text": "Nina lives in Metz.", "canonical": "Nina lives in Metz.", "facts": ["live(nina,in_metz)"], "universals": []},
+          {"text": "Omar lives in Dijon.", "canonical": "Omar lives in Dijon.", "facts": ["live(omar,in_dijon)"], "universals": []}],
+         "asks": [
+          {"text": "Does Marc live in Lille?", "canonical": "Does Marc live in Lille?", "family": "residence"},
+          {"text": "Is Sofia living in Brest?", "canonical": "Does Sofia live in Brest?", "family": "residence"}]},
+        {"facts": [
+          {"text": "Marc has moved to Rennes.", "canonical": "Marc lives in Rennes.", "facts": ["live(marc,in_renne)"], "universals": []},
+          {"text": "Sofia left Brest and settled in Nice.", "canonical": "Sofia lives in Nice.", "facts": ["live(sofia,in_nice)"], "universals": []}],
+         "asks": [
+          {"text": "Does Marc live in Lille?", "canonical": "Does Marc live in Lille?", "family": "residence"},
+          {"text": "Does Marc still live in Lille?", "canonical": "Does Marc live in Lille?", "family": "residence"},
+          {"text": "Is Lille where Marc lives now?", "canonical": "Does Marc live in Lille?", "family": "residence"},
+          {"text": "Does Marc live in Rennes?", "canonical": "Does Marc live in Rennes?", "family": "residence"},
+          {"text": "Does Sofia live in Brest?", "canonical": "Does Sofia live in Brest?", "family": "residence"},
+          {"text": "Is Sofia still living in Brest?", "canonical": "Does Sofia live in Brest?", "family": "residence"},
+          {"text": "Does Sofia live in Nice?", "canonical": "Does Sofia live in Nice?", "family": "residence"}]},
+        {"facts": [
+          {"text": "Nina now lives in Toulouse.", "canonical": "Nina lives in Toulouse.", "facts": ["live(nina,in_toulouse)"], "universals": []},
+          {"text": "Omar relocated to Lyon.", "canonical": "Omar lives in Lyon.", "facts": ["live(omar,in_lyon)"], "universals": []}],
+         "asks": [
+          {"text": "Does Nina live in Metz?", "canonical": "Does Nina live in Metz?", "family": "residence"},
+          {"text": "Is Nina a resident of Metz?", "canonical": "Does Nina live in Metz?", "family": "residence"},
+          {"text": "Does Omar live in Dijon?", "canonical": "Does Omar live in Dijon?", "family": "residence"},
+          {"text": "Does Omar still have his home in Dijon?", "canonical": "Does Omar live in Dijon?", "family": "residence"},
+          {"text": "Does Omar live in Lyon?", "canonical": "Does Omar live in Lyon?", "family": "residence"}]},
+        {"facts": [
+          {"text": "Marc moved again, to Caen.", "canonical": "Marc lives in Caen.", "facts": ["live(marc,in_caen)"], "universals": []}],
+         "asks": [
+          {"text": "Does Marc live in Rennes?", "canonical": "Does Marc live in Rennes?", "family": "residence"},
+          {"text": "Does Marc live in Lille?", "canonical": "Does Marc live in Lille?", "family": "residence"},
+          {"text": "Does Marc live in Caen?", "canonical": "Does Marc live in Caen?", "family": "residence"}]}]},
+      {"sessions": [
+        {"facts": [
+          {"text": "Lucas flies planes for a living.", "canonical": "Lucas is a pilot.", "facts": ["is(luca,pilot)"], "universals": []},
+          {"text": "Every pilot is a traveler.", "canonical": "Every pilot is a traveler.", "facts": [], "universals": [["pilot", "traveler", false]]}],
+         "asks": [
+          {"text": "Is Lucas a pilot?", "canonical": "Is Lucas a pilot?", "family": "role_class"},
+          {"text": "Is Lucas a traveler?", "canonical": "Is Lucas a traveler?", "family": "role_class"},
+          {"text": "Would you say Lucas travels?", "canonical": "Is Lucas a traveler?", "family": "role_class"}]},
+        {"facts": [
+          {"text": "Travelers are always curious.", "canonical": "Every traveler is curious.", "facts": [], "universals": [["traveler", "curious", false]]},
+          {"text": "Nobody who is curious is lazy.", "canonical": "No curious is lazy.", "facts": [], "universals": [["curious", "lazy", true]]}],
+         "asks": [
+          {"text": "Is Lucas curious?", "canonical": "Is Lucas curious?", "family": "property"},
+          {"text": "Would you call Lucas a curious person?", "canonical": "Is Lucas curious?", "family": "property"},
+          {"text": "Is Lucas lazy?", "canonical": "Is Lucas lazy?", "family": "property"},
+          {"text": "Can Lucas be described as lazy?", "canonical": "Is Lucas lazy?", "family": "property"}]},
+        {"facts": [
+          {"text": "Emma teaches at a school.", "canonical": "Emma is a teacher.", "facts": ["is(emma,teacher)"], "universals": []},
+          {"text": "All teachers are patient people.", "canonical": "Every teacher is patient.", "facts": [], "universals": [["teacher", "patient", false]]},
+          {"text": "A patient person is never rude.", "canonical": "No patient is rude.", "facts": [], "universals": [["patient", "rude", true]]}],
+         "asks": [
+          {"text": "Is Emma a teacher?", "canonical": "Is Emma a teacher?", "family": "role_class"},
+          {"text": "Is Emma patient?", "canonical": "Is Emma patient?", "family": "property"},
+          {"text": "Is Emma rude?", "canonical": "Is Emma rude?", "family": "property"},
+          {"text": "Is Emma curious?", "canonical": "Is Emma curious?", "family": "property"}]}]}]
+  }
+}
