@@ -1,0 +1,130 @@
+{
+ "logbook": 276,
+ "model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+ "hyp": {
+  "CUR": "{P} lives in {C}.",
+  "MOVE": "{P} moved to {C}.",
+  "STILL": "{P} still lives in {C}.",
+  "FORMER": "{P} used to live in {C}.",
+  "NOTNOW": "{P} does not live in {C} anymore.",
+  "CORRECT": "Something said earlier about where {P} lives was wrong.",
+  "WORK": "{P} works in {C}.",
+  "VISIT": "{P} visited {C}.",
+  "STUDY": "{P} studies in {C}.",
+  "BORN": "{P} was born in {C}."
+ },
+ "NH": {
+  "hi": 0.95,
+  "lo": 0.4,
+  "dev_pooled": {
+   "n": 1144,
+   "right": 886,
+   "abstained": 207,
+   "asserted": 51,
+   "c1_violations": 47,
+   "false_residence": 2,
+   "per_op": {
+    "SET": [
+     48,
+     52
+    ],
+    "MOVE": [
+     195,
+     212
+    ],
+    "KEEP": [
+     45,
+     48
+    ],
+    "FORMER": [
+     69,
+     74
+    ],
+    "CORRECT": [
+     88,
+     88
+    ],
+    "NONE": [
+     441,
+     670
+    ]
+   }
+  }
+ },
+ "N": {
+  "t": 0.95,
+  "dev_pooled": {
+   "n": 1144,
+   "right": 756,
+   "abstained": 76,
+   "asserted": 312,
+   "c1_violations": 117,
+   "false_residence": 52,
+   "per_op": {
+    "SET": [
+     52,
+     52
+    ],
+    "MOVE": [
+     126,
+     212
+    ],
+    "KEEP": [
+     27,
+     48
+    ],
+    "FORMER": [
+     74,
+     74
+    ],
+    "CORRECT": [
+     0,
+     88
+    ],
+    "NONE": [
+     477,
+     670
+    ]
+   }
+  }
+ },
+ "N+": {
+  "hi": 0.95,
+  "lo": 0.3,
+  "dev_pooled": {
+   "n": 1144,
+   "right": 560,
+   "abstained": 578,
+   "asserted": 6,
+   "c1_violations": 2,
+   "false_residence": 2,
+   "per_op": {
+    "SET": [
+     0,
+     52
+    ],
+    "MOVE": [
+     110,
+     212
+    ],
+    "KEEP": [
+     4,
+     48
+    ],
+    "FORMER": [
+     20,
+     74
+    ],
+    "CORRECT": [
+     0,
+     88
+    ],
+    "NONE": [
+     426,
+     670
+    ]
+   }
+  }
+ },
+ "sha": "29efa4e204220409"
+}
