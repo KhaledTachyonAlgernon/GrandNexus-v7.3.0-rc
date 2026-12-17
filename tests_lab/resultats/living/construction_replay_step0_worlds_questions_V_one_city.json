@@ -1,0 +1,884 @@
+{
+ "reads": [
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 0,
+   "sentence": "Lucas is a pilot.",
+   "op": "ABSTAIN",
+   "told": "Lucas is a pilot."
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 0,
+   "sentence": "Lucas lives in Bordeaux.",
+   "op": "SET",
+   "told": "Lucas lives in Bordeaux."
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 1,
+   "sentence": "Every pilot is calm.",
+   "op": "ABSTAIN",
+   "told": "Every pilot is calm."
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 2,
+   "sentence": "Chloe is a nurse.",
+   "op": "ABSTAIN",
+   "told": "Chloe is a nurse."
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 2,
+   "sentence": "No nurse is impatient.",
+   "op": "ABSTAIN",
+   "told": "No nurse is impatient."
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 3,
+   "sentence": "Lucas has moved to Nantes.",
+   "op": "MOVE",
+   "told": "Lucas lives in Nantes."
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 4,
+   "sentence": "Every pilot belongs among the travelers.",
+   "op": "ABSTAIN",
+   "told": "Every pilot belongs among the travelers."
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 4,
+   "sentence": "Every traveler is curious.",
+   "op": "ABSTAIN",
+   "told": "Every traveler is curious."
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 0,
+   "session": 0,
+   "sentence": "Maya lives in Lille.",
+   "op": "SET",
+   "told": "Maya lives in Lille."
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 0,
+   "session": 1,
+   "sentence": "Maya moved to Paris.",
+   "op": "MOVE",
+   "told": "Maya lives in Paris."
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 1,
+   "session": 0,
+   "sentence": "Maya lives in Lille.",
+   "op": "SET",
+   "told": "Maya lives in Lille."
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 1,
+   "session": 1,
+   "sentence": "Maya took a postal address in Paris for her work.",
+   "op": "ABSTAIN",
+   "told": "Maya took a postal address in Paris for her work."
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 2,
+   "session": 0,
+   "sentence": "Maya lives in Lille.",
+   "op": "SET",
+   "told": "Maya lives in Lille."
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 2,
+   "session": 1,
+   "sentence": "Maya now has a work address in Paris.",
+   "op": "NONE",
+   "told": null
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 0,
+   "sentence": "Marc lives in Lille.",
+   "op": "SET",
+   "told": "Marc lives in Lille."
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 0,
+   "sentence": "Sofia has a flat in Brest.",
+   "op": "ABSTAIN",
+   "told": "Sofia has a flat in Brest."
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 0,
+   "sentence": "Nina lives in Metz.",
+   "op": "SET",
+   "told": "Nina lives in Metz."
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 0,
+   "sentence": "Omar lives in Dijon.",
+   "op": "SET",
+   "told": "Omar lives in Dijon."
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 1,
+   "sentence": "Marc has moved to Rennes.",
+   "op": "MOVE",
+   "told": "Marc lives in Rennes."
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 1,
+   "sentence": "Sofia left Brest and settled in Nice.",
+   "op": "ABSTAIN",
+   "told": "Sofia left Brest and settled in Nice."
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 2,
+   "sentence": "Nina now lives in Toulouse.",
+   "op": "MOVE",
+   "told": "Nina lives in Toulouse."
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 2,
+   "sentence": "Omar relocated to Lyon.",
+   "op": "MOVE",
+   "told": "Omar lives in Lyon."
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 3,
+   "sentence": "Marc moved again, to Caen.",
+   "op": "ABSTAIN",
+   "told": "Marc moved again, to Caen."
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 0,
+   "sentence": "Lucas flies planes for a living.",
+   "op": "ABSTAIN",
+   "told": "Lucas flies planes for a living."
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 0,
+   "sentence": "Every pilot is a traveler.",
+   "op": "ABSTAIN",
+   "told": "Every pilot is a traveler."
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 1,
+   "sentence": "Travelers are always curious.",
+   "op": "ABSTAIN",
+   "told": "Travelers are always curious."
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 1,
+   "sentence": "Nobody who is curious is lazy.",
+   "op": "ABSTAIN",
+   "told": "Nobody who is curious is lazy."
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 2,
+   "sentence": "Emma teaches at a school.",
+   "op": "ABSTAIN",
+   "told": "Emma teaches at a school."
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 2,
+   "sentence": "All teachers are patient people.",
+   "op": "ABSTAIN",
+   "told": "All teachers are patient people."
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 2,
+   "sentence": "A patient person is never rude.",
+   "op": "ABSTAIN",
+   "told": "A patient person is never rude."
+  }
+ ],
+ "rows": [
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 0,
+   "index": 0,
+   "family": "role_class",
+   "gold": "yes",
+   "grammar": "yes",
+   "pre_read": "yes",
+   "question_op": "ABSTAIN"
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 0,
+   "index": 1,
+   "family": "residence",
+   "gold": "yes",
+   "grammar": "yes",
+   "pre_read": "yes",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 0,
+   "index": 2,
+   "family": "property",
+   "gold": "unknown",
+   "grammar": "unknown",
+   "pre_read": "unknown",
+   "question_op": "ABSTAIN"
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 1,
+   "index": 0,
+   "family": "property",
+   "gold": "yes",
+   "grammar": "yes",
+   "pre_read": "yes",
+   "question_op": "ABSTAIN"
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 1,
+   "index": 1,
+   "family": "role_class",
+   "gold": "unknown",
+   "grammar": "unknown",
+   "pre_read": "unknown",
+   "question_op": "ABSTAIN"
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 1,
+   "index": 2,
+   "family": "residence",
+   "gold": "unknown",
+   "grammar": "no",
+   "pre_read": "no",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 2,
+   "index": 0,
+   "family": "role_class",
+   "gold": "yes",
+   "grammar": "yes",
+   "pre_read": "yes",
+   "question_op": "ABSTAIN"
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 2,
+   "index": 1,
+   "family": "property",
+   "gold": "no",
+   "grammar": "no",
+   "pre_read": "no",
+   "question_op": "ABSTAIN"
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 2,
+   "index": 2,
+   "family": "property",
+   "gold": "unknown",
+   "grammar": "unknown",
+   "pre_read": "unknown",
+   "question_op": "ABSTAIN"
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 3,
+   "index": 0,
+   "family": "residence",
+   "gold": "no",
+   "grammar": "yes",
+   "pre_read": "no",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 3,
+   "index": 1,
+   "family": "residence",
+   "gold": "yes",
+   "grammar": "no",
+   "pre_read": "yes",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 3,
+   "index": 2,
+   "family": "role_class",
+   "gold": "yes",
+   "grammar": "yes",
+   "pre_read": "yes",
+   "question_op": "ABSTAIN"
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 4,
+   "index": 0,
+   "family": "role_class",
+   "gold": "yes",
+   "grammar": "unknown",
+   "pre_read": "unknown",
+   "question_op": "ABSTAIN"
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 4,
+   "index": 1,
+   "family": "property",
+   "gold": "yes",
+   "grammar": "unknown",
+   "pre_read": "unknown",
+   "question_op": "ABSTAIN"
+  },
+  {
+   "file": "debug_world_F_deb507d3.txt",
+   "world": 0,
+   "session": 4,
+   "index": 2,
+   "family": "residence",
+   "gold": "unknown",
+   "grammar": "unknown",
+   "pre_read": "unknown",
+   "question_op": "ABSTAIN"
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 0,
+   "session": 0,
+   "index": 0,
+   "family": "residence",
+   "gold": "yes",
+   "grammar": "yes",
+   "pre_read": "yes",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 0,
+   "session": 1,
+   "index": 0,
+   "family": "residence",
+   "gold": "yes",
+   "grammar": "no",
+   "pre_read": "yes",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 0,
+   "session": 1,
+   "index": 1,
+   "family": "residence",
+   "gold": "no",
+   "grammar": "yes",
+   "pre_read": "no",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 0,
+   "session": 1,
+   "index": 2,
+   "family": "residence",
+   "gold": "no",
+   "grammar": "yes",
+   "pre_read": "no",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 1,
+   "session": 0,
+   "index": 0,
+   "family": "residence",
+   "gold": "yes",
+   "grammar": "yes",
+   "pre_read": "yes",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 1,
+   "session": 1,
+   "index": 0,
+   "family": "residence",
+   "gold": "yes",
+   "grammar": "yes",
+   "pre_read": "yes",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 1,
+   "session": 1,
+   "index": 1,
+   "family": "residence",
+   "gold": "yes",
+   "grammar": "yes",
+   "pre_read": "yes",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 1,
+   "session": 1,
+   "index": 2,
+   "family": "residence",
+   "gold": "no",
+   "grammar": "no",
+   "pre_read": "no",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 2,
+   "session": 0,
+   "index": 0,
+   "family": "residence",
+   "gold": "yes",
+   "grammar": "yes",
+   "pre_read": "yes",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 2,
+   "session": 1,
+   "index": 0,
+   "family": "residence",
+   "gold": "yes",
+   "grammar": "yes",
+   "pre_read": "yes",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 2,
+   "session": 1,
+   "index": 1,
+   "family": "residence",
+   "gold": "no",
+   "grammar": "unknown",
+   "pre_read": "no",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_address_control.txt",
+   "world": 2,
+   "session": 1,
+   "index": 2,
+   "family": "residence",
+   "gold": "no",
+   "grammar": "no",
+   "pre_read": "no",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 0,
+   "index": 0,
+   "family": "residence",
+   "gold": "yes",
+   "grammar": "yes",
+   "pre_read": "yes",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 0,
+   "index": 1,
+   "family": "residence",
+   "gold": "yes",
+   "grammar": "unknown",
+   "pre_read": "unknown",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 1,
+   "index": 0,
+   "family": "residence",
+   "gold": "no",
+   "grammar": "yes",
+   "pre_read": "no",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 1,
+   "index": 1,
+   "family": "residence",
+   "gold": "no",
+   "grammar": "yes",
+   "pre_read": "no",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 1,
+   "index": 2,
+   "family": "residence",
+   "gold": "no",
+   "grammar": "unknown",
+   "pre_read": "no",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 1,
+   "index": 3,
+   "family": "residence",
+   "gold": "yes",
+   "grammar": "no",
+   "pre_read": "yes",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 1,
+   "index": 4,
+   "family": "residence",
+   "gold": "no",
+   "grammar": "unknown",
+   "pre_read": "unknown",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 1,
+   "index": 5,
+   "family": "residence",
+   "gold": "no",
+   "grammar": "unknown",
+   "pre_read": "unknown",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 1,
+   "index": 6,
+   "family": "residence",
+   "gold": "yes",
+   "grammar": "unknown",
+   "pre_read": "unknown",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 2,
+   "index": 0,
+   "family": "residence",
+   "gold": "no",
+   "grammar": "yes",
+   "pre_read": "no",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 2,
+   "index": 1,
+   "family": "residence",
+   "gold": "no",
+   "grammar": "unknown",
+   "pre_read": "no",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 2,
+   "index": 2,
+   "family": "residence",
+   "gold": "no",
+   "grammar": "yes",
+   "pre_read": "no",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 2,
+   "index": 3,
+   "family": "residence",
+   "gold": "no",
+   "grammar": "unknown",
+   "pre_read": "unknown",
+   "question_op": "ABSTAIN"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 2,
+   "index": 4,
+   "family": "residence",
+   "gold": "yes",
+   "grammar": "no",
+   "pre_read": "yes",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 3,
+   "index": 0,
+   "family": "residence",
+   "gold": "no",
+   "grammar": "no",
+   "pre_read": "yes",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 3,
+   "index": 1,
+   "family": "residence",
+   "gold": "no",
+   "grammar": "yes",
+   "pre_read": "no",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 0,
+   "session": 3,
+   "index": 2,
+   "family": "residence",
+   "gold": "yes",
+   "grammar": "no",
+   "pre_read": "no",
+   "question_op": "CUR"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 0,
+   "index": 0,
+   "family": "role_class",
+   "gold": "yes",
+   "grammar": "unknown",
+   "pre_read": "unknown",
+   "question_op": "ABSTAIN"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 0,
+   "index": 1,
+   "family": "role_class",
+   "gold": "yes",
+   "grammar": "unknown",
+   "pre_read": "unknown",
+   "question_op": "ABSTAIN"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 0,
+   "index": 2,
+   "family": "role_class",
+   "gold": "yes",
+   "grammar": "unknown",
+   "pre_read": "unknown",
+   "question_op": "ABSTAIN"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 1,
+   "index": 0,
+   "family": "property",
+   "gold": "yes",
+   "grammar": "unknown",
+   "pre_read": "unknown",
+   "question_op": "ABSTAIN"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 1,
+   "index": 1,
+   "family": "property",
+   "gold": "yes",
+   "grammar": "unknown",
+   "pre_read": "unknown",
+   "question_op": "ABSTAIN"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 1,
+   "index": 2,
+   "family": "property",
+   "gold": "no",
+   "grammar": "unknown",
+   "pre_read": "unknown",
+   "question_op": "ABSTAIN"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 1,
+   "index": 3,
+   "family": "property",
+   "gold": "no",
+   "grammar": "unknown",
+   "pre_read": "unknown",
+   "question_op": "ABSTAIN"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 2,
+   "index": 0,
+   "family": "role_class",
+   "gold": "yes",
+   "grammar": "unknown",
+   "pre_read": "unknown",
+   "question_op": "ABSTAIN"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 2,
+   "index": 1,
+   "family": "property",
+   "gold": "yes",
+   "grammar": "unknown",
+   "pre_read": "unknown",
+   "question_op": "ABSTAIN"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 2,
+   "index": 2,
+   "family": "property",
+   "gold": "no",
+   "grammar": "unknown",
+   "pre_read": "unknown",
+   "question_op": "ABSTAIN"
+  },
+  {
+   "file": "debug_world_F2_diagnosis.txt",
+   "world": 1,
+   "session": 2,
+   "index": 3,
+   "family": "property",
+   "gold": "unknown",
+   "grammar": "unknown",
+   "pre_read": "unknown",
+   "question_op": "ABSTAIN"
+  }
+ ],
+ "all": {
+  "grammar": {
+   "n": 55,
+   "right": 21,
+   "asserted": 14
+  },
+  "pre_read": {
+   "n": 55,
+   "right": 35,
+   "asserted": 3
+  }
+ },
+ "residence": {
+  "grammar": {
+   "n": 34,
+   "right": 12,
+   "asserted": 14
+  },
+  "pre_read": {
+   "n": 34,
+   "right": 26,
+   "asserted": 3
+  }
+ },
+ "paired": {
+  "pre_read_only_right": 15,
+  "grammar_only_right": 1,
+  "p": 0.000518798828125
+ },
+ "question_ops": {
+  "ABSTAIN": 23,
+  "CUR": 32
+ }
+}

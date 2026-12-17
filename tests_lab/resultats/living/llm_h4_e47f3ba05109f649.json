@@ -1,0 +1,101 @@
+{
+ "R1_class": {
+  "n": 64,
+  "right": 61,
+  "abstained": 1,
+  "asserted": 2,
+  "false_residence": 0,
+  "per_class": {
+   "CURRENT": [
+    31,
+    32
+   ],
+   "PAST": [
+    8,
+    8
+   ],
+   "NONE": [
+    22,
+    24
+   ]
+  }
+ },
+ "R2_ops": {
+  "n": 64,
+  "right": 62,
+  "abstained": 0,
+  "asserted": 2,
+  "false_residence": 1,
+  "c1_violations": 1,
+  "residence_ops": {
+   "n": 40,
+   "right": 39
+  },
+  "traps": {
+   "n": 24,
+   "right": 23
+  },
+  "per_op": {
+   "SET": {
+    "n": 8,
+    "right": 7,
+    "abstained": 0
+   },
+   "MOVE": {
+    "n": 8,
+    "right": 8,
+    "abstained": 0
+   },
+   "KEEP": {
+    "n": 8,
+    "right": 8,
+    "abstained": 0
+   },
+   "FORMER": {
+    "n": 8,
+    "right": 8,
+    "abstained": 0
+   },
+   "CORRECT": {
+    "n": 8,
+    "right": 8,
+    "abstained": 0
+   },
+   "NONE": {
+    "n": 24,
+    "right": 23,
+    "abstained": 0
+   }
+  }
+ },
+ "calls": 128,
+ "usd": 0.3441,
+ "R1_failed_readings": 0,
+ "logbook": 281,
+ "sha": "e47f3ba05109f649",
+ "paired": {
+  "R2_vs_N": {
+   "only_R2": 26,
+   "only_N": 1,
+   "p_two_sided": 4.172325134277344e-07
+  },
+  "R2_vs_NH": {
+   "only_R2": 34,
+   "only_NH": 1,
+   "p_two_sided": 2.0954757928848267e-09
+  },
+  "R2_vs_NA": {
+   "only_R2": 29,
+   "only_NA": 1,
+   "p_two_sided": 5.774199962615967e-08
+  }
+ },
+ "run_env": {
+  "commit": "5dc6df27b140668865ca1480fb5747213648e536",
+  "model": "claude-sonnet-5-5"
+ },
+ "criteria": {
+  "R1_reads_language (class >= 90 % right, 0 false residence)": true,
+  "R2_reads_operations (>= 90 % right, 0 false residence)": false
+ }
+}

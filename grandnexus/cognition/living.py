@@ -110,6 +110,7 @@ class LivingMemory:
         self.corrections = False                # logbook 154: retroactive corrections on the LLM reader (sandbox, opt-in)
         self.revision = False                   # logbook 189: hypotheses revised by epoch (sandbox, opt-in)
         self.grammar_reach = False              # logbook 197: grammar reader retrieves by reach (opt-in, default undecided)
+        self.grammar_one_city = False           # logbook 273: one city at a time on the grammar path (opt-in)
         self.path_conjectures = False           # logbook 221: opt-in flag read by path_mining.path_conjecture (prototype)
         self.premise_selection = False          # logbook 236-237: closed category questions select their premises by
         self.premise_budget = None              # signed connections + consistency registry (experimental, opt-in)
@@ -323,6 +324,11 @@ class LivingMemory:
             evs = self.lab.live_events(g0)                       # one retrieval, as live_episodic
             items = [("fact", e.content) for e in evs]
             expl = [self.lab.event_items(e) for e in evs]
+            if self.grammar_one_city and not _neg:
+                extra = self._one_city(a, b)
+                if extra:
+                    items.append(extra[0])
+                    expl.append(extra[1])
         elif selection and rel == "is":                          # logbook 237: premise selection (opt-in; closed
             idx, stats = self.lab.select_idx(a, b, self.premise_budget)    # questions only, open ones never pass it)
             items = [self.lab.items[i] for i in idx]
@@ -345,6 +351,20 @@ class LivingMemory:
                 out["unknown_reason"] = "resource_limit"             # logbook 249 (S0): not a logical unknown
             out["support_items"] = sorted({i for k in used for i in expl[k]})    # logbook 238 (C3): exact premises
         return out
+
+    def _one_city(self, person: str, city: str):
+        """Logbook 273 (opt-in): one city at a time (n°82, n°123) on the grammar path. When the stored events give the
+        person a current told residence elsewhere and nothing is stored about this person and this city, the item
+        not live(person, city), explained by the current residence's told fact. Read from the stored events (no
+        retrieval, so no activation changes). None otherwise."""
+        evs = [e for e in self.lab.epi.events.values()
+               if (e.metadata or {}).get("relation") == "live" and (e.metadata or {}).get("subject") == person]
+        if any(e.metadata.get("value") == city for e in evs):
+            return None
+        cur = [e for e in evs if not e.metadata.get("derived") and not e.metadata.get("superseded_by")]
+        if not cur:
+            return None
+        return ("fact", f"not live({person},{city})"), self.lab.event_items(cur[-1])
 
     # ---- open questions (logbook 135, track Q): grammar reader, canonical wording
     def _decide_items(self, items: list, expl: list, g0: str) -> dict:
