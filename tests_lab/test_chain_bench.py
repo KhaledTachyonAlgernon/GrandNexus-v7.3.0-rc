@@ -76,5 +76,12 @@ check("sign test: 4-0 is not", cb.sign(4, 0)["p_one_sided_first_better"] > 0.05)
 bad = copy.deepcopy(data)
 bad["stories"][0]["sentences"][0]["person"] = "Nobody"
 check("a person not written in the sentence is refused", any("person" in p for p in cb.validate(bad, dev=True)))
+import chain_w2 as w2  # noqa: E402
+check("W' parser: markdown stars and a reasoning line before UNKNOWN",
+      w2.classify("**CITY:** Porto | **CITES:** d1s1", S["D1"]) == ("city", "porto", ["d1s1"])
+      and w2.classify("thinking\nUNKNOWN", S["D1"])[0] == "unknown" and w2.classify("Porto", S["D1"])[0] == "unparsable")
+check("W' bounds: n°292's W counts do not establish Q2 (CH asserted 1 > 0)",
+      w2.bound_tests({"n": 40, "right": 23, "asserted_wrong": 0, "abstained_wrong": 17, "right_bad_support": 0})
+      ["Q2_established_worst_case"] is False)
 print("ALL OK" if ok else "FAIL some check")
 sys.exit(0 if ok else 1)

@@ -50,3 +50,16 @@ files.download(f"tests_lab/resultats/chain/chain_{SHA}.json")
 ```
 
 Only the aggregates file comes back (no sentence, no city, no per-item row).
+
+## Cell C: witness W' with the set's conventions (logbook 293; Khaled's go 21:15 UTC; 12 + 40 calls, ~$0.11)
+
+Run cell 0 again (it fetches the branch head), keep `/content/chain_v1.json`, then:
+
+```python
+for args in (["--dev", "--run", "--max-usd", "0.10"],
+             ["--set", "/content/chain_v1.json", "--run", "--expect-sha", "8793321152ccddcf", "--max-usd", "0.30"]):
+    r = subprocess.run(["python", "-W", "ignore", "tools/chain_w2.py", *args], env=env, capture_output=True, text=True)
+    print(r.stdout[-4000:], r.stderr[-1500:])
+from google.colab import files
+files.download("tests_lab/resultats/chain/chain_w2_8793321152ccddcf.json")
+```
