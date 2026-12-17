@@ -148,6 +148,13 @@ def main(argv=None) -> dict:
     readers.update({k: CL.READERS[k](train) for k in ("L", "D", "V", "G", "A")})
     res = {"logbook": 278, "sha": sha, "params_sha": params["sha"], "na_params_sha": nap["sha"], "counts": counts, **evaluate(items, readers)}
     res["criteria"] = criteria(res)
+    import subprocess
+    import transformers
+    try:
+        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    except OSError:
+        commit = None
+    res["run_env"] = {"commit": commit, "transformers": transformers.__version__}      # logbook 280: was missing
     sc.path.unlink(missing_ok=True)
     out.write_text(json.dumps(res, indent=1), encoding="utf-8")
     for setting in ("entities_given", "end_to_end"):
