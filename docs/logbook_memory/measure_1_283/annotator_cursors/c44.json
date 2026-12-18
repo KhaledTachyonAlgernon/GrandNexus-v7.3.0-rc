@@ -1,0 +1,120 @@
+[
+ {
+  "id": "c44.1",
+  "entry": 44,
+  "op": "ASSERT",
+  "object": "deliberation/tested",
+  "value": "yes",
+  "kind": "lifecycle",
+  "links": [
+   {
+    "rel": "on_set",
+    "to": "c43.6"
+   }
+  ],
+  "evidence": "Deliberation beats a single reading on unseen items (60 FOLIO items never looked at, sha fdbe4c48639e69a0)"
+ },
+ {
+  "id": "c44.2",
+  "entry": 44,
+  "op": "ASSERT",
+  "object": "folio60/scores",
+  "value": "single 34/60 = 56.7%, 0 false yes, 0 invention, 39 unknown (24 wrong); vote 34, conf vote 34, adaptive 34, reflective 34, unanimity 33, random 35; Claude alone 50/60 = 83.3%, 3 false yes, 3 inventions",
+  "kind": "result",
+  "links": [
+   {
+    "rel": "tests",
+    "to": "c43.1"
+   }
+  ],
+  "evidence": "single (current system, strict) 34/60 = 56.7%, 0 false yes, 0 invention, 39 \"unknown\" (24 of them wrong); vote 34, confidence vote 34, adaptive 34, reflective 34, unanimity 33, random 35; Claude alone 50/60 = 83.3%, 3 false yes, 3 inventions"
+ },
+ {
+  "id": "c44.3",
+  "entry": 44,
+  "op": "ASSERT",
+  "object": "folio60/reading_agreement",
+  "value": "unanimous on 56/60, first two agreed 57/60; 4 divergent items resolved as unknown",
+  "kind": "result",
+  "evidence": "Readings were unanimous on 56/60 items and the first two agreed on 57/60"
+ },
+ {
+  "id": "c44.4",
+  "entry": 44,
+  "op": "CORRECT",
+  "object": "pipeline/bottleneck_folio",
+  "value": "variance is NOT the bottleneck on unseen items; gap is in the core language (disjunctions cannot be expressed)",
+  "kind": "result",
+  "target": "c42.5",
+  "links": [
+   {
+    "rel": "because",
+    "to": "c44.3"
+   }
+  ],
+  "evidence": "variance is NOT the bottleneck on unseen items"
+ },
+ {
+  "id": "c44.5",
+  "entry": 44,
+  "op": "ASSERT",
+  "object": "folio60/cost",
+  "value": "368 calls, 857k tokens",
+  "kind": "info",
+  "evidence": "Cost 368 calls, 857k tokens"
+ },
+ {
+  "id": "c44.6",
+  "entry": 44,
+  "op": "ASSERT",
+  "object": "folio60/cannot_express",
+  "value": "60 cannot express over 180 readings; 13 of 24 wrong unknown had at least one; unexpressible sentences are disjunctions",
+  "kind": "result",
+  "evidence": "60 \"cannot express\" over 180 readings; 13 of the 24 wrong \"unknown\" had at least one; the unexpressible sentences (read on the SEEN set only) are disjunctions"
+ },
+ {
+  "id": "c44.7",
+  "entry": 44,
+  "op": "CHANGE",
+  "object": "deliberation/hypothesis",
+  "value": "NO: rejected cleanly (criteria fixed in n43)",
+  "kind": "decision",
+  "target": "c43.1",
+  "links": [
+   {
+    "rel": "because",
+    "to": "c44.2"
+   },
+   {
+    "rel": "applies",
+    "to": "c43.7"
+   }
+  ],
+  "evidence": "hypothesis rejected cleanly (criteria fixed in n°43)"
+ },
+ {
+  "id": "c44.8",
+  "entry": 44,
+  "op": "ASSERT",
+  "object": "core_language/gap",
+  "value": "gap is in the core language, not in the reading (Khaled's reading was right)",
+  "kind": "lesson",
+  "actor": "Khaled",
+  "links": [
+   {
+    "rel": "because",
+    "to": "c44.6"
+   }
+  ],
+  "evidence": "Khaled's reading was right: the gap is in the core language, not in the reading"
+ },
+ {
+  "id": "c44.9",
+  "entry": 44,
+  "op": "ASSERT",
+  "object": "deliberation/harness",
+  "value": "keep the harness (measured reading stability: 93% unanimity)",
+  "kind": "decision",
+  "evidence": "Keep the harness (it measured reading stability: 93% unanimity)"
+ }
+]

@@ -1,0 +1,6 @@
+[
+{"id":"c3.1","entry":3,"op":"ASSERT","object":"pyflakes/finds_real_bugs","value":"pyflakes also finds real bugs","kind":"hypothesis","evidence":"pyflakes also finds real bugs"},
+{"id":"c3.2","entry":3,"op":"ASSERT","object":"bugs/clustering_loop","value":"clustering loop never progressed; fixed R11","kind":"result","links":[{"rel":"tests","to":"c3.1"}],"evidence":"a clustering loop that never progressed"},
+{"id":"c3.3","entry":3,"op":"ASSERT","object":"bugs/errorrecovery_dead_stop","value":"ErrorRecovery stop in dead code; fixed R11","kind":"result","links":[{"rel":"tests","to":"c3.1"}],"evidence":"an ErrorRecovery stop in dead code) → fixed (R11)"},
+{"id":"c3.4","entry":3,"op":"CONFIRM","object":"pyflakes/in_loop","value":"keep pyflakes in the loop","kind":"decision","target":"c2.3","links":[{"rel":"because","to":"c3.2"}],"evidence":"same"}
+]

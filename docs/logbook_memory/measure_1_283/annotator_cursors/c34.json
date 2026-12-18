@@ -1,0 +1,9 @@
+[
+{"id":"c34.1","entry":34,"op":"ASSERT","object":"v6.8.0/recovers_dev5_time","value":"v6.8.0 recovers DEV #5 and stabilises time (DEV #10) without side effects","kind":"hypothesis","links":[{"rel":"tests","to":"c33.4"}],"evidence":"v6.8.0 recovers DEV #5 and stabilises time (DEV #10) without side effects"},
+{"id":"c34.2","entry":34,"op":"CONFIRM","object":"v6.8.0/offline_tests","value":"offline tests all green in Colab","kind":"result","target":"c33.5","evidence":"offline tests all green in Colab"},
+{"id":"c34.3","entry":34,"op":"CHANGE","object":"bakeoff/scores_labels_v2","value":"v6.8.0: DEV 12/12, every item 3/3","kind":"result","target":"c30.3","links":[{"rel":"tests","to":"c34.1"}],"evidence":"DEV (labels v2) 12/12, every item 3/3"},
+{"id":"c34.4","entry":34,"op":"CONFIRM","object":"temoin_neuf_1/scores","value":"v6.8.0 (seen) 10/10; 0 false yes, 0 rejections","kind":"result","target":"c30.4","evidence":"temoin_neuf_1 (seen) 10/10; 0 false yes, 0 rejections"},
+{"id":"c34.5","entry":34,"op":"ASSERT","object":"temoin_neuf_2/v6.8.0_run","value":"not run: file not found in the new working folder","kind":"result","evidence":"temoin_neuf_2 not run: file not found in the new working folder (/content/dossier_extrait/GrandNexus; git log shows a run named temoin_neuf_v6_7_0)"},
+{"id":"c34.6","entry":34,"op":"ASSERT","object":"need/v6.8.0/temoin_neuf_2_run","value":"open","kind":"need","links":[{"rel":"about","to":"c34.1"}],"evidence":"locate the set by its frozen SHA-256 (051c2467cd0e2d56), run it"},
+{"id":"c34.7","entry":34,"op":"ASSERT","object":"temoin_neuf_3/plan","value":"temoin_neuf_3 with time cases","kind":"protocol","evidence":"then temoin_neuf_3 with time cases"}
+]

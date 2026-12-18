@@ -1,0 +1,6 @@
+[
+{"id":"c12.1","entry":12,"op":"ASSERT","object":"nexuscore/runs_together","value":"everything runs together on a started NexusCore","kind":"hypothesis","evidence":"Everything runs together on a started NexusCore"},
+{"id":"c12.2","entry":12,"op":"ASSERT","object":"bugs/message_queue_equal_priority","value":"clock died after 1 tick (TypeError on equal priorities); fixed R24","kind":"result","links":[{"rel":"tests","to":"c12.1"}],"evidence":"BEFORE R24: the clock died after 1 tick (message queue: TypeError on equal priorities)"},
+{"id":"c12.3","entry":12,"op":"ASSERT","object":"nexuscore/live_run","value":"~8,000 messages in 3 s, 13 live modules, 1 error (gymnasium missing)","kind":"result","links":[{"rel":"tests","to":"c12.1"}],"evidence":"AFTER: ~8,000 messages in 3 s, 13 live modules, 1 error only (gymnasium missing)"},
+{"id":"c12.4","entry":12,"op":"ASSERT","object":"nexuscore/plan","value":"fix the addressing and the slow shutdown","kind":"decision","links":[{"rel":"follows","to":"c12.3"}],"evidence":"fix the addressing and the slow shutdown"}
+]

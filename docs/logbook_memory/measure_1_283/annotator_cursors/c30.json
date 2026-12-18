@@ -1,0 +1,8 @@
+[
+{"id":"c30.1","entry":30,"op":"ASSERT","object":"v6.7.0/fixes_format_limits","value":"v6.7.0 fixes the format limits without side effects","kind":"hypothesis","links":[{"rel":"tests","to":"c29.2"}],"evidence":"v6.7.0 (prompt v3, conjunctive rules, corrective round) fixes the format limits without side effects"},
+{"id":"c30.2","entry":30,"op":"CONFIRM","object":"v6.7.0/offline_tests","value":"offline tests 4/4 in Colab","kind":"result","target":"c29.5","evidence":"offline tests 4/4 in Colab"},
+{"id":"c30.3","entry":30,"op":"CHANGE","object":"bakeoff/scores_labels_v2","value":"v6.7.0: 11/12 = before, but #10 now correct, #5 lost (yes -> unknown)","kind":"result","target":"c27.3","links":[{"rel":"tests","to":"c30.1"}],"evidence":"DEV (labels v2) 11/12 = before, but composition changed: #10 (time) now correct, #5 (developers write code) lost (oui -> unknown)"},
+{"id":"c30.4","entry":30,"op":"CHANGE","object":"temoin_neuf_1/scores","value":"v6.7.0 (seen): 8/10 -> 10/10; 0 false yes, every item 3/3, 0 rejections, corrective round never needed","kind":"result","target":"c28.3","links":[{"rel":"tests","to":"c30.1"}],"evidence":"temoin_neuf_1 (seen) 8/10 -> 10/10. 0 false yes, every item 3/3, 0 rejections, corrective round never needed"},
+{"id":"c30.5","entry":30,"op":"ASSERT","object":"temoin_neuf_2/plan","value":"measure temoin_neuf_2 with v6.7.0 frozen","kind":"protocol","evidence":"measure temoin_neuf_2 with v6.7.0 frozen"},
+{"id":"c30.6","entry":30,"op":"ASSERT","object":"bakeoff/dev5_regression","value":"diagnose DEV #5 (regression) and #10 (how time was encoded)","kind":"decision","links":[{"rel":"because","to":"c30.3"}],"evidence":"diagnose DEV #5 (regression) and #10 (how time was encoded)"}
+]

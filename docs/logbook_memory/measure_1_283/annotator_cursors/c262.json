@@ -1,0 +1,66 @@
+[
+ {
+  "id": "c262.1",
+  "entry": 262,
+  "op": "ASSERT",
+  "object": "premise_selection_pr88/merged",
+  "kind": "lifecycle",
+  "value": "yes: PR 88 merged into main on Khaled's explicit go 2026-12-16 13:57 UTC, manual impact review only",
+  "actor": "Khaled",
+  "evidence": "PR 88 merged into main on Khaled's explicit go, with the MANUAL impact review only"
+ },
+ {
+  "id": "c262.2",
+  "entry": 262,
+  "op": "REVOKE",
+  "object": "premise_selection_pr88/merge_activation",
+  "kind": "norm",
+  "value": "merge allowed and done on Khaled's explicit go; defaults unchanged (no activation)",
+  "target": "c254.2",
+  "scope": [
+   "PR 88 merge"
+  ],
+  "actor": "Khaled",
+  "evidence": "PR 88 merged into main on Khaled's explicit go"
+ },
+ {
+  "id": "c262.3",
+  "entry": 262,
+  "op": "CHANGE",
+  "object": "need/premise_selection_safety_fix/graphify_review",
+  "kind": "need",
+  "value": "met by substitution: automatic Graphify review on current commit NOT run (quota back on 1 January); Khaled accepted the manual review in its place for this experimental merge",
+  "actor": "Khaled",
+  "target": "c261.6",
+  "evidence": "The automatic Graphify review on the current commit was NOT run (quota back on 1 January); Khaled accepted the manual review in its place for this experimental merge."
+ },
+ {
+  "id": "c262.5",
+  "entry": 262,
+  "op": "CONFIRM",
+  "object": "premise_selection/activated",
+  "kind": "lifecycle",
+  "value": "no: after merge LivingMemory.premise_selection = False (OFF), premise_rebuild = per_write",
+  "target": "c261.4",
+  "evidence": "Defaults unchanged after merge: LivingMemory.premise_selection = False (OFF), premise_rebuild = \"per_write\"."
+ },
+ {
+  "id": "c262.6",
+  "entry": 262,
+  "op": "ASSERT",
+  "object": "premise_rebuild_grouped/activated",
+  "kind": "lifecycle",
+  "value": "no: default premise_rebuild = per_write after merge",
+  "evidence": "premise_rebuild = \"per_write\""
+ },
+ {
+  "id": "c262.7",
+  "entry": 262,
+  "op": "CONFIRM",
+  "object": "project/next",
+  "kind": "decision",
+  "value": "next task from Khaled",
+  "target": "c261.8",
+  "evidence": "Next task from Khaled"
+ }
+]

@@ -1,0 +1,8 @@
+[
+{"id":"c262.1","entry":262,"op":"CHANGE","object":"pr88/merged","target":"c261.8","value":"yes (merged into main on Khaled's explicit go, manual review only)","kind":"lifecycle","actor":"Khaled","evidence":"PR 88 merged into main on Khaled's explicit go, with the MANUAL impact review only"},
+{"id":"c262.2","entry":262,"op":"CHANGE","object":"need/pr88_merge/graphify_review","target":"c261.7","value":"not met; automatic review not run (quota back on 1 January); manual review accepted by Khaled in its place","kind":"need","actor":"Khaled","evidence":"The automatic Graphify review on the current commit was NOT run (quota back on 1 January); Khaled accepted the manual review in its place for this experimental merge."},
+{"id":"c262.3","entry":262,"op":"CONFIRM","object":"premise_selection/activated","target":"c242.8","value":"no (default False after merge)","kind":"lifecycle","evidence":"LivingMemory.premise_selection = False (OFF)"},
+{"id":"c262.4","entry":262,"op":"CONFIRM","object":"grouped_rebuild/activated","target":"c261.3","value":"no (default per_write after merge)","kind":"lifecycle","evidence":"premise_rebuild = \"per_write\""},
+{"id":"c262.5","entry":262,"op":"ASSERT","object":"grouped_rebuild/merged","value":"yes (with PR 88)","kind":"lifecycle","evidence":"**Merged (manual review only)**"},
+{"id":"c262.6","entry":262,"op":"ASSERT","object":"targeted_fix/merged","value":"yes (with PR 88)","kind":"lifecycle","evidence":"**Merged (manual review only)**"}
+]

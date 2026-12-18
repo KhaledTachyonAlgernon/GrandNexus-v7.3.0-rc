@@ -1,0 +1,6 @@
+[
+{"id":"c16.1","entry":16,"op":"ASSERT","object":"deps/heavy_wall","value":"heavy dependencies are a wall","kind":"hypothesis","evidence":"Heavy dependencies are a wall"},
+{"id":"c16.2","entry":16,"op":"ASSERT","object":"deps/importable_modules","value":"pip only (level 1): 91 -> 99 importable modules","kind":"result","links":[{"rel":"tests","to":"c16.1"}],"evidence":"pip only (level 1): 91 → 99 importable modules"},
+{"id":"c16.3","entry":16,"op":"ASSERT","object":"deps/servers","value":"Redis/MongoDB are servers (connection refused / blocking); EvolutionManager requires KernelBridge","kind":"result","links":[{"rel":"tests","to":"c16.1"}],"evidence":"But Redis/MongoDB are servers (connection refused / blocking); EvolutionManager requires KernelBridge"},
+{"id":"c16.4","entry":16,"op":"ASSERT","object":"deps/level","value":"level 1 (pip) now; servers when an experiment needs them","kind":"decision","links":[{"rel":"because","to":"c16.3"}],"evidence":"level 1 now, servers when an experiment needs them"}
+]

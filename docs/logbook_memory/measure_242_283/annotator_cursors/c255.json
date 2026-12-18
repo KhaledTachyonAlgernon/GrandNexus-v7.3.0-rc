@@ -1,0 +1,8 @@
+[
+{"id":"c255.1","entry":255,"op":"ASSERT","object":"grouped_rebuild/freeze","value":"code and bench frozen at 84f76e6; addition: pure-literal elimination before the trivial filter (decided before any trial-size run)","kind":"protocol","evidence":"the final check applies a pure-literal elimination (satisfiability-preserving) to each part before the trivial filter"},
+{"id":"c255.2","entry":255,"op":"ASSERT","object":"grouped_rebuild/tested","value":"yes (unit/correctness): test_step3_grouped 35/35, G5 byte-identical trace, G6 non-regression PASS; trial-size run not yet","kind":"lifecycle","links":[{"rel":"tests","to":"c254.4"}],"evidence":"tests_lab/test_step3_grouped.py 35/35"},
+{"id":"c255.3","entry":255,"op":"ASSERT","object":"grouped_rebuild/g5","value":"grouped vs per_write trace byte-identical; 6,907/6,907 check_answer","kind":"result","evidence":"grouped vs per_write: byte-identical (sha 12ca88706d, 6,907/6,907 check_answer pass)"},
+{"id":"c255.4","entry":255,"op":"ASSERT","object":"engine/non_horn_incompleteness","value":"engine does not derive every consequence on non-Horn NX rules; stays the reference; no change","kind":"lesson","evidence":"on non-Horn NX rules ('not b(X) => c(X)') the engine does not derive every consequence"},
+{"id":"c255.5","entry":255,"op":"ASSERT","object":"grouped_rebuild/bench_check","value":"first CHECK FAIL (unattributed 1.36%), labelled index_structures, then CHECK PASS","kind":"result","evidence":"first attempt CHECK FAIL (grouped F profile unattributed 1.36%"},
+{"id":"c255.6","entry":255,"op":"CHANGE","object":"step3/status","target":"c254.7","value":"built, tested, frozen at 84f76e6; not run; run once","kind":"decision","evidence":"| Not run | Run once |"}
+]

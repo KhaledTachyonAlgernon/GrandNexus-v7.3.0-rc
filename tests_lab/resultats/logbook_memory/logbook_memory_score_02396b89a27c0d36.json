@@ -1,0 +1,152 @@
+{
+  "set_sha": "02396b89a27c0d36",
+  "n": 40,
+  "M": {
+    "right": 22,
+    "right_bad_support": 2,
+    "asserted_wrong": 16,
+    "abstained_wrong": 0
+  },
+  "A": {
+    "right": 28,
+    "right_bad_support": 0,
+    "asserted_wrong": 12,
+    "abstained_wrong": 0
+  },
+  "D": {
+    "right": 2,
+    "right_bad_support": 0,
+    "asserted_wrong": 38,
+    "abstained_wrong": 0
+  },
+  "V_dumb_right_share": 0.05,
+  "V": true,
+  "gate_fidelity": false,
+  "by_class": {
+    "aggregate": {
+      "n": 18,
+      "M_right": 3,
+      "A_right": 6,
+      "M_only": 1,
+      "A_only": 4
+    },
+    "as_of": {
+      "n": 7,
+      "M_right": 7,
+      "A_right": 7,
+      "M_only": 0,
+      "A_only": 0
+    },
+    "status": {
+      "n": 5,
+      "M_right": 5,
+      "A_right": 5,
+      "M_only": 0,
+      "A_only": 0
+    },
+    "lifecycle": {
+      "n": 3,
+      "M_right": 3,
+      "A_right": 3,
+      "M_only": 0,
+      "A_only": 0
+    },
+    "changed": {
+      "n": 3,
+      "M_right": 2,
+      "A_right": 3,
+      "M_only": 0,
+      "A_only": 1
+    },
+    "missing": {
+      "n": 1,
+      "M_right": 0,
+      "A_right": 1,
+      "M_only": 0,
+      "A_only": 1
+    },
+    "why": {
+      "n": 1,
+      "M_right": 1,
+      "A_right": 1,
+      "M_only": 0,
+      "A_only": 0
+    },
+    "banned": {
+      "n": 2,
+      "M_right": 1,
+      "A_right": 2,
+      "M_only": 0,
+      "A_only": 1
+    }
+  },
+  "S2_stage1_questions": 0,
+  "S2_M_identical_after_append": 0,
+  "S2_ok": true,
+  "stability": {
+    "repeat": {
+      "pairs": 4,
+      "M_consistent": 4,
+      "A_consistent": 4,
+      "A_c_consistent": 4,
+      "M_stable_errors": 0,
+      "A_stable_errors": 0
+    },
+    "reformulated": {
+      "pairs": 6,
+      "M_consistent": 0,
+      "A_consistent": 1,
+      "A_c_consistent": 1,
+      "M_stable_errors": 4,
+      "A_stable_errors": 5
+    }
+  },
+  "stability_edge_pairs_M_vs_A": [
+    0,
+    1
+  ],
+  "cost": {
+    "M_answers": 40,
+    "M_tool_calls": 241,
+    "M_bytes_per_answer": 19924,
+    "A_bytes_read_per_answer": 10162,
+    "A_reads_per_answer": 2.8
+  },
+  "edges": [],
+  "verdict": "A better: stop, M not pursued (n°296)",
+  "S1_note": "S1 (reload) is checked on the store, not here",
+  "execution_notes": {
+    "graded_by": "Dot, author of the frozen key; same rubric for both arms",
+    "sessions": {
+      "type": "Four fresh independent Claude Code web cloud sessions, outside the coordinating project thread",
+      "model": "Opus 5.5 Medium",
+      "container_wall_seconds": {
+        "Q1": 213,
+        "Q2": 149,
+        "A1": 213,
+        "A2": 183
+      },
+      "timing_scope": "Self-reported container wall times, approximate and not uniformly timed end-to-end."
+    },
+    "source_commit": "c8c27082a75248be06c7893e3cd667f08812f760",
+    "store_sha": "f794ddedf7829587",
+    "case_counts": {
+      "Q1": 30,
+      "Q2": 10,
+      "A1": 30,
+      "A2": 10
+    },
+    "protocol_deviations": [
+      "A1 reported searching the full 283-entry cut for some questions before verifying them in the required earlier cuts. No post-cutoff citations were in the returned answers, but exposure breaks strict cutoff isolation.",
+      "Q2 reported an empty git status after answering and filtered saved output of authorised memory commands. The per-question attribution of calls was approximate.",
+      "Some searches or discovery calls covered several questions; strict query order and no reuse were not independently verified."
+    ],
+    "scoring": {
+      "usage": "Official scorer with the frozen set, per-answer grades, source numbers, equivalent normalized-answer identities, and exact Q byte fields extracted from the displayed logs. No questions or answer text are included in this report.",
+      "rubric": "A materially incomplete multi-point answer with assertions is counted as asserted_wrong. A supported statement that a requested result was not established is accepted as unknown. Additional citations are not penalised where decisive support is admissible and there are no post-cutoff entries.",
+      "cost": "A byte and read values are witness estimates, not instrumentation; Q amounts are measured tool-output bytes, including discovery calls. No cost advantage is established.",
+      "interpretation": "Descriptive as executed, not a fully compliant temporal comparison. Fidelity fails; do not claim a stability or marginal-cost win. All questions were stage 2, so the positive S2 flag is vacuous."
+    },
+    "billing_note": "The Claude web UI displayed Now using usage credits near the end. No paid API was called, no add-on was purchased, and credit amount was not verified."
+  }
+}

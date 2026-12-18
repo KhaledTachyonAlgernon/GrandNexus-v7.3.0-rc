@@ -1,0 +1,6 @@
+[
+{"id":"c282.1","entry":282,"op":"ASSERT","object":"llm_reader_h4/cell_a_execution","kind":"result","value":"cell A run by Khaled on Colab 2026-12-17 15:11 UTC at 5dc6df2, --dev --max-usd 0.40: 24 sentences, 48 calls, $0.1138 (estimate ~$0.15), 0 failed R1 reading","actor":"Khaled","evidence":"24 sentences, 48 calls, $0.1138 (estimate ~$0.15, stop $0.40 not reached), 0 failed R1 reading"},
+{"id":"c282.2","entry":282,"op":"ASSERT","object":"llm_reader_h4/cell_a_results","kind":"result","value":"R1 class level 23/24, 1 abstention, 0 asserted, 0 false residence; R2 23/24, 1 abstention (KEEP 3/4), 0 asserted, 0 false residence, 0 C1 violation; adapter behaves as written","evidence":"**R1** (production reader, class level) 23/24, 1 abstention (CURRENT 15/16; PAST 4/4; NONE 4/4), 0 asserted, 0 false residence."},
+{"id":"c282.3","entry":282,"op":"ASSERT","object":"llm_reader_h4/cell_a_scope","kind":"lesson","value":"dev in-sample for the author of the conventions: plumbing check, not evidence for the n°281 decision rule","evidence":"Dev is in-sample for the author of the conventions, so this is a plumbing check, not evidence for the n°281 decision rule."},
+{"id":"c282.4","entry":282,"op":"CHANGE","object":"llm_reader_h4/status","kind":"decision","value":"cell A passes: go for cell B (n°283)","target":"c281.6","evidence":"**Cell A passes**: go for cell B"}
+]
