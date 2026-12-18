@@ -1,0 +1,64 @@
+[
+ {
+  "id": "c268.1",
+  "entry": 268,
+  "op": "ASSERT",
+  "object": "construction_step1/tested",
+  "kind": "lifecycle",
+  "value": "yes: seed 97 measured once at a6c8aea, data sha 9eaa78518b8b5af2, offline, 0 API call, no deviation",
+  "evidence": "`python -W ignore tools/construction_lab.py --seed 97 --measure` at a6c8aea (uncommitted: none), data sha 9eaa78518b8b5af2"
+ },
+ {
+  "id": "c268.2",
+  "entry": 268,
+  "op": "ASSERT",
+  "object": "construction_step1/scores",
+  "kind": "result",
+  "value": "train L, D 332/332; H1 L, D, V all abstain, G 72/116 with 44 asserted; H2 L 84/88, 4 abstained, 0 asserted; D 0/88; V 76/88 with 12 asserted; G 64/88 with 24 asserted; residence families L 20/24 0 asserted vs V 12 right 12 asserted",
+  "evidence": "**H2 (unseen combinations):** L **84 / 88, 4 abstained, 0 asserted**"
+ },
+ {
+  "id": "c268.3",
+  "entry": 268,
+  "op": "ASSERT",
+  "object": "construction_step1/criteria_result",
+  "kind": "result",
+  "value": "C1 PASS, C2 PASS, C3 PASS (L vs D 21-0-1, p = 9.5e-07); L vs V 2-0-20, p = 0.5: 'beyond verb + modifier' NOT established",
+  "evidence": "**C1 PASS, C2 PASS (L 0 <= D 0 on H1 and H2), C3 PASS: families L vs D 21-0-1, p = 9.5e-07.** L vs V by family 2-0-20, p = 0.5: 'beyond verb + modifier' NOT established.",
+  "links": [
+   {
+    "rel": "tests",
+    "to": "c266.5"
+   }
+  ]
+ },
+ {
+  "id": "c268.4",
+  "entry": 268,
+  "op": "ASSERT",
+  "object": "construction_learning/hypothesis",
+  "kind": "result",
+  "value": "learned constructions RETAINED as a sandbox result: read unseen combinations of seen words with 0 asserted error; limits: synthetic generator by Claude, C3 vs D easy by construction, vs V equal right share (not established), difference in safety (0 vs 12 asserted) on 6 residence families only (descriptive)",
+  "evidence": "**Verdict of n\u00b0266: learned constructions RETAINED as a sandbox result** (C1, C2, C3 pass)"
+ },
+ {
+  "id": "c268.5",
+  "entry": 268,
+  "op": "CHANGE",
+  "object": "seeds/registry",
+  "kind": "info",
+  "value": "seed 97 USED (construction learning step 1 measurement, n\u00b0268)",
+  "evidence": "Seed 97 USED",
+  "target": "c212.6"
+ },
+ {
+  "id": "c268.6",
+  "entry": 268,
+  "op": "CHANGE",
+  "object": "construction_learning/status",
+  "kind": "decision",
+  "value": "step 1 measured once on seed 97; constructions retained as sandbox result",
+  "target": "c267.8",
+  "evidence": "learned constructions RETAINED as a sandbox result"
+ }
+]

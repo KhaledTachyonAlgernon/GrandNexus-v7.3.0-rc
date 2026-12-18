@@ -1,0 +1,8 @@
+[
+{"id":"c17.1","entry":17,"op":"ASSERT","object":"pathway_a/unseen_sentences","value":"pathway reasons on never-seen sentences (Khaled's set, 10 items)","kind":"hypothesis","links":[{"rel":"follows","to":"c15.6"}],"evidence":"The pathway reasons on sentences it has never seen (Khaled's set, 10 items)"},
+{"id":"c17.2","entry":17,"op":"ASSERT","object":"pathway_a/k1","value":"FAILED: 4/10 = always-unknown (4/10)","kind":"result","links":[{"rel":"tests","to":"c17.1"}],"evidence":"**4/10 = always-unknown (4/10)** → K1 FAILED"},
+{"id":"c17.3","entry":17,"op":"ASSERT","object":"pathway_a/k2","value":"PASSED: 0 false yes","kind":"result","links":[{"rel":"tests","to":"c17.1"}],"evidence":"0 false \"yes\" → K2 PASSED"},
+{"id":"c17.4","entry":17,"op":"ASSERT","object":"pathway_a/success_origin","value":"2 of 4 successes from failed parse, 2 from real mechanism (existential, no affirmation of consequent)","kind":"result","links":[{"rel":"about","to":"c17.2"}],"evidence":"Of the 4 successes, 2 come from a failed parse (#1, #6), 2 from a real mechanism (#3 existential, #9 no affirmation of the consequent)"},
+{"id":"c17.5","entry":17,"op":"ASSERT","object":"pathway_a/missing_capabilities","value":"missing capabilities identified","kind":"decision","links":[{"rel":"because","to":"c17.2"}],"evidence":"missing capabilities identified"},
+{"id":"c17.6","entry":17,"op":"ASSERT","object":"need/pathway_a_unseen/new_control_set","value":"open","kind":"need","links":[{"rel":"about","to":"c17.1"}],"evidence":"new control set required after repair"}
+]

@@ -1,0 +1,5 @@
+[
+{"id":"c5.1","entry":5,"op":"ASSERT","object":"graph/shared","value":"semantic memory and graph manager share one graph","kind":"hypothesis","links":[{"rel":"about","to":"c4.3"}],"evidence":"Semantic memory and the graph manager share one graph"},
+{"id":"c5.2","entry":5,"op":"ASSERT","object":"graph/count","value":"NO: 2 separate graphs -> 1 graph shared by 7 modules (R13)","kind":"result","links":[{"rel":"tests","to":"c5.1"}],"evidence":"NO: 2 separate graphs → 1 graph shared by 7 modules (R13)"},
+{"id":"c5.3","entry":5,"op":"ASSERT","object":"graph/decision","value":"ok","kind":"decision","links":[{"rel":"follows","to":"c5.2"}],"evidence":"| ok |"}
+]

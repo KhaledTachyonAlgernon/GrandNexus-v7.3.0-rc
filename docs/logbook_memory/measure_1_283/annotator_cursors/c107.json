@@ -1,0 +1,5 @@
+[
+{"id":"c107.1","entry":107,"op":"ASSERT","object":"living_profile_lazy/build","value":"LivingMemory keeps two memories as properties built on first use (lab, mem); after boot neither networkx nor numpy imported; logic unchanged","kind":"result","evidence":"`LivingMemory` keeps its two memories as properties built on first use (`lab`, `mem`); after boot(profile=\"living\") neither networkx nor numpy is imported"},
+{"id":"c107.2","entry":107,"op":"ASSERT","object":"living_profile_lazy/cloud_check","value":"cloud: 22/22 ALL OK; five PASS, living boot 0.05 s lab and live (0.21/0.16 before), 20 modules (24 before), first tell 0.11 s; not the criterion","kind":"result","evidence":"This is not the criterion: L'3 is the run on Khaled's PC"},
+{"id":"c107.3","entry":107,"op":"ASSERT","object":"need/living_profile_lazy/khaled_pc_run","value":"open","kind":"need","evidence":"Khaled runs on his PC, after the merge: `python -W ignore tools/boot_profiles.py`"}
+]

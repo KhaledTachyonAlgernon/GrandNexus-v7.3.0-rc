@@ -1,0 +1,5 @@
+[
+{"id":"c8.1","entry":8,"op":"ASSERT","object":"reasoner/premises_received","value":"reasoner does not receive the premises","kind":"hypothesis","links":[{"rel":"about","to":"c7.3"}],"evidence":"The reasoner does not receive the premises"},
+{"id":"c8.2","entry":8,"op":"ASSERT","object":"bugs/reason_context_key","value":"reason() stored context under a key strategies never read; fixed R14","kind":"result","links":[{"rel":"tests","to":"c8.1"}],"evidence":"reason() stored the context under a key the strategies never read → fixed (R14)"},
+{"id":"c8.3","entry":8,"op":"ASSERT","object":"extractor/plan","value":"wire the extractor","kind":"decision","links":[{"rel":"follows","to":"c8.2"}],"evidence":"wire the extractor"}
+]

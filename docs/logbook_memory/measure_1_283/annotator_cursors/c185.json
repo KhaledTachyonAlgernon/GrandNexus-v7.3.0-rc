@@ -1,0 +1,8 @@
+[
+{"id":"c185.1","entry":185,"op":"ASSERT","object":"pronoun_trial/tested","value":"yes (development check, run once)","kind":"lifecycle","evidence":"`tools/pronoun_trial.py --run --expect-sha 0151d4766feef4c0`, once"},
+{"id":"c185.2","entry":185,"op":"ASSERT","object":"pronoun_trial/execution","value":"as executed: Khaled's Dell, his go 20:56 UTC, branch 18a8e68, sha 0151d4766feef4c0; 13 calls, $0.0719","kind":"protocol","links":[{"rel":"applies","to":"c184.3"}],"evidence":"13 calls, $0.0719"},
+{"id":"c185.3","entry":185,"op":"ASSERT","object":"pronoun_trial/results","value":"one candidate: after5 2 right 1 abstention, after6 3/3; two candidates: after5 1 right 2 asserted (guess), after6 3/3 right (no statement)","kind":"result","evidence":"after6 3/3 right (no statement, '# cannot express', P6 naming both candidates)"},
+{"id":"c185.4","entry":185,"op":"ASSERT","object":"pronoun_trial/criteria_result","value":"n°184 rule met: ontology 6 becomes the candidate default","kind":"decision","links":[{"rel":"tests","to":"c184.4"}],"evidence":"By the n°184 rule, ontology 6 becomes the candidate default."},
+{"id":"c185.5","entry":185,"op":"ASSERT","object":"pronoun_trial/limits","value":"6 dev cases written with the repair; pronoun clause of ontology 6 not measured on held-out stories","kind":"info","evidence":"the clause itself not measured on held-out stories"},
+{"id":"c185.6","entry":185,"op":"CHANGE","object":"reader_holdout/status","value":"ontology 6 candidate default (dev); next Khaled: default activation of repair 2 / ontology 6 for the LLM reader","kind":"decision","target":"c183.7","evidence":"Khaled: default activation (repair 2 / ontology 6 for the LLM reader)"}
+]

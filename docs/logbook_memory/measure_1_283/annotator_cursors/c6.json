@@ -1,0 +1,5 @@
+[
+{"id":"c6.1","entry":6,"op":"ASSERT","object":"perception/input_type","value":"perception recognises the input type","kind":"hypothesis","evidence":"Perception recognises the input type"},
+{"id":"c6.2","entry":6,"op":"ASSERT","object":"perception/accuracy","value":"5/8; maths and import classified as TEXT (tied scores, TEXT wins by order)","kind":"result","links":[{"rel":"tests","to":"c6.1"}],"evidence":"5/8: maths and `import` classified as TEXT (tied scores, TEXT wins by order)"},
+{"id":"c6.3","entry":6,"op":"ASSERT","object":"perception/plan","value":"calibrate (laboratory mode)","kind":"decision","links":[{"rel":"because","to":"c6.2"}],"evidence":"calibrate (laboratory mode)"}
+]

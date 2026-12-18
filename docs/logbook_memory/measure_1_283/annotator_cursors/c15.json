@@ -1,0 +1,8 @@
+[
+{"id":"c15.1","entry":15,"op":"ASSERT","object":"extractor/generalises","value":"extractor generalises beyond its grammar","kind":"hypothesis","links":[{"rel":"follows","to":"c9.4"}],"evidence":"The extractor generalises beyond its grammar"},
+{"id":"c15.2","entry":15,"op":"CHANGE","object":"pathway_a/score_out_grammar","value":"dev 0/5 -> 5/5","kind":"result","target":"c9.3","links":[{"rel":"tests","to":"c15.1"}],"evidence":"dev 0/5 → 5/5"},
+{"id":"c15.3","entry":15,"op":"CONFIRM","object":"pathway_a/score_in_grammar","value":"regression 12/12 kept","kind":"result","target":"c9.2","evidence":"regression 12/12 kept"},
+{"id":"c15.4","entry":15,"op":"ASSERT","object":"extractor/control_set","value":"frozen before tuning (commit d5d2894): 6/7 vs 4/7 always-yes, 1.7/7 random; only failure feminine morphology","kind":"result","links":[{"rel":"tests","to":"c15.1"}],"evidence":"control set frozen BEFORE tuning (commit d5d2894): 6/7 vs 4/7 always-yes, 1.7/7 random; only failure = feminine \"végétarienne\""},
+{"id":"c15.5","entry":15,"op":"CHANGE","object":"extractor/plan","value":"feminine morphology","kind":"decision","target":"c9.4","links":[{"rel":"because","to":"c15.4"}],"evidence":"feminine morphology"},
+{"id":"c15.6","entry":15,"op":"ASSERT","object":"extractor/next_control_set_author","value":"next control set written by Khaled","kind":"protocol","actor":"Khaled","evidence":"next control set written by Khaled"}
+]

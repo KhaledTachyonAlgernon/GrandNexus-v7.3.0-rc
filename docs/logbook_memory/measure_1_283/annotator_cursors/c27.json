@@ -1,0 +1,7 @@
+[
+{"id":"c27.1","entry":27,"op":"ASSERT","object":"bakeoff/item1_label","value":"yes","kind":"decision","links":[{"rel":"about","to":"c22.3"},{"rel":"follows","to":"c26.6"}],"evidence":"Item 1 label: \"yes\""},
+{"id":"c27.2","entry":27,"op":"ASSERT","object":"bakeoff/item1_run","value":"llm/hybrid/llm_direct yes 3/3, grammar unknown","kind":"result","evidence":"llm / hybrid / llm_direct \"yes\" 3/3, grammar \"unknown\""},
+{"id":"c27.3","entry":27,"op":"ASSERT","object":"bakeoff/scores_labels_v2","value":"translator 11/12 with labels v2, 0 false yes; remaining failure #10 (time); NOT a fresh set","kind":"result","links":[{"rel":"about","to":"c27.1"}],"evidence":"With labels v2 the 16/10 set (+ apples, seeds) is 11/12 for the translator, 0 false yes; remaining failure = #10 (time). NB: this run was NOT a fresh test set (seen item)"},
+{"id":"c27.4","entry":27,"op":"ASSERT","object":"need/llm_translator/fresh_set","value":"open","kind":"need","links":[{"rel":"about","to":"c22.1"}],"evidence":"still waiting for a fresh set"},
+{"id":"c27.5","entry":27,"op":"FORBID","object":"system/freeze","value":"system frozen","kind":"norm","scope":["system changes"],"condition":"until a fresh set arrives","links":[{"rel":"because","to":"c27.4"}],"evidence":"system frozen until then"}
+]

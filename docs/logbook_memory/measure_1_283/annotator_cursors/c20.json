@@ -1,0 +1,6 @@
+[
+{"id":"c20.1","entry":20,"op":"ASSERT","object":"llm_translator/anchored_k2","value":"Claude can serve as anchored translator without breaking K2","kind":"hypothesis","links":[{"rel":"follows","to":"c19.5"}],"evidence":"Claude can serve as an anchored translator without breaking K2"},
+{"id":"c20.2","entry":20,"op":"ASSERT","object":"llm_translator/offline_test","value":"fake-SDK pipeline: unquoted premise rejected, knowledge-dependent answers flagged, arithmetic via sympy, hybrid 0 API call when grammar decides","kind":"result","links":[{"rel":"tests","to":"c20.1"}],"evidence":"offline pipeline test with a fake SDK: unquoted premise rejected, knowledge-dependent answers flagged (strict vs with-knowledge), apples -> 3 - 1 + 2 = 4 via sympy, hybrid makes 0 API call when the grammar decides"},
+{"id":"c20.3","entry":20,"op":"ASSERT","object":"need/llm_translator/real_model_scores","value":"open","kind":"need","links":[{"rel":"about","to":"c20.1"}],"evidence":"Real-model scores: pending Khaled's Colab run"},
+{"id":"c20.4","entry":20,"op":"ASSERT","object":"llm_translator/bakeoff_plan","value":"bake-off on a FRESH set written by Khaled","kind":"protocol","actor":"Khaled","evidence":"bake-off on a FRESH set written by Khaled"}
+]

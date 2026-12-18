@@ -1,0 +1,6 @@
+[
+{"id":"c11.1","entry":11,"op":"ASSERT","object":"orchestrator/answers","value":"orchestrator answers questions","kind":"hypothesis","evidence":"The orchestrator answers questions"},
+{"id":"c11.2","entry":11,"op":"ASSERT","object":"orchestrator/score","value":"12/12 after R15-R23, R27; 0 answer from another question","kind":"result","links":[{"rel":"tests","to":"c11.1"}],"evidence":"after R15–R23, R27: 12/12, 0 answer from another question"},
+{"id":"c11.3","entry":11,"op":"ASSERT","object":"orchestrator/latency","value":"~1 s/question (10 iterations x 0.1 s hard-coded)","kind":"result","evidence":"~1 s/question (10 iterations × 0.1 s hard-coded)"},
+{"id":"c11.4","entry":11,"op":"ASSERT","object":"orchestrator/decision","value":"ok","kind":"decision","links":[{"rel":"follows","to":"c11.2"}],"evidence":"| ok |"}
+]

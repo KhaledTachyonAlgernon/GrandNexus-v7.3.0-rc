@@ -1,0 +1,5 @@
+[
+{"id":"c13.1","entry":13,"op":"ASSERT","object":"cognition_manager/talks_to_modules","value":"CognitionManager talks to its modules","kind":"hypothesis","evidence":"CognitionManager talks to its modules"},
+{"id":"c13.2","entry":13,"op":"ASSERT","object":"cognition_manager/missing_methods","value":"12 called methods did not exist -> delegation bridges (R25)","kind":"result","links":[{"rel":"tests","to":"c13.1"}],"evidence":"12 called methods did not exist (quick_scan, evaluate, create_plan…) → delegation bridges (R25)"},
+{"id":"c13.3","entry":13,"op":"ASSERT","object":"cognition_manager/plan","value":"validate in threaded mode","kind":"decision","links":[{"rel":"follows","to":"c13.2"}],"evidence":"validate in threaded mode"}
+]

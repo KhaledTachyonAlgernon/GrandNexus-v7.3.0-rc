@@ -1,0 +1,9 @@
+[
+{"id":"c108.1","entry":108,"op":"ASSERT","object":"living_profile_lazy/tested","value":"yes","kind":"lifecycle","evidence":"L' as executed (Khaled's Windows PC, 2026-12-07, offline, 0 API call, after the merge of PR #7"},
+{"id":"c108.2","entry":108,"op":"ASSERT","object":"living_profile_lazy/merged","value":"yes (PR #7 merged before the run)","kind":"lifecycle","evidence":"after the merge of PR #7"},
+{"id":"c108.3","entry":108,"op":"CHANGE","object":"need/living_profile_lazy/khaled_pc_run","value":"met: result sha256 1aa825abfa20cfbe, five PASS","kind":"need","target":"c107.3","evidence":"result tests_lab/resultats/boot/boot_profiles_2026-12-07_114557.json, sha256 1aa825abfa20cfbe"},
+{"id":"c108.4","entry":108,"op":"ASSERT","object":"living_profile_lazy/criteria_result","value":"L'3 PASS: five PASS; living/lab 0.232 s, living/live 0.254 s (limit 0.5), 20 modules, 0 thread; 55/55 and 36/36 restart; first tell time not recorded","kind":"result","evidence":"L'3 PASS: five PASS (C-equivalence, C-footprint, C-tags, full profile unchanged, living profile)","links":[{"rel":"tests","to":"c106.3"}]},
+{"id":"c108.5","entry":108,"op":"CHANGE","object":"living_profile/hypothesis","value":"ESTABLISHED within scope n°102: L1, L2, L4, L5 from n°105 (seed 37), L3 from n°108","kind":"decision","target":"c105.5","evidence":"The claim of track L (n°102) is ESTABLISHED: L1, L2, L4, L5 from n°105 (seed 37) and L3 from this entry"},
+{"id":"c108.6","entry":108,"op":"CHANGE","object":"living_profile_lazy/hypothesis","value":"confirmed: L'3 PASS","kind":"result","target":"c106.2","evidence":"L'3 PASS"},
+{"id":"c108.7","entry":108,"op":"CHANGE","object":"roadmap/next_after_L","value":"next: track E","kind":"decision","target":"c105.9","evidence":"Next: track E"}
+]
