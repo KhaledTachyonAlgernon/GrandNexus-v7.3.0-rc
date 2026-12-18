@@ -53,3 +53,16 @@ consider a protocol; it says nothing about an advantage over Prolog.
 
 ## Seen material
 Only the statute Prolog and statute text are read. They are shared knowledge, not test items; they become "seen".
+
+## Frozen before classification (2026-12-18 ~22:45 UTC)
+- Tarball: https://nlp.jhu.edu/law/sara/sara.tar.gz, 122,704 bytes, sha256 e4f1b845016fc38b95b702bbbb27a5c9af3eadfa856ba585662b8b2cd71c187c
+  (SARA v1 release; fetched in the built-in browser on Khaled's PC with his approval, unpacked in memory; only
+  sara/statutes/ kept; sara/cases/ (752 files) and sara/splits/ (4 files) counted, never opened or named).
+- Statute files, sha256 prefix: events.pl aed56ad9b0569d91, init.pl b1dedfd246973779, section1.pl 76ad42975e9156b8,
+  section151.pl b00273394d4fc9f7, section152.pl 6d653a12197a6496, section2.pl 14431d6954acffd7, section3301.pl
+  f053e7e0b9ed17b7, section3306.pl e5b07f2e510eb8d6, section63.pl 337bfedc2ad36cf2, section68.pl 3604740d2d7bd4d6,
+  section7703.pl 37f5ad90cbfea12e, utils.pl e773297c392da3c7.
+- Denominator, extracted mechanically from clause heads (regex: s<digits> followed only by subdivision labels: a
+  letter, a number or a roman numeral): 185 provisions, list in step0_denominator.txt (sha256 prefix of the
+  in-browser list 8dd2fd0eb67065a3). The 31 other heads (named helpers such as s151_b_applies, is_child_of,
+  gross_income, s1_a_tax) are helpers: classified, propagated, not counted.
