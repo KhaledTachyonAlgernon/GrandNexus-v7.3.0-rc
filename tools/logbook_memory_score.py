@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from logbook_memory import parse_logbook  # noqa: E402
 
 GRADES = ("right", "right_bad_support", "asserted_wrong", "abstained_wrong")
-EDGE_CLASSES = ("why", "missing", "as_of", "lifecycle")
+EDGE_CLASSES = ("why", "missing", "as_of", "lifecycle", "aggregate")   # "aggregate" added by n°303
 LOGBOOK = os.path.join("docs", "logbook_memory", "measure_242_283", "logbook_242_283.md")
 
 
@@ -72,9 +72,11 @@ def consistent(x, y) -> bool:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", required=True)
-    ap.add_argument("--expect-sha", required=True)
-    ap.add_argument("--q", nargs="+", required=True)
-    ap.add_argument("--a", nargs="+", required=True)
+    ap.add_argument("--expect-sha")
+    ap.add_argument("--q", nargs="+")
+    ap.add_argument("--a", nargs="+")
+    ap.add_argument("--dumb-only", action="store_true",
+                    help="pre-flight for the set's author (n°303): D's approximate score only, no system needed")
     ap.add_argument("--qlog", nargs="*", default=[])
     ap.add_argument("--logbook", default=LOGBOOK)
     a = ap.parse_args(argv)
@@ -82,6 +84,18 @@ def main(argv=None) -> int:
         data = json.load(fh)
     sha = canonical_sha(data)
     print("set sha", sha)
+    if a.dumb_only:
+        qs = data["questions"]
+        rows = parse_logbook(a.logbook)
+        g = [dumb(rows, q) for q in qs]
+        share = sum(x == "right" for x in g) / len(qs)
+        print(json.dumps({"n": len(qs), "D_right": sum(x == "right" for x in g), "D_right_share": round(share, 3),
+                          "by_class_D_right": {c: sum(1 for q, x in zip(qs, g) if q["class"] == c and x == "right")
+                                               for c in sorted({q["class"] for q in qs})}}, indent=1))
+        return 0
+    if not (a.expect_sha and a.q and a.a):
+        print("FAIL --expect-sha, --q and --a are required")
+        return 2
     if sha != a.expect_sha:
         print(f"FAIL sha {sha} != {a.expect_sha}: STOP")
         return 2
