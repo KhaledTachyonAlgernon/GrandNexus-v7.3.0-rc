@@ -9,6 +9,11 @@ Measured on FOLIO v2 validation (203 items, 6 runs): 83.1% with 7 asserted error
 train items: 78/100 with 2 asserted errors, Claude alone 79/100 with 11. The learning loop (verified corrections kept as experience,
 `grandnexus/cognition/experience.py`) was measured by `tools/bench_learning.py` in two pre-registered tests and is **not demonstrated**:
 neither transfer to new texts nor recall of a corrected reading of the same text beats the controls (logbook 62).
+Structured memory on GrandNexus's own history (logbook 285-307): in five runs with different protocols (a PR handover, symbolic change
+events, a reader -> memory -> engine chain, a LOGBOOK memory on a slice and on the whole corpus), our current memory implementations
+brought **no established advantage over strong witnesses** (direct search, or the direct LLM told the same conventions); on the whole
+corpus the memory was clearly worse. This does not show that structured memory is useless; it bounds what our implementations do.
+The track is closed; the tools and the negative results are kept (STATUS.md, section *Finding*).
 Everything else in this repository (the 2025 cognitive-architecture scaffolding: memories, graph, orchestrator, 15/05 layer)
 is an experimental ground around that core, kept and runnable but not demonstrated.
 
