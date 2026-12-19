@@ -1,0 +1,37 @@
+{
+  "pass": true,
+  "records": 256,
+  "masks": 256,
+  "correctChoices": 256,
+  "chosen": {
+    "none": 88,
+    "Y": 50,
+    "X": 118
+  },
+  "valid": 1280,
+  "states": {
+    "conflict": 65,
+    "no": 207,
+    "yes": 207,
+    "unknown": 801
+  },
+  "essential": 1152,
+  "certificateMutations": {
+    "attempts": 6394,
+    "rejected": {
+      "removeOne": 1152,
+      "duplicate": 479,
+      "empty": 479,
+      "fabricated": 479,
+      "vacuousNo": 65,
+      "redundantValidID": 464,
+      "absentID": 474,
+      "flipDecision": 414,
+      "sameWitness": 801,
+      "invalidWitness": 786,
+      "unsupportedDecision": 801
+    },
+    "accepted": 0
+  },
+  "firstErrors": []
+}
