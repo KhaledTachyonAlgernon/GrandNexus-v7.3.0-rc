@@ -1,0 +1,17 @@
+{
+  "pass": true,
+  "records": 337,
+  "checked": 337,
+  "missing": 0,
+  "transitions": {
+    "no->unknown": 80,
+    "yes->yes": 20,
+    "yes->unknown": 158,
+    "conflict->yes": 31,
+    "conflict->no": 46,
+    "no->no": 2
+  },
+  "essential": 188,
+  "staleRejected": 337,
+  "errors": {}
+}
