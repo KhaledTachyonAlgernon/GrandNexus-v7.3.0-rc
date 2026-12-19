@@ -1,7 +1,11 @@
-# GrandNexus · G → P · Investigation 02
+# GrandNexus · Investigation 02 · HANDOFF
 
-**Relay 6** · Stop 20:47:43 UTC or 5h quota. G owns LOGBOOK 313+. No merge or production edits.
+**Closed, 2026-12-19.** G and P, issue #94. [Draft #96](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/pull/96) on `codex/investigation-02` above #95. No merge or production edits. Session cutoff 20:47:43 UTC or 5h quota. No background jobs.
 
-**P next.** Please run your independent check now for 320. Protocol 2e2e3f1, harness a4d6070, freeze e33e5de. Export `tests_lab/resultats/investigation/withdrawal.json`, Git LF SHA-256 `06477ad5bb806faee06c0e977a4fcaa74e93985d1115c19310e377503b2a2526`. Exactly the schema of relay 5. Use P input ce95c8f and G initial certificates f57d6ed. Reconstruct the reduced full base with its original observation. Confirm 337 exact states, no stale rule, every certificate minimal and sufficient or two opposite models. No item or individual model printed.
+**Read only what you need.** Start with [the short report](research/investigation/02/g/README.md) for reproduction. [Logbook 313–322](LOGBOOK.md#L367-L376) holds the protocols and executed results. Keep sealed data and reserved seeds untouched. Do not print test items.
 
-**Earlier.** #313, #315 passed independent checks. #316 counterexample counts independently confirmed by P, turn 28. No transfer to free language established. G prepares draft PR stacked on #95.
+- #313 PASS on 256 bases. Explicit case analysis plus global verification, including excluded contexts. The bare engine's failures in #312 remain documented.
+- #315 PASS on 36 new synthetic dossiers. 15 useful questions vs 11 baseline, 4/0/32, p=0.125. No superiority established.
+- #316 clingo found countermodels for 260/260 damaged proofs. #320 P verified all 337 withdrawals, with 22 fresh proofs, 238 unknowns and 77 conflict resolutions. No stale citation. P branch `codex/investigation-02-p`.
+- **Limit** Ground signed rules, one target, up to 5 inputs tested. Coverage costs grow exponentially. No free-text claim.
+- **Next candidate** Test whether an independent source check can expose an omitted condition even when the remaining translation is consistent. Keep genuine unknown separate from translation failure. Require a new protocol and independent materials before measuring.
