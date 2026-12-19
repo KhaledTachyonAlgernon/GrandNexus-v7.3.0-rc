@@ -1,0 +1,78 @@
+{
+  "protocol": 324,
+  "freeze": 325,
+  "code": "aac88b14985b3c113cd6f7ebf778f4cf71bf7ef8",
+  "execution_commit": "3e28b13c0a378d6bb198a535106384a914177fe4",
+  "input_sha256": "3cf0dc391265faa3b26f34afb75263a22d6b29b9eddb93b8dc337589fb8dfb84",
+  "key_sha256": "6c20eb960d56b18a892ace2113480e111056faf545af3df26e3f4f73490a1458",
+  "predictions_sha256": "4349f6a1690205f8f73e352f258edfe5f422ab3e3b4621f21058b8d062cb2f8d",
+  "checker_commit": "b2c4d173d4fac6c732a16f3e73942b428ae4938f",
+  "report": "https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/blob/9354ac739ee5231f0ef7e02b4b8c1f2330f7fcea/research/investigation/03/p/report.json",
+  "engine": "ref-2.3",
+  "python": "3.14.0",
+  "exit": 0,
+  "independent_score": {
+    "pass": true,
+    "items": 28,
+    "metrics": {
+      "parse": {
+        "detections": 0,
+        "falseFlags": 0,
+        "correctClears": 16,
+        "missedClears": 12,
+        "abstentions": 0,
+        "invalidFlags": 0,
+        "correct": 16
+      },
+      "cue": {
+        "detections": 12,
+        "falseFlags": 12,
+        "correctClears": 4,
+        "missedClears": 0,
+        "abstentions": 0,
+        "invalidFlags": 0,
+        "correct": 16
+      },
+      "audit": {
+        "detections": 10,
+        "falseFlags": 0,
+        "correctClears": 16,
+        "missedClears": 0,
+        "abstentions": 2,
+        "invalidFlags": 0,
+        "correct": 26
+      }
+    },
+    "actual": {
+      "unknown": 2,
+      "yes": 24,
+      "contradictory": 2
+    },
+    "reference": {
+      "unknown": 14,
+      "yes": 12,
+      "contradictory": 2
+    },
+    "changed": 12,
+    "confident": 12,
+    "pairOutcomes": {
+      "contextOnly": 2,
+      "both": 10
+    },
+    "paired": {
+      "parse": {
+        "wins": 10,
+        "losses": 0,
+        "ties": 18,
+        "pTwoSided": 0.001953125
+      },
+      "cue": {
+        "wins": 12,
+        "losses": 2,
+        "ties": 14,
+        "pTwoSided": 0.012939453125
+      }
+    },
+    "errors": {}
+  }
+}
