@@ -1,0 +1,135 @@
+{
+  "reference": {
+    "masks": 256,
+    "initial": {
+      "conflict": 1,
+      "no": 15,
+      "yes": 15,
+      "unknown": 225
+    },
+    "choices": {
+      "none": 88,
+      "Y": 50,
+      "X": 118
+    },
+    "decisiveBranchesPerQuestionAsked": {
+      "1": 136,
+      "2": 32
+    },
+    "selectedBranchStates": {
+      "yes": 100,
+      "no": 100,
+      "unknown": 136
+    },
+    "scoresOnUndecidedXY": {
+      "0,0": 57,
+      "0,2": 6,
+      "0,1": 36,
+      "2,0": 6,
+      "1,0": 36,
+      "1,1": 64,
+      "2,2": 4,
+      "1,2": 8,
+      "2,1": 8
+    }
+  },
+  "audit": {
+    "records": 256,
+    "uniqueMasks": 256,
+    "checked": {
+      "priors": 256,
+      "choices": 256,
+      "proofs": 200,
+      "modelPairs": 136,
+      "noQuestion": 88
+    },
+    "rejectedMutations": {
+      "unregistered": 200,
+      "vacuous": 200,
+      "invalidModels": 136,
+      "removedNecessarySource": 200
+    },
+    "findings": [],
+    "pass": true
+  },
+  "development": {
+    "tests": {
+      "unobserved": {
+        "observed": "unknown",
+        "expected": "unknown",
+        "pass": true
+      },
+      "red": {
+        "observed": "yes",
+        "expected": "yes",
+        "pass": true
+      },
+      "explicitlyNoRed": {
+        "observed": "no",
+        "expected": "no",
+        "pass": true
+      },
+      "refusalNoChange": {
+        "observed": "unknown",
+        "expected": "unknown",
+        "pass": true
+      },
+      "urgent": {
+        "observed": "yes",
+        "expected": "yes",
+        "pass": true
+      },
+      "notUrgent": {
+        "observed": "unknown",
+        "expected": "unknown",
+        "pass": true
+      },
+      "redSupportOnly": {
+        "observed": "yes",
+        "expected": "yes",
+        "pass": true
+      },
+      "negativeSupportOnly": {
+        "observed": "no",
+        "expected": "no",
+        "pass": true
+      },
+      "conflictFullBase": {
+        "observed": "conflict",
+        "expected": "conflict",
+        "pass": true
+      },
+      "ruleRemoved": {
+        "observed": "unknown",
+        "expected": "unknown",
+        "pass": true
+      },
+      "unanchoredCycle": {
+        "observed": "unknown",
+        "expected": "unknown",
+        "pass": true
+      },
+      "rejectTargetAsInput": {
+        "observed": "reject",
+        "expected": "reject",
+        "pass": true
+      },
+      "downstreamObservation": {
+        "observed": "reject",
+        "expected": "reject",
+        "pass": true
+      },
+      "undocumentedOrigin": {
+        "observed": "reject",
+        "expected": "reject",
+        "pass": true
+      },
+      "notAllDoesNotFixSecond": {
+        "observed": 2,
+        "expected": 2,
+        "pass": true
+      }
+    },
+    "pass": true
+  }
+}
