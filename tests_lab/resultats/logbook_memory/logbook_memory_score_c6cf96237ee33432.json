@@ -1,0 +1,156 @@
+{
+  "set_sha": "c6cf96237ee33432",
+  "n": 40,
+  "M": {
+    "right": 37,
+    "right_bad_support": 2,
+    "asserted_wrong": 1,
+    "abstained_wrong": 0
+  },
+  "A": {
+    "right": 38,
+    "right_bad_support": 1,
+    "asserted_wrong": 1,
+    "abstained_wrong": 0
+  },
+  "D": {
+    "right": 26,
+    "right_bad_support": 0,
+    "asserted_wrong": 14,
+    "abstained_wrong": 0
+  },
+  "V_dumb_right_share": 0.65,
+  "V": false,
+  "gate_fidelity": false,
+  "by_class": {
+    "status": {
+      "n": 10,
+      "M_right": 10,
+      "A_right": 10,
+      "M_only": 0,
+      "A_only": 0
+    },
+    "as_of": {
+      "n": 9,
+      "M_right": 6,
+      "A_right": 8,
+      "M_only": 0,
+      "A_only": 2
+    },
+    "banned": {
+      "n": 3,
+      "M_right": 3,
+      "A_right": 3,
+      "M_only": 0,
+      "A_only": 0
+    },
+    "changed": {
+      "n": 5,
+      "M_right": 5,
+      "A_right": 4,
+      "M_only": 1,
+      "A_only": 0
+    },
+    "lifecycle": {
+      "n": 5,
+      "M_right": 5,
+      "A_right": 5,
+      "M_only": 0,
+      "A_only": 0
+    },
+    "why": {
+      "n": 3,
+      "M_right": 3,
+      "A_right": 3,
+      "M_only": 0,
+      "A_only": 0
+    },
+    "missing": {
+      "n": 5,
+      "M_right": 5,
+      "A_right": 5,
+      "M_only": 0,
+      "A_only": 0
+    }
+  },
+  "S2_stage1_questions": 28,
+  "S2_M_identical_after_append": 28,
+  "S2_ok": true,
+  "stability": {
+    "repeat": {
+      "pairs": 4,
+      "M_consistent": 4,
+      "A_consistent": 4,
+      "A_c_consistent": 4,
+      "M_stable_errors": 0,
+      "A_stable_errors": 0
+    },
+    "reformulated": {
+      "pairs": 6,
+      "M_consistent": 6,
+      "A_consistent": 6,
+      "A_c_consistent": 6,
+      "M_stable_errors": 0,
+      "A_stable_errors": 0
+    }
+  },
+  "stability_edge_pairs_M_vs_A": [
+    0,
+    0
+  ],
+  "cost": {
+    "M_answers": 68,
+    "M_tool_calls": 143,
+    "M_bytes_per_answer": 961,
+    "A_bytes_read_per_answer": 3901,
+    "A_reads_per_answer": 1.15
+  },
+  "edges": [],
+  "verdict": "A better: stop, M not pursued (n°296)",
+  "S1_note": "S1 (reload) is checked on the store, not here",
+  "execution_notes": {
+    "measured_as": "Exploratory replay in four fresh independent ChatGPT agent sessions Q1/Q2/A1/A2, not Claude Code (Dell CLI auth status loggedIn=false). Cloud Linux, not Dell. No paid API calls. No repo edits committed or pushed.",
+    "commit": "099ab53265b3fed9a64384f986eca93d73b9d46a",
+    "store_stage1_sha": "ab4a7b137e1f23ea",
+    "store_stage2_sha": "53182ca086426b46",
+    "split": {
+      "part1_questions": 30,
+      "part2_questions": 10,
+      "Q1_answers": 51,
+      "Q2_answers": 17,
+      "A1_answers": 30,
+      "A2_answers": 10
+    },
+    "isolation": "Only question text/id/known_at/stage provided; no gold. Separate input directories and fresh contexts; Q only memory tool, A only dated source search. Some discovery/refinement calls interleaved adjacent question/store passes; all recorded. No cross-session outputs used.",
+    "scorer_output_sha256": "2751f32fbc059f4d9896fb86f1d5055cb32c79f346fe11c43d4ac0ef204edfb0",
+    "validity": "V fails: D 26/40 = 65%, above 60% maximum. No confirmatory claim. Fidelity gate also fails under frozen grading. Preserve set; no retuning.",
+    "grading_qualification": "Both M and A gave zero available trial profiles on a question with frozen expected unknown (no measured count). Zero available is defensible from the wording; strict grade retained for both. Accepting it as correct in a sensitivity reading would give M 38/40 and A 39/40 with zero asserted errors each; V and fidelity still fail. No individual questions or answers disclosed.",
+    "S2": {
+      "stage1_answers_present": 28,
+      "identical_after_append": 28,
+      "both_strict_right": 26,
+      "stable_asserted_wrong": 1,
+      "stable_bad_support": 1
+    },
+    "stage2_like_for_like_cost": {
+      "n_each": 40,
+      "M_tool_calls": 79,
+      "M_output_bytes": 28099,
+      "A_approx_entry_bytes": 156040,
+      "M_bytes_per_answer": 702.48,
+      "A_bytes_per_answer": 3901.0,
+      "A_over_M_byte_ratio": 5.553,
+      "claim": "Descriptive only; approximate bytes, unequal supported accuracy and V/fidelity fail."
+    },
+    "timing": {
+      "N1_annotation_seconds": 282,
+      "N2_resume_seconds": 168,
+      "Q1_timed_query_command_wall_seconds_excluding_initial_exploration": 12.58,
+      "Q2_elapsed_to_last_query_approx_seconds": 35,
+      "A1_elapsed_seconds": 48.6,
+      "A2_elapsed_seconds": 43.6,
+      "comparable_end_to_end_time": false
+    },
+    "verdict_interpretation": "Raw scorer verdict retained, but experiment fails validity (V=false) and uses ChatGPT rather than Claude Code; descriptive only. No basis to pursue or deploy a new module from this run."
+  }
+}

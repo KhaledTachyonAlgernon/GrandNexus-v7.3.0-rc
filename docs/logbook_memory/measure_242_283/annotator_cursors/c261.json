@@ -1,0 +1,10 @@
+[
+{"id":"c261.1","entry":261,"op":"ASSERT","object":"writepath_repair/status","value":"closed at ac69ce1 (code ca78a5e); no further diagnosis cycle","kind":"decision","actor":"Khaled","evidence":"The premise-index write-path repair is CLOSED at ac69ce1 (code ca78a5e): no further diagnosis cycle; development of GrandNexus resumes elsewhere."},
+{"id":"c261.2","entry":261,"op":"ASSERT","object":"codex_consolidation/status","value":"recommendation, not a rule","kind":"decision","actor":"Khaled","evidence":"A Codex 'final consolidation' message relayed by Khaled is taken as a recommendation, not a rule"},
+{"id":"c261.3","entry":261,"op":"ASSERT","object":"grouped_rebuild/activated","value":"no (opt-in; default per_write)","kind":"lifecycle","evidence":"grouped rebuild opt-in (default per_write)"},
+{"id":"c261.4","entry":261,"op":"CONFIRM","object":"premise_selection/activated","target":"c242.8","value":"no (OFF)","kind":"lifecycle","evidence":"premise_selection OFF, A and B suspended, no scale run"},
+{"id":"c261.5","entry":261,"op":"CONFIRM","object":"writepath_repair/a_b","target":"c257.3","value":"A and B suspended, no scale run","kind":"norm","actor":"Khaled","evidence":"A and B suspended, no scale run"},
+{"id":"c261.6","entry":261,"op":"ASSERT","object":"step3/timings_validity","value":"step-3 timings valid for fbb11ff only","kind":"lesson","evidence":"step-3 timings valid for fbb11ff only"},
+{"id":"c261.7","entry":261,"op":"CONFIRM","object":"need/pr88_merge/graphify_review","target":"c260.8","value":"open: Graphify only at ea68852, automatic PR review not run (required before any merge)","kind":"need","evidence":"Graphify graph only at ea68852 and automatic PR review not run (required before any merge)"},
+{"id":"c261.8","entry":261,"op":"CONFIRM","object":"pr88/merged","target":"c254.8","value":"no (draft until Khaled decides on a merge)","kind":"lifecycle","evidence":"PR 88 stays a draft until Khaled decides on a merge."}
+]

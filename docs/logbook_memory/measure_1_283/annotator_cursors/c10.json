@@ -1,0 +1,6 @@
+[
+{"id":"c10.1","entry":10,"op":"ASSERT","object":"layer1505/compatible","value":"15/05 layer is compatible with NexusCore","kind":"hypothesis","evidence":"The 15/05 layer is compatible with NexusCore"},
+{"id":"c10.2","entry":10,"op":"ASSERT","object":"layer1505/api","value":"yes (register/get/send_message only)","kind":"result","links":[{"rel":"tests","to":"c10.1"}],"evidence":"API: yes (register/get/send_message only)"},
+{"id":"c10.3","entry":10,"op":"ASSERT","object":"layer1505/name_conflicts","value":"1 real conflict (working_memory v2) detected and blocked","kind":"result","links":[{"rel":"tests","to":"c10.1"}],"evidence":"Names: 1 real conflict (working_memory v2) detected and blocked"},
+{"id":"c10.4","entry":10,"op":"ASSERT","object":"layer1505/status","value":"layer extracted, collisions as _v2","kind":"decision","links":[{"rel":"because","to":"c10.3"}],"evidence":"layer extracted, collisions as _v2"}
+]

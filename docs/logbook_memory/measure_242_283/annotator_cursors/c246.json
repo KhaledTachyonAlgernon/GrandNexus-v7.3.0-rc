@@ -1,0 +1,10 @@
+[
+{"id":"c246.1","entry":246,"op":"CHANGE","object":"scaleup/status","target":"c245.1","value":"slice 4 (size 1,000 only) executed; 72 finished, 12 over budget, 12 not executed, 24 not run (size 3,000)","kind":"result","actor":"Khaled","evidence":"**State (120 runs):** 72 finished"},
+{"id":"c246.2","entry":246,"op":"ASSERT","object":"scaleup/size3000_stop","value":"watcher stopped F-nx-3000-5-FULL at start because size 3,000 not covered by the go; run not counted","kind":"info","evidence":"a watcher script stopped the run a few seconds later (19:12:17 UTC) because size 3,000 is not covered by the go"},
+{"id":"c246.3","entry":246,"op":"CHANGE","object":"scaleup/s3","target":"c245.6","value":"FAIL F-nx-1000 both seeds (0.73, 0.81)","kind":"result","evidence":"S3 FAIL (0.73, 0.81)"},
+{"id":"c246.4","entry":246,"op":"CHANGE","object":"scaleup/s2","target":"c245.5","value":"PASS F-nx-1000 both seeds (0.0053, 0.0034)","kind":"result","evidence":"S2 PASS (0.0053, 0.0034)"},
+{"id":"c246.5","entry":246,"op":"CHANGE","object":"scaleup/s6","target":"c245.4","value":"FAIL F-nx-1000 both seeds (10.36, 10.59), and F-nx-300","kind":"result","evidence":"S6 FAIL (10.36, 10.59)"},
+{"id":"c246.6","entry":246,"op":"ASSERT","object":"scaleup/s8","value":"inconclusive at 1,000 (ON hit 900 s cap); ON/FULL > 39 lower bound, indicative","kind":"result","links":[{"rel":"tests","to":"c242.5"}],"evidence":"**S8 at 1,000 (H1, H10, HX, both seeds): inconclusive by n°242 (ON hit the 900 s cap); FULL totals 19.2-22.7 s, so ON/FULL > 39 as a lower bound (indicative only).**"},
+{"id":"c246.7","entry":246,"op":"ASSERT","object":"scaleup/s1_hx","value":"at 1,000: before and conflict checks right; removal and reload not reached: inconclusive","kind":"result","evidence":"S1-HX at 1,000: before and conflict checks right, removal and reload checks not reached by ON before the cap: inconclusive."},
+{"id":"c246.8","entry":246,"op":"FORBID","object":"scaleup/slice5","value":"slice 5 (size 3,000) only with Khaled's agreement","kind":"norm","scope":["slice 5 (size 3,000)"],"condition":"Khaled's agreement","evidence":"slice 5 (size 3,000) only with his agreement"}
+]

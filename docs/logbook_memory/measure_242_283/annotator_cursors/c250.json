@@ -1,0 +1,10 @@
+[
+{"id":"c250.1","entry":250,"op":"ASSERT","object":"s0_safety/result","value":"S0 PASS: test_s0_safety 19/19; positive controls fail on b8db8b7 (5/19); S0f non-regression PASS","kind":"result","links":[{"rel":"tests","to":"c249.5"}],"evidence":"**S0 PASS:** test_s0_safety.py 19/19"},
+{"id":"c250.2","entry":250,"op":"CHANGE","object":"s0_safety/tested","target":"c249.8","value":"yes (S0 PASS on branch)","kind":"lifecycle","evidence":"**S0 PASS:** test_s0_safety.py 19/19"},
+{"id":"c250.3","entry":250,"op":"ASSERT","object":"s0_safety/merged","value":"no (step 1 done on its branch, not merged)","kind":"lifecycle","evidence":"Step 1 done on its branch (not merged)."},
+{"id":"c250.4","entry":250,"op":"ASSERT","object":"memory_scale/consistency_counters","value":"would read 0 if reused (times _inconsistent, no longer called); to fix in step 2; n°242 results unaffected","kind":"need","evidence":"so its consistency counters would read 0 if reused: to fix in the profiling bench (step 2), the n°242 archived results are not affected"},
+{"id":"c250.5","entry":250,"op":"CHANGE","object":"disjunction_anomaly/diagnosis","target":"c249.7","value":"confirmed in core.py; not reachable from the living memory today; reachable by other decide() users; to be treated later","kind":"result","evidence":"Reachability from the living memory: none today"},
+{"id":"c250.6","entry":250,"op":"ASSERT","object":"profiling/protocol","value":"protocol v3 amended (40-50 min); waiting for Khaled before step 2","kind":"protocol","evidence":"Profiling protocol amended (v3, project files reports/profilage_protocole_v3_fr.md"},
+{"id":"c250.7","entry":250,"op":"ASSERT","object":"profiling/authorised","value":"no (waiting for Khaled before step 2)","kind":"lifecycle","evidence":"Waiting for Khaled before step 2"},
+{"id":"c250.8","entry":250,"op":"ASSERT","object":"s0_safety/bench_regression","value":"Dot's bench grammar 126/126, NX 134/134, 0 wrong; arch_compare unchanged vs n°241","kind":"result","links":[{"rel":"tests","to":"c249.5"}],"evidence":"grammar 126/126, NX 134/134 equal to the full engine, 0 wrong yes/no, 0 masked"}
+]

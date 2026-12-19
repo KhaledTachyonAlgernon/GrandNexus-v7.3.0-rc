@@ -1,0 +1,78 @@
+[
+ {
+  "id": "c268.1",
+  "entry": 268,
+  "op": "CHANGE",
+  "object": "constructions/step1_status",
+  "target": "c267.9",
+  "value": "seed 97 measured once at a6c8aea, no deviation; seed 97 used",
+  "kind": "result",
+  "evidence": "`python -W ignore tools/construction_lab.py --seed 97 --measure` at a6c8aea (uncommitted: none)"
+ },
+ {
+  "id": "c268.2",
+  "entry": 268,
+  "op": "ASSERT",
+  "object": "constructions/measure_result",
+  "value": "C1 PASS, C2 PASS, C3 PASS (L vs D 21-0-1, p=9.5e-07); H2 L 84/88, 0 asserted; V 76/88, 12 asserted",
+  "kind": "result",
+  "links": [
+   {
+    "rel": "tests",
+    "to": "c266.4"
+   }
+  ],
+  "evidence": "**C1 PASS, C2 PASS (L 0 <= D 0 on H1 and H2), C3 PASS: families L vs D 21-0-1, p = 9.5e-07.**"
+ },
+ {
+  "id": "c268.3",
+  "entry": 268,
+  "op": "ASSERT",
+  "object": "constructions/beyond_v",
+  "value": "not established (L vs V 2-0-20, p=0.5); difference is safety (0 vs 12 asserted) on 6 residence families, descriptive",
+  "kind": "result",
+  "evidence": "L vs V by family 2-0-20, p = 0.5: 'beyond verb + modifier' NOT established."
+ },
+ {
+  "id": "c268.4",
+  "entry": 268,
+  "op": "ASSERT",
+  "object": "constructions/verdict",
+  "value": "learned constructions RETAINED as a sandbox result",
+  "kind": "decision",
+  "links": [
+   {
+    "rel": "because",
+    "to": "c268.2"
+   }
+  ],
+  "evidence": "**Verdict of n\u00b0266: learned constructions RETAINED as a sandbox result** (C1, C2, C3 pass)"
+ },
+ {
+  "id": "c268.5",
+  "entry": 268,
+  "op": "ASSERT",
+  "object": "constructions/step1/tested",
+  "value": "yes (seed 97 measurement, C1-C3 PASS)",
+  "kind": "lifecycle",
+  "evidence": "Seed 97 USED"
+ },
+ {
+  "id": "c268.6",
+  "entry": 268,
+  "op": "ASSERT",
+  "object": "constructions/measure_limits",
+  "value": "synthetic generator by Claude; C3 vs D easy by construction; vs V equal right share",
+  "kind": "lesson",
+  "evidence": "Limits: synthetic generator written by Claude; C3 against D is easy by construction"
+ },
+ {
+  "id": "c268.7",
+  "entry": 268,
+  "op": "ASSERT",
+  "object": "seed97/status",
+  "value": "used",
+  "kind": "info",
+  "evidence": "Seed 97 USED"
+ }
+]

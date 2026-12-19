@@ -1,0 +1,5 @@
+[
+{"id":"c4.1","entry":4,"op":"ASSERT","object":"boot/one_block","value":"system can start in one block","kind":"hypothesis","evidence":"The system can start in one block"},
+{"id":"c4.2","entry":4,"op":"ASSERT","object":"boot/steps","value":"16/16 steps OK (R12, boot.py)","kind":"result","links":[{"rel":"tests","to":"c4.1"}],"evidence":"boot(): 16/16 steps OK (R12, boot.py)"},
+{"id":"c4.3","entry":4,"op":"ASSERT","object":"wiring/next","value":"test the wiring","kind":"decision","links":[{"rel":"follows","to":"c4.2"}],"evidence":"test the wiring"}
+]

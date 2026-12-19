@@ -1,0 +1,5 @@
+[
+{"id":"c14.1","entry":14,"op":"ASSERT","object":"working_memory/coexist","value":"the two WorkingMemory can coexist","kind":"hypothesis","links":[{"rel":"about","to":"c10.3"}],"evidence":"The two WorkingMemory can coexist"},
+{"id":"c14.2","entry":14,"op":"ASSERT","object":"working_memory/v2_rename","value":"v2 renamed working_memory_v2, AffectRegulator follows (R28); both run together, 0 error","kind":"result","links":[{"rel":"tests","to":"c14.1"}],"evidence":"v2 renamed \"working_memory_v2\", AffectRegulator follows (R28): both run together, 0 error"},
+{"id":"c14.3","entry":14,"op":"ASSERT","object":"working_memory/decision","value":"ok, both kept","kind":"decision","actor":"Khaled","links":[{"rel":"because","to":"c14.2"}],"evidence":"ok (Khaled's decision)"}
+]

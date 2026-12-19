@@ -1,0 +1,5 @@
+[
+{"id":"c7.1","entry":7,"op":"ASSERT","object":"routing/beats_chance","value":"priority routing beats chance","kind":"hypothesis","evidence":"Priority routing beats chance"},
+{"id":"c7.2","entry":7,"op":"ASSERT","object":"routing/score","value":"1/5 vs 0.8/5 random control: no real difference","kind":"result","links":[{"rel":"tests","to":"c7.1"}],"evidence":"1/5 vs 0.8/5 (random control): no real difference"},
+{"id":"c7.3","entry":7,"op":"ASSERT","object":"pipeline/bottleneck","value":"perception -> reasoning hand-off (reasoner expects structured premises/rules), not routing","kind":"decision","links":[{"rel":"because","to":"c7.2"}],"evidence":"the bottleneck is not the routing but the perception → reasoning hand-off (the reasoner expects structured premises/rules)"}
+]

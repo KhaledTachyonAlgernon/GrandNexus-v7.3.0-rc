@@ -1,0 +1,10 @@
+[
+{"id":"c244.1","entry":244,"op":"CHANGE","object":"scaleup/status","target":"c243.1","value":"slice 2 executed, killed by 2 h limit; 40 finished, 6 over budget, 1 interrupted, 73 not run yet","kind":"result","evidence":"**State (120 runs):** 40 finished"},
+{"id":"c244.2","entry":244,"op":"ASSERT","object":"scaleup/grammar_large_sizes","value":"F-grammar 1,000 and 3,000 (12 runs) not executed because F-grammar-300 over budget","kind":"result","links":[{"rel":"applies","to":"c242.4"}],"evidence":"by n°242 their sizes 1,000 and 3,000 (12 runs) become 'not executed'"},
+{"id":"c244.3","entry":244,"op":"ASSERT","object":"scaleup/s1","value":"0 mismatch, 0 masked on every available verdict up to 300","kind":"result","links":[{"rel":"tests","to":"c242.5"}],"evidence":"S1: 0 mismatch and 0 masked on every available verdict"},
+{"id":"c244.4","entry":244,"op":"CHANGE","object":"scaleup/s6","target":"c243.6","value":"S6 FAIL at 300 (F-nx 4.05 / 4.04 > 3); F-grammar-300 inconclusive","kind":"result","evidence":"**S6 FAIL at 300 (F-nx, complete cells 3/3): ON/OFF retract + reload 4.05 (s5), 4.04 (s11) > 3**"},
+{"id":"c244.5","entry":244,"op":"ASSERT","object":"scaleup/s5","value":"PASS at 300 (1.05-1.25)","kind":"result","evidence":"S5 at 300: 1.05-1.25, PASS."},
+{"id":"c244.6","entry":244,"op":"ASSERT","object":"scaleup/grammar_bottleneck","value":"all three strategies hit the cap at 300 on grammar; bottleneck not the selection alone; not diagnosed","kind":"result","evidence":"Grammar reader: all three strategies hit the cap at 300 (OFF too), so the bottleneck at 300 is not the selection alone (not diagnosed: no optimisation during the trial)."},
+{"id":"c244.7","entry":244,"op":"CONFIRM","object":"scaleup/further_slices","target":"c243.4","value":"no further slice without Khaled's agreement","kind":"norm","evidence":"Interim report to Khaled; no further slice without his agreement"},
+{"id":"c244.8","entry":244,"op":"ASSERT","object":"scaleup/signals_300","value":"H1-nx-s5 at 300: ON 116 s vs FULL 6.7 s; 15,928 exhaustive checks","kind":"result","evidence":"H1-nx-s5 ON 116 s, OFF 0.6 s, FULL 6.7 s (S8 is judged only at 1,000 and 3,000)"}
+]

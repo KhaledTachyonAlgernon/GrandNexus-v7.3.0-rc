@@ -1,0 +1,5 @@
+[
+{"id":"c1.1","entry":1,"op":"ASSERT","object":"notebook/diagnosis","value":"broken by structure more than by logic","kind":"hypothesis","evidence":"The notebook is broken by its structure more than by its logic"},
+{"id":"c1.2","entry":1,"op":"ASSERT","object":"notebook/imports","value":"8/41 code modules raw control; 41/41 after R1-R9","kind":"result","links":[{"rel":"tests","to":"c1.1"}],"evidence":"imports: 8/41 code modules (raw control) → 41/41 after R1–R9"},
+{"id":"c1.3","entry":1,"op":"ASSERT","object":"notebook/plan","value":"package, then integrate","kind":"decision","links":[{"rel":"because","to":"c1.2"}],"evidence":"package, then integrate"}
+]

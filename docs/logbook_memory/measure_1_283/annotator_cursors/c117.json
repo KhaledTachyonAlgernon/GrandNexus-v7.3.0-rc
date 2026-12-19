@@ -1,0 +1,6 @@
+[
+{"id":"c117.1","entry":117,"op":"ASSERT","object":"trackF_own_world/frozen_set","value":"worlds_F.txt frozen by Khaled 2026-12-08, private, never read by Claude; 3 worlds, 31 sessions, 71 facts, 116 q (yes 59, no 28, unknown 29 = 25.0%; former 18 = 15.5%); minima ok; content sha b03595c090ea4dea","kind":"protocol","actor":"Khaled","evidence":"**Content sha b03595c090ea4dea**"},
+{"id":"c117.2","entry":117,"op":"FORBID","object":"trackF_own_world/file_modification","value":"the frozen file is not touched any more","kind":"norm","scope":["worlds_F.txt"],"condition":null,"evidence":"The file is not touched any more"},
+{"id":"c117.3","entry":117,"op":"ASSERT","object":"trackF_own_world/run_command","value":"python tools/living_world.py --file worlds_F.txt --expect-sha b03595c090ea4dea --dry-run, then same without --dry-run only after Khaled's go","kind":"protocol","evidence":"`python tools/living_world.py --file worlds_F.txt --expect-sha b03595c090ea4dea --dry-run`, then the measurement with the same command without --dry-run, only after Khaled's go"},
+{"id":"c117.4","entry":117,"op":"CHANGE","object":"trackF_own_world/status","value":"frozen; next dry run, then measurement after Khaled's go","kind":"info","target":"c116.4","evidence":"Next: `python tools/living_world.py --file worlds_F.txt --expect-sha b03595c090ea4dea --dry-run`"}
+]

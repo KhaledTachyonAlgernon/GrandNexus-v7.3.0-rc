@@ -1,0 +1,7 @@
+[
+{"id":"c19.1","entry":19,"op":"ASSERT","object":"engine/depth_cheapest","value":"engine depth is the cheapest bottleneck","kind":"hypothesis","links":[{"rel":"follows","to":"c18.4"}],"evidence":"Engine depth is the cheapest bottleneck"},
+{"id":"c19.2","entry":19,"op":"CHANGE","object":"engine/chaining_depth","value":"R32 fixpoint chaining + contraposition: depth probe 2/4 -> 4/4","kind":"result","target":"c18.3","links":[{"rel":"tests","to":"c19.1"}],"evidence":"R32 fixpoint chaining + contraposition: depth probe 2/4 -> 4/4"},
+{"id":"c19.3","entry":19,"op":"ASSERT","object":"pathway_a/khaled_set_grammar","value":"Khaled set (seen) grammar 4 -> 5/10 (#8 via contraposition)","kind":"result","links":[{"rel":"tests","to":"c19.1"},{"rel":"about","to":"c17.2"}],"evidence":"Khaled set (seen) grammar 4 -> 5/10 (#8 via contraposition)"},
+{"id":"c19.4","entry":19,"op":"ASSERT","object":"regression/r32","value":"no regression (12/12, 5/5, 6/7, orchestrator 12/12)","kind":"result","evidence":"no regression (12/12, 5/5, 6/7, orchestrator 12/12)"},
+{"id":"c19.5","entry":19,"op":"ASSERT","object":"llm_translator/plan","value":"wire the LLM as translator","kind":"decision","links":[{"rel":"follows","to":"c19.2"}],"evidence":"wire the LLM as translator"}
+]

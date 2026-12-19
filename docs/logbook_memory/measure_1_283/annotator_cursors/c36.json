@@ -1,0 +1,9 @@
+[
+{"id":"c36.1","entry":36,"op":"ASSERT","object":"v6.8.1/restores_neuf_2","value":"v6.8.1 restores temoin_neuf_2","kind":"hypothesis","links":[{"rel":"tests","to":"c35.7"}],"evidence":"v6.8.1 restores temoin_neuf_2"},
+{"id":"c36.2","entry":36,"op":"CHANGE","object":"temoin_neuf_2/scores","value":"v6.8.1: llm/hybrid 10/10, 0 false yes, 3/3 stable; llm_direct 9/10 (same invention on item 4)","kind":"result","target":"c35.3","links":[{"rel":"tests","to":"c36.1"}],"evidence":"llm / hybrid 10/10, 0 false yes, 3/3 stable; llm_direct 9/10 (item 4 \"no\" again: 2 versions, same invention)"},
+{"id":"c36.3","entry":36,"op":"ASSERT","object":"temoin_neuf_2/refrozen","value":"run re-froze set as temoin_neuf_2_v6_8_1, SHA 2da7b13d6bcb9722 (new timestamp inside file)","kind":"info","evidence":"the run re-froze the set under a new name (temoin_neuf_2_v6_8_1, SHA 2da7b13d6bcb9722: new timestamp inside the file)"},
+{"id":"c36.4","entry":36,"op":"ASSERT","object":"need/v6.8.1_neuf_2/item4_blind_diagnosis","value":"open","kind":"need","links":[{"rel":"about","to":"c36.2"},{"rel":"about","to":"c35.9"}],"evidence":"skipped the blind diagnosis, so item 4 = \"unknown\" is UNVERIFIED: understanding or default answer (no goal formalised)?"},
+{"id":"c36.5","entry":36,"op":"ASSERT","object":"temoin_neuf_2/seen","value":"partly seen (Gemini quoted item 4's full question)","kind":"info","evidence":"Gemini also quoted item 4's full question -> temoin_neuf_2 is now partly seen"},
+{"id":"c36.6","entry":36,"op":"ASSERT","object":"bench/flag_unknown_no_goal","value":"benchmark should flag unknown without any formalised goal","kind":"decision","links":[{"rel":"because","to":"c36.4"}],"evidence":"benchmark should flag \"unknown\" without any formalised goal"},
+{"id":"c36.7","entry":36,"op":"CHANGE","object":"temoin_neuf_3/plan","value":"temoin_neuf_3 for proof","kind":"protocol","target":"c34.7","evidence":"temoin_neuf_3 for proof"}
+]

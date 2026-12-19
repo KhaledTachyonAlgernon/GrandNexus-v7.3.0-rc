@@ -1,0 +1,6 @@
+[
+{"id":"c24.1","entry":24,"op":"ASSERT","object":"llm_translator/knowledge_rules_safe","value":"Claude's knowledge rules are safe","kind":"hypothesis","links":[{"rel":"about","to":"c23.2"}],"evidence":"Claude's knowledge rules are safe"},
+{"id":"c24.2","entry":24,"op":"ASSERT","object":"bugs/free_var_rule","value":"NO: item 7 trace has rule with free conclusion var; offline test gives a false yes","kind":"result","links":[{"rel":"tests","to":"c24.1"}],"evidence":"NO: item 7 trace shows \"in(X,Y) => in(X,Z)\" (Z free = anything inside anything)"},
+{"id":"c24.3","entry":24,"op":"ASSERT","object":"engine/range_restriction","value":"R37: conclusion vars must appear in the condition; false yes -> unknown","kind":"decision","links":[{"rel":"because","to":"c24.2"}],"evidence":"R37 range restriction (conclusion vars must appear in the condition): -> \"unknown\""},
+{"id":"c24.4","entry":24,"op":"ASSERT","object":"tests/translator_safety","value":"tests_lab/test_translator_safety.py added","kind":"decision","links":[{"rel":"tests","to":"c24.3"}],"evidence":"tests_lab/test_translator_safety.py added"}
+]

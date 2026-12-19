@@ -1,0 +1,7 @@
+[
+{"id":"c21.1","entry":21,"op":"ASSERT","object":"api/real_calls","value":"is Claude really called through Khaled's key (dashboard showed no usage)","kind":"hypothesis","evidence":"Claude is really called through Khaled's key (dashboard showed no usage)"},
+{"id":"c21.2","entry":21,"op":"ASSERT","object":"api/receipts","value":"yes: direct call 18+4 tokens; GrandNexus receipts 534 in + 207 out; apples 4, seeds 6","kind":"result","links":[{"rel":"tests","to":"c21.1"}],"evidence":"direct call msg_011CgDtZk93TyGNGQF4ZVMJ9 (18+4 tokens); GrandNexus receipts msg_011CgDtZtTbpweAcJ19gBAaU and msg_011CgDtZyPWrpueA8EYAUhdZ (534 in + 207 out); apples 4, seeds 6"},
+{"id":"c21.3","entry":21,"op":"ASSERT","object":"colab/ai_patch","value":"temperature removal only, no rerouting","kind":"result","evidence":"Colab AI patch = temperature removal only, no rerouting"},
+{"id":"c21.4","entry":21,"op":"ASSERT","object":"api/dashboard_gap","value":"dashboard delay or other workspace view","kind":"decision","links":[{"rel":"because","to":"c21.2"}],"evidence":"dashboard delay or other workspace view"},
+{"id":"c21.5","entry":21,"op":"ASSERT","object":"llm_translator/next","value":"run the bake-off","kind":"decision","links":[{"rel":"follows","to":"c20.4"}],"evidence":"run the bake-off"}
+]

@@ -1,0 +1,6 @@
+[
+{"id":"c9.1","entry":9,"op":"ASSERT","object":"extractor/sufficient","value":"a premise extractor is enough to reason","kind":"hypothesis","links":[{"rel":"follows","to":"c8.3"}],"evidence":"A premise extractor is enough to reason"},
+{"id":"c9.2","entry":9,"op":"ASSERT","object":"pathway_a/score_in_grammar","value":"12/12 inside grammar vs 6/12 always-yes, 3/12 random, 2/12 old pathway","kind":"result","links":[{"rel":"tests","to":"c9.1"}],"evidence":"pathway A: 12/12 inside the grammar vs 6/12 (always-yes), 3/12 (random), 2/12 (old pathway)"},
+{"id":"c9.3","entry":9,"op":"ASSERT","object":"pathway_a/score_out_grammar","value":"0/5 outside grammar, 0 false yes","kind":"result","links":[{"rel":"tests","to":"c9.1"}],"evidence":"0/5 outside the grammar, 0 false \"yes\""},
+{"id":"c9.4","entry":9,"op":"ASSERT","object":"extractor/plan","value":"widen the extractor (verbs, pronouns, relations)","kind":"decision","links":[{"rel":"because","to":"c9.3"}],"evidence":"widen the extractor (verbs, pronouns, relations)"}
+]

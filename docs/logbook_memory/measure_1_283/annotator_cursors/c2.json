@@ -1,0 +1,5 @@
+[
+{"id":"c2.1","entry":2,"op":"ASSERT","object":"notebook/undefined_names","value":"some names come from Colab shared namespace","kind":"hypothesis","links":[{"rel":"about","to":"c1.1"}],"evidence":"Some names come from Colab's shared namespace"},
+{"id":"c2.2","entry":2,"op":"ASSERT","object":"pyflakes/undefined_names","value":"12 undefined names in 9 files -> 0 after R10","kind":"result","links":[{"rel":"tests","to":"c2.1"}],"evidence":"pyflakes: 12 undefined names in 9 files → 0 (R10)"},
+{"id":"c2.3","entry":2,"op":"ASSERT","object":"pyflakes/in_loop","value":"keep pyflakes in the loop","kind":"decision","links":[{"rel":"because","to":"c2.2"}],"evidence":"keep pyflakes in the loop"}
+]
