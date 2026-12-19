@@ -1,0 +1,45 @@
+{
+  "pass": true,
+  "byN": {
+    "3": 12,
+    "4": 12,
+    "5": 12
+  },
+  "records": 36,
+  "choices": 36,
+  "decisiveSignsForChoice": {
+    "0": 21,
+    "1": 7,
+    "2": 8
+  },
+  "valid": 324,
+  "states": {
+    "unknown": 198,
+    "yes": 68,
+    "no": 40,
+    "conflict": 18
+  },
+  "sourceLengths": {
+    "1": 36,
+    "2": 24,
+    "3": 27,
+    "4": 26,
+    "5": 10,
+    "6": 3
+  },
+  "certificateMutations": {
+    "attempts": 1232,
+    "rejected": {
+      "repeatedModel": 198,
+      "forcedNo": 198,
+      "removed": 337,
+      "duplicate": 126,
+      "nonexistent": 126,
+      "redundant": 121,
+      "reversed": 108,
+      "vacuousYes": 18
+    },
+    "accepted": 0
+  },
+  "errors": {}
+}
