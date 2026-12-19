@@ -1,0 +1,64 @@
+{
+  "pass": true,
+  "items": 28,
+  "metrics": {
+    "parse": {
+      "detections": 0,
+      "falseFlags": 0,
+      "correctClears": 16,
+      "missedClears": 12,
+      "abstentions": 0,
+      "invalidFlags": 0,
+      "correct": 16
+    },
+    "cue": {
+      "detections": 12,
+      "falseFlags": 12,
+      "correctClears": 4,
+      "missedClears": 0,
+      "abstentions": 0,
+      "invalidFlags": 0,
+      "correct": 16
+    },
+    "audit": {
+      "detections": 10,
+      "falseFlags": 0,
+      "correctClears": 16,
+      "missedClears": 0,
+      "abstentions": 2,
+      "invalidFlags": 0,
+      "correct": 26
+    }
+  },
+  "actual": {
+    "unknown": 2,
+    "yes": 24,
+    "contradictory": 2
+  },
+  "reference": {
+    "unknown": 14,
+    "yes": 12,
+    "contradictory": 2
+  },
+  "changed": 12,
+  "confident": 12,
+  "pairOutcomes": {
+    "contextOnly": 2,
+    "both": 10
+  },
+  "paired": {
+    "parse": {
+      "wins": 10,
+      "losses": 0,
+      "ties": 18,
+      "pTwoSided": 0.001953125
+    },
+    "cue": {
+      "wins": 12,
+      "losses": 2,
+      "ties": 14,
+      "pTwoSided": 0.012939453125
+    }
+  },
+  "errors": {}
+}
