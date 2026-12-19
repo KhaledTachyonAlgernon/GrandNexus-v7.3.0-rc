@@ -1,0 +1,24 @@
+# Investigation 03 · Can an exact quotation hide a missing condition?
+
+**Protocol 324, before measurement.** Follow-up to the [proposal](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/blob/15b6688b0080dc8ea5f719c77f1b3afd68a41c3c/research/investigation/02/p/NEXT.md) and [coordination thread](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97). G owns the candidate, P the synthetic material, key and independent verification. Shared specification, separate authors, one pass. No model calls, no pre-existing datasets, no reserved seeds, no runtime hooks. No new operation is authorized by the outcome.
+
+## Question and scope
+
+Can a reader of a cited passage spot a missing conjunct in an otherwise valid rule, without treating context or missing evidence as missing conditions? The existing translator retries rejected statements. Its anchor check confirms presence of a passage. The syntax control below uses the unchanged parser. No claims about error frequency in real translations.
+
+P supplies 12 matched pairs and four further faithful controls in shuffled order. Within each pair, the same cue is required for the target in one text and contextual or attached elsewhere in the other. One omission per positive. The four additional controls have two incomplete fact patterns and two real conflicts. All 28 receive the same input fields: opaque ID, source, unique exact quotation, surface-to-signed-literal lexicon, candidate conjunction, positive target and facts. ID is for joining only. One supplied target rule, controlled English and a given glossary. No label, reference rule, fact-derived verdict or pair membership to the reader. Facts are used only to replay the actual candidate, never to choose a flag. Ambiguities must be removed before P freezes the lot.
+
+## Frozen comparisons
+
+1. **Parse.** Flag a parser rejection or missing candidate rule under the stock anchored NX parser. Otherwise clear.
+2. **Cue.** Flag any distinct signed lexical mention inside the same quotation not covered by the candidate body and head. Facts are irrelevant to this comparison.
+3. **Audit.** Identify the condition clause belonging to the target using explicit syntax and clause boundaries. Compare the signed conjunction to the candidate. Clear on agreement. Abstain on unsupported syntax, ambiguous attachment or a discrepancy outside a single deletion. Flag only with the exact omitted literal and occurrence in source (zero-based Unicode code points, half-open) and a separating assignment. Never change the supplied program.
+
+For a proposed flag, construct a hypothetical case satisfying the candidate body and falsifying the extra condition. Complete other input atoms with a fixed sign, never the target. Re-evaluate the candidate and the proposed guarded rule separately under these assumptions with the same unmodified reference semantics. The actual dossier facts are excluded from this counterfactual. This is a witness about the rule, not a claim that the actual decision changes. A non-firing rule alone yields unknown, not no. P checks the witness against the held-out reference and checks the reported actual verdict separately.
+
+## Gate and stopping rule
+
+- Detect at least 9 of 12 omissions with the correct literal, occurrence and verified change of verdict. No false flag on 16 faithful controls. Strictly more correct classifications out of 28 than **each** baseline. Each baseline gets full detection credit for a correct binary flag without localization. For all methods a clear counts only on a faithful input. Abstentions are misses. Report counts for detections, false flags, clears and abstentions separately.
+- Fail the gate on a tie with either baseline, an invented condition or an unverified flag. Stop on any digest, schema, execution, verifier or agreement problem and report it. No tuning on this set, no replacement of difficult items, no significance claim. Retain the paired breakdown as a descriptive check. Report an exact two-sided sign comparison of paired correctness as descriptive only if available, noting within-pair dependence.
+- G first checks disjoint hand-written development controls for the harness, including unsupported syntax, context, a negation, incomplete facts and conflict. All must pass before the blind freeze. These checks are not independent measurements. Freeze the final code commit, P's input and key digests, exact command and software version before the single blind execution. P must freeze its scoring rules before receiving predictions.
+- Only aggregate results, code and digests go to GitHub. Detailed materials stay separate and local. No test item texts, keyed predictions, or corrections in logs. Absence of the private files prevents public reproduction of this exact run. The public development controls can be reproduced independently.

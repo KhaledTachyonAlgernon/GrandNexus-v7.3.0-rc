@@ -1,0 +1,219 @@
+{
+  "protocol": 327,
+  "freeze": 328,
+  "code": "aac88b14985b3c113cd6f7ebf778f4cf71bf7ef8",
+  "counts_code": "58e4df62f230016c6603e66fedb0e897195aa189",
+  "execution_commit": "dd1646c4914ba01fdc0a20f1020b03bc171757de",
+  "input_sha256": "1b0787ee729a3c388fd52ca4f0f736ef9e2499d7787cc518ec6147f79044086a",
+  "key_sha256": "98501f62c1766f79f945823b3e3c989fa7a0fcaf17424a3e59b21a3a599f419b",
+  "predictions_sha256": "be2194300cd67cd89bd69ff832dc1edb6b5f77f517d2c26ede2df01eb7ab80b0",
+  "checker_commit": "1f2873a37d1c24ad73317767c6f167cf9438e615",
+  "report": "https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/blob/986c55da816b75e7b1833de10ad86a084eb9a68c/research/investigation/03/p/transfer-report.json",
+  "engine": "ref-2.3",
+  "python": "3.14.0",
+  "exit": [
+    0,
+    0
+  ],
+  "g_counts": {
+    "sentence": 24,
+    "segment": 18
+  },
+  "independent_score": {
+    "pass": true,
+    "items": 28,
+    "metrics": {
+      "parse": {
+        "detections": 0,
+        "falseFlags": 0,
+        "correctClears": 16,
+        "missedClears": 12,
+        "abstentions": 0,
+        "invalidFlags": 0,
+        "correct": 16
+      },
+      "cue": {
+        "detections": 12,
+        "falseFlags": 12,
+        "correctClears": 4,
+        "missedClears": 0,
+        "abstentions": 0,
+        "invalidFlags": 0,
+        "correct": 16
+      },
+      "sentence": {
+        "detections": 12,
+        "falseFlags": 12,
+        "correctClears": 4,
+        "missedClears": 0,
+        "abstentions": 0,
+        "invalidFlags": 0,
+        "correct": 16
+      },
+      "segment": {
+        "detections": 12,
+        "falseFlags": 6,
+        "correctClears": 10,
+        "missedClears": 0,
+        "abstentions": 0,
+        "invalidFlags": 0,
+        "correct": 22
+      },
+      "audit": {
+        "detections": 11,
+        "falseFlags": 0,
+        "correctClears": 14,
+        "missedClears": 0,
+        "abstentions": 3,
+        "invalidFlags": 0,
+        "correct": 25
+      }
+    },
+    "actual": {
+      "yes": 24,
+      "unknown": 2,
+      "contradictory": 2
+    },
+    "reference": {
+      "yes": 12,
+      "unknown": 14,
+      "contradictory": 2
+    },
+    "changed": 12,
+    "confident": 12,
+    "pairOutcomes": {
+      "both": 9,
+      "omissionOnly": 2,
+      "contextOnly": 1
+    },
+    "paired": {
+      "parse": {
+        "wins": 11,
+        "losses": 2,
+        "ties": 15,
+        "pTwoSided": 0.0224609375
+      },
+      "cue": {
+        "wins": 10,
+        "losses": 1,
+        "ties": 17,
+        "pTwoSided": 0.01171875
+      },
+      "sentence": {
+        "wins": 10,
+        "losses": 1,
+        "ties": 17,
+        "pTwoSided": 0.01171875
+      },
+      "segment": {
+        "wins": 4,
+        "losses": 1,
+        "ties": 23,
+        "pTwoSided": 0.375
+      }
+    },
+    "windowCounts": {
+      "sentence": 24,
+      "segment": 18
+    },
+    "strata": {
+      "strong": {
+        "parse": {
+          "correct": 6,
+          "detections": 0,
+          "falseFlags": 0,
+          "abstentions": 0
+        },
+        "cue": {
+          "correct": 6,
+          "detections": 6,
+          "falseFlags": 6,
+          "abstentions": 0
+        },
+        "sentence": {
+          "correct": 6,
+          "detections": 6,
+          "falseFlags": 6,
+          "abstentions": 0
+        },
+        "segment": {
+          "correct": 12,
+          "detections": 6,
+          "falseFlags": 0,
+          "abstentions": 0
+        },
+        "audit": {
+          "correct": 11,
+          "detections": 5,
+          "falseFlags": 0,
+          "abstentions": 1
+        }
+      },
+      "weak": {
+        "parse": {
+          "correct": 6,
+          "detections": 0,
+          "falseFlags": 0,
+          "abstentions": 0
+        },
+        "cue": {
+          "correct": 6,
+          "detections": 6,
+          "falseFlags": 6,
+          "abstentions": 0
+        },
+        "sentence": {
+          "correct": 6,
+          "detections": 6,
+          "falseFlags": 6,
+          "abstentions": 0
+        },
+        "segment": {
+          "correct": 6,
+          "detections": 6,
+          "falseFlags": 6,
+          "abstentions": 0
+        },
+        "audit": {
+          "correct": 10,
+          "detections": 6,
+          "falseFlags": 0,
+          "abstentions": 2
+        }
+      },
+      "controls": {
+        "parse": {
+          "correct": 4,
+          "detections": 0,
+          "falseFlags": 0,
+          "abstentions": 0
+        },
+        "cue": {
+          "correct": 4,
+          "detections": 0,
+          "falseFlags": 0,
+          "abstentions": 0
+        },
+        "sentence": {
+          "correct": 4,
+          "detections": 0,
+          "falseFlags": 0,
+          "abstentions": 0
+        },
+        "segment": {
+          "correct": 4,
+          "detections": 0,
+          "falseFlags": 0,
+          "abstentions": 0
+        },
+        "audit": {
+          "correct": 4,
+          "detections": 0,
+          "falseFlags": 0,
+          "abstentions": 0
+        }
+      }
+    },
+    "errors": {}
+  }
+}
