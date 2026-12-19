@@ -1,0 +1,197 @@
+{
+  "pass": true,
+  "items": 28,
+  "metrics": {
+    "parse": {
+      "detections": 0,
+      "falseFlags": 0,
+      "correctClears": 16,
+      "missedClears": 12,
+      "abstentions": 0,
+      "invalidFlags": 0,
+      "correct": 16
+    },
+    "cue": {
+      "detections": 12,
+      "falseFlags": 12,
+      "correctClears": 4,
+      "missedClears": 0,
+      "abstentions": 0,
+      "invalidFlags": 0,
+      "correct": 16
+    },
+    "sentence": {
+      "detections": 12,
+      "falseFlags": 12,
+      "correctClears": 4,
+      "missedClears": 0,
+      "abstentions": 0,
+      "invalidFlags": 0,
+      "correct": 16
+    },
+    "segment": {
+      "detections": 12,
+      "falseFlags": 6,
+      "correctClears": 10,
+      "missedClears": 0,
+      "abstentions": 0,
+      "invalidFlags": 0,
+      "correct": 22
+    },
+    "audit": {
+      "detections": 11,
+      "falseFlags": 0,
+      "correctClears": 14,
+      "missedClears": 0,
+      "abstentions": 3,
+      "invalidFlags": 0,
+      "correct": 25
+    }
+  },
+  "actual": {
+    "yes": 24,
+    "unknown": 2,
+    "contradictory": 2
+  },
+  "reference": {
+    "yes": 12,
+    "unknown": 14,
+    "contradictory": 2
+  },
+  "changed": 12,
+  "confident": 12,
+  "pairOutcomes": {
+    "both": 9,
+    "omissionOnly": 2,
+    "contextOnly": 1
+  },
+  "paired": {
+    "parse": {
+      "wins": 11,
+      "losses": 2,
+      "ties": 15,
+      "pTwoSided": 0.0224609375
+    },
+    "cue": {
+      "wins": 10,
+      "losses": 1,
+      "ties": 17,
+      "pTwoSided": 0.01171875
+    },
+    "sentence": {
+      "wins": 10,
+      "losses": 1,
+      "ties": 17,
+      "pTwoSided": 0.01171875
+    },
+    "segment": {
+      "wins": 4,
+      "losses": 1,
+      "ties": 23,
+      "pTwoSided": 0.375
+    }
+  },
+  "windowCounts": {
+    "sentence": 24,
+    "segment": 18
+  },
+  "strata": {
+    "strong": {
+      "parse": {
+        "correct": 6,
+        "detections": 0,
+        "falseFlags": 0,
+        "abstentions": 0
+      },
+      "cue": {
+        "correct": 6,
+        "detections": 6,
+        "falseFlags": 6,
+        "abstentions": 0
+      },
+      "sentence": {
+        "correct": 6,
+        "detections": 6,
+        "falseFlags": 6,
+        "abstentions": 0
+      },
+      "segment": {
+        "correct": 12,
+        "detections": 6,
+        "falseFlags": 0,
+        "abstentions": 0
+      },
+      "audit": {
+        "correct": 11,
+        "detections": 5,
+        "falseFlags": 0,
+        "abstentions": 1
+      }
+    },
+    "weak": {
+      "parse": {
+        "correct": 6,
+        "detections": 0,
+        "falseFlags": 0,
+        "abstentions": 0
+      },
+      "cue": {
+        "correct": 6,
+        "detections": 6,
+        "falseFlags": 6,
+        "abstentions": 0
+      },
+      "sentence": {
+        "correct": 6,
+        "detections": 6,
+        "falseFlags": 6,
+        "abstentions": 0
+      },
+      "segment": {
+        "correct": 6,
+        "detections": 6,
+        "falseFlags": 6,
+        "abstentions": 0
+      },
+      "audit": {
+        "correct": 10,
+        "detections": 6,
+        "falseFlags": 0,
+        "abstentions": 2
+      }
+    },
+    "controls": {
+      "parse": {
+        "correct": 4,
+        "detections": 0,
+        "falseFlags": 0,
+        "abstentions": 0
+      },
+      "cue": {
+        "correct": 4,
+        "detections": 0,
+        "falseFlags": 0,
+        "abstentions": 0
+      },
+      "sentence": {
+        "correct": 4,
+        "detections": 0,
+        "falseFlags": 0,
+        "abstentions": 0
+      },
+      "segment": {
+        "correct": 4,
+        "detections": 0,
+        "falseFlags": 0,
+        "abstentions": 0
+      },
+      "audit": {
+        "correct": 4,
+        "detections": 0,
+        "falseFlags": 0,
+        "abstentions": 0
+      }
+    }
+  },
+  "errors": {}
+}
