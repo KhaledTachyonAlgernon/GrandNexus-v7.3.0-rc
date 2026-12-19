@@ -1,0 +1,40 @@
+{
+  "N0": {
+    "counts": {
+      "choices_correct": 209,
+      "correct": 1185,
+      "correct_decided": 384,
+      "states": 1280,
+      "sufficient": 384,
+      "wrong_decided": 64
+    },
+    "expected_to_observed": {
+      "conflict->no": 64,
+      "conflict->unknown": 1,
+      "no->no": 192,
+      "no->unknown": 15,
+      "unknown->unknown": 801,
+      "yes->unknown": 15,
+      "yes->yes": 192
+    },
+    "passed": false
+  },
+  "N1": {
+    "counts": {
+      "choices_correct": 256,
+      "correct": 1280,
+      "correct_decided": 414,
+      "states": 1280,
+      "sufficient": 0
+    },
+    "expected_to_observed": {
+      "conflict->conflict": 65,
+      "no->no": 207,
+      "unknown->unknown": 801,
+      "yes->yes": 207
+    },
+    "passed": false
+  },
+  "engine": "ref-2.3",
+  "sha256": "2e2fb965d72b7d710573c79d01cc6ca0bba48a913e453030048b481c20f5b360"
+}
