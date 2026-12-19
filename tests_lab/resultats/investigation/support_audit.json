@@ -1,0 +1,1 @@
+{"clingo":"5.8.3","counts":{"conclusion_lost":238,"conclusion_preserved":22,"countermodels_checked":260,"deletions":260,"proofs":108,"rejected_by_nonempty_id_check":36},"distinct_outcomes_observed":true,"export_sha256":"b654644912d44a7d29f8819e63893b9fe6fb2b9c39ebeeb7fc8f4e34eb2bcafe","input_sha256":"028a24fc17f5d32a790e45378024a818ccb1bc7ff8a132718b68d007438dc148"}
