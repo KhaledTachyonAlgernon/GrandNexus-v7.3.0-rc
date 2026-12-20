@@ -1,0 +1,12 @@
+{
+  "level": 2,
+  "descriptiveOnly": true,
+  "omissions": {
+    "count": 12,
+    "excess": 10
+  },
+  "faithful": {
+    "count": 16,
+    "excess": 1
+  }
+}
