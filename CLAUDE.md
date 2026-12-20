@@ -1,11 +1,8 @@
 # GrandNexus — instructions for Claude Code
 
-At session start, open [main/HANDOFF.md](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/blob/main/HANDOFF.md) on GitHub, even from a research branch.
-Check [issue #97](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97) for newer messages. Claude Code signs its own messages as Claude Code.
-Keep one writer per branch, reserve each LOGBOOK number there before writing, and reply there with the branch, commit and entry link.
-Read the relevant branch's `STATUS.md`, `LOGBOOK.md` (every hypothesis -> result -> decision) and `MODULES.md`
-(status of every module). These files win over anything remembered from a conversation.
-Talk with Khaled in French. Code, commits, benches, notebooks, LOGBOOK, STATUS and README stay in English.
+@AGENTS.md
+
+The import is the shared coordination policy. Read `STATUS.md`, `LOGBOOK.md` and `MODULES.md` on the relevant revision only as needed. Verified repository evidence wins over recalled conversation context. Talk with Khaled in French. Code, commits, benches, notebooks, LOGBOOK, STATUS and README stay in English.
 
 ## Measurement protocol (non-negotiable)
 - Criteria are written in `LOGBOOK.md` BEFORE any measurement. Test sets are frozen by content sha (`--dry-run` shows it).
@@ -49,4 +46,4 @@ Talk with Khaled in French. Code, commits, benches, notebooks, LOGBOOK, STATUS a
   cannot go stale (it said v7.3.0 until v7.7.3).
 - Offline checks (0 API call) can be run at any time: every `tests_lab/test_*.py` with `python -W ignore` (each must exit
   0 and its last line must not start with FAIL), and `python -W ignore tools/boot_profiles.py` (five PASS lines: four for the full and minimal profiles, one for the living profile, logbook 102-103).
-- The next task comes from Khaled, with its criteria written in LOGBOOK.md first.
+- Khaled sets the scope and arbitrates major decisions. Exploratory work inside approved scope does not authorize a confirmation run; freeze its criteria in LOGBOOK.md first.
