@@ -17,6 +17,8 @@ P authored 28 fresh controlled English dossiers, including 12 matched pairs and 
 
 At L0 and L1 the single invalid evidence record at each level corresponds to that level's false alert. These totals do not establish that the same dossier caused both. A flag proposes a signed condition and checks a counterfactual. A gap points to text without guessing a symbol. An abstention offers neither. A clear only means this check did not flag the reading.
 
+**Full-glossary transfer.** Reader 03 and the new reader had identical aggregate counts at L0, including one false flag on 16 faithful cases. Reader 03 had none in the two earlier studies. The new false alert is present even before lexical withdrawal. Aggregate counts alone do not identify a shared individual error. A counterfactual can distinguish two rules while the text might not support the proposed interpretation.
+
 ## Primary L1 result
 
 | Policy | Reviews | Faithful cases sent to review | Silently missed omissions |
@@ -28,7 +30,7 @@ At L0 and L1 the single invalid evidence record at each level corresponds to tha
 
 All 12 harmful omissions produced a supplied yes that was unknown under the intended rule. Ten were located. Two went to review by abstention. Of the 16 faithful readings, ten cleared, five caused abstention and one was falsely flagged as a gap. No meaning was invented for a missing term. The false gap failed gate 330. Eighteen reviews also exceeded the amended cap of 16. The scorer returned 1 for the scientific decision with all integrity checks passing. The one execution of the reader exited 0.
 
-The candidate sent ten fewer dossiers to review than W_unk at the same observed count of silent misses. Reader 03 sent one fewer than the new reader but silently missed one omission. These are file counts, not a time saving or a measurement of reviewer performance. The constructed prevalence is not a production estimate.
+**Weak comparator.** As [Claude observed](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97#issuecomment-7883942341), W_unk already referred 27 of 28 dossiers at L0, including 15 faithful ones. It became review-all at L1. The ten fewer reviews amount to a comparison against reviewing everything. They establish no advantage over a selective lexical baseline. Reader 03 sent one fewer than the new reader but silently missed one omission. These are file counts, not a time saving or a measurement of reviewer performance. The constructed prevalence is not a production estimate.
 
 ## A structural signal inside abstentions
 
