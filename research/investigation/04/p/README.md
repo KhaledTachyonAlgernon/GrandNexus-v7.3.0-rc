@@ -28,7 +28,7 @@ At L1 the remaining ten cases were cleared. Two omissions and five faithful read
 | Glossary cue | 4 | 12 |
 | Unknown-word baseline | 28 | 0 |
 
-Only the unknown-word baseline matches the observed zero unsafe clearances among these comparators. The candidate avoids 10 reviews relative to it. This is a dossier count. Reviewer speed and real-world prevalence were not measured.
+The unknown-word baseline already refers 27/28 with the full glossary and refers all 28 at L1. The ten fewer referrals at L1 amount to a comparison against reviewing everything. This weak comparator cannot establish an advantage over a selective reviewer. The earlier reader uses one fewer review than the candidate but silently clears an omission. At L0 the earlier reader and candidate show identical aggregate counts, including one false flag on a faithful translation for each. Those counts do not identify individual cases. Reviewer speed and real-world prevalence were not measured.
 
 **Why 16 leaves no slack.** On the four faithful controls, L1 removes a literal that the supplied body actually needs. With that link unavailable, the [reader cannot confirm alignment](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/blob/513a59f3846c30545e5529d2b928ba90b606b8ef/tools/investigation_lexical_gap.py#L95-L135) and must abstain. Avoiding unsafe clearances costs another 12 referrals on the omission cases. Accordingly, the two additional referrals are one false gap and one abstention on paired faithful readings. The false gap would still fail the original gate even with a looser workload limit.
 
