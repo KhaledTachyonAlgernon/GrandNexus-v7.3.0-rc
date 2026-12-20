@@ -1,0 +1,43 @@
+{
+ "logbook": 279,
+ "model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+ "hi": 0.95,
+ "lo": 0.85,
+ "spacy": "3.8.21",
+ "spacy_model": "3.8.0",
+ "dev_pooled": {
+  "n": 1144,
+  "right": 1030,
+  "abstained": 109,
+  "asserted": 5,
+  "c1_violations": 5,
+  "false_residence": 0,
+  "per_op": {
+   "SET": [
+    52,
+    52
+   ],
+   "MOVE": [
+    211,
+    212
+   ],
+   "KEEP": [
+    48,
+    48
+   ],
+   "FORMER": [
+    74,
+    74
+   ],
+   "CORRECT": [
+    86,
+    88
+   ],
+   "NONE": [
+    559,
+    670
+   ]
+  }
+ },
+ "sha": "347df0108f2e6834"
+}

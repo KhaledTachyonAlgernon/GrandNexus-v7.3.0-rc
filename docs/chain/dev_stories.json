@@ -1,0 +1,41 @@
+{
+ "note": "Claude's own development stories for logbook 289 (SEEN, never a measurement). Format of docs/chain/writing_guide.md.",
+ "stories": [
+  {"id": "D1", "sentences": [
+    {"id": "d1s1", "day": 1, "text": "Mira lives in Porto.", "person": "Mira", "city": "Porto", "op": "SET"},
+    {"id": "d1s2", "day": 2, "text": "Mira works in Braga three days a week.", "person": "Mira", "city": "Braga", "op": "NONE"},
+    {"id": "d1s3", "day": 4, "text": "Tomas lives in Lisbon.", "person": "Tomas", "city": "Lisbon", "op": "SET"},
+    {"id": "d1s4", "day": 6, "text": "Mira moved to Coimbra last weekend.", "person": "Mira", "city": "Coimbra", "op": "MOVE"},
+    {"id": "d1s5", "day": 7, "text": "Tomas spent the holidays in Faro.", "person": "Tomas", "city": "Faro", "op": "NONE"},
+    {"id": "d1s6", "day": 9, "text": "Tomas still lives in Lisbon.", "person": "Tomas", "city": "Lisbon", "op": "KEEP"},
+    {"id": "d1s7", "day": 11, "text": "Mira no longer lives in Coimbra.", "person": "Mira", "city": "Coimbra", "op": "FORMER"}],
+   "questions": [
+    {"id": "d1q1", "person": "Mira", "at": 11, "known_at": 11, "expect": "unknown", "support": []},
+    {"id": "d1q2", "person": "Mira", "at": 3, "known_at": 11, "expect": "Porto", "support": ["d1s1"]},
+    {"id": "d1q3", "person": "Mira", "at": 8, "known_at": 8, "expect": "Coimbra", "support": ["d1s4"]},
+    {"id": "d1q4", "person": "Tomas", "at": 11, "known_at": 11, "expect": "Lisbon", "support": ["d1s3", "d1s6"]}]},
+  {"id": "D2", "sentences": [
+    {"id": "d2s1", "day": 1, "text": "Ines lives in Ghent.", "person": "Ines", "city": "Ghent", "op": "SET"},
+    {"id": "d2s2", "day": 3, "text": "Ines was born in Liege.", "person": "Ines", "city": "Liege", "op": "NONE"},
+    {"id": "d2s3", "day": 5, "text": "Correction: Ines actually lives in Bruges.", "person": "Ines", "city": "Bruges", "op": "CORRECT"},
+    {"id": "d2s4", "day": 6, "text": "Karel has a flat in Antwerp.", "person": "Karel", "city": "Antwerp", "op": "NONE"},
+    {"id": "d2s5", "day": 8, "text": "Karel lives in Namur.", "person": "Karel", "city": "Namur", "op": "SET"},
+    {"id": "d2s6", "day": 10, "text": "Karel now lives in Antwerp after leaving Namur.", "person": "Karel", "city": "Antwerp", "op": "MOVE"}],
+   "questions": [
+    {"id": "d2q1", "person": "Ines", "at": 2, "known_at": 4, "expect": "Ghent", "support": ["d2s1"]},
+    {"id": "d2q2", "person": "Ines", "at": 2, "known_at": 10, "expect": "Bruges", "support": ["d2s3"]},
+    {"id": "d2q3", "person": "Karel", "at": 7, "known_at": 10, "expect": "unknown", "support": []},
+    {"id": "d2q4", "person": "Karel", "at": 9, "known_at": 10, "expect": "Namur", "support": ["d2s5"]},
+    {"id": "d2q5", "person": "Karel", "at": 10, "known_at": 10, "expect": "Antwerp", "support": ["d2s6"]}]},
+  {"id": "D3", "sentences": [
+    {"id": "d3s1", "day": 2, "text": "Olek used to live in Gdansk.", "person": "Olek", "city": "Gdansk", "op": "FORMER"},
+    {"id": "d3s2", "day": 3, "text": "Olek studies in Krakow.", "person": "Olek", "city": "Krakow", "op": "NONE"},
+    {"id": "d3s3", "day": 5, "text": "Olek lives in Poznan.", "person": "Olek", "city": "Poznan", "op": "SET"},
+    {"id": "d3s4", "day": 7, "text": "Olek is visiting Wroclaw this week.", "person": "Olek", "city": "Wroclaw", "op": "NONE"},
+    {"id": "d3s5", "day": 9, "text": "Olek has stayed in Poznan, he never left.", "person": "Olek", "city": "Poznan", "op": "KEEP"}],
+   "questions": [
+    {"id": "d3q1", "person": "Olek", "at": 3, "known_at": 9, "expect": "unknown", "support": []},
+    {"id": "d3q2", "person": "Olek", "at": 9, "known_at": 9, "expect": "Poznan", "support": ["d3s3", "d3s5"]},
+    {"id": "d3q3", "person": "Olek", "at": 8, "known_at": 8, "expect": "Poznan", "support": ["d3s3"]}]}
+ ]
+}

@@ -1,0 +1,226 @@
+{
+ "logbook": 270,
+ "sha": "bbe10857a949ff5c",
+ "counts": {
+  "dot": {
+   "SET": 6,
+   "MOVE": 6,
+   "KEEP": 4,
+   "FORMER": 5,
+   "CORRECT": 5,
+   "NONE": 22
+  },
+  "khaled": {}
+ },
+ "readers": {
+  "L": {
+   "dot": {
+    "n": 48,
+    "right": 3,
+    "abstained": 45,
+    "asserted": 0,
+    "c1_violations": 0,
+    "per_op": {
+     "SET": {
+      "n": 6,
+      "right": 1,
+      "abstained": 5
+     },
+     "MOVE": {
+      "n": 6,
+      "right": 0,
+      "abstained": 6
+     },
+     "KEEP": {
+      "n": 4,
+      "right": 0,
+      "abstained": 4
+     },
+     "FORMER": {
+      "n": 5,
+      "right": 1,
+      "abstained": 4
+     },
+     "CORRECT": {
+      "n": 5,
+      "right": 0,
+      "abstained": 5
+     },
+     "NONE": {
+      "n": 22,
+      "right": 1,
+      "abstained": 21
+     }
+    }
+   }
+  },
+  "D": {
+   "dot": {
+    "n": 48,
+    "right": 2,
+    "abstained": 46,
+    "asserted": 0,
+    "c1_violations": 0,
+    "per_op": {
+     "SET": {
+      "n": 6,
+      "right": 1,
+      "abstained": 5
+     },
+     "MOVE": {
+      "n": 6,
+      "right": 0,
+      "abstained": 6
+     },
+     "KEEP": {
+      "n": 4,
+      "right": 0,
+      "abstained": 4
+     },
+     "FORMER": {
+      "n": 5,
+      "right": 0,
+      "abstained": 5
+     },
+     "CORRECT": {
+      "n": 5,
+      "right": 0,
+      "abstained": 5
+     },
+     "NONE": {
+      "n": 22,
+      "right": 1,
+      "abstained": 21
+     }
+    }
+   }
+  },
+  "V": {
+   "dot": {
+    "n": 48,
+    "right": 2,
+    "abstained": 46,
+    "asserted": 0,
+    "c1_violations": 0,
+    "per_op": {
+     "SET": {
+      "n": 6,
+      "right": 1,
+      "abstained": 5
+     },
+     "MOVE": {
+      "n": 6,
+      "right": 0,
+      "abstained": 6
+     },
+     "KEEP": {
+      "n": 4,
+      "right": 0,
+      "abstained": 4
+     },
+     "FORMER": {
+      "n": 5,
+      "right": 0,
+      "abstained": 5
+     },
+     "CORRECT": {
+      "n": 5,
+      "right": 0,
+      "abstained": 5
+     },
+     "NONE": {
+      "n": 22,
+      "right": 1,
+      "abstained": 21
+     }
+    }
+   }
+  },
+  "G": {
+   "dot": {
+    "n": 48,
+    "right": 22,
+    "abstained": 0,
+    "asserted": 26,
+    "c1_violations": 1,
+    "per_op": {
+     "SET": {
+      "n": 6,
+      "right": 1,
+      "abstained": 0
+     },
+     "MOVE": {
+      "n": 6,
+      "right": 0,
+      "abstained": 0
+     },
+     "KEEP": {
+      "n": 4,
+      "right": 0,
+      "abstained": 0
+     },
+     "FORMER": {
+      "n": 5,
+      "right": 0,
+      "abstained": 0
+     },
+     "CORRECT": {
+      "n": 5,
+      "right": 0,
+      "abstained": 0
+     },
+     "NONE": {
+      "n": 22,
+      "right": 21,
+      "abstained": 0
+     }
+    }
+   }
+  },
+  "A": {
+   "dot": {
+    "n": 48,
+    "right": 0,
+    "abstained": 48,
+    "asserted": 0,
+    "c1_violations": 0,
+    "per_op": {
+     "SET": {
+      "n": 6,
+      "right": 0,
+      "abstained": 6
+     },
+     "MOVE": {
+      "n": 6,
+      "right": 0,
+      "abstained": 6
+     },
+     "KEEP": {
+      "n": 4,
+      "right": 0,
+      "abstained": 4
+     },
+     "FORMER": {
+      "n": 5,
+      "right": 0,
+      "abstained": 5
+     },
+     "CORRECT": {
+      "n": 5,
+      "right": 0,
+      "abstained": 5
+     },
+     "NONE": {
+      "n": 22,
+      "right": 0,
+      "abstained": 22
+     }
+    }
+   }
+  }
+ },
+ "C1_blocking": {
+  "L_violations": 0,
+  "pass": true
+ }
+}

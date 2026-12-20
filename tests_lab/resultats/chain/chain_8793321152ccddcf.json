@@ -1,0 +1,134 @@
+{
+ "systems": {
+  "CH": {
+   "right": 39,
+   "right_bad_support": 0,
+   "abstained_wrong": 0,
+   "asserted_wrong": 1,
+   "n": 40,
+   "answer_right": 39
+  },
+  "CH0": {
+   "right": 39,
+   "right_bad_support": 0,
+   "abstained_wrong": 0,
+   "asserted_wrong": 1,
+   "n": 40,
+   "answer_right": 39
+  },
+  "ORA": {
+   "right": 40,
+   "right_bad_support": 0,
+   "abstained_wrong": 0,
+   "asserted_wrong": 0,
+   "n": 40,
+   "answer_right": 40
+  },
+  "W": {
+   "right": 23,
+   "right_bad_support": 0,
+   "abstained_wrong": 17,
+   "asserted_wrong": 0,
+   "n": 40,
+   "answer_right": 23
+  },
+  "T0": {
+   "right": 31,
+   "right_bad_support": 0,
+   "abstained_wrong": 0,
+   "asserted_wrong": 9,
+   "n": 40,
+   "answer_right": 31
+  },
+  "ABST": {
+   "right": 11,
+   "right_bad_support": 0,
+   "abstained_wrong": 29,
+   "asserted_wrong": 0,
+   "n": 40,
+   "answer_right": 11
+  }
+ },
+ "criteria": {
+  "accuracy_CH_vs_W": {
+   "only_first": 16,
+   "only_second": 0,
+   "p_one_sided_first_better": 1.5e-05,
+   "p_two_sided": 3.1e-05
+  },
+  "safety_CH_vs_W (first = CH avoids an asserted error W makes)": {
+   "only_first": 0,
+   "only_second": 1,
+   "p_one_sided_first_better": 1.0,
+   "p_two_sided": 1.0
+  },
+  "Q1_chain_works (CH right >= 75 %, asserted <= 2, beats T0 and ABST)": true,
+  "Q2a_safety_advantage": false,
+  "Q2b_accuracy_advantage": false,
+  "Q2_GN_brings_something_over_W": false,
+  "W_significantly_better": false
+ },
+ "guard_CH_vs_CH0_asserted": [
+  1,
+  1
+ ],
+ "reader_R2_on_sentences": {
+  "n": 101,
+  "right": 99,
+  "abstained": 0,
+  "asserted": 2,
+  "false_residence": 0,
+  "c1_violations": 0,
+  "residence_ops": {
+   "n": 67,
+   "right": 65
+  },
+  "traps": {
+   "n": 34,
+   "right": 34
+  },
+  "per_op": {
+   "SET": {
+    "n": 26,
+    "right": 25,
+    "abstained": 0
+   },
+   "MOVE": {
+    "n": 9,
+    "right": 9,
+    "abstained": 0
+   },
+   "KEEP": {
+    "n": 16,
+    "right": 16,
+    "abstained": 0
+   },
+   "FORMER": {
+    "n": 11,
+    "right": 11,
+    "abstained": 0
+   },
+   "CORRECT": {
+    "n": 5,
+    "right": 4,
+    "abstained": 0
+   },
+   "NONE": {
+    "n": 34,
+    "right": 34,
+    "abstained": 0
+   }
+  }
+ },
+ "calls_R2": 101,
+ "calls_W": 40,
+ "usd": 0.1618,
+ "usd_R2": 0.086,
+ "usd_W": 0.0758,
+ "tokens_in_R2": 39372,
+ "tokens_in_W": 19750,
+ "logbook": 289,
+ "sha": "8793321152ccddcf",
+ "model": "claude-sonnet-5-5",
+ "commit": "d845a2b3d0b71182f1c589815c940fba9d2b3059"
+}
