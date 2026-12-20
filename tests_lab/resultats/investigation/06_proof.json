@@ -1,0 +1,45 @@
+{
+  "automatic_by_syntax": {
+    "with_disjunction": {
+      "contradictory/insufficient": 3,
+      "contradictory/verified": 1,
+      "no/insufficient": 3,
+      "unknown/verified": 3,
+      "yes/insufficient": 8
+    },
+    "without_disjunction": {
+      "contradictory/verified": 1,
+      "no/verified": 2,
+      "unknown/verified": 1,
+      "yes/verified": 2
+    }
+  },
+  "automatic_status_expected": {
+    "insufficient": 14,
+    "verified": 10
+  },
+  "cases_sha256": "ef0431b7b286563a6ca3fa1aad990ff527255a555b8316485655d020a7ef0555",
+  "checks": {
+    "countermodels": 48,
+    "opposite_model_pairs": 17,
+    "supports": 87
+  },
+  "driver_sha256": "0780a160d2469ed2bf9b9ba1acac763f33e8172ffc94ce93a698b75d56eec081",
+  "errors": {},
+  "expected_full": {
+    "contradictory": 22,
+    "no": 20,
+    "unknown": 17,
+    "yes": 45
+  },
+  "expected_status": {
+    "insufficient": 41,
+    "unsupported": 8,
+    "verified": 41,
+    "wrong": 22
+  },
+  "failed": 0,
+  "false_verifications": 0,
+  "n": 112,
+  "passed": 112
+}
