@@ -1,0 +1,262 @@
+{
+  "texts": 28,
+  "views": 112,
+  "agreement": true,
+  "primary": false,
+  "strengthened": false,
+  "comparable": true,
+  "levels": [
+    {
+      "audit": {
+        "flags": 11,
+        "gaps": 0,
+        "abstainOmitted": 2,
+        "abstainFaithful": 1,
+        "clear": 14,
+        "silent": 0,
+        "reviews": 14,
+        "faithfulReviews": 2,
+        "falseAlerts": 1
+      },
+      "old": {
+        "flags": 11,
+        "gaps": 0,
+        "abstainOmitted": 2,
+        "abstainFaithful": 1,
+        "clear": 14,
+        "silent": 0,
+        "reviews": 14,
+        "faithfulReviews": 2,
+        "falseAlerts": 1
+      },
+      "cue": {
+        "flags": 0,
+        "gaps": 0,
+        "abstainOmitted": 0,
+        "abstainFaithful": 0,
+        "clear": 4,
+        "silent": 0,
+        "reviews": 24,
+        "faithfulReviews": 12,
+        "falseAlerts": 0
+      },
+      "unk": {
+        "flags": 0,
+        "gaps": 0,
+        "abstainOmitted": 0,
+        "abstainFaithful": 0,
+        "clear": 1,
+        "silent": 0,
+        "reviews": 27,
+        "faithfulReviews": 15,
+        "falseAlerts": 0
+      },
+      "actual": {
+        "unknown": 2,
+        "yes": 24,
+        "contradictory": 2
+      },
+      "reference": {
+        "unknown": 14,
+        "yes": 12,
+        "contradictory": 2
+      },
+      "validFlags": 10,
+      "validGaps": 0,
+      "invalidEvidence": 1,
+      "invented": 0,
+      "unkLocated": 0,
+      "unkIntervals": 27,
+      "checks": {}
+    },
+    {
+      "audit": {
+        "flags": 0,
+        "gaps": 11,
+        "abstainOmitted": 2,
+        "abstainFaithful": 5,
+        "clear": 10,
+        "silent": 0,
+        "reviews": 18,
+        "faithfulReviews": 6,
+        "falseAlerts": 1
+      },
+      "old": {
+        "flags": 0,
+        "gaps": 0,
+        "abstainOmitted": 11,
+        "abstainFaithful": 6,
+        "clear": 11,
+        "silent": 1,
+        "reviews": 17,
+        "faithfulReviews": 6,
+        "falseAlerts": 0
+      },
+      "cue": {
+        "flags": 0,
+        "gaps": 0,
+        "abstainOmitted": 0,
+        "abstainFaithful": 0,
+        "clear": 24,
+        "silent": 12,
+        "reviews": 4,
+        "faithfulReviews": 4,
+        "falseAlerts": 0
+      },
+      "unk": {
+        "flags": 0,
+        "gaps": 0,
+        "abstainOmitted": 0,
+        "abstainFaithful": 0,
+        "clear": 0,
+        "silent": 0,
+        "reviews": 28,
+        "faithfulReviews": 16,
+        "falseAlerts": 0
+      },
+      "actual": {
+        "yes": 24,
+        "unknown": 2,
+        "contradictory": 2
+      },
+      "reference": {
+        "yes": 12,
+        "unknown": 14,
+        "contradictory": 2
+      },
+      "validFlags": 0,
+      "validGaps": 10,
+      "invalidEvidence": 1,
+      "invented": 0,
+      "unkLocated": 0,
+      "unkIntervals": 28,
+      "checks": {}
+    },
+    {
+      "audit": {
+        "flags": 0,
+        "gaps": 0,
+        "abstainOmitted": 12,
+        "abstainFaithful": 16,
+        "clear": 0,
+        "silent": 0,
+        "reviews": 28,
+        "faithfulReviews": 16,
+        "falseAlerts": 0
+      },
+      "old": {
+        "flags": 0,
+        "gaps": 0,
+        "abstainOmitted": 12,
+        "abstainFaithful": 16,
+        "clear": 0,
+        "silent": 0,
+        "reviews": 28,
+        "faithfulReviews": 16,
+        "falseAlerts": 0
+      },
+      "cue": {
+        "flags": 0,
+        "gaps": 0,
+        "abstainOmitted": 0,
+        "abstainFaithful": 0,
+        "clear": 0,
+        "silent": 0,
+        "reviews": 28,
+        "faithfulReviews": 16,
+        "falseAlerts": 0
+      },
+      "unk": {
+        "flags": 0,
+        "gaps": 0,
+        "abstainOmitted": 0,
+        "abstainFaithful": 0,
+        "clear": 0,
+        "silent": 0,
+        "reviews": 28,
+        "faithfulReviews": 16,
+        "falseAlerts": 0
+      },
+      "actual": {
+        "yes": 24,
+        "contradictory": 2,
+        "unknown": 2
+      },
+      "reference": {
+        "yes": 12,
+        "unknown": 14,
+        "contradictory": 2
+      },
+      "validFlags": 0,
+      "validGaps": 0,
+      "invalidEvidence": 0,
+      "invented": 0,
+      "unkLocated": 0,
+      "unkIntervals": 28,
+      "checks": {}
+    },
+    {
+      "audit": {
+        "flags": 0,
+        "gaps": 0,
+        "abstainOmitted": 12,
+        "abstainFaithful": 16,
+        "clear": 0,
+        "silent": 0,
+        "reviews": 28,
+        "faithfulReviews": 16,
+        "falseAlerts": 0
+      },
+      "old": {
+        "flags": 0,
+        "gaps": 0,
+        "abstainOmitted": 12,
+        "abstainFaithful": 16,
+        "clear": 0,
+        "silent": 0,
+        "reviews": 28,
+        "faithfulReviews": 16,
+        "falseAlerts": 0
+      },
+      "cue": {
+        "flags": 0,
+        "gaps": 0,
+        "abstainOmitted": 0,
+        "abstainFaithful": 0,
+        "clear": 0,
+        "silent": 0,
+        "reviews": 28,
+        "faithfulReviews": 16,
+        "falseAlerts": 0
+      },
+      "unk": {
+        "flags": 0,
+        "gaps": 0,
+        "abstainOmitted": 0,
+        "abstainFaithful": 0,
+        "clear": 0,
+        "silent": 0,
+        "reviews": 28,
+        "faithfulReviews": 16,
+        "falseAlerts": 0
+      },
+      "actual": {
+        "yes": 24,
+        "contradictory": 2,
+        "unknown": 2
+      },
+      "reference": {
+        "yes": 12,
+        "contradictory": 2,
+        "unknown": 14
+      },
+      "validFlags": 0,
+      "validGaps": 0,
+      "invalidEvidence": 0,
+      "invented": 0,
+      "unkLocated": 0,
+      "unkIntervals": 0,
+      "checks": {}
+    }
+  ]
+}
