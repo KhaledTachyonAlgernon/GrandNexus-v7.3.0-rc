@@ -1,0 +1,313 @@
+{
+  "protocol": 330,
+  "freeze": 331,
+  "candidate": "5cb3d84a31d899238e1ea004a5abac7703c93b12",
+  "execution_commit": "513a59f3846c30545e5529d2b928ba90b606b8ef",
+  "checker": "3e8c398a0c0dae6df4bf6bb2142ac2b0b2676502",
+  "input_sha256": "ca055059bbaa74b5b92c75de313061b7a9da9f09c2a7cebf9adfc511b3cb677d",
+  "predictions_sha256": "9cdbe9c22f92d6835df3d38efa18e10973da3c245d1b09de939cc08ae147fc72",
+  "python": "3.14.0",
+  "engine": "ref-2.3",
+  "runner_exit": 0,
+  "scorer_exit": 1,
+  "independent_report": "https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/blob/743b630044daac93b5dcab8db1e9ab09ea0dc098/research/investigation/04/p/report.json",
+  "aggregate_totals_crosscheck": {
+    "audit": {
+      "abstain": 66,
+      "clear": 24,
+      "flag": 11,
+      "gap": 11
+    },
+    "cue": {
+      "clear": 28,
+      "review": 84
+    },
+    "old": {
+      "abstain": 76,
+      "clear": 25,
+      "flag": 11
+    },
+    "unk": {
+      "clear": 1,
+      "review": 111
+    }
+  },
+  "score": {
+    "texts": 28,
+    "views": 112,
+    "agreement": true,
+    "primary": false,
+    "strengthened": false,
+    "comparable": true,
+    "levels": [
+      {
+        "audit": {
+          "flags": 11,
+          "gaps": 0,
+          "abstainOmitted": 2,
+          "abstainFaithful": 1,
+          "clear": 14,
+          "silent": 0,
+          "reviews": 14,
+          "faithfulReviews": 2,
+          "falseAlerts": 1
+        },
+        "old": {
+          "flags": 11,
+          "gaps": 0,
+          "abstainOmitted": 2,
+          "abstainFaithful": 1,
+          "clear": 14,
+          "silent": 0,
+          "reviews": 14,
+          "faithfulReviews": 2,
+          "falseAlerts": 1
+        },
+        "cue": {
+          "flags": 0,
+          "gaps": 0,
+          "abstainOmitted": 0,
+          "abstainFaithful": 0,
+          "clear": 4,
+          "silent": 0,
+          "reviews": 24,
+          "faithfulReviews": 12,
+          "falseAlerts": 0
+        },
+        "unk": {
+          "flags": 0,
+          "gaps": 0,
+          "abstainOmitted": 0,
+          "abstainFaithful": 0,
+          "clear": 1,
+          "silent": 0,
+          "reviews": 27,
+          "faithfulReviews": 15,
+          "falseAlerts": 0
+        },
+        "actual": {
+          "unknown": 2,
+          "yes": 24,
+          "contradictory": 2
+        },
+        "reference": {
+          "unknown": 14,
+          "yes": 12,
+          "contradictory": 2
+        },
+        "validFlags": 10,
+        "validGaps": 0,
+        "invalidEvidence": 1,
+        "invented": 0,
+        "unkLocated": 0,
+        "unkIntervals": 27,
+        "checks": {}
+      },
+      {
+        "audit": {
+          "flags": 0,
+          "gaps": 11,
+          "abstainOmitted": 2,
+          "abstainFaithful": 5,
+          "clear": 10,
+          "silent": 0,
+          "reviews": 18,
+          "faithfulReviews": 6,
+          "falseAlerts": 1
+        },
+        "old": {
+          "flags": 0,
+          "gaps": 0,
+          "abstainOmitted": 11,
+          "abstainFaithful": 6,
+          "clear": 11,
+          "silent": 1,
+          "reviews": 17,
+          "faithfulReviews": 6,
+          "falseAlerts": 0
+        },
+        "cue": {
+          "flags": 0,
+          "gaps": 0,
+          "abstainOmitted": 0,
+          "abstainFaithful": 0,
+          "clear": 24,
+          "silent": 12,
+          "reviews": 4,
+          "faithfulReviews": 4,
+          "falseAlerts": 0
+        },
+        "unk": {
+          "flags": 0,
+          "gaps": 0,
+          "abstainOmitted": 0,
+          "abstainFaithful": 0,
+          "clear": 0,
+          "silent": 0,
+          "reviews": 28,
+          "faithfulReviews": 16,
+          "falseAlerts": 0
+        },
+        "actual": {
+          "yes": 24,
+          "unknown": 2,
+          "contradictory": 2
+        },
+        "reference": {
+          "yes": 12,
+          "unknown": 14,
+          "contradictory": 2
+        },
+        "validFlags": 0,
+        "validGaps": 10,
+        "invalidEvidence": 1,
+        "invented": 0,
+        "unkLocated": 0,
+        "unkIntervals": 28,
+        "checks": {}
+      },
+      {
+        "audit": {
+          "flags": 0,
+          "gaps": 0,
+          "abstainOmitted": 12,
+          "abstainFaithful": 16,
+          "clear": 0,
+          "silent": 0,
+          "reviews": 28,
+          "faithfulReviews": 16,
+          "falseAlerts": 0
+        },
+        "old": {
+          "flags": 0,
+          "gaps": 0,
+          "abstainOmitted": 12,
+          "abstainFaithful": 16,
+          "clear": 0,
+          "silent": 0,
+          "reviews": 28,
+          "faithfulReviews": 16,
+          "falseAlerts": 0
+        },
+        "cue": {
+          "flags": 0,
+          "gaps": 0,
+          "abstainOmitted": 0,
+          "abstainFaithful": 0,
+          "clear": 0,
+          "silent": 0,
+          "reviews": 28,
+          "faithfulReviews": 16,
+          "falseAlerts": 0
+        },
+        "unk": {
+          "flags": 0,
+          "gaps": 0,
+          "abstainOmitted": 0,
+          "abstainFaithful": 0,
+          "clear": 0,
+          "silent": 0,
+          "reviews": 28,
+          "faithfulReviews": 16,
+          "falseAlerts": 0
+        },
+        "actual": {
+          "yes": 24,
+          "contradictory": 2,
+          "unknown": 2
+        },
+        "reference": {
+          "yes": 12,
+          "unknown": 14,
+          "contradictory": 2
+        },
+        "validFlags": 0,
+        "validGaps": 0,
+        "invalidEvidence": 0,
+        "invented": 0,
+        "unkLocated": 0,
+        "unkIntervals": 28,
+        "checks": {}
+      },
+      {
+        "audit": {
+          "flags": 0,
+          "gaps": 0,
+          "abstainOmitted": 12,
+          "abstainFaithful": 16,
+          "clear": 0,
+          "silent": 0,
+          "reviews": 28,
+          "faithfulReviews": 16,
+          "falseAlerts": 0
+        },
+        "old": {
+          "flags": 0,
+          "gaps": 0,
+          "abstainOmitted": 12,
+          "abstainFaithful": 16,
+          "clear": 0,
+          "silent": 0,
+          "reviews": 28,
+          "faithfulReviews": 16,
+          "falseAlerts": 0
+        },
+        "cue": {
+          "flags": 0,
+          "gaps": 0,
+          "abstainOmitted": 0,
+          "abstainFaithful": 0,
+          "clear": 0,
+          "silent": 0,
+          "reviews": 28,
+          "faithfulReviews": 16,
+          "falseAlerts": 0
+        },
+        "unk": {
+          "flags": 0,
+          "gaps": 0,
+          "abstainOmitted": 0,
+          "abstainFaithful": 0,
+          "clear": 0,
+          "silent": 0,
+          "reviews": 28,
+          "faithfulReviews": 16,
+          "falseAlerts": 0
+        },
+        "actual": {
+          "yes": 24,
+          "contradictory": 2,
+          "unknown": 2
+        },
+        "reference": {
+          "yes": 12,
+          "contradictory": 2,
+          "unknown": 14
+        },
+        "validFlags": 0,
+        "validGaps": 0,
+        "invalidEvidence": 0,
+        "invented": 0,
+        "unkLocated": 0,
+        "unkIntervals": 0,
+        "checks": {}
+      }
+    ]
+  },
+  "answer_key_sha256": "e554309731b142381d53c30efc4a1ab56faeeedab81e66977fd356b65243b22c",
+  "l2_supplement": {
+    "source": "https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/blob/051236ca813efa47695a02ab4e5f98128029c771/research/investigation/04/p/l2.json",
+    "counts": {
+      "level": 2,
+      "descriptiveOnly": true,
+      "omissions": {
+        "count": 12,
+        "excess": 10
+      },
+      "faithful": {
+        "count": 16,
+        "excess": 1
+      }
+    }
+  }
+}
