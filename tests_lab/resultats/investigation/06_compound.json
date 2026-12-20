@@ -1,0 +1,87 @@
+{
+  "automatic_expected": {
+    "contradictory/insufficient": 6,
+    "no/insufficient": 7,
+    "unknown/verified": 141,
+    "yes/insufficient": 23,
+    "yes/verified": 15
+  },
+  "cases_sha256": "61c26c62c488db9d1f4f124b6c666fba08b200e2748e863504a43612c5f9a800",
+  "checks": {
+    "citing_withdrawn": 156,
+    "countermodels": 196,
+    "empty_support_no": 1,
+    "empty_support_yes": 32,
+    "opposite_model_pairs": 285,
+    "supports": 115,
+    "with_withdrawal": 362
+  },
+  "demo": [
+    {
+      "full": "yes",
+      "missing": [],
+      "omitted": [],
+      "status": "verified",
+      "support": [
+        "s1",
+        "s3"
+      ]
+    },
+    {
+      "full": "yes",
+      "missing": [
+        "s1"
+      ],
+      "omitted": [
+        "s1"
+      ],
+      "status": "insufficient",
+      "support": [
+        "s2",
+        "s4"
+      ]
+    },
+    {
+      "full": "unknown",
+      "missing": [
+        "s1"
+      ],
+      "omitted": [
+        "s1",
+        "s2"
+      ],
+      "status": "wrong",
+      "support": null
+    }
+  ],
+  "distinct_programs": 26,
+  "driver_sha256": "0637bafcd3978fd1273e32c80aee0076db6db5ff41553d64e10465f9a81b27a1",
+  "errors": {},
+  "expected_full": {
+    "contradictory": 14,
+    "no": 18,
+    "unknown": 285,
+    "yes": 83
+  },
+  "expected_status": {
+    "insufficient": 43,
+    "verified": 202,
+    "wrong": 155
+  },
+  "explicit_after_withdrawal": {
+    "contradictory->contradictory/verified": 3,
+    "contradictory->no/wrong": 2,
+    "contradictory->unknown/wrong": 16,
+    "contradictory->yes/wrong": 24,
+    "no->no/verified": 3,
+    "no->unknown/wrong": 27,
+    "unknown->unknown/verified": 15,
+    "yes->unknown/wrong": 83,
+    "yes->yes/insufficient": 4,
+    "yes->yes/verified": 5
+  },
+  "failed": 0,
+  "false_verifications": 0,
+  "n": 400,
+  "passed": 400
+}
