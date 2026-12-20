@@ -1,0 +1,123 @@
+{
+  "n": 48,
+  "max_questions_per_case": 1,
+  "results": {
+    "before": {
+      "correct": 32,
+      "asserted_errors": 16,
+      "wrong_conflicts": 0,
+      "unsupported_yes": 16,
+      "review": 0,
+      "unknown": 3,
+      "gains": 0,
+      "losses": 0,
+      "questions": 0,
+      "asked_on_correct": 0,
+      "questions_without_accuracy_gain": 0,
+      "unanswered": 0,
+      "unsupported_yes_no_longer_asserted": 0,
+      "corrected_unsupported_yes": 0,
+      "unsupported_yes_sent_to_review": 0,
+      "reply_kinds": {},
+      "transitions": {
+        "yes->yes": 43,
+        "unknown->unknown": 3,
+        "contradictory->contradictory": 2
+      }
+    },
+    "targeted": {
+      "correct": 42,
+      "asserted_errors": 0,
+      "wrong_conflicts": 0,
+      "unsupported_yes": 0,
+      "review": 6,
+      "unknown": 16,
+      "gains": 13,
+      "losses": 3,
+      "questions": 19,
+      "asked_on_correct": 4,
+      "questions_without_accuracy_gain": 6,
+      "unanswered": 3,
+      "unsupported_yes_no_longer_asserted": 16,
+      "corrected_unsupported_yes": 13,
+      "unsupported_yes_sent_to_review": 3,
+      "reply_kinds": {
+        "uncertain": 3,
+        "literal": 16
+      },
+      "transitions": {
+        "yes->yes": 24,
+        "yes->review": 6,
+        "yes->unknown": 13,
+        "unknown->unknown": 3,
+        "contradictory->contradictory": 2
+      }
+    },
+    "first": {
+      "correct": 33,
+      "asserted_errors": 0,
+      "wrong_conflicts": 0,
+      "unsupported_yes": 0,
+      "review": 15,
+      "unknown": 8,
+      "gains": 5,
+      "losses": 4,
+      "questions": 19,
+      "asked_on_correct": 4,
+      "questions_without_accuracy_gain": 14,
+      "unanswered": 12,
+      "unsupported_yes_no_longer_asserted": 16,
+      "corrected_unsupported_yes": 5,
+      "unsupported_yes_sent_to_review": 11,
+      "reply_kinds": {
+        "not_localized": 12,
+        "literal": 7
+      },
+      "transitions": {
+        "yes->yes": 23,
+        "yes->review": 15,
+        "yes->unknown": 5,
+        "unknown->unknown": 3,
+        "contradictory->contradictory": 2
+      }
+    },
+    "unknown_on_query": {
+      "correct": 41,
+      "asserted_errors": 0,
+      "wrong_conflicts": 0,
+      "unsupported_yes": 0,
+      "review": 3,
+      "unknown": 22,
+      "gains": 15,
+      "losses": 6,
+      "questions": 0,
+      "asked_on_correct": 0,
+      "questions_without_accuracy_gain": 0,
+      "unanswered": 0,
+      "unsupported_yes_no_longer_asserted": 16,
+      "corrected_unsupported_yes": 15,
+      "unsupported_yes_sent_to_review": 1,
+      "reply_kinds": {},
+      "transitions": {
+        "yes->yes": 21,
+        "yes->unknown": 19,
+        "unknown->unknown": 3,
+        "yes->review": 3,
+        "contradictory->contradictory": 2
+      }
+    }
+  },
+  "paired_correctness": {
+    "first": {
+      "tie": 39,
+      "targeted_only": 9
+    },
+    "unknown_on_query": {
+      "tie": 43,
+      "other_only": 2,
+      "targeted_only": 3
+    }
+  },
+  "input_sha256": "b0d1ccbb9631502118e3583ec322c9640fe66c71d6c929bbb8f9b4a8f6fb7089",
+  "key_sha256": "00decc63f763ee2620a25e8973050e82d2a3253323a5a6cab835c30c111ceddd"
+}
