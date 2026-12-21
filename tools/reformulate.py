@@ -24,7 +24,7 @@ TRAIN = ROOT / "reformulation_a.json"
 MODES = ("none", "raw", "validated")
 MAX_EXAMPLES = 32
 UNSAFE = re.compile(r"\b(?:or|nor|either|neither|except|exactly|merely|mostly|sometimes|"
-                    r"possibly|rarely|most|some|almost|unlike|without|nevertheless)\b")
+                    r"possibly|rarely|most|some|almost|unlike|without|nevertheless|non|none|never|nobody|nothing|few|cannot)\b")
 
 
 def clean(source):
@@ -74,12 +74,17 @@ class Frame:
 def predicate(s, reader):
     """Extract signed slots without assigning the direction of the arrow."""
     s = re.sub(r"^(?:being |to be |be )", "", s)
-    s = re.sub(r"^([a-z0-9_]+) (?:can|may|must|will) be ", r"\1 is ", s)
+    if re.match(r"^\w+ (?:can|may|must|will) be ", s):
+        require(s.split()[0] in GENERIC | PRONOUNS, "subject_agreement")
+        s = re.sub(r"^\w+ (?:can|may|must|will) be ", "", s)
     if re.match(r"^(?:someone|somebody|anyone|everyone|something|anybody|everything|"
                 r"one|a person|a person who|they|he|she|it) (?:is|are) ", s):
         s = re.sub(r"^.*? (?:is|are) ", "", s, count=1)
     s = re.sub(r" and (?:being |to be |be )", " and ", s)
-    if re.match(r"^[a-z0-9_]+ (?:is|are) ", s):
+    # The pronoun/generic forms above are already stripped. A remaining
+    # plural subject is not evidence for a named individual.
+    require(not re.match(r"^[a-z0-9_]+ are ", s), "plural_subject")
+    if re.match(r"^[a-z0-9_]+ is ", s):
         return reader.predication(s)
     require(not re.search(r"\b(?:only|if|unless|must|then|requires|needs)\b", s), "operator")
     return terms(s)
@@ -88,6 +93,7 @@ def predicate(s, reader):
 def frame(text):
     """Surface segmentation. No trained predicate or entity is consulted."""
     s = clean(text)
+    require(not re.search(r"\bno\b", s), "negative_quantifier")
     r = Reader()
     if s.startswith("only ") and not s.startswith(("only if ", "only when ")):
         # Parse a subject restriction in isolation as an ordinary universal.
@@ -239,6 +245,10 @@ def read(source, memory):
             f = frame(source)
         except ValueError:
             return direct(source), None
+        # A labelled lesson can supply named scope for A29. At transfer,
+        # "X must be" has no singular agreement. Abstain in every arm.
+        if f.shape == "purpose" and f.person != "*":
+            return None, None
         entry = memory.get(f.key)
         if entry is None:
             return direct(source), None

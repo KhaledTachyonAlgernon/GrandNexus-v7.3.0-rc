@@ -64,7 +64,7 @@ class ReformulationTests(unittest.TestCase):
             ("Leo is safe unless he is not awake.", m.rule("leo", ["awake"], ["safe"])),
             ("Being calm is necessary for being active.", m.rule("*", ["active"], ["calm"])),
             ("Being calm is sufficient for being active.", m.rule("*", ["calm"], ["active"])),
-            ("To be ready, Leo must be awake.", m.rule("leo", ["ready"], ["awake"])),
+            ("To be ready, one must be awake.", m.rule("*", ["ready"], ["awake"])),
         ):
             with self.subTest(text=text):
                 self.assertEqual(m.read(text, bank)[0], expected)
@@ -102,6 +102,18 @@ class ReformulationTests(unittest.TestCase):
                   "Mira is ready only if she is calm or active."):
             with self.subTest(text=s):
                 self.assertIsNone(m.read(s, self.banks["validated"])[0])
+
+    def test_unmarked_subject_or_negative_prefix(self):
+        for phrase in ("Nurses are ready provided that they are calm.",
+                       "Drivers are alert whenever they are awake.",
+                       "Pilots are eligible only if they are calm.",
+                       "People are approved only if they are trained.",
+                       "To be eligible, pilots must be trained.",
+                       "To be ready, Leo must be awake.",
+                       "Only non pilots are eligible.",
+                       "Only no pilots are eligible."):
+            with self.subTest(phrase=phrase):
+                self.assertEqual(m.predict(phrase, self.banks), dict.fromkeys(m.MODES))
 
     def test_no_online_learning(self):
         before = copy.deepcopy(self.banks)
