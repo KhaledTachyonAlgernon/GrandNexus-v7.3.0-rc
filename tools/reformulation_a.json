@@ -1,0 +1,152 @@
+[
+  {
+    "id": "A01",
+    "source": "Only calm pilots are eligible.",
+    "confirmed": "If someone is eligible, then they are calm and a pilot."
+  },
+  {
+    "id": "A02",
+    "source": "Only those who are trained and ready are cleared.",
+    "confirmed": "If someone is cleared, then they are trained and ready."
+  },
+  {
+    "id": "A03",
+    "source": "Mira is eligible only if she is a pilot and calm.",
+    "confirmed": "If Mira is eligible, then Mira is a pilot and calm."
+  },
+  {
+    "id": "A04",
+    "source": "Someone is cleared only if they are licensed.",
+    "confirmed": "If someone is cleared, then they are licensed."
+  },
+  {
+    "id": "A05",
+    "source": "Leo is ready only when he is not quiet.",
+    "confirmed": "If Leo is ready, then Leo is not quiet."
+  },
+  {
+    "id": "A06",
+    "source": "Someone is eligible only when they are trained.",
+    "confirmed": "If someone is eligible, then they are trained."
+  },
+  {
+    "id": "A07",
+    "source": "Mira is safe provided that she is alert.",
+    "confirmed": "If Mira is alert, then Mira is safe."
+  },
+  {
+    "id": "A08",
+    "source": "Someone is safe provided that they are alert.",
+    "confirmed": "If someone is alert, then they are safe."
+  },
+  {
+    "id": "A09",
+    "source": "Ada is eligible provided she is an adult.",
+    "confirmed": "If Ada is an adult, then Ada is eligible."
+  },
+  {
+    "id": "A10",
+    "source": "Someone is ready provided they are awake.",
+    "confirmed": "If someone is awake, then they are ready."
+  },
+  {
+    "id": "A11",
+    "source": "Leo is safe as long as he is careful.",
+    "confirmed": "If Leo is careful, then Leo is safe."
+  },
+  {
+    "id": "A12",
+    "source": "Someone is safe as long as they are careful.",
+    "confirmed": "If someone is careful, then they are safe."
+  },
+  {
+    "id": "A13",
+    "source": "Mira is alert whenever she is awake.",
+    "confirmed": "If Mira is awake, then Mira is alert."
+  },
+  {
+    "id": "A14",
+    "source": "Someone is approved whenever they are licensed.",
+    "confirmed": "If someone is licensed, then they are approved."
+  },
+  {
+    "id": "A15",
+    "source": "Ada is not eligible unless she is trained.",
+    "confirmed": "If Ada is not trained, then Ada is not eligible."
+  },
+  {
+    "id": "A16",
+    "source": "Someone is not cleared unless they are licensed.",
+    "confirmed": "If someone is not licensed, then they are not cleared."
+  },
+  {
+    "id": "A17",
+    "source": "Being trained is necessary for being eligible.",
+    "confirmed": "If someone is eligible, then they are trained."
+  },
+  {
+    "id": "A18",
+    "source": "Being calm is sufficient for being ready.",
+    "confirmed": "If someone is calm, then they are ready."
+  },
+  {
+    "id": "A19",
+    "source": "Being a pilot is required for being approved.",
+    "confirmed": "If someone is approved, then they are a pilot."
+  },
+  {
+    "id": "A20",
+    "source": "Being licensed is a prerequisite for being eligible.",
+    "confirmed": "If someone is eligible, then they are licensed."
+  },
+  {
+    "id": "A21",
+    "source": "Being awake is a necessary condition for being alert.",
+    "confirmed": "If someone is alert, then they are awake."
+  },
+  {
+    "id": "A22",
+    "source": "Being licensed is a sufficient condition for being approved.",
+    "confirmed": "If someone is licensed, then they are approved."
+  },
+  {
+    "id": "A23",
+    "source": "Being ready is enough to be eligible.",
+    "confirmed": "If someone is ready, then they are eligible."
+  },
+  {
+    "id": "A24",
+    "source": "Being trained is enough for being eligible.",
+    "confirmed": "If someone is trained, then they are eligible."
+  },
+  {
+    "id": "A25",
+    "source": "Being approved requires being trained.",
+    "confirmed": "If someone is approved, then they are trained."
+  },
+  {
+    "id": "A26",
+    "source": "Being safe needs being alert.",
+    "confirmed": "If someone is safe, then they are alert."
+  },
+  {
+    "id": "A27",
+    "source": "Being cleared implies being approved.",
+    "confirmed": "If someone is cleared, then they are approved."
+  },
+  {
+    "id": "A28",
+    "source": "Being approved guarantees being eligible.",
+    "confirmed": "If someone is approved, then they are eligible."
+  },
+  {
+    "id": "A29",
+    "source": "To be eligible, Mira must be trained.",
+    "confirmed": "If Mira is eligible, then Mira is trained."
+  },
+  {
+    "id": "A30",
+    "source": "To be approved, one must be licensed.",
+    "confirmed": "If someone is approved, then they are licensed."
+  }
+]
