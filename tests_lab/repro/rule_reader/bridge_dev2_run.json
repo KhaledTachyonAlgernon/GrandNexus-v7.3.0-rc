@@ -1,0 +1,9414 @@
+{
+ "direct": [
+  {
+   "tree": "T001",
+   "state": 0,
+   "answer": "yes"
+  },
+  {
+   "tree": "T001",
+   "state": 1,
+   "answer": "no"
+  },
+  {
+   "tree": "T001",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T001",
+   "state": 3,
+   "answer": "no"
+  },
+  {
+   "tree": "T001",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T001",
+   "state": 5,
+   "answer": "no"
+  },
+  {
+   "tree": "T001",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T001",
+   "state": 7,
+   "answer": "yes"
+  },
+  {
+   "tree": "T001",
+   "state": 8,
+   "answer": "no"
+  },
+  {
+   "tree": "T001",
+   "state": 9,
+   "answer": "no"
+  },
+  {
+   "tree": "T001",
+   "state": 10,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T002",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T002",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T002",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T002",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T002",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T002",
+   "state": 5,
+   "answer": "yes"
+  },
+  {
+   "tree": "T002",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T003",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T003",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T003",
+   "state": 2,
+   "answer": "no"
+  },
+  {
+   "tree": "T003",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T003",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T003",
+   "state": 5,
+   "answer": "yes"
+  },
+  {
+   "tree": "T003",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T003",
+   "state": 7,
+   "answer": "yes"
+  },
+  {
+   "tree": "T003",
+   "state": 8,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T004",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T004",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T004",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T004",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T004",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T004",
+   "state": 5,
+   "answer": "yes"
+  },
+  {
+   "tree": "T004",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T004",
+   "state": 7,
+   "answer": "yes"
+  },
+  {
+   "tree": "T004",
+   "state": 8,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T005",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T005",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T005",
+   "state": 2,
+   "answer": "yes"
+  },
+  {
+   "tree": "T005",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T005",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T006",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T006",
+   "state": 1,
+   "answer": "no"
+  },
+  {
+   "tree": "T006",
+   "state": 2,
+   "answer": "yes"
+  },
+  {
+   "tree": "T006",
+   "state": 3,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T006",
+   "state": 4,
+   "answer": "no"
+  },
+  {
+   "tree": "T007",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T007",
+   "state": 1,
+   "answer": "no"
+  },
+  {
+   "tree": "T007",
+   "state": 2,
+   "answer": "yes"
+  },
+  {
+   "tree": "T007",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T007",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T008",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T008",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T008",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T008",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T008",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T009",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T009",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T009",
+   "state": 2,
+   "answer": "no"
+  },
+  {
+   "tree": "T009",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T009",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T009",
+   "state": 5,
+   "answer": "yes"
+  },
+  {
+   "tree": "T009",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T009",
+   "state": 7,
+   "answer": "yes"
+  },
+  {
+   "tree": "T009",
+   "state": 8,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T010",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T010",
+   "state": 1,
+   "answer": "no"
+  },
+  {
+   "tree": "T010",
+   "state": 2,
+   "answer": "yes"
+  },
+  {
+   "tree": "T010",
+   "state": 3,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T010",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T011",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T011",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T011",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T011",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T011",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T011",
+   "state": 5,
+   "answer": "yes"
+  },
+  {
+   "tree": "T011",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T011",
+   "state": 7,
+   "answer": "yes"
+  },
+  {
+   "tree": "T011",
+   "state": 8,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T012",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T012",
+   "state": 1,
+   "answer": "no"
+  },
+  {
+   "tree": "T012",
+   "state": 2,
+   "answer": "no"
+  },
+  {
+   "tree": "T012",
+   "state": 3,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T012",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T012",
+   "state": 5,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T012",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T013",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T013",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T013",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T013",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T013",
+   "state": 4,
+   "answer": "no"
+  },
+  {
+   "tree": "T013",
+   "state": 5,
+   "answer": "yes"
+  },
+  {
+   "tree": "T013",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T014",
+   "state": 0,
+   "answer": "yes"
+  },
+  {
+   "tree": "T014",
+   "state": 1,
+   "answer": "no"
+  },
+  {
+   "tree": "T014",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T014",
+   "state": 3,
+   "answer": "no"
+  },
+  {
+   "tree": "T014",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T014",
+   "state": 5,
+   "answer": "no"
+  },
+  {
+   "tree": "T014",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T014",
+   "state": 7,
+   "answer": "no"
+  },
+  {
+   "tree": "T014",
+   "state": 8,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T015",
+   "state": 0,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T015",
+   "state": 1,
+   "answer": "no"
+  },
+  {
+   "tree": "T015",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T015",
+   "state": 3,
+   "answer": "no"
+  },
+  {
+   "tree": "T015",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T015",
+   "state": 5,
+   "answer": "no"
+  },
+  {
+   "tree": "T015",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T016",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T016",
+   "state": 1,
+   "answer": "no"
+  },
+  {
+   "tree": "T016",
+   "state": 2,
+   "answer": "yes"
+  },
+  {
+   "tree": "T016",
+   "state": 3,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T016",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T017",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T017",
+   "state": 1,
+   "answer": "no"
+  },
+  {
+   "tree": "T017",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T017",
+   "state": 3,
+   "answer": "no"
+  },
+  {
+   "tree": "T017",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T017",
+   "state": 5,
+   "answer": "yes"
+  },
+  {
+   "tree": "T017",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T017",
+   "state": 7,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T017",
+   "state": 8,
+   "answer": "yes"
+  },
+  {
+   "tree": "T017",
+   "state": 9,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T017",
+   "state": 10,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T018",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T018",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T018",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T018",
+   "state": 3,
+   "answer": "no"
+  },
+  {
+   "tree": "T018",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T019",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T019",
+   "state": 1,
+   "answer": "no"
+  },
+  {
+   "tree": "T019",
+   "state": 2,
+   "answer": "no"
+  },
+  {
+   "tree": "T019",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T019",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T019",
+   "state": 5,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T019",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T020",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T020",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T020",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T020",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T020",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T021",
+   "state": 0,
+   "answer": "yes"
+  },
+  {
+   "tree": "T021",
+   "state": 1,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T021",
+   "state": 2,
+   "answer": "yes"
+  },
+  {
+   "tree": "T021",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T021",
+   "state": 4,
+   "answer": "no"
+  },
+  {
+   "tree": "T021",
+   "state": 5,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T021",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T022",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T022",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T022",
+   "state": 2,
+   "answer": "no"
+  },
+  {
+   "tree": "T022",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T022",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T022",
+   "state": 5,
+   "answer": "yes"
+  },
+  {
+   "tree": "T022",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T023",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T023",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T023",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T023",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T023",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T023",
+   "state": 5,
+   "answer": "yes"
+  },
+  {
+   "tree": "T023",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T023",
+   "state": 7,
+   "answer": "yes"
+  },
+  {
+   "tree": "T023",
+   "state": 8,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T024",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T024",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T024",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T024",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T024",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T025",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T025",
+   "state": 1,
+   "answer": "no"
+  },
+  {
+   "tree": "T025",
+   "state": 2,
+   "answer": "no"
+  },
+  {
+   "tree": "T025",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T025",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T025",
+   "state": 5,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T025",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T026",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T026",
+   "state": 1,
+   "answer": "no"
+  },
+  {
+   "tree": "T026",
+   "state": 2,
+   "answer": "yes"
+  },
+  {
+   "tree": "T026",
+   "state": 3,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T026",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T027",
+   "state": 0,
+   "answer": "yes"
+  },
+  {
+   "tree": "T027",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T027",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T027",
+   "state": 3,
+   "answer": "no"
+  },
+  {
+   "tree": "T027",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T027",
+   "state": 5,
+   "answer": "no"
+  },
+  {
+   "tree": "T027",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T027",
+   "state": 7,
+   "answer": "no"
+  },
+  {
+   "tree": "T027",
+   "state": 8,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T028",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T028",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T028",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T028",
+   "state": 3,
+   "answer": "no"
+  },
+  {
+   "tree": "T028",
+   "state": 4,
+   "answer": "yes"
+  },
+  {
+   "tree": "T028",
+   "state": 5,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T028",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T029",
+   "state": 0,
+   "answer": "yes"
+  },
+  {
+   "tree": "T029",
+   "state": 1,
+   "answer": "no"
+  },
+  {
+   "tree": "T029",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T029",
+   "state": 3,
+   "answer": "no"
+  },
+  {
+   "tree": "T029",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T029",
+   "state": 5,
+   "answer": "no"
+  },
+  {
+   "tree": "T029",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T029",
+   "state": 7,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T029",
+   "state": 8,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T030",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T030",
+   "state": 1,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T030",
+   "state": 2,
+   "answer": "no"
+  },
+  {
+   "tree": "T030",
+   "state": 3,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T030",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T030",
+   "state": 5,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T030",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T031",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T031",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T031",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T031",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T031",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T031",
+   "state": 5,
+   "answer": "yes"
+  },
+  {
+   "tree": "T031",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T032",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T032",
+   "state": 1,
+   "answer": "no"
+  },
+  {
+   "tree": "T032",
+   "state": 2,
+   "answer": "yes"
+  },
+  {
+   "tree": "T032",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T032",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T033",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T033",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T033",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T033",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T033",
+   "state": 4,
+   "answer": "yes"
+  },
+  {
+   "tree": "T033",
+   "state": 5,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T033",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T034",
+   "state": 0,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T034",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T034",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T034",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T034",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T034",
+   "state": 5,
+   "answer": "yes"
+  },
+  {
+   "tree": "T034",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T035",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T035",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T035",
+   "state": 2,
+   "answer": "yes"
+  },
+  {
+   "tree": "T035",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T035",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T036",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T036",
+   "state": 1,
+   "answer": "no"
+  },
+  {
+   "tree": "T036",
+   "state": 2,
+   "answer": "yes"
+  },
+  {
+   "tree": "T036",
+   "state": 3,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T036",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T037",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T037",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T037",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T037",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T037",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T038",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T038",
+   "state": 1,
+   "answer": "no"
+  },
+  {
+   "tree": "T038",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T038",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T038",
+   "state": 4,
+   "answer": "no"
+  },
+  {
+   "tree": "T038",
+   "state": 5,
+   "answer": "yes"
+  },
+  {
+   "tree": "T038",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T039",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T039",
+   "state": 1,
+   "answer": "no"
+  },
+  {
+   "tree": "T039",
+   "state": 2,
+   "answer": "no"
+  },
+  {
+   "tree": "T039",
+   "state": 3,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T039",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T039",
+   "state": 5,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T039",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T040",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T040",
+   "state": 1,
+   "answer": "no"
+  },
+  {
+   "tree": "T040",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T040",
+   "state": 3,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T040",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T041",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T041",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T041",
+   "state": 2,
+   "answer": "no"
+  },
+  {
+   "tree": "T041",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T041",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T042",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T042",
+   "state": 1,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T042",
+   "state": 2,
+   "answer": "no"
+  },
+  {
+   "tree": "T042",
+   "state": 3,
+   "answer": "no"
+  },
+  {
+   "tree": "T042",
+   "state": 4,
+   "answer": "no"
+  },
+  {
+   "tree": "T042",
+   "state": 5,
+   "answer": "yes"
+  },
+  {
+   "tree": "T042",
+   "state": 6,
+   "answer": "yes"
+  },
+  {
+   "tree": "T042",
+   "state": 7,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T042",
+   "state": 8,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T043",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T043",
+   "state": 1,
+   "answer": "no"
+  },
+  {
+   "tree": "T043",
+   "state": 2,
+   "answer": "no"
+  },
+  {
+   "tree": "T043",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T043",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T043",
+   "state": 5,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T043",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T044",
+   "state": 0,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T044",
+   "state": 1,
+   "answer": "no"
+  },
+  {
+   "tree": "T044",
+   "state": 2,
+   "answer": "yes"
+  },
+  {
+   "tree": "T044",
+   "state": 3,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T044",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T045",
+   "state": 0,
+   "answer": "yes"
+  },
+  {
+   "tree": "T045",
+   "state": 1,
+   "answer": "no"
+  },
+  {
+   "tree": "T045",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T045",
+   "state": 3,
+   "answer": "no"
+  },
+  {
+   "tree": "T045",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T045",
+   "state": 5,
+   "answer": "no"
+  },
+  {
+   "tree": "T045",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T046",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T046",
+   "state": 1,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T046",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T046",
+   "state": 3,
+   "answer": "no"
+  },
+  {
+   "tree": "T046",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T046",
+   "state": 5,
+   "answer": "no"
+  },
+  {
+   "tree": "T046",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T046",
+   "state": 7,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T046",
+   "state": 8,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T047",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T047",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T047",
+   "state": 2,
+   "answer": "no"
+  },
+  {
+   "tree": "T047",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T047",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T047",
+   "state": 5,
+   "answer": "yes"
+  },
+  {
+   "tree": "T047",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T047",
+   "state": 7,
+   "answer": "yes"
+  },
+  {
+   "tree": "T047",
+   "state": 8,
+   "answer": "yes"
+  },
+  {
+   "tree": "T048",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T048",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T048",
+   "state": 2,
+   "answer": "yes"
+  },
+  {
+   "tree": "T048",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T048",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T049",
+   "state": 0,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T049",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T049",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T049",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T049",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T050",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T050",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T050",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T050",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T050",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T050",
+   "state": 5,
+   "answer": "yes"
+  },
+  {
+   "tree": "T050",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T050",
+   "state": 7,
+   "answer": "yes"
+  },
+  {
+   "tree": "T050",
+   "state": 8,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T051",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T051",
+   "state": 1,
+   "answer": "no"
+  },
+  {
+   "tree": "T051",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T051",
+   "state": 3,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T051",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T052",
+   "state": 0,
+   "answer": "yes"
+  },
+  {
+   "tree": "T052",
+   "state": 1,
+   "answer": "no"
+  },
+  {
+   "tree": "T052",
+   "state": 2,
+   "answer": "yes"
+  },
+  {
+   "tree": "T052",
+   "state": 3,
+   "answer": "no"
+  },
+  {
+   "tree": "T052",
+   "state": 4,
+   "answer": "yes"
+  },
+  {
+   "tree": "T052",
+   "state": 5,
+   "answer": "no"
+  },
+  {
+   "tree": "T052",
+   "state": 6,
+   "answer": "no"
+  },
+  {
+   "tree": "T052",
+   "state": 7,
+   "answer": "no"
+  },
+  {
+   "tree": "T052",
+   "state": 8,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T053",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T053",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T053",
+   "state": 2,
+   "answer": "no"
+  },
+  {
+   "tree": "T053",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T053",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T054",
+   "state": 0,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T054",
+   "state": 1,
+   "answer": "no"
+  },
+  {
+   "tree": "T054",
+   "state": 2,
+   "answer": "no"
+  },
+  {
+   "tree": "T054",
+   "state": 3,
+   "answer": "no"
+  },
+  {
+   "tree": "T054",
+   "state": 4,
+   "answer": "no"
+  },
+  {
+   "tree": "T054",
+   "state": 5,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T054",
+   "state": 6,
+   "answer": "yes"
+  },
+  {
+   "tree": "T054",
+   "state": 7,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T054",
+   "state": 8,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T055",
+   "state": 0,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T055",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T055",
+   "state": 2,
+   "answer": "no"
+  },
+  {
+   "tree": "T055",
+   "state": 3,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T055",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T056",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T056",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T056",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T056",
+   "state": 3,
+   "answer": "no"
+  },
+  {
+   "tree": "T056",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T057",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T057",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T057",
+   "state": 2,
+   "answer": "no"
+  },
+  {
+   "tree": "T057",
+   "state": 3,
+   "answer": "no"
+  },
+  {
+   "tree": "T057",
+   "state": 4,
+   "answer": "yes"
+  },
+  {
+   "tree": "T057",
+   "state": 5,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T057",
+   "state": 6,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T058",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T058",
+   "state": 1,
+   "answer": "yes"
+  },
+  {
+   "tree": "T058",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T058",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T058",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T059",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T059",
+   "state": 1,
+   "answer": "no"
+  },
+  {
+   "tree": "T059",
+   "state": 2,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T059",
+   "state": 3,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T059",
+   "state": 4,
+   "answer": "unknown"
+  },
+  {
+   "tree": "T060",
+   "state": 0,
+   "answer": "no"
+  },
+  {
+   "tree": "T060",
+   "state": 1,
+   "answer": "no"
+  },
+  {
+   "tree": "T060",
+   "state": 2,
+   "answer": "yes"
+  },
+  {
+   "tree": "T060",
+   "state": 3,
+   "answer": "yes"
+  },
+  {
+   "tree": "T060",
+   "state": 4,
+   "answer": "unknown"
+  }
+ ],
+ "readings": {
+  "a": {
+   "T001": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Guardian’s Allowance",
+      "ask": "Is your benefit Guardian’s Allowance?"
+     },
+     {
+      "id": "c2",
+      "quote": "Industrial Injuries Constant Attendance Allowance",
+      "ask": "Is your benefit Industrial Injuries Constant Attendance Allowance?"
+     },
+     {
+      "id": "c3",
+      "quote": "where a Disablement Pension is payable",
+      "ask": "Is a Disablement Pension payable to you?"
+     },
+     {
+      "id": "c4",
+      "quote": "Industrial Injuries Exceptionally Severe Disablement Allowance",
+      "ask": "Is your benefit Industrial Injuries Exceptionally Severe Disablement Allowance?"
+     },
+     {
+      "id": "c5",
+      "quote": "Personal Independence Payment",
+      "ask": "Is your benefit Personal Independence Payment?"
+     },
+     {
+      "id": "c6",
+      "quote": "if you commit benefit fraud",
+      "ask": "Have you committed benefit fraud?"
+     }
+    ],
+    "yes_if": "!(c6 & (c1 | (c2 & c3) | (c4 & c3) | c5))",
+    "error": null
+   },
+   "T002": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "low-income families",
+      "ask": "Are you part of a low-income family?"
+     },
+     {
+      "id": "c2",
+      "quote": "people who are elderly",
+      "ask": "Are you elderly?"
+     },
+     {
+      "id": "c3",
+      "quote": "people with disabilities",
+      "ask": "Do you have a disability?"
+     }
+    ],
+    "yes_if": "c1 | c2 | c3",
+    "error": null
+   },
+   "T003": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "New Zealand",
+      "ask": "Are you living in New Zealand?"
+     },
+     {
+      "id": "c2",
+      "quote": "the Philippines",
+      "ask": "Are you living in the Philippines?"
+     },
+     {
+      "id": "c3",
+      "quote": "Serbia",
+      "ask": "Are you living in Serbia?"
+     },
+     {
+      "id": "c4",
+      "quote": "Turkey",
+      "ask": "Are you living in Turkey?"
+     }
+    ],
+    "yes_if": "c1 | c2 | c3 | c4",
+    "error": null
+   },
+   "T004": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Barbados",
+      "ask": "Are you living in Barbados?"
+     },
+     {
+      "id": "c2",
+      "quote": "Bosnia and Herzegovina",
+      "ask": "Are you living in Bosnia and Herzegovina?"
+     },
+     {
+      "id": "c3",
+      "quote": "Israel",
+      "ask": "Are you living in Israel?"
+     },
+     {
+      "id": "c4",
+      "quote": "Channel Islands",
+      "ask": "Are you living in the Channel Islands?"
+     }
+    ],
+    "yes_if": "c1 | c2 | c3 | c4",
+    "error": null
+   },
+   "T005": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "unless you export controlled chemicals",
+      "ask": "Are you exporting controlled chemicals, such as those with a military use?"
+     }
+    ],
+    "yes_if": "c1",
+    "error": null
+   },
+   "T006": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Saturday",
+      "ask": "Is today Saturday?"
+     },
+     {
+      "id": "c2",
+      "quote": "9am to 4pm",
+      "ask": "Is the current time between 9am and 4pm?"
+     }
+    ],
+    "yes_if": "c1 & c2",
+    "error": null
+   },
+   "T007": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "if you’ve been living in the UK for fewer than 5 years",
+      "ask": "Have you been living in the UK for fewer than 5 years?"
+     },
+     {
+      "id": "c2",
+      "quote": "your sponsor has died",
+      "ask": "Has your sponsor died?"
+     },
+     {
+      "id": "c3",
+      "quote": "all your sponsors - if you had more than one - have died",
+      "ask": "Have all your sponsors died, if you had more than one?"
+     }
+    ],
+    "yes_if": "c1 & !(c2 | c3)",
+    "error": null
+   },
+   "T008": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "category 1",
+      "ask": "Are you moving category 1 animal by-products?"
+     },
+     {
+      "id": "c2",
+      "quote": "category 2",
+      "ask": "Are you moving category 2 animal by-products?"
+     },
+     {
+      "id": "c3",
+      "quote": "meat and bone meal (MBM)",
+      "ask": "Are you moving meat and bone meal (MBM) derived from category 1 or 2 animal by-products?"
+     },
+     {
+      "id": "c4",
+      "quote": "animal fat derived from them",
+      "ask": "Are you moving animal fat derived from category 1 or 2 animal by-products?"
+     },
+     {
+      "id": "c5",
+      "quote": "processed animal proteins (PAPs) from category 3",
+      "ask": "Are you moving processed animal proteins (PAPs) from category 3?"
+     }
+    ],
+    "yes_if": "c1 | c2 | c3 | c4 | c5",
+    "error": null
+   },
+   "T009": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "the child of a Swiss national",
+      "ask": "Are you the child of a Swiss national?"
+     },
+     {
+      "id": "c2",
+      "quote": "the child of a Turkish worker",
+      "ask": "Are you the child of a Turkish worker?"
+     },
+     {
+      "id": "c3",
+      "quote": "under humanitarian protection",
+      "ask": "Are you under humanitarian protection?"
+     },
+     {
+      "id": "c4",
+      "quote": "a relative of someone who has been granted it",
+      "ask": "Are you a relative of someone who has been granted humanitarian protection?"
+     },
+     {
+      "id": "c5",
+      "quote": "a serving member of the UK armed forces",
+      "ask": "Are you a serving member of the UK armed forces?"
+     },
+     {
+      "id": "c6",
+      "quote": "their spouse or civil partner or a dependent parent living with them",
+      "ask": "Are you the spouse, civil partner, or dependent parent living with a serving member of the UK armed forces?"
+     },
+     {
+      "id": "c7",
+      "quote": "not resident in the UK",
+      "ask": "Are you resident in the UK?"
+     },
+     {
+      "id": "c8",
+      "quote": "your course started after 1 August 2017",
+      "ask": "Did your course start after 1 August 2017?"
+     }
+    ],
+    "yes_if": "c1 | c2 | c3 | c4 | ((c5 | c6) & !c7 & c8)",
+    "error": null
+   },
+   "T010": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "be over 18",
+      "ask": "Are you over 18?"
+     },
+     {
+      "id": "c2",
+      "quote": "have a bank account",
+      "ask": "Do you have a bank account?"
+     }
+    ],
+    "yes_if": "c1 & c2",
+    "error": null
+   },
+   "T011": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Attendance Allowance",
+      "ask": "Is the benefit you want to challenge Attendance Allowance?"
+     },
+     {
+      "id": "c2",
+      "quote": "Bereavement Allowance",
+      "ask": "Is the benefit you want to challenge Bereavement Allowance?"
+     },
+     {
+      "id": "c3",
+      "quote": "Carer’s Allowance",
+      "ask": "Is the benefit you want to challenge Carer’s Allowance?"
+     },
+     {
+      "id": "c4",
+      "quote": "child maintenance (sometimes known as ‘child support’)",
+      "ask": "Is the benefit you want to challenge child maintenance (sometimes known as child support)?"
+     }
+    ],
+    "yes_if": "c1 | c2 | c3 | c4",
+    "error": null
+   },
+   "T012": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "anti-hawking",
+      "ask": "Does your business comply with anti-hawking requirements?"
+     },
+     {
+      "id": "c2",
+      "quote": "cooling-off periods",
+      "ask": "Does your business comply with cooling-off periods?"
+     },
+     {
+      "id": "c3",
+      "quote": "consumer credit services",
+      "ask": "Does your business comply with the requirements for consumer credit services?"
+     },
+     {
+      "id": "c4",
+      "quote": "behave ethically",
+      "ask": "Does your business behave ethically?"
+     },
+     {
+      "id": "c5",
+      "quote": "deal with your customers in a fair and honest manner which doesn’t take unfair advantage of them",
+      "ask": "Does your business deal with customers in a fair and honest manner that does not take unfair advantage of them?"
+     }
+    ],
+    "yes_if": "c1 & c2 & c3 & c4 & c5",
+    "error": null
+   },
+   "T013": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "go back to work",
+      "ask": "Have you gone back to work?"
+     },
+     {
+      "id": "c2",
+      "quote": "work more hours",
+      "ask": "Are you working more hours?"
+     },
+     {
+      "id": "c3",
+      "quote": "earn more money",
+      "ask": "Are you earning more money?"
+     }
+    ],
+    "yes_if": "c1|c2|c3",
+    "error": null
+   },
+   "T014": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "high quality cigars and cigarillos",
+      "ask": "Is your product high quality cigars or cigarillos?"
+     },
+     {
+      "id": "c2",
+      "quote": "luxury perfumes, toilet waters, cosmetics, make up and beauty products",
+      "ask": "Is your product a luxury perfume, toilet water, cosmetic, make up or beauty product?"
+     },
+     {
+      "id": "c3",
+      "quote": "high quality leather goods",
+      "ask": "Is your product high quality leather goods?"
+     },
+     {
+      "id": "c4",
+      "quote": "high quality clothes, clothing accessories and shoes",
+      "ask": "Is your product high quality clothes, clothing accessories or shoes?"
+     }
+    ],
+    "yes_if": "c1|c2|c3|c4",
+    "error": null
+   },
+   "T015": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "higher and further education students on a work placement up to 1 year",
+      "ask": "Are you a higher or further education student on a work placement of up to 1 year?"
+     },
+     {
+      "id": "c2",
+      "quote": "workers on government pre-apprenticeships schemes",
+      "ask": "Are you a worker on a government pre-apprenticeship scheme?"
+     },
+     {
+      "id": "c3",
+      "quote": "people on the following European Union programmes: Leonardo da Vinci, Youth in Action, Erasmus, Comenius",
+      "ask": "Are you on the European Union programme Leonardo da Vinci, Youth in Action, Erasmus or Comenius?"
+     },
+     {
+      "id": "c4",
+      "quote": "people working on a Jobcentre Plus Work trial for 6 weeks",
+      "ask": "Are you working on a Jobcentre Plus Work trial for 6 weeks?"
+     }
+    ],
+    "yes_if": "!(c1|c2|c3|c4)",
+    "error": null
+   },
+   "T016": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "your self-employed work must aim to make a profit",
+      "ask": "Does your self-employed work aim to make a profit?"
+     },
+     {
+      "id": "c2",
+      "quote": "It must also be commercial",
+      "ask": "Is your self-employed work commercial?"
+     },
+     {
+      "id": "c3",
+      "quote": "regular",
+      "ask": "Is your self-employed work regular?"
+     },
+     {
+      "id": "c4",
+      "quote": "organised",
+      "ask": "Is your self-employed work organised?"
+     }
+    ],
+    "yes_if": "c1&c2&c3&c4",
+    "error": null
+   },
+   "T017": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Twenty-one years of age or older",
+      "ask": "Are you twenty-one years of age or older?"
+     },
+     {
+      "id": "c2",
+      "quote": "Named on the patient's medical marijuana authorization form",
+      "ask": "Are you named on the patient's medical marijuana authorization form?"
+     },
+     {
+      "id": "c3",
+      "quote": "fully completed form",
+      "ask": "Is the authorization form fully completed?"
+     },
+     {
+      "id": "c4",
+      "quote": "printed on tamper-resistant paper",
+      "ask": "Is the authorization form printed on tamper-resistant paper?"
+     },
+     {
+      "id": "c5",
+      "quote": "the designated provider signs his or her own copy",
+      "ask": "Have you signed your own copy of the authorization form?"
+     },
+     {
+      "id": "c6",
+      "quote": "Entered into the medical marijuana database",
+      "ask": "Have you been entered into the medical marijuana database?"
+     },
+     {
+      "id": "c7",
+      "quote": "have a designated provider recognition card",
+      "ask": "Do you have a designated provider recognition card?"
+     },
+     {
+      "id": "c8",
+      "quote": "if the patient chooses to be entered into the database",
+      "ask": "Has the patient chosen to be entered into the database?"
+     }
+    ],
+    "yes_if": "c1 & c2 & c3 & c4 & c5 & (!c8 | (c6 & c7))",
+    "error": null
+   },
+   "T018": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "still eligible for employment authorization",
+      "ask": "Are you still eligible for employment authorization?"
+     },
+     {
+      "id": "c2",
+      "quote": "your EAD will be expiring",
+      "ask": "Will your EAD be expiring?"
+     },
+     {
+      "id": "c3",
+      "quote": "has expired",
+      "ask": "Has your EAD already expired?"
+     },
+     {
+      "id": "c4",
+      "quote": "more than 180 days before your original EAD expires",
+      "ask": "Are you filing more than 180 days before your original EAD expires?"
+     }
+    ],
+    "yes_if": "c1 & (c2 | c3) & !c4",
+    "error": null
+   },
+   "T019": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "allow Secure Sockets Layer (SSL)",
+      "ask": "Is your browser set to allow Secure Sockets Layer (SSL)?"
+     },
+     {
+      "id": "c2",
+      "quote": "cookies",
+      "ask": "Is your browser set to allow cookies?"
+     },
+     {
+      "id": "c3",
+      "quote": "JavaScript",
+      "ask": "Is your browser set to allow JavaScript?"
+     }
+    ],
+    "yes_if": "c1 & c2 & c3",
+    "error": null
+   },
+   "T020": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Residential Care level 8",
+      "ask": "Do you have Residential Care level 8?"
+     },
+     {
+      "id": "c2",
+      "quote": "Home Care level 10",
+      "ask": "Do you have Home Care level 10?"
+     },
+     {
+      "id": "c3",
+      "quote": "for the nominated service",
+      "ask": "Is the service in question the nominated service?"
+     }
+    ],
+    "yes_if": "(c1 | c2) & c3",
+    "error": null
+   },
+   "T021": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Your child is over 16",
+      "ask": "Is your child over 16?"
+     },
+     {
+      "id": "c2",
+      "quote": "they start claiming tax credits for themselves",
+      "ask": "Has your child started claiming tax credits for themselves?"
+     }
+    ],
+    "yes_if": "!c1 | !c2",
+    "error": null
+   },
+   "T022": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "items sold to staff",
+      "ask": "Is this item sold to staff?"
+     },
+     {
+      "id": "c2",
+      "quote": "business goods used for personal reasons",
+      "ask": "Is this a business good used for personal reasons?"
+     },
+     {
+      "id": "c3",
+      "quote": "‘non-sales’ like bartering, part-exchange and gifts",
+      "ask": "Is this a non-sale, such as bartering, part-exchange or a gift?"
+     }
+    ],
+    "yes_if": "c1 | c2 | c3",
+    "error": null
+   },
+   "T023": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "your representative (if you have one)",
+      "ask": "Is this person your representative?"
+     },
+     {
+      "id": "c2",
+      "quote": "the government department or council’s representative (known as the ‘presenting officer’)",
+      "ask": "Is this person the government department or council’s representative (the presenting officer)?"
+     },
+     {
+      "id": "c3",
+      "quote": "a panel of experts",
+      "ask": "Is this person a member of a panel of experts?"
+     },
+     {
+      "id": "c4",
+      "quote": "the judge",
+      "ask": "Is this person the judge?"
+     }
+    ],
+    "yes_if": "c1 | c2 | c3 | c4",
+    "error": null
+   },
+   "T024": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "you get the Guarantee Credit element of Pension Credit",
+      "ask": "Do you get the Guarantee Credit element of Pension Credit?"
+     },
+     {
+      "id": "c2",
+      "quote": "you’re on a low income",
+      "ask": "Are you on a low income?"
+     },
+     {
+      "id": "c3",
+      "quote": "meet your energy supplier’s criteria for the scheme",
+      "ask": "Do you meet your energy supplier’s criteria for the scheme?"
+     }
+    ],
+    "yes_if": "c1 | (c2 & c3)",
+    "error": null
+   },
+   "T025": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "resident of Indiana",
+      "ask": "Are you a resident of Indiana?"
+     },
+     {
+      "id": "c2",
+      "quote": "responsible for a child under 18 years of age",
+      "ask": "Are you responsible for a child under 18 years of age?"
+     },
+     {
+      "id": "c3",
+      "quote": "a U.S. citizen",
+      "ask": "Are you a U.S. citizen?"
+     },
+     {
+      "id": "c4",
+      "quote": "qualified alien",
+      "ask": "Are you a qualified alien?"
+     },
+     {
+      "id": "c5",
+      "quote": "very low income",
+      "ask": "Do you have very low income?"
+     }
+    ],
+    "yes_if": "c1 & c2 & (c3 | c4) & c5",
+    "error": null
+   },
+   "T026": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "a national of Macedonia",
+      "ask": "Are you a national of Macedonia?"
+     },
+     {
+      "id": "c2",
+      "quote": "lawfully present in the UK",
+      "ask": "Are you lawfully present in the UK?"
+     }
+    ],
+    "yes_if": "c1 & c2",
+    "error": null
+   },
+   "T027": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "pure bred horses",
+      "ask": "Is your product a pure bred horse?"
+     },
+     {
+      "id": "c2",
+      "quote": "caviar",
+      "ask": "Is your product caviar?"
+     },
+     {
+      "id": "c3",
+      "quote": "caviar substitutes",
+      "ask": "Is your product a caviar substitute?"
+     },
+     {
+      "id": "c4",
+      "quote": "truffles",
+      "ask": "Is your product truffles?"
+     },
+     {
+      "id": "c5",
+      "quote": "goods containing truffles",
+      "ask": "Is your product a good containing truffles?"
+     },
+     {
+      "id": "c6",
+      "quote": "high quality wines",
+      "ask": "Is your product a high quality wine?"
+     },
+     {
+      "id": "c7",
+      "quote": "spirits",
+      "ask": "Is your product a high quality spirit?"
+     }
+    ],
+    "yes_if": "!c1 & !c2 & !c3 & !c4 & !c5 & !c6 & !c7",
+    "error": null
+   },
+   "T028": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "sugar",
+      "ask": "Is your product sugar?"
+     },
+     {
+      "id": "c2",
+      "quote": "rice",
+      "ask": "Is your product rice?"
+     },
+     {
+      "id": "c3",
+      "quote": "outside the EU",
+      "ask": "Are you exporting to a destination outside the EU?"
+     }
+    ],
+    "yes_if": "(c1 | c2) & c3",
+    "error": null
+   },
+   "T029": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "sold business premises or land",
+      "ask": "Did you sell business premises or land in the tax year?"
+     },
+     {
+      "id": "c2",
+      "quote": "sold other chargeable assets in the tax year, for example shares",
+      "ask": "Did you sell other chargeable assets, such as shares, in the tax year?"
+     },
+     {
+      "id": "c3",
+      "quote": "reduced your share of a property that you still jointly own",
+      "ask": "Did you reduce your share of a property that you still jointly own?"
+     },
+     {
+      "id": "c4",
+      "quote": "claim any reliefs other than Private Residence Relief or Letting Relief",
+      "ask": "Do you claim any reliefs other than Private Residence Relief or Letting Relief?"
+     }
+    ],
+    "yes_if": "!c1 & !c2 & !c3 & !c4",
+    "error": null
+   },
+   "T030": {
+    "conditions": [],
+    "yes_if": null,
+    "error": "quote not in the text"
+   },
+   "T031": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "the Natural Resources Conservation Service (NRCS) helps Indian tribes, State and local governments and non-governmental organizations protect working agricultural lands and limit non-agricultural uses of the land",
+      "ask": "Is this organisation an Indian tribe, a State or local government, or a non-governmental organisation that protects working agricultural lands?"
+     }
+    ],
+    "yes_if": "c1",
+    "error": null
+   },
+   "T032": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "If your Business provides relevant goods and services",
+      "ask": "Does your Business provide relevant goods and services?"
+     },
+     {
+      "id": "c2",
+      "quote": "meets the eligibility criteria in the Centrepay Policy and Terms",
+      "ask": "Does your Business meet the eligibility criteria in the Centrepay Policy and Terms?"
+     },
+     {
+      "id": "c3",
+      "quote": "you may apply to use Centrepay by submitting a Business Application",
+      "ask": "Are you able to submit a Business Application?"
+     }
+    ],
+    "yes_if": "c1 & c2 & c3",
+    "error": null
+   },
+   "T033": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "under 19",
+      "ask": "Are you under 19?"
+     },
+     {
+      "id": "c2",
+      "quote": "19 or over",
+      "ask": "Are you 19 or over?"
+     },
+     {
+      "id": "c3",
+      "quote": "in the first year of their apprenticeship",
+      "ask": "Are you in the first year of your apprenticeship?"
+     }
+    ],
+    "yes_if": "c1 | (c2 & c3)",
+    "error": null
+   },
+   "T034": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Universal Credit",
+      "ask": "Is the benefit you want to ask about reconsidering Universal Credit?"
+     },
+     {
+      "id": "c2",
+      "quote": "Vaccine Damage Payment",
+      "ask": "Is the benefit you want to ask about reconsidering the Vaccine Damage Payment?"
+     },
+     {
+      "id": "c3",
+      "quote": "Winter Fuel Payment",
+      "ask": "Is the benefit you want to ask about reconsidering the Winter Fuel Payment?"
+     }
+    ],
+    "yes_if": "c1 | c2 | c3",
+    "error": null
+   },
+   "T035": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "if you’re applying in Wales",
+      "ask": "Are you applying in Wales?"
+     },
+     {
+      "id": "c2",
+      "quote": "be one that you can show you can’t afford",
+      "ask": "Can you show that you can’t afford the home you buy?"
+     }
+    ],
+    "yes_if": "!c1 | c2",
+    "error": null
+   },
+   "T036": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "if you’re getting Child Benefit",
+      "ask": "Are you getting Child Benefit for a child?"
+     },
+     {
+      "id": "c2",
+      "quote": "whose parents have both died",
+      "ask": "Have both of the child’s parents died?"
+     }
+    ],
+    "yes_if": "c1 & c2",
+    "error": null
+   },
+   "T037": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "(if you have one)",
+      "ask": "Do you have a mandatory reconsideration notice?"
+     },
+     {
+      "id": "c2",
+      "quote": "the date of your mandatory reconsideration notice",
+      "ask": "Are you sending your appeal within a month of the date of your mandatory reconsideration notice?"
+     },
+     {
+      "id": "c3",
+      "quote": "the date of the decision you’re appealing",
+      "ask": "Are you sending your appeal within a month of the date of the decision you're appealing?"
+     }
+    ],
+    "yes_if": "(c1 & c2) | c3",
+    "error": null
+   },
+   "T038": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "the cost of construction",
+      "ask": "Do you need financing for construction?"
+     },
+     {
+      "id": "c2",
+      "quote": "reconstruction",
+      "ask": "Do you need financing for reconstruction?"
+     },
+     {
+      "id": "c3",
+      "quote": "fishing vessels",
+      "ask": "Is the asset a fishing vessel?"
+     },
+     {
+      "id": "c4",
+      "quote": "fisheries facilities",
+      "ask": "Is the asset a fisheries facility?"
+     },
+     {
+      "id": "c5",
+      "quote": "aquacultural facilities",
+      "ask": "Is the asset an aquacultural facility?"
+     },
+     {
+      "id": "c6",
+      "quote": "individual fishing quota",
+      "ask": "Is the asset individual fishing quota?"
+     },
+     {
+      "id": "c7",
+      "quote": "Northwest Halibut/Sablefish",
+      "ask": "Do you fish in the Northwest Halibut/Sablefish Fishery?"
+     },
+     {
+      "id": "c8",
+      "quote": "Alaskan Crab Fisheries",
+      "ask": "Do you fish in the Alaskan Crab Fisheries?"
+     }
+    ],
+    "yes_if": "(c1 | c2) & (c3 | c4 | c5 | c6) & (c7 | c8)",
+    "error": null
+   },
+   "T039": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Age 65 or older as of December 14, 1999",
+      "ask": "Were you age 65 or older as of December 14, 1999?"
+     },
+     {
+      "id": "c2",
+      "quote": "A World War II Veteran as described above",
+      "ask": "Are you a World War II Veteran as described above?"
+     },
+     {
+      "id": "c3",
+      "quote": "Eligible for Supplemental Security Income (SSI) as of December 1999",
+      "ask": "Were you eligible for Supplemental Security Income (SSI) as of December 1999?"
+     },
+     {
+      "id": "c4",
+      "quote": "in the month you apply for special veterans benefits",
+      "ask": "Are you eligible for Supplemental Security Income (SSI) in the month you apply for special veterans benefits?"
+     },
+     {
+      "id": "c5",
+      "quote": "Entitled to benefit income that is less than 75 percent of the current SSI federal benefit rate",
+      "ask": "Is your entitled benefit income less than 75 percent of the current SSI federal benefit rate?"
+     }
+    ],
+    "yes_if": "c1 & c2 & c3 & c4 & c5",
+    "error": null
+   },
+   "T040": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "be a new build",
+      "ask": "Is the home you buy a new build?"
+     },
+     {
+      "id": "c2",
+      "quote": "in England",
+      "ask": "Is the home in England?"
+     },
+     {
+      "id": "c3",
+      "quote": "up to £600,000 in England",
+      "ask": "Is the purchase price up to £600,000?"
+     },
+     {
+      "id": "c4",
+      "quote": "in Wales",
+      "ask": "Is the home in Wales?"
+     },
+     {
+      "id": "c5",
+      "quote": "£300,000 in Wales",
+      "ask": "Is the purchase price up to £300,000?"
+     },
+     {
+      "id": "c6",
+      "quote": "be the only one you own",
+      "ask": "Will it be the only home you own?"
+     },
+     {
+      "id": "c7",
+      "quote": "not be sub-let or rented out after you buy it",
+      "ask": "Will you sub-let the home after you buy it?"
+     },
+     {
+      "id": "c8",
+      "quote": "not be sub-let or rented out after you buy it",
+      "ask": "Will you rent the home out after you buy it?"
+     }
+    ],
+    "yes_if": "c1 & ((c2 & c3) | (c4 & c5)) & c6 & !c7 & !c8",
+    "error": null
+   },
+   "T041": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "family farmers",
+      "ask": "Are you a family farmer?"
+     },
+     {
+      "id": "c2",
+      "quote": "ranchers",
+      "ask": "Are you a rancher?"
+     },
+     {
+      "id": "c3",
+      "quote": "farm operating loans",
+      "ask": "Do you need a farm operating loan?"
+     }
+    ],
+    "yes_if": "(c1 | c2) & c3",
+    "error": null
+   },
+   "T042": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "declared disaster area",
+      "ask": "Is your business in a declared disaster area?"
+     },
+     {
+      "id": "c2",
+      "quote": "experienced damage to your business",
+      "ask": "Has your business experienced damage?"
+     },
+     {
+      "id": "c3",
+      "quote": "a loan to recover after a disaster",
+      "ask": "Do you need a loan to recover after a disaster?"
+     }
+    ],
+    "yes_if": "c1 & c2 & c3",
+    "error": null
+   },
+   "T043": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Apprentices",
+      "ask": "Are you an apprentice?"
+     },
+     {
+      "id": "c2",
+      "quote": "over 19",
+      "ask": "Are you over 19?"
+     },
+     {
+      "id": "c3",
+      "quote": "have completed the first year of their apprenticeship",
+      "ask": "Have you completed the first year of your apprenticeship?"
+     }
+    ],
+    "yes_if": "c1 & c2 & c3",
+    "error": null
+   },
+   "T044": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "work in a different country",
+      "ask": "Do you work in a different country?"
+     },
+     {
+      "id": "c2",
+      "quote": "your employer pays UK National Insurance contributions for you",
+      "ask": "Does your employer pay UK National Insurance contributions for you?"
+     }
+    ],
+    "yes_if": "!c1 | c2",
+    "error": null
+   },
+   "T045": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "share fishermen",
+      "ask": "Are you a share fisherman?"
+     },
+     {
+      "id": "c2",
+      "quote": "prisoners",
+      "ask": "Are you a prisoner?"
+     },
+     {
+      "id": "c3",
+      "quote": "people living and working in a religious community",
+      "ask": "Do you live and work in a religious community?"
+     }
+    ],
+    "yes_if": "!(c1 | c2 | c3)",
+    "error": null
+   },
+   "T046": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "If you commit benefit fraud",
+      "ask": "Did you commit benefit fraud?"
+     },
+     {
+      "id": "c2",
+      "quote": "Maternity Allowance",
+      "ask": "Do you get Maternity Allowance?"
+     },
+     {
+      "id": "c3",
+      "quote": "Statutory Adoption Pay",
+      "ask": "Do you get Statutory Adoption Pay?"
+     },
+     {
+      "id": "c4",
+      "quote": "Statutory Maternity Pay",
+      "ask": "Do you get Statutory Maternity Pay?"
+     },
+     {
+      "id": "c5",
+      "quote": "Statutory Paternity Pay",
+      "ask": "Do you get Statutory Paternity Pay?"
+     }
+    ],
+    "yes_if": "!(c1 & (c2 | c3 | c4 | c5))",
+    "error": null
+   },
+   "T047": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Assess your vocational interests, aptitudes and abilities",
+      "ask": "Do you need to assess your vocational interests, aptitudes and abilities?"
+     },
+     {
+      "id": "c2",
+      "quote": "Explore career opportunities",
+      "ask": "Do you need to explore career opportunities?"
+     },
+     {
+      "id": "c3",
+      "quote": "Obtain guidance on effective use of VA benefits and resources to achieve education and career goals",
+      "ask": "Do you need guidance on effective use of VA benefits and resources to achieve education and career goals?"
+     },
+     {
+      "id": "c4",
+      "quote": "Address barriers that may impede success in training or employment",
+      "ask": "Do you need help addressing barriers that may impede success in training or employment?"
+     }
+    ],
+    "yes_if": "c1 | c2 | c3 | c4",
+    "error": null
+   },
+   "T048": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "If you’re a man",
+      "ask": "Are you a man?"
+     },
+     {
+      "id": "c2",
+      "quote": "claiming the increase for your wife",
+      "ask": "Are you claiming the increase for your wife?"
+     },
+     {
+      "id": "c3",
+      "quote": "she reaches State Pension age",
+      "ask": "Will your wife reach State Pension age?"
+     }
+    ],
+    "yes_if": "c1 & c2 & c3",
+    "error": null
+   },
+   "T049": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Children in foster care",
+      "ask": "Are you in foster care?"
+     },
+     {
+      "id": "c2",
+      "quote": "homeless children",
+      "ask": "Are you homeless?"
+     },
+     {
+      "id": "c3",
+      "quote": "receiving public assistance (Temporary Assistance for Needy Families or Supplemental Security Income)",
+      "ask": "Does your family receive public assistance (Temporary Assistance for Needy Families or Supplemental Security Income)?"
+     }
+    ],
+    "yes_if": "c1 | c2 | c3",
+    "error": null
+   },
+   "T050": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "get out of jail",
+      "ask": "Are you getting out of jail?"
+     },
+     {
+      "id": "c2",
+      "quote": "are experiencing family and domestic violence",
+      "ask": "Are you experiencing family and domestic violence?"
+     },
+     {
+      "id": "c3",
+      "quote": "been in prison",
+      "ask": "Have you been in prison for 14 days?"
+     },
+     {
+      "id": "c4",
+      "quote": "psychiatric confinement for 14 days",
+      "ask": "Have you been in psychiatric confinement for 14 days?"
+     },
+     {
+      "id": "c5",
+      "quote": "have severe financial hardship",
+      "ask": "Do you have severe financial hardship?"
+     }
+    ],
+    "yes_if": "c1 | c2 | c3 | c4 | c5",
+    "error": null
+   },
+   "T051": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "you’re in a couple",
+      "ask": "Are you in a couple?"
+     },
+     {
+      "id": "c2",
+      "quote": "one of you reached State Pension age before 6 April 2016",
+      "ask": "Did one of you reach State Pension age before 6 April 2016?"
+     },
+     {
+      "id": "c3",
+      "quote": "you were getting Savings Credit up to 6 April 2016",
+      "ask": "Were you getting Savings Credit up to 6 April 2016?"
+     }
+    ],
+    "yes_if": "c1 & c2 & c3",
+    "error": null
+   },
+   "T052": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "a student doing work experience as part of a higher or further education course",
+      "ask": "Are you a student doing work experience as part of a higher or further education course?"
+     },
+     {
+      "id": "c2",
+      "quote": "of compulsory school age",
+      "ask": "Are you of compulsory school age?"
+     },
+     {
+      "id": "c3",
+      "quote": "a volunteer",
+      "ask": "Are you a volunteer?"
+     },
+     {
+      "id": "c4",
+      "quote": "doing voluntary work",
+      "ask": "Are you doing voluntary work?"
+     },
+     {
+      "id": "c5",
+      "quote": "on a government",
+      "ask": "Are you on a government programme?"
+     },
+     {
+      "id": "c6",
+      "quote": "European programme",
+      "ask": "Are you on a European programme?"
+     }
+    ],
+    "yes_if": "!(c1 | c2 | c3 | c4 | c5 | c6)",
+    "error": null
+   },
+   "T053": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Your service must be registered to use Aged Care Online Claiming.",
+      "ask": "Is your service registered?"
+     }
+    ],
+    "yes_if": "c1",
+    "error": null
+   },
+   "T054": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Eligible applicants may obtain direct loans",
+      "ask": "Are you an eligible applicant?"
+     },
+     {
+      "id": "c2",
+      "quote": "direct loans for up to a maximum indebtedness of $300,000",
+      "ask": "Do you need a direct loan with a maximum indebtedness of $300,000 or less?"
+     },
+     {
+      "id": "c3",
+      "quote": "guaranteed loans for up to a maximum indebtedness of $1,392,000",
+      "ask": "Do you need a guaranteed loan with a maximum indebtedness of $1,392,000 or less?"
+     }
+    ],
+    "yes_if": "c1 & (c2 | c3)",
+    "error": null
+   },
+   "T055": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "If you commit benefit fraud",
+      "ask": "Do you commit benefit fraud?"
+     },
+     {
+      "id": "c2",
+      "quote": "you get any of the following",
+      "ask": "Do you get Statutory Sick Pay?"
+     }
+    ],
+    "yes_if": "!(c1 & c2)",
+    "error": null
+   },
+   "T056": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "The designated provider is prohibited from consuming marijuana",
+      "ask": "Are you the designated provider?"
+     },
+     {
+      "id": "c2",
+      "quote": "marijuana obtained for the personal, medical use of the qualifying patient",
+      "ask": "Is this marijuana obtained for the personal, medical use of the qualifying patient for whom you are acting as designated provider?"
+     }
+    ],
+    "yes_if": "!(c1 & c2)",
+    "error": null
+   },
+   "T057": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "states and territories",
+      "ask": "Are you a state or territory government?"
+     },
+     {
+      "id": "c2",
+      "quote": "voluntary conservation projects",
+      "ask": "Is your project a voluntary conservation project?"
+     },
+     {
+      "id": "c3",
+      "quote": "candidate",
+      "ask": "Is your project for a candidate species?"
+     },
+     {
+      "id": "c4",
+      "quote": "proposed",
+      "ask": "Is your project for a proposed species?"
+     },
+     {
+      "id": "c5",
+      "quote": "listed species",
+      "ask": "Is your project for a listed species?"
+     },
+     {
+      "id": "c6",
+      "quote": "non-Federal lands",
+      "ask": "Will the project's actions take place on non-Federal lands?"
+     }
+    ],
+    "yes_if": "c1 & c2 & (c3 | c4 | c5) & c6",
+    "error": null
+   },
+   "T058": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Workers",
+      "ask": "Are you a worker?"
+     },
+     {
+      "id": "c2",
+      "quote": "they’re getting the correct minimum wage",
+      "ask": "Do you want to check whether you’re getting the correct minimum wage?"
+     },
+     {
+      "id": "c3",
+      "quote": "an employer owes them payments from past jobs",
+      "ask": "Do you want to check whether an employer owes you payments from past jobs?"
+     }
+    ],
+    "yes_if": "c1 & (c2 | c3)",
+    "error": null
+   },
+   "T059": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "you already live in another EEA country or Switzerland",
+      "ask": "Do you already live in another EEA country or Switzerland?"
+     },
+     {
+      "id": "c2",
+      "quote": "be habitually resident in the EEA country or Switzerland",
+      "ask": "Are you habitually resident in the EEA country or Switzerland?"
+     },
+     {
+      "id": "c3",
+      "quote": "have a genuine link with the UK social security system",
+      "ask": "Do you have a genuine link with the UK social security system?"
+     }
+    ],
+    "yes_if": "c1 & c2 & c3",
+    "error": null
+   },
+   "T060": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "you’re a dad",
+      "ask": "Are you a dad?"
+     },
+     {
+      "id": "c2",
+      "quote": "partner",
+      "ask": "Are you a partner?"
+     },
+     {
+      "id": "c3",
+      "quote": "on leave from work",
+      "ask": "Are you on leave from work?"
+     },
+     {
+      "id": "c4",
+      "quote": "to help care for your new child",
+      "ask": "Is your leave to help care for your new child?"
+     }
+    ],
+    "yes_if": "(c1 | c2) & c3 & c4",
+    "error": null
+   }
+  },
+  "b": {
+   "T001": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "if you commit benefit fraud",
+      "ask": "Are you committing benefit fraud?"
+     },
+     {
+      "id": "c2",
+      "quote": "Guardian’s Allowance",
+      "ask": "Is your benefit Guardian’s Allowance?"
+     },
+     {
+      "id": "c3",
+      "quote": "Industrial Injuries Constant Attendance Allowance",
+      "ask": "Is your benefit the Industrial Injuries Constant Attendance Allowance?"
+     },
+     {
+      "id": "c4",
+      "quote": "where a Disablement Pension is payable",
+      "ask": "Is a Disablement Pension payable in your case?"
+     },
+     {
+      "id": "c5",
+      "quote": "Industrial Injuries Exceptionally Severe Disablement Allowance",
+      "ask": "Is your benefit the Industrial Injuries Exceptionally Severe Disablement Allowance?"
+     },
+     {
+      "id": "c6",
+      "quote": "Personal Independence Payment",
+      "ask": "Is your benefit Personal Independence Payment?"
+     }
+    ],
+    "yes_if": "!(c1 & (c2 | (c3 & c4) | (c5 & c4) | c6))",
+    "error": null
+   },
+   "T002": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "low-income families",
+      "ask": "Are you a low-income family?"
+     },
+     {
+      "id": "c2",
+      "quote": "people who are elderly",
+      "ask": "Are you elderly?"
+     },
+     {
+      "id": "c3",
+      "quote": "people with disabilities",
+      "ask": "Do you have a disability?"
+     }
+    ],
+    "yes_if": "c1 | c2 | c3",
+    "error": null
+   },
+   "T003": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "New Zealand",
+      "ask": "Do you live in New Zealand?"
+     },
+     {
+      "id": "c2",
+      "quote": "the Philippines",
+      "ask": "Do you live in the Philippines?"
+     },
+     {
+      "id": "c3",
+      "quote": "Serbia",
+      "ask": "Do you live in Serbia?"
+     },
+     {
+      "id": "c4",
+      "quote": "Turkey",
+      "ask": "Do you live in Turkey?"
+     }
+    ],
+    "yes_if": "c1 | c2 | c3 | c4",
+    "error": null
+   },
+   "T004": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Barbados",
+      "ask": "Do you live in Barbados?"
+     },
+     {
+      "id": "c2",
+      "quote": "Bosnia and Herzegovina",
+      "ask": "Do you live in Bosnia and Herzegovina?"
+     },
+     {
+      "id": "c3",
+      "quote": "Israel",
+      "ask": "Do you live in Israel?"
+     },
+     {
+      "id": "c4",
+      "quote": "Channel Islands",
+      "ask": "Do you live in the Channel Islands?"
+     }
+    ],
+    "yes_if": "c1 | c2 | c3 | c4",
+    "error": null
+   },
+   "T005": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "you export controlled chemicals",
+      "ask": "Are you exporting controlled chemicals?"
+     }
+    ],
+    "yes_if": "c1",
+    "error": null
+   },
+   "T006": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Saturday",
+      "ask": "Is it currently Saturday?"
+     },
+     {
+      "id": "c2",
+      "quote": "9am to 4pm",
+      "ask": "Is it currently between 9am and 4pm?"
+     }
+    ],
+    "yes_if": "c1 & c2",
+    "error": null
+   },
+   "T007": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "you’ve been living in the UK for fewer than 5 years",
+      "ask": "Have you been living in the UK for fewer than 5 years?"
+     },
+     {
+      "id": "c2",
+      "quote": "your sponsor has died",
+      "ask": "Has your sponsor died?"
+     },
+     {
+      "id": "c3",
+      "quote": "all your sponsors - if you had more than one - have died",
+      "ask": "Have all of your sponsors died?"
+     }
+    ],
+    "yes_if": "c1 & !c2 & !c3",
+    "error": null
+   },
+   "T008": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "move animal by-products within the EU",
+      "ask": "Are you moving animal by-products within the EU?"
+     },
+     {
+      "id": "c2",
+      "quote": "category 1",
+      "ask": "Are you moving category 1 animal by-products?"
+     },
+     {
+      "id": "c3",
+      "quote": "category 2",
+      "ask": "Are you moving category 2 animal by-products?"
+     },
+     {
+      "id": "c4",
+      "quote": "processed animal proteins (PAPs) from category 3",
+      "ask": "Are you moving processed animal proteins (PAPs) from category 3?"
+     }
+    ],
+    "yes_if": "c1 & (c2 | c3 | c4)",
+    "error": null
+   },
+   "T009": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "the child of a Swiss national",
+      "ask": "Are you the child of a Swiss national?"
+     },
+     {
+      "id": "c2",
+      "quote": "the child of a Turkish worker",
+      "ask": "Are you the child of a Turkish worker?"
+     },
+     {
+      "id": "c3",
+      "quote": "under humanitarian protection",
+      "ask": "Are you under humanitarian protection?"
+     },
+     {
+      "id": "c4",
+      "quote": "a relative of someone who has been granted it",
+      "ask": "Are you a relative of someone who has been granted humanitarian protection?"
+     },
+     {
+      "id": "c5",
+      "quote": "a serving member of the UK armed forces",
+      "ask": "Are you a serving member of the UK armed forces?"
+     },
+     {
+      "id": "c6",
+      "quote": "their spouse or civil partner or a dependent parent living with them",
+      "ask": "Are you the spouse, civil partner, or dependent parent living with a serving member of the UK armed forces?"
+     },
+     {
+      "id": "c7",
+      "quote": "not resident in the UK",
+      "ask": "Are you resident in the UK?"
+     },
+     {
+      "id": "c8",
+      "quote": "your course started after 1 August 2017",
+      "ask": "Did your course start after 1 August 2017?"
+     }
+    ],
+    "yes_if": "c1|c2|c3|c4|((c5|c6)&!c7&c8)",
+    "error": null
+   },
+   "T010": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "You must be over 18",
+      "ask": "Are you over 18?"
+     },
+     {
+      "id": "c2",
+      "quote": "have a bank account",
+      "ask": "Do you have a bank account?"
+     }
+    ],
+    "yes_if": "c1&c2",
+    "error": null
+   },
+   "T011": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Attendance Allowance",
+      "ask": "Is this benefit Attendance Allowance?"
+     },
+     {
+      "id": "c2",
+      "quote": "Bereavement Allowance",
+      "ask": "Is this benefit Bereavement Allowance?"
+     },
+     {
+      "id": "c3",
+      "quote": "Carer’s Allowance",
+      "ask": "Is this benefit Carer’s Allowance?"
+     },
+     {
+      "id": "c4",
+      "quote": "child maintenance",
+      "ask": "Is this benefit child maintenance (sometimes known as ‘child support’)?"
+     }
+    ],
+    "yes_if": "c1|c2|c3|c4",
+    "error": null
+   },
+   "T012": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "anti-hawking",
+      "ask": "Does your business comply with anti-hawking requirements?"
+     },
+     {
+      "id": "c2",
+      "quote": "cooling-off periods",
+      "ask": "Does your business comply with cooling-off periods?"
+     },
+     {
+      "id": "c3",
+      "quote": "consumer credit services",
+      "ask": "Does your business comply with the requirements for consumer credit services?"
+     },
+     {
+      "id": "c4",
+      "quote": "behave ethically",
+      "ask": "Does your business behave ethically?"
+     },
+     {
+      "id": "c5",
+      "quote": "deal with your customers in a fair and honest manner which doesn’t take unfair advantage of them",
+      "ask": "Does your business deal with customers in a fair and honest manner that does not take unfair advantage of them?"
+     }
+    ],
+    "yes_if": "c1&c2&c3&c4&c5",
+    "error": null
+   },
+   "T013": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "go back to work",
+      "ask": "Have you gone back to work?"
+     },
+     {
+      "id": "c2",
+      "quote": "work more hours",
+      "ask": "Are you working more hours?"
+     },
+     {
+      "id": "c3",
+      "quote": "earn more money",
+      "ask": "Are you earning more money?"
+     }
+    ],
+    "yes_if": "c1 | c2 | c3",
+    "error": null
+   },
+   "T014": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "high quality cigars and cigarillos",
+      "ask": "Is your product high quality cigars or cigarillos?"
+     },
+     {
+      "id": "c2",
+      "quote": "luxury perfumes, toilet waters, cosmetics, make up and beauty products",
+      "ask": "Is your product a luxury perfume, toilet water, cosmetic, make up or beauty product?"
+     },
+     {
+      "id": "c3",
+      "quote": "high quality leather goods",
+      "ask": "Is your product high quality leather goods, such as handbags, travel goods or saddlery?"
+     },
+     {
+      "id": "c4",
+      "quote": "high quality clothes, clothing accessories and shoes",
+      "ask": "Is your product high quality clothes, clothing accessories or shoes?"
+     }
+    ],
+    "yes_if": "!c1 & !c2 & !c3 & !c4",
+    "error": null
+   },
+   "T015": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "higher and further education students",
+      "ask": "Are you a higher or further education student?"
+     },
+     {
+      "id": "c2",
+      "quote": "on a work placement up to 1 year",
+      "ask": "Are you on a work placement of up to 1 year?"
+     },
+     {
+      "id": "c3",
+      "quote": "workers on government pre-apprenticeships schemes",
+      "ask": "Are you a worker on a government pre-apprenticeship scheme?"
+     },
+     {
+      "id": "c4",
+      "quote": "people on the following European Union programmes",
+      "ask": "Are you on a European Union programme such as Leonardo da Vinci, Youth in Action, Erasmus or Comenius?"
+     },
+     {
+      "id": "c5",
+      "quote": "people working on a Jobcentre Plus Work trial for 6 weeks",
+      "ask": "Are you working on a Jobcentre Plus Work trial for 6 weeks?"
+     }
+    ],
+    "yes_if": "!((c1 & c2) | c3 | c4 | c5)",
+    "error": null
+   },
+   "T016": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "your self-employed work must aim to make a profit",
+      "ask": "Does your self-employed work aim to make a profit?"
+     },
+     {
+      "id": "c2",
+      "quote": "commercial",
+      "ask": "Is your self-employed work commercial?"
+     },
+     {
+      "id": "c3",
+      "quote": "regular",
+      "ask": "Is your self-employed work regular?"
+     },
+     {
+      "id": "c4",
+      "quote": "organised",
+      "ask": "Is your self-employed work organised?"
+     }
+    ],
+    "yes_if": "c1 & c2 & c3 & c4",
+    "error": null
+   },
+   "T017": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Twenty-one years of age or older",
+      "ask": "Are you 21 years of age or older?"
+     },
+     {
+      "id": "c2",
+      "quote": "Named on the patient's medical marijuana authorization form.",
+      "ask": "Are you named on the patient's medical marijuana authorization form?"
+     },
+     {
+      "id": "c3",
+      "quote": "Have a fully completed form also printed on tamper-resistant paper",
+      "ask": "Is the authorization form fully completed and printed on tamper-resistant paper?"
+     },
+     {
+      "id": "c4",
+      "quote": "The patient signs his or her copy of the authorization form",
+      "ask": "Has the patient signed his or her copy of the authorization form?"
+     },
+     {
+      "id": "c5",
+      "quote": "the designated provider signs his or her own copy",
+      "ask": "Have you signed your own copy of the authorization form?"
+     },
+     {
+      "id": "c6",
+      "quote": "if the patient chooses to be entered into the database",
+      "ask": "Has the patient chosen to be entered into the medical marijuana database?"
+     },
+     {
+      "id": "c7",
+      "quote": "Entered into the medical marijuana database",
+      "ask": "Are you entered into the medical marijuana database?"
+     },
+     {
+      "id": "c8",
+      "quote": "have a designated provider recognition card",
+      "ask": "Do you have a designated provider recognition card?"
+     }
+    ],
+    "yes_if": "c1 & c2 & c3 & c4 & c5 & (!c6 | (c7 & c8))",
+    "error": null
+   },
+   "T018": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "you are still eligible for employment authorization",
+      "ask": "Are you still eligible for employment authorization?"
+     },
+     {
+      "id": "c2",
+      "quote": "your EAD will be expiring",
+      "ask": "Will your EAD be expiring?"
+     },
+     {
+      "id": "c3",
+      "quote": "has expired",
+      "ask": "Has your EAD already expired?"
+     },
+     {
+      "id": "c4",
+      "quote": "more than 180 days before your original EAD expires",
+      "ask": "Is today more than 180 days before your original EAD expires?"
+     }
+    ],
+    "yes_if": "c1 & (c2 | c3) & !c4",
+    "error": null
+   },
+   "T019": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "allow Secure Sockets Layer (SSL)",
+      "ask": "Is your browser set to allow Secure Sockets Layer (SSL)?"
+     },
+     {
+      "id": "c2",
+      "quote": "cookies",
+      "ask": "Is your browser set to allow cookies?"
+     },
+     {
+      "id": "c3",
+      "quote": "JavaScript",
+      "ask": "Is your browser set to allow JavaScript?"
+     }
+    ],
+    "yes_if": "c1 & c2 & c3",
+    "error": null
+   },
+   "T020": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Residential Care level 8",
+      "ask": "Do you have Residential Care level 8 for the nominated service?"
+     },
+     {
+      "id": "c2",
+      "quote": "Home Care level 10",
+      "ask": "Do you have Home Care level 10 for the nominated service?"
+     },
+     {
+      "id": "c3",
+      "quote": "view current and historical claims for the nominated service",
+      "ask": "Are the claims you want to view for the nominated service?"
+     }
+    ],
+    "yes_if": "(c1 | c2) & c3",
+    "error": null
+   },
+   "T021": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Your child is over 16",
+      "ask": "Is this person over 16?"
+     },
+     {
+      "id": "c2",
+      "quote": "if they start claiming tax credits for themselves",
+      "ask": "Has this person started claiming tax credits for themselves?"
+     }
+    ],
+    "yes_if": "c1 & !c2",
+    "error": null
+   },
+   "T022": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "items sold to staff",
+      "ask": "Is this item being sold to staff?"
+     },
+     {
+      "id": "c2",
+      "quote": "business goods used for personal reasons",
+      "ask": "Are business goods being used for personal reasons?"
+     },
+     {
+      "id": "c3",
+      "quote": "bartering",
+      "ask": "Is this a bartering transaction?"
+     },
+     {
+      "id": "c4",
+      "quote": "part-exchange",
+      "ask": "Is this a part-exchange?"
+     },
+     {
+      "id": "c5",
+      "quote": "gifts",
+      "ask": "Is this a gift?"
+     }
+    ],
+    "yes_if": "c1 | c2 | c3 | c4 | c5",
+    "error": null
+   },
+   "T023": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "your representative (if you have one)",
+      "ask": "Is this person your representative?"
+     },
+     {
+      "id": "c2",
+      "quote": "the government department or council’s representative (known as the ‘presenting officer’)",
+      "ask": "Is this person the government department or council’s representative (the presenting officer)?"
+     },
+     {
+      "id": "c3",
+      "quote": "a panel of experts",
+      "ask": "Is this person a member of a panel of experts?"
+     },
+     {
+      "id": "c4",
+      "quote": "the judge",
+      "ask": "Is this person the judge?"
+     }
+    ],
+    "yes_if": "c1 | c2 | c3 | c4",
+    "error": null
+   },
+   "T024": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "you get the Guarantee Credit element of Pension Credit",
+      "ask": "Do you get the Guarantee Credit element of Pension Credit?"
+     },
+     {
+      "id": "c2",
+      "quote": "you’re on a low income",
+      "ask": "Are you on a low income?"
+     },
+     {
+      "id": "c3",
+      "quote": "meet your energy supplier’s criteria for the scheme",
+      "ask": "Do you meet your energy supplier’s criteria for the scheme?"
+     }
+    ],
+    "yes_if": "c1 | (c2 & c3)",
+    "error": null
+   },
+   "T025": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "resident of Indiana",
+      "ask": "Are you a resident of Indiana?"
+     },
+     {
+      "id": "c2",
+      "quote": "responsible for a child under 18 years of age",
+      "ask": "Are you responsible for a child under 18 years of age?"
+     },
+     {
+      "id": "c3",
+      "quote": "U.S. citizen",
+      "ask": "Are you a U.S. citizen?"
+     },
+     {
+      "id": "c4",
+      "quote": "qualified alien",
+      "ask": "Are you a qualified alien?"
+     },
+     {
+      "id": "c5",
+      "quote": "have very low income",
+      "ask": "Do you have very low income?"
+     }
+    ],
+    "yes_if": "c1 & c2 & (c3 | c4) & c5",
+    "error": null
+   },
+   "T026": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "national of Macedonia",
+      "ask": "Are you a national of Macedonia?"
+     },
+     {
+      "id": "c2",
+      "quote": "lawfully present in the UK",
+      "ask": "Are you lawfully present in the UK?"
+     }
+    ],
+    "yes_if": "c1 & c2",
+    "error": null
+   },
+   "T027": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "pure bred horses",
+      "ask": "Is your product a pure bred horse?"
+     },
+     {
+      "id": "c2",
+      "quote": "caviar",
+      "ask": "Is your product caviar?"
+     },
+     {
+      "id": "c3",
+      "quote": "caviar substitutes",
+      "ask": "Is your product a caviar substitute?"
+     },
+     {
+      "id": "c4",
+      "quote": "truffles",
+      "ask": "Is your product a truffle?"
+     },
+     {
+      "id": "c5",
+      "quote": "goods containing truffles",
+      "ask": "Is your product a good containing truffles?"
+     },
+     {
+      "id": "c6",
+      "quote": "high quality wines",
+      "ask": "Is your product a high quality wine?"
+     },
+     {
+      "id": "c7",
+      "quote": "spirits",
+      "ask": "Is your product a high quality spirit?"
+     }
+    ],
+    "yes_if": "!(c1 | c2 | c3 | c4 | c5 | c6 | c7)",
+    "error": null
+   },
+   "T028": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "sugar",
+      "ask": "Is your product sugar?"
+     },
+     {
+      "id": "c2",
+      "quote": "rice",
+      "ask": "Is your product rice?"
+     },
+     {
+      "id": "c3",
+      "quote": "outside the EU only",
+      "ask": "Are you exporting outside the EU?"
+     }
+    ],
+    "yes_if": "(c1 | c2) & c3",
+    "error": null
+   },
+   "T029": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "sold business premises",
+      "ask": "Have you sold business premises in this tax year?"
+     },
+     {
+      "id": "c2",
+      "quote": "land",
+      "ask": "Have you sold land?"
+     },
+     {
+      "id": "c3",
+      "quote": "sold other chargeable assets in the tax year",
+      "ask": "Have you sold other chargeable assets in the tax year, such as shares?"
+     },
+     {
+      "id": "c4",
+      "quote": "reduced your share of a property that you still jointly own",
+      "ask": "Have you reduced your share of a property that you still jointly own?"
+     },
+     {
+      "id": "c5",
+      "quote": "claim any reliefs other than Private Residence Relief or Letting Relief",
+      "ask": "Do you claim any reliefs apart from Private Residence Relief and Letting Relief?"
+     }
+    ],
+    "yes_if": "!c1 & !c2 & !c3 & !c4 & !c5",
+    "error": null
+   },
+   "T030": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "16 or over",
+      "ask": "Are you 16 or over?"
+     },
+     {
+      "id": "c2",
+      "quote": "have been offered a place on a course",
+      "ask": "Have you been offered a place on a course?"
+     },
+     {
+      "id": "c3",
+      "quote": "speak",
+      "ask": "Can you speak English?"
+     },
+     {
+      "id": "c4",
+      "quote": "read",
+      "ask": "Can you read English?"
+     },
+     {
+      "id": "c5",
+      "quote": "write",
+      "ask": "Can you write English?"
+     },
+     {
+      "id": "c6",
+      "quote": "understand",
+      "ask": "Can you understand English?"
+     },
+     {
+      "id": "c7",
+      "quote": "have enough money to support yourself and pay for your course",
+      "ask": "Do you have enough money to support yourself and pay for your course?"
+     },
+     {
+      "id": "c8",
+      "quote": "from a country that’s not in the European Economic Area (EEA) or Switzerland",
+      "ask": "Are you from a country that is in the European Economic Area (EEA) or Switzerland?"
+     }
+    ],
+    "yes_if": "c1 & c2 & c3 & c4 & c5 & c6 & c7 & !c8",
+    "error": null
+   },
+   "T031": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Indian tribes",
+      "ask": "Is this organisation an Indian tribe?"
+     },
+     {
+      "id": "c2",
+      "quote": "State and local governments",
+      "ask": "Is this organisation a State or local government?"
+     },
+     {
+      "id": "c3",
+      "quote": "non-governmental organizations",
+      "ask": "Is this organisation a non-governmental organization?"
+     }
+    ],
+    "yes_if": "c1 | c2 | c3",
+    "error": null
+   },
+   "T032": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "relevant goods",
+      "ask": "Does your Business provide relevant goods?"
+     },
+     {
+      "id": "c2",
+      "quote": "services",
+      "ask": "Does your Business provide relevant services?"
+     },
+     {
+      "id": "c3",
+      "quote": "meets the eligibility criteria in the Centrepay Policy and Terms",
+      "ask": "Does your Business meet the eligibility criteria in the Centrepay Policy and Terms?"
+     }
+    ],
+    "yes_if": "c1 & c2 & c3",
+    "error": null
+   },
+   "T033": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "under 19",
+      "ask": "Are you under 19?"
+     },
+     {
+      "id": "c2",
+      "quote": "19 or over",
+      "ask": "Are you 19 or over?"
+     },
+     {
+      "id": "c3",
+      "quote": "in the first year of their apprenticeship",
+      "ask": "Are you in the first year of your apprenticeship?"
+     }
+    ],
+    "yes_if": "c1 | (c2 & c3)",
+    "error": null
+   },
+   "T034": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Universal Credit",
+      "ask": "Is the benefit Universal Credit?"
+     },
+     {
+      "id": "c2",
+      "quote": "Vaccine Damage Payment",
+      "ask": "Is the benefit Vaccine Damage Payment?"
+     },
+     {
+      "id": "c3",
+      "quote": "Winter Fuel Payment",
+      "ask": "Is the benefit Winter Fuel Payment?"
+     }
+    ],
+    "yes_if": "c1 | c2 | c3",
+    "error": null
+   },
+   "T035": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "if you’re applying in Wales",
+      "ask": "Are you applying in Wales?"
+     },
+     {
+      "id": "c2",
+      "quote": "one that you can show you can’t afford",
+      "ask": "Can you show that you can’t afford the home?"
+     }
+    ],
+    "yes_if": "!c1 | c2",
+    "error": null
+   },
+   "T036": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "you’re getting Child Benefit for a child",
+      "ask": "Are you getting Child Benefit for a child?"
+     },
+     {
+      "id": "c2",
+      "quote": "whose parents have both died",
+      "ask": "Have both of the child's parents died?"
+     },
+     {
+      "id": "c3",
+      "quote": "an EEA country",
+      "ask": "Are you in an EEA country?"
+     },
+     {
+      "id": "c4",
+      "quote": "Switzerland",
+      "ask": "Are you in Switzerland?"
+     }
+    ],
+    "yes_if": "(c3 | c4) & c1 & c2",
+    "error": null
+   },
+   "T037": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "if you have one",
+      "ask": "Do you have a mandatory reconsideration notice?"
+     },
+     {
+      "id": "c2",
+      "quote": "the date of your mandatory reconsideration notice",
+      "ask": "Is today within a month of the date of your mandatory reconsideration notice?"
+     },
+     {
+      "id": "c3",
+      "quote": "the date of the decision you’re appealing",
+      "ask": "Is today within a month of the date of the decision you’re appealing?"
+     }
+    ],
+    "yes_if": "(c1 & c2) | c3",
+    "error": null
+   },
+   "T038": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "long term financing",
+      "ask": "Do you need long-term financing?"
+     },
+     {
+      "id": "c2",
+      "quote": "construction",
+      "ask": "Is the financing for the cost of construction?"
+     },
+     {
+      "id": "c3",
+      "quote": "reconstruction",
+      "ask": "Is the financing for the cost of reconstruction?"
+     },
+     {
+      "id": "c4",
+      "quote": "fishing vessels",
+      "ask": "Is the financing for a fishing vessel?"
+     },
+     {
+      "id": "c5",
+      "quote": "fisheries facilities",
+      "ask": "Is the financing for a fisheries facility?"
+     },
+     {
+      "id": "c6",
+      "quote": "individual fishing quota",
+      "ask": "Is the financing for individual fishing quota?"
+     },
+     {
+      "id": "c7",
+      "quote": "Northwest Halibut/Sablefish",
+      "ask": "Is your fishery Northwest Halibut/Sablefish?"
+     },
+     {
+      "id": "c8",
+      "quote": "Alaskan Crab Fisheries",
+      "ask": "Is your fishery Alaskan Crab?"
+     }
+    ],
+    "yes_if": "c1 & (c2 | c3) & (c4 | c5 | c6) & (c7 | c8)",
+    "error": null
+   },
+   "T039": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Age 65 or older as of December 14, 1999",
+      "ask": "Were you age 65 or older as of December 14, 1999?"
+     },
+     {
+      "id": "c2",
+      "quote": "A World War II Veteran as described above",
+      "ask": "Are you a World War II Veteran as described above?"
+     },
+     {
+      "id": "c3",
+      "quote": "Eligible for Supplemental Security Income (SSI) as of December 1999",
+      "ask": "Were you eligible for Supplemental Security Income (SSI) as of December 1999?"
+     },
+     {
+      "id": "c4",
+      "quote": "in the month you apply for special veterans benefits",
+      "ask": "Are you eligible for SSI in the month you apply for special veterans benefits?"
+     },
+     {
+      "id": "c5",
+      "quote": "Entitled to benefit income that is less than 75 percent of the current SSI federal benefit rate.",
+      "ask": "Is your benefit income less than 75 percent of the current SSI federal benefit rate?"
+     }
+    ],
+    "yes_if": "c1 & c2 & c3 & c4 & c5",
+    "error": null
+   },
+   "T040": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "be a new build",
+      "ask": "Is the home you're buying a new build?"
+     },
+     {
+      "id": "c2",
+      "quote": "in England",
+      "ask": "Is the home in England?"
+     },
+     {
+      "id": "c3",
+      "quote": "have a purchase price of up to £600,000",
+      "ask": "Is the purchase price up to £600,000?"
+     },
+     {
+      "id": "c4",
+      "quote": "in Wales",
+      "ask": "Is the home in Wales?"
+     },
+     {
+      "id": "c5",
+      "quote": "£300,000 in Wales",
+      "ask": "Is the purchase price up to £300,000?"
+     },
+     {
+      "id": "c6",
+      "quote": "be the only one you own",
+      "ask": "Will it be the only home you own?"
+     },
+     {
+      "id": "c7",
+      "quote": "not be sub-let",
+      "ask": "Will you avoid sub-letting the home after you buy it?"
+     },
+     {
+      "id": "c8",
+      "quote": "rented out after you buy it",
+      "ask": "Will you avoid renting the home out after you buy it?"
+     }
+    ],
+    "yes_if": "c1 & ((c2 & c3) | (c4 & c5)) & c6 & c7 & c8",
+    "error": null
+   },
+   "T041": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "family farmers and ranchers",
+      "ask": "Are you a family farmer or rancher?"
+     }
+    ],
+    "yes_if": "c1",
+    "error": null
+   },
+   "T042": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "in a declared disaster area",
+      "ask": "Are you in a declared disaster area?"
+     },
+     {
+      "id": "c2",
+      "quote": "have experienced damage to your business",
+      "ask": "Have you experienced damage to your business?"
+     },
+     {
+      "id": "c3",
+      "quote": "Businesses of any size",
+      "ask": "Are you a business?"
+     },
+     {
+      "id": "c4",
+      "quote": "most private nonprofit organizations",
+      "ask": "Are you a private nonprofit organization?"
+     }
+    ],
+    "yes_if": "c1 & c2 & (c3 | c4)",
+    "error": null
+   },
+   "T043": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Apprentices",
+      "ask": "Are you an apprentice?"
+     },
+     {
+      "id": "c2",
+      "quote": "over 19",
+      "ask": "Are you over 19?"
+     },
+     {
+      "id": "c3",
+      "quote": "who have completed the first year of their apprenticeship",
+      "ask": "Have you completed the first year of your apprenticeship?"
+     }
+    ],
+    "yes_if": "c1 & c2 & c3",
+    "error": null
+   },
+   "T044": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "If you work in a different country",
+      "ask": "Do you work in a different country?"
+     },
+     {
+      "id": "c2",
+      "quote": "your employer pays UK National Insurance contributions for you",
+      "ask": "Does your employer pay UK National Insurance contributions for you?"
+     }
+    ],
+    "yes_if": "c1 & c2",
+    "error": null
+   },
+   "T045": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "share fishermen",
+      "ask": "Are you a share fisherman?"
+     },
+     {
+      "id": "c2",
+      "quote": "prisoners",
+      "ask": "Are you a prisoner?"
+     },
+     {
+      "id": "c3",
+      "quote": "people living and working in a religious community",
+      "ask": "Are you living and working in a religious community?"
+     }
+    ],
+    "yes_if": "!c1 & !c2 & !c3",
+    "error": null
+   },
+   "T046": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "you commit benefit fraud",
+      "ask": "Have you committed benefit fraud?"
+     },
+     {
+      "id": "c2",
+      "quote": "Maternity Allowance",
+      "ask": "Are you getting Maternity Allowance?"
+     },
+     {
+      "id": "c3",
+      "quote": "Statutory Adoption Pay",
+      "ask": "Are you getting Statutory Adoption Pay?"
+     },
+     {
+      "id": "c4",
+      "quote": "Statutory Maternity Pay",
+      "ask": "Are you getting Statutory Maternity Pay?"
+     },
+     {
+      "id": "c5",
+      "quote": "Statutory Paternity Pay",
+      "ask": "Are you getting Statutory Paternity Pay?"
+     }
+    ],
+    "yes_if": "!(c1 & (c2 | c3 | c4 | c5))",
+    "error": null
+   },
+   "T047": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Assess your vocational interests, aptitudes and abilities",
+      "ask": "Do you want help assessing your vocational interests, aptitudes and abilities?"
+     },
+     {
+      "id": "c2",
+      "quote": "Explore career opportunities",
+      "ask": "Do you want help exploring career opportunities?"
+     },
+     {
+      "id": "c3",
+      "quote": "Obtain guidance on effective use of VA benefits and resources to achieve education and career goals",
+      "ask": "Do you want guidance on effective use of VA benefits and resources to achieve education and career goals?"
+     },
+     {
+      "id": "c4",
+      "quote": "Address barriers that may impede success in training or employment",
+      "ask": "Do you need help addressing barriers that may impede success in training or employment?"
+     }
+    ],
+    "yes_if": "c1 | c2 | c3 | c4",
+    "error": null
+   },
+   "T048": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "you’re a man",
+      "ask": "Are you a man?"
+     },
+     {
+      "id": "c2",
+      "quote": "claiming the increase for your wife",
+      "ask": "Are you claiming the increase for your wife?"
+     },
+     {
+      "id": "c3",
+      "quote": "she reaches State Pension age",
+      "ask": "Will your wife reach State Pension age?"
+     }
+    ],
+    "yes_if": "c1 & c2 & c3",
+    "error": null
+   },
+   "T049": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Children in foster care",
+      "ask": "Are you a child in foster care?"
+     },
+     {
+      "id": "c2",
+      "quote": "homeless children",
+      "ask": "Are you homeless?"
+     },
+     {
+      "id": "c3",
+      "quote": "Temporary Assistance for Needy Families",
+      "ask": "Is your family receiving Temporary Assistance for Needy Families?"
+     },
+     {
+      "id": "c4",
+      "quote": "Supplemental Security Income",
+      "ask": "Is your family receiving Supplemental Security Income?"
+     }
+    ],
+    "yes_if": "c1 | c2 | c3 | c4",
+    "error": null
+   },
+   "T050": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "get out of jail",
+      "ask": "Did you get out of jail?"
+     },
+     {
+      "id": "c2",
+      "quote": "are experiencing family and domestic violence",
+      "ask": "Are you experiencing family and domestic violence?"
+     },
+     {
+      "id": "c3",
+      "quote": "have been in prison",
+      "ask": "Have you been in prison for 14 days?"
+     },
+     {
+      "id": "c4",
+      "quote": "psychiatric confinement",
+      "ask": "Have you been in psychiatric confinement for 14 days?"
+     },
+     {
+      "id": "c5",
+      "quote": "have severe financial hardship",
+      "ask": "Do you have severe financial hardship?"
+     }
+    ],
+    "yes_if": "c1 | c2 | c3 | c4 | c5",
+    "error": null
+   },
+   "T051": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "you reached State Pension age on or after 6 April 2016",
+      "ask": "Did you reach State Pension age on or after 6 April 2016?"
+     },
+     {
+      "id": "c2",
+      "quote": "you’re in a couple",
+      "ask": "Are you in a couple?"
+     },
+     {
+      "id": "c3",
+      "quote": "one of you reached State Pension age before 6 April 2016",
+      "ask": "Did one of you reach State Pension age before 6 April 2016?"
+     },
+     {
+      "id": "c4",
+      "quote": "you were getting Savings Credit up to 6 April 2016",
+      "ask": "Were you getting Savings Credit up to 6 April 2016?"
+     }
+    ],
+    "yes_if": "c1 & c2 & c3 & c4",
+    "error": null
+   },
+   "T052": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "higher",
+      "ask": "Are you a student doing work experience as part of a higher education course?"
+     },
+     {
+      "id": "c2",
+      "quote": "further",
+      "ask": "Are you a student doing work experience as part of a further education course?"
+     },
+     {
+      "id": "c3",
+      "quote": "of compulsory school age",
+      "ask": "Are you of compulsory school age?"
+     },
+     {
+      "id": "c4",
+      "quote": "a volunteer",
+      "ask": "Are you a volunteer?"
+     },
+     {
+      "id": "c5",
+      "quote": "doing voluntary work",
+      "ask": "Are you doing voluntary work?"
+     },
+     {
+      "id": "c6",
+      "quote": "on a government",
+      "ask": "Are you on a government programme?"
+     },
+     {
+      "id": "c7",
+      "quote": "European programme",
+      "ask": "Are you on a European programme?"
+     }
+    ],
+    "yes_if": "!(c1 | c2 | c3 | c4 | c5 | c6 | c7)",
+    "error": null
+   },
+   "T053": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Your service must be registered to use Aged Care Online Claiming",
+      "ask": "Is your service registered to use Aged Care Online Claiming?"
+     }
+    ],
+    "yes_if": "c1",
+    "error": null
+   },
+   "T054": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Eligible applicants",
+      "ask": "Are you an eligible applicant?"
+     },
+     {
+      "id": "c2",
+      "quote": "direct loans for up to a maximum indebtedness of $300,000",
+      "ask": "Is the loan you need a direct loan?"
+     },
+     {
+      "id": "c3",
+      "quote": "up to a maximum indebtedness of $300,000",
+      "ask": "Is the amount you need up to $300,000?"
+     },
+     {
+      "id": "c4",
+      "quote": "guaranteed loans for up to a maximum indebtedness of $1,392,000",
+      "ask": "Is the loan you need a guaranteed loan?"
+     },
+     {
+      "id": "c5",
+      "quote": "up to a maximum indebtedness of $1,392,000",
+      "ask": "Is the amount you need up to $1,392,000?"
+     }
+    ],
+    "yes_if": "c1 & ((c2 & c3) | (c4 & c5))",
+    "error": null
+   },
+   "T055": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "If you commit benefit fraud",
+      "ask": "Did you commit benefit fraud?"
+     },
+     {
+      "id": "c2",
+      "quote": "Statutory Sick Pay",
+      "ask": "Do you get Statutory Sick Pay?"
+     }
+    ],
+    "yes_if": "!(c1 & c2)",
+    "error": null
+   },
+   "T056": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "The designated provider",
+      "ask": "Are you the designated provider for a qualifying patient?"
+     },
+     {
+      "id": "c2",
+      "quote": "obtained for the personal, medical use of the qualifying patient for whom the individual is acting as designated provider",
+      "ask": "Was this marijuana obtained for the personal, medical use of the qualifying patient for whom you are acting as designated provider?"
+     }
+    ],
+    "yes_if": "!(c1 & c2)",
+    "error": null
+   },
+   "T057": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "states and territories",
+      "ask": "Are you a state or territory government?"
+     },
+     {
+      "id": "c2",
+      "quote": "candidate",
+      "ask": "Is your conservation project for a candidate species?"
+     },
+     {
+      "id": "c3",
+      "quote": "proposed",
+      "ask": "Is your conservation project for a proposed species?"
+     },
+     {
+      "id": "c4",
+      "quote": "listed species",
+      "ask": "Is your conservation project for a listed species?"
+     },
+     {
+      "id": "c5",
+      "quote": "non-Federal lands",
+      "ask": "Is your conservation project on non-Federal lands?"
+     }
+    ],
+    "yes_if": "c1 & (c2 | c3 | c4) & c5",
+    "error": null
+   },
+   "T058": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "Workers",
+      "ask": "Are you a worker?"
+     },
+     {
+      "id": "c2",
+      "quote": "they're getting the correct minimum wage",
+      "ask": "Do you want to check whether you're getting the correct minimum wage?"
+     },
+     {
+      "id": "c3",
+      "quote": "an employer owes them payments from past jobs",
+      "ask": "Do you want to check whether an employer owes you payments from past jobs?"
+     }
+    ],
+    "yes_if": "c1 & (c2 | c3)",
+    "error": null
+   },
+   "T059": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "If you already live in another EEA country or Switzerland",
+      "ask": "Do you already live in another EEA country or Switzerland?"
+     },
+     {
+      "id": "c2",
+      "quote": "be habitually resident in the EEA country or Switzerland",
+      "ask": "Are you habitually resident in the EEA country or Switzerland?"
+     },
+     {
+      "id": "c3",
+      "quote": "have a genuine link with the UK social security system",
+      "ask": "Do you have a genuine link with the UK social security system?"
+     }
+    ],
+    "yes_if": "c1 & c2 & c3",
+    "error": null
+   },
+   "T060": {
+    "conditions": [
+     {
+      "id": "c1",
+      "quote": "a dad",
+      "ask": "Are you a dad?"
+     },
+     {
+      "id": "c2",
+      "quote": "partner",
+      "ask": "Are you a partner?"
+     },
+     {
+      "id": "c3",
+      "quote": "on leave from work",
+      "ask": "Are you on leave from work?"
+     },
+     {
+      "id": "c4",
+      "quote": "to help care for your new child",
+      "ask": "Is your leave from work to help care for your new child?"
+     }
+    ],
+    "yes_if": "(c1 | c2) & c3 & c4",
+    "error": null
+   }
+  }
+ },
+ "formula": {
+  "T001": {
+   "yes_if": "f1&!f1"
+  },
+  "T002": {
+   "yes_if": "f1|f2|f3"
+  },
+  "T003": {
+   "yes_if": "f1|f2|f3|f4"
+  },
+  "T004": {
+   "yes_if": "f1|f2|f3|f4"
+  },
+  "T005": {
+   "yes_if": "(f1 & f2) | (!f2 & other)"
+  },
+  "T006": {
+   "yes_if": "f1 & f2"
+  },
+  "T007": {
+   "yes_if": "f2 & !f1"
+  },
+  "T008": {
+   "yes_if": "f1 | f2"
+  },
+  "T009": {
+   "yes_if": "f1 | f2 | f3 | f4"
+  },
+  "T010": {
+   "yes_if": "f1 & f2"
+  },
+  "T011": {
+   "yes_if": "f1 | f2 | f3 | f4"
+  },
+  "T012": {
+   "yes_if": "f1 & f2 & f3 & other"
+  },
+  "T013": {
+   "yes_if": "f1 | f2 | f3"
+  },
+  "T014": {
+   "yes_if": "!f1 & !f2 & !f3 & !f4"
+  },
+  "T015": {
+   "yes_if": "!f1 & !f2 & !f3 & other"
+  },
+  "T016": {
+   "yes_if": "f1 & f2"
+  },
+  "T017": {
+   "yes_if": "f1 & f2 & f3 & f4 & f5 & other"
+  },
+  "T018": {
+   "yes_if": "f2 & !f1 & other"
+  },
+  "T019": {
+   "yes_if": "f1 & f2 & f3"
+  },
+  "T020": {
+   "yes_if": "f1 | f2"
+  },
+  "T021": {
+   "yes_if": "!(f3 & (f1 | f2))"
+  },
+  "T022": {
+   "yes_if": "f1 | f2 | f3"
+  },
+  "T023": {
+   "yes_if": "f1 | f2 | f3 | f4"
+  },
+  "T024": {
+   "yes_if": "f1 | f2"
+  },
+  "T025": {
+   "yes_if": "f1 & f2 & f3 & other"
+  },
+  "T026": {
+   "yes_if": "f1 & f2"
+  },
+  "T027": {
+   "yes_if": "!f1 & !f2 & !f3 & !f4"
+  },
+  "T028": {
+   "yes_if": "f1 & (f2 | f3)"
+  },
+  "T029": {
+   "yes_if": "!f1 & !f2 & !f3 & !f4"
+  },
+  "T030": {
+   "yes_if": "f1 & f2 & f3 & other"
+  },
+  "T031": {
+   "yes_if": "f1 | f2 | f3"
+  },
+  "T032": {
+   "yes_if": "f2"
+  },
+  "T033": {
+   "yes_if": "f2 & (f1 | f3)"
+  },
+  "T034": {
+   "yes_if": "f1 | f2 | f3"
+  },
+  "T035": {
+   "yes_if": "!f2 | f1"
+  },
+  "T036": {
+   "yes_if": "f1 & f2"
+  },
+  "T037": {
+   "yes_if": "f1 | f2"
+  },
+  "T038": {
+   "yes_if": "f1 | f2 | f3"
+  },
+  "T039": {
+   "yes_if": "f1 & f2 & f3 & other"
+  },
+  "T040": {
+   "yes_if": "f1 & f2 & other"
+  },
+  "T041": {
+   "yes_if": "f1 | f2"
+  },
+  "T042": {
+   "yes_if": "(f1 | f2) & f3 & f4"
+  },
+  "T043": {
+   "yes_if": "f1 & f2 & f3"
+  },
+  "T044": {
+   "yes_if": "f1 & f2"
+  },
+  "T045": {
+   "yes_if": "!f1 & !f2 & !f3"
+  },
+  "T046": {
+   "yes_if": "!f1 & !f2 & !f3 & !f4 | other"
+  },
+  "T047": {
+   "yes_if": "f1 | f2 | f3 | f4"
+  },
+  "T048": {
+   "yes_if": "f1"
+  },
+  "T049": {
+   "yes_if": "f1 | f2 | other"
+  },
+  "T050": {
+   "yes_if": "f1 | f3 | f4 | (f2 & other)"
+  },
+  "T051": {
+   "yes_if": "f1 & f2 & other"
+  },
+  "T052": {
+   "yes_if": "!f1 & !f2 & !f3 & !f4"
+  },
+  "T053": {
+   "yes_if": "f2"
+  },
+  "T054": {
+   "yes_if": "((f1 & f3) | (!f1 & f4)) & !f2"
+  },
+  "T055": {
+   "yes_if": "!(f1 & f2)"
+  },
+  "T056": {
+   "yes_if": "!f1"
+  },
+  "T057": {
+   "yes_if": "(f1 | f2) & f3"
+  },
+  "T058": {
+   "yes_if": "f1 | f2"
+  },
+  "T059": {
+   "yes_if": "f1 & f2"
+  },
+  "T060": {
+   "yes_if": "f1 & f2"
+  }
+ },
+ "equal": {
+  "a": {
+   "T001": {
+    "f1": [
+     "c6",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ],
+    "f3": [
+     "c4",
+     true
+    ],
+    "f4": [
+     "c1",
+     true
+    ],
+    "f5": [
+     "c5",
+     true
+    ]
+   },
+   "T002": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ],
+    "f3": [
+     "c3",
+     true
+    ]
+   },
+   "T003": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c3",
+     true
+    ],
+    "f3": [
+     "c4",
+     true
+    ],
+    "f4": [
+     "c2",
+     true
+    ]
+   },
+   "T004": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ],
+    "f3": [
+     "c3",
+     true
+    ],
+    "f4": [
+     "c4",
+     true
+    ]
+   },
+   "T005": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": null
+   },
+   "T006": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ]
+   },
+   "T007": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ]
+   },
+   "T008": {
+    "f1": null,
+    "f2": null
+   },
+   "T009": {
+    "f1": [
+     "c5",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ],
+    "f3": [
+     "c2",
+     true
+    ],
+    "f4": null
+   },
+   "T010": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ]
+   },
+   "T011": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ],
+    "f3": [
+     "c3",
+     true
+    ],
+    "f4": [
+     "c4",
+     true
+    ]
+   },
+   "T012": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ],
+    "f3": [
+     "c3",
+     true
+    ]
+   },
+   "T013": {
+    "f1": [
+     "c3",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ],
+    "f3": [
+     "c1",
+     true
+    ]
+   },
+   "T014": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ],
+    "f3": [
+     "c3",
+     true
+    ],
+    "f4": [
+     "c4",
+     true
+    ]
+   },
+   "T015": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ],
+    "f3": [
+     "c3",
+     true
+    ]
+   },
+   "T016": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ]
+   },
+   "T017": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ],
+    "f3": [
+     "c5",
+     true
+    ],
+    "f4": null,
+    "f5": [
+     "c3",
+     true
+    ]
+   },
+   "T018": {
+    "f1": [
+     "c4",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ]
+   },
+   "T019": {
+    "f1": [
+     "c3",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ],
+    "f3": [
+     "c2",
+     true
+    ]
+   },
+   "T020": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ]
+   },
+   "T021": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ],
+    "f3": [
+     "c1",
+     true
+    ]
+   },
+   "T022": {
+    "f1": null,
+    "f2": [
+     "c2",
+     true
+    ],
+    "f3": [
+     "c3",
+     true
+    ]
+   },
+   "T023": {
+    "f1": [
+     "c3",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ],
+    "f3": [
+     "c4",
+     true
+    ],
+    "f4": [
+     "c1",
+     true
+    ]
+   },
+   "T024": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": null
+   },
+   "T025": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ],
+    "f3": [
+     "c5",
+     true
+    ]
+   },
+   "T026": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ]
+   },
+   "T027": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": null,
+    "f3": null,
+    "f4": null
+   },
+   "T028": {
+    "f1": [
+     "c3",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ],
+    "f3": [
+     "c2",
+     true
+    ]
+   },
+   "T029": {
+    "f1": [
+     "c4",
+     true
+    ],
+    "f2": [
+     "c3",
+     true
+    ],
+    "f3": [
+     "c1",
+     true
+    ],
+    "f4": [
+     "c2",
+     true
+    ]
+   },
+   "T031": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ],
+    "f3": [
+     "c1",
+     true
+    ]
+   },
+   "T032": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": null
+   },
+   "T033": {
+    "f1": null,
+    "f2": null,
+    "f3": [
+     "c1",
+     true
+    ]
+   },
+   "T034": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ],
+    "f3": [
+     "c3",
+     true
+    ]
+   },
+   "T035": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ]
+   },
+   "T036": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": null
+   },
+   "T037": {
+    "f1": [
+     "c3",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ]
+   },
+   "T038": {
+    "f1": [
+     "c5",
+     true
+    ],
+    "f2": [
+     "c3",
+     true
+    ],
+    "f3": [
+     "c4",
+     true
+    ]
+   },
+   "T039": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ],
+    "f3": [
+     "c3",
+     true
+    ]
+   },
+   "T040": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c6",
+     true
+    ]
+   },
+   "T041": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ]
+   },
+   "T042": {
+    "f1": null,
+    "f2": null,
+    "f3": [
+     "c1",
+     true
+    ],
+    "f4": [
+     "c2",
+     true
+    ]
+   },
+   "T043": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ],
+    "f3": [
+     "c3",
+     true
+    ]
+   },
+   "T044": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ]
+   },
+   "T045": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ],
+    "f3": [
+     "c3",
+     true
+    ]
+   },
+   "T046": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c3",
+     true
+    ],
+    "f3": [
+     "c4",
+     true
+    ],
+    "f4": [
+     "c5",
+     true
+    ]
+   },
+   "T047": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c4",
+     true
+    ],
+    "f3": [
+     "c2",
+     true
+    ],
+    "f4": [
+     "c3",
+     true
+    ]
+   },
+   "T048": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c3",
+     true
+    ]
+   },
+   "T049": {
+    "f1": [
+     "c3",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ]
+   },
+   "T050": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": null,
+    "f3": [
+     "c1",
+     true
+    ],
+    "f4": null
+   },
+   "T051": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ]
+   },
+   "T052": {
+    "f1": null,
+    "f2": [
+     "c4",
+     true
+    ],
+    "f3": [
+     "c2",
+     true
+    ],
+    "f4": null
+   },
+   "T053": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ]
+   },
+   "T054": {
+    "f1": null,
+    "f2": [
+     "c3",
+     false
+    ],
+    "f3": [
+     "c2",
+     true
+    ],
+    "f4": [
+     "c3",
+     true
+    ]
+   },
+   "T055": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ]
+   },
+   "T056": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c1",
+     false
+    ]
+   },
+   "T057": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ],
+    "f3": [
+     "c2",
+     true
+    ]
+   },
+   "T058": {
+    "f1": [
+     "c3",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ]
+   },
+   "T059": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c3",
+     true
+    ]
+   },
+   "T060": {
+    "f1": null,
+    "f2": [
+     "c4",
+     true
+    ]
+   }
+  },
+  "b": {
+   "T001": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c3",
+     true
+    ],
+    "f3": [
+     "c5",
+     true
+    ],
+    "f4": [
+     "c2",
+     true
+    ],
+    "f5": [
+     "c6",
+     true
+    ]
+   },
+   "T002": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ],
+    "f3": [
+     "c3",
+     true
+    ]
+   },
+   "T003": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c3",
+     true
+    ],
+    "f3": [
+     "c4",
+     true
+    ],
+    "f4": [
+     "c2",
+     true
+    ]
+   },
+   "T004": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ],
+    "f3": [
+     "c3",
+     true
+    ],
+    "f4": [
+     "c4",
+     true
+    ]
+   },
+   "T005": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": null
+   },
+   "T006": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ]
+   },
+   "T007": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ]
+   },
+   "T008": {
+    "f1": null,
+    "f2": [
+     "c4",
+     true
+    ]
+   },
+   "T009": {
+    "f1": [
+     "c5",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ],
+    "f3": [
+     "c2",
+     true
+    ],
+    "f4": null
+   },
+   "T010": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ]
+   },
+   "T011": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ],
+    "f3": [
+     "c3",
+     true
+    ],
+    "f4": [
+     "c4",
+     true
+    ]
+   },
+   "T012": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ],
+    "f3": [
+     "c3",
+     true
+    ]
+   },
+   "T013": {
+    "f1": [
+     "c3",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ],
+    "f3": [
+     "c1",
+     true
+    ]
+   },
+   "T014": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ],
+    "f3": [
+     "c3",
+     true
+    ],
+    "f4": [
+     "c4",
+     true
+    ]
+   },
+   "T015": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c3",
+     true
+    ],
+    "f3": [
+     "c4",
+     true
+    ]
+   },
+   "T016": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ]
+   },
+   "T017": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ],
+    "f3": [
+     "c5",
+     true
+    ],
+    "f4": [
+     "c4",
+     true
+    ],
+    "f5": [
+     "c3",
+     true
+    ]
+   },
+   "T018": {
+    "f1": [
+     "c4",
+     true
+    ],
+    "f2": null
+   },
+   "T019": {
+    "f1": [
+     "c3",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ],
+    "f3": [
+     "c2",
+     true
+    ]
+   },
+   "T020": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ]
+   },
+   "T021": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ],
+    "f3": [
+     "c1",
+     true
+    ]
+   },
+   "T022": {
+    "f1": null,
+    "f2": [
+     "c2",
+     true
+    ],
+    "f3": null
+   },
+   "T023": {
+    "f1": [
+     "c3",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ],
+    "f3": [
+     "c4",
+     true
+    ],
+    "f4": [
+     "c1",
+     true
+    ]
+   },
+   "T024": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": null
+   },
+   "T025": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ],
+    "f3": [
+     "c5",
+     true
+    ]
+   },
+   "T026": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ]
+   },
+   "T027": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": null,
+    "f3": null,
+    "f4": null
+   },
+   "T028": {
+    "f1": [
+     "c3",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ],
+    "f3": [
+     "c2",
+     true
+    ]
+   },
+   "T029": {
+    "f1": [
+     "c5",
+     true
+    ],
+    "f2": [
+     "c4",
+     true
+    ],
+    "f3": [
+     "c1",
+     true
+    ],
+    "f4": [
+     "c3",
+     true
+    ]
+   },
+   "T030": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c3",
+     true
+    ],
+    "f3": [
+     "c2",
+     true
+    ]
+   },
+   "T031": {
+    "f1": [
+     "c3",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ],
+    "f3": [
+     "c1",
+     true
+    ]
+   },
+   "T032": {
+    "f1": [
+     "c3",
+     true
+    ],
+    "f2": [
+     "c3",
+     true
+    ]
+   },
+   "T033": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": null,
+    "f3": [
+     "c1",
+     true
+    ]
+   },
+   "T034": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ],
+    "f3": [
+     "c3",
+     true
+    ]
+   },
+   "T035": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ]
+   },
+   "T036": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": null
+   },
+   "T037": {
+    "f1": [
+     "c3",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ]
+   },
+   "T038": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c4",
+     true
+    ],
+    "f3": [
+     "c5",
+     true
+    ]
+   },
+   "T039": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ],
+    "f3": [
+     "c3",
+     true
+    ]
+   },
+   "T040": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c6",
+     true
+    ]
+   },
+   "T041": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ]
+   },
+   "T042": {
+    "f1": [
+     "c3",
+     true
+    ],
+    "f2": [
+     "c4",
+     true
+    ],
+    "f3": [
+     "c1",
+     true
+    ],
+    "f4": [
+     "c2",
+     true
+    ]
+   },
+   "T043": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ],
+    "f3": [
+     "c3",
+     true
+    ]
+   },
+   "T044": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ]
+   },
+   "T045": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ],
+    "f3": [
+     "c3",
+     true
+    ]
+   },
+   "T046": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c3",
+     true
+    ],
+    "f3": [
+     "c4",
+     true
+    ],
+    "f4": [
+     "c5",
+     true
+    ]
+   },
+   "T047": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c4",
+     true
+    ],
+    "f3": [
+     "c2",
+     true
+    ],
+    "f4": [
+     "c3",
+     true
+    ]
+   },
+   "T048": {
+    "f1": null,
+    "f2": [
+     "c3",
+     true
+    ]
+   },
+   "T049": {
+    "f1": null,
+    "f2": [
+     "c1",
+     true
+    ]
+   },
+   "T050": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c5",
+     true
+    ],
+    "f3": [
+     "c1",
+     true
+    ],
+    "f4": null
+   },
+   "T051": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c3",
+     true
+    ]
+   },
+   "T052": {
+    "f1": null,
+    "f2": [
+     "c5",
+     true
+    ],
+    "f3": [
+     "c3",
+     true
+    ],
+    "f4": null
+   },
+   "T053": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ]
+   },
+   "T054": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c5",
+     false
+    ],
+    "f3": [
+     "c3",
+     true
+    ],
+    "f4": [
+     "c5",
+     true
+    ]
+   },
+   "T055": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ]
+   },
+   "T056": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": null
+   },
+   "T057": {
+    "f1": [
+     "c1",
+     true
+    ],
+    "f2": [
+     "c1",
+     true
+    ],
+    "f3": null
+   },
+   "T058": {
+    "f1": [
+     "c3",
+     true
+    ],
+    "f2": [
+     "c2",
+     true
+    ]
+   },
+   "T059": {
+    "f1": [
+     "c2",
+     true
+    ],
+    "f2": [
+     "c3",
+     true
+    ]
+   },
+   "T060": {
+    "f1": null,
+    "f2": [
+     "c4",
+     true
+    ]
+   }
+  }
+ },
+ "bridge": {
+  "a": {
+   "T001": {
+    "c1": "f4",
+    "c2": "f2 | other",
+    "c3": "other",
+    "c4": "f3 | other",
+    "c5": "f5",
+    "c6": "f1"
+   },
+   "T002": {
+    "c1": "f1",
+    "c2": "f2",
+    "c3": "f3"
+   },
+   "T003": {
+    "c1": "f1",
+    "c2": "f4",
+    "c3": "f2",
+    "c4": "f3"
+   },
+   "T004": {
+    "c1": "f1",
+    "c2": "f2",
+    "c3": "f3",
+    "c4": "f4"
+   },
+   "T005": {
+    "c1": "f1 & other"
+   },
+   "T006": {
+    "c1": "f2",
+    "c2": "f1"
+   },
+   "T007": {
+    "c1": "f2",
+    "c2": "f1",
+    "c3": "f1 & other"
+   },
+   "T008": {
+    "c1": "f1 & other",
+    "c2": "f1 & other",
+    "c3": "other",
+    "c4": "other",
+    "c5": "f2"
+   },
+   "T009": {
+    "c1": "f2",
+    "c2": "f3",
+    "c3": "other",
+    "c4": "other",
+    "c5": "other",
+    "c6": "other",
+    "c7": "!f1 & other",
+    "c8": "f1 | other"
+   },
+   "T010": {
+    "c1": "f1",
+    "c2": "f2"
+   },
+   "T011": {
+    "c1": "f1",
+    "c2": "f2",
+    "c3": "f3",
+    "c4": "f4"
+   },
+   "T012": {
+    "c1": "f1",
+    "c2": "f2",
+    "c3": "f3",
+    "c4": "other",
+    "c5": "other"
+   },
+   "T013": {
+    "c1": "f3",
+    "c2": "f2",
+    "c3": "f1"
+   },
+   "T014": {
+    "c1": "f2 | other",
+    "c2": "f1",
+    "c3": "f3",
+    "c4": "f4 | other"
+   },
+   "T015": {
+    "c1": "f1",
+    "c2": "f2",
+    "c3": "f3",
+    "c4": "other"
+   },
+   "T016": {
+    "c1": "f1",
+    "c2": "f2 | other",
+    "c3": "f2 | other",
+    "c4": "f2 | other"
+   },
+   "T017": {
+    "c1": "f1",
+    "c2": "f2",
+    "c3": "f5 | other",
+    "c4": "other",
+    "c5": "f3",
+    "c6": "other",
+    "c7": "other",
+    "c8": "other"
+   },
+   "T018": {
+    "c1": "other",
+    "c2": "f2 & other",
+    "c3": "f2 & other",
+    "c4": "f1"
+   },
+   "T019": {
+    "c1": "f2",
+    "c2": "f3",
+    "c3": "f1"
+   },
+   "T020": {
+    "c1": "f2",
+    "c2": "f1",
+    "c3": "other"
+   },
+   "T021": {
+    "c1": "f3",
+    "c2": "f2"
+   },
+   "T022": {
+    "c1": "f1 & other",
+    "c2": "f2",
+    "c3": "f3"
+   },
+   "T023": {
+    "c1": "f4",
+    "c2": "f2",
+    "c3": "f1",
+    "c4": "f3"
+   },
+   "T024": {
+    "c1": "f1",
+    "c2": "f2 | other",
+    "c3": "f2 | other"
+   },
+   "T025": {
+    "c1": "f1",
+    "c2": "f2",
+    "c3": "other",
+    "c4": "other",
+    "c5": "f3"
+   },
+   "T026": {
+    "c1": "f1",
+    "c2": "f2"
+   },
+   "T027": {
+    "c1": "f1",
+    "c2": "f2 & other",
+    "c3": "f2 & other",
+    "c4": "f4 & other",
+    "c5": "f4 & other",
+    "c6": "f3 & other",
+    "c7": "f3 & other"
+   },
+   "T028": {
+    "c1": "f2",
+    "c2": "f3",
+    "c3": "f1"
+   },
+   "T029": {
+    "c1": "f3",
+    "c2": "f4",
+    "c3": "f2",
+    "c4": "f1"
+   },
+   "T031": {
+    "c1": "f1 | f2 | f3"
+   },
+   "T032": {
+    "c1": "f2 | other",
+    "c2": "f1",
+    "c3": "other"
+   },
+   "T033": {
+    "c1": "f3",
+    "c2": "f1 | other",
+    "c3": "f1 | other"
+   },
+   "T034": {
+    "c1": "f2",
+    "c2": "f1",
+    "c3": "f3"
+   },
+   "T035": {
+    "c1": "other",
+    "c2": "f1"
+   },
+   "T036": {
+    "c1": "f1 | other",
+    "c2": "f1 | other"
+   },
+   "T037": {
+    "c1": "f2 | other",
+    "c2": "f2",
+    "c3": "f1"
+   },
+   "T038": {
+    "c1": "f2 | other",
+    "c2": "f2 | other",
+    "c3": "f2",
+    "c4": "f3",
+    "c5": "f1",
+    "c6": "other",
+    "c7": "other",
+    "c8": "other"
+   },
+   "T039": {
+    "c1": "f2",
+    "c2": "f1",
+    "c3": "f3 | other",
+    "c4": "f3 | other",
+    "c5": "other"
+   },
+   "T040": {
+    "c1": "f1",
+    "c2": "other",
+    "c3": "other",
+    "c4": "other",
+    "c5": "other",
+    "c6": "f2",
+    "c7": "other",
+    "c8": "other"
+   },
+   "T041": {
+    "c1": "f1",
+    "c2": "f2",
+    "c3": "other"
+   },
+   "T042": {
+    "c1": "f3",
+    "c2": "f4",
+    "c3": "other"
+   },
+   "T043": {
+    "c1": "f1",
+    "c2": "f2",
+    "c3": "f3"
+   },
+   "T044": {
+    "c1": "f1 | other",
+    "c2": "f2"
+   },
+   "T045": {
+    "c1": "f2",
+    "c2": "f1",
+    "c3": "f3"
+   },
+   "T046": {
+    "c1": "other",
+    "c2": "f1",
+    "c3": "f2",
+    "c4": "f3",
+    "c5": "f4"
+   },
+   "T047": {
+    "c1": "f1",
+    "c2": "other",
+    "c3": "other",
+    "c4": "other"
+   },
+   "T048": {
+    "c1": "f1 | other",
+    "c2": "f1 | other",
+    "c3": "f2"
+   },
+   "T049": {
+    "c1": "f2 | other",
+    "c2": "other",
+    "c3": "f1 | other"
+   },
+   "T050": {
+    "c1": "f3",
+    "c2": "f1",
+    "c3": "f4 & other",
+    "c4": "f4 & other",
+    "c5": "f2 & other"
+   },
+   "T051": {
+    "c1": "f1",
+    "c2": "f2",
+    "c3": "other"
+   },
+   "T052": {
+    "c1": "f1 & other",
+    "c2": "f3",
+    "c3": "other",
+    "c4": "f2",
+    "c5": "f4 & other",
+    "c6": "f4 & other"
+   },
+   "T053": {
+    "c1": "f2"
+   },
+   "T054": {
+    "c1": "other",
+    "c2": "f1 & f3",
+    "c3": "other & f4"
+   },
+   "T055": {
+    "c1": "f2",
+    "c2": "f1"
+   },
+   "T056": {
+    "c1": "f1",
+    "c2": "other"
+   },
+   "T057": {
+    "c1": "(f1 | f2) & other",
+    "c2": "f3",
+    "c3": "f3",
+    "c4": "f3",
+    "c5": "f3",
+    "c6": "other"
+   },
+   "T058": {
+    "c1": "other",
+    "c2": "other",
+    "c3": "other"
+   },
+   "T059": {
+    "c1": "other",
+    "c2": "f1",
+    "c3": "f2"
+   },
+   "T060": {
+    "c1": "f1 & other",
+    "c2": "f1 & other",
+    "c3": "f2 | other",
+    "c4": "f2"
+   }
+  },
+  "b": {
+   "T001": {
+    "c1": "f1",
+    "c2": "f4",
+    "c3": "f2 | other",
+    "c4": "other",
+    "c5": "f3 | other",
+    "c6": "f5"
+   },
+   "T002": {
+    "c1": "f1",
+    "c2": "f2",
+    "c3": "f3"
+   },
+   "T003": {
+    "c1": "f1",
+    "c2": "f4",
+    "c3": "f2",
+    "c4": "f3"
+   },
+   "T004": {
+    "c1": "f1",
+    "c2": "f2",
+    "c3": "f3",
+    "c4": "f4"
+   },
+   "T005": {
+    "c1": "f1"
+   },
+   "T006": {
+    "c1": "f2",
+    "c2": "f1"
+   },
+   "T007": {
+    "c1": "f2",
+    "c2": "f1",
+    "c3": "f1 & other"
+   },
+   "T008": {
+    "c1": "other",
+    "c2": "f1 & other",
+    "c3": "f1 & other",
+    "c4": "f2"
+   },
+   "T009": {
+    "c1": "f2",
+    "c2": "f3",
+    "c3": "f4 & other",
+    "c4": "f4 & other",
+    "c5": "f1 | other",
+    "c6": "f1 | other",
+    "c7": "!f1 & other",
+    "c8": "f1 | other"
+   },
+   "T010": {
+    "c1": "f1",
+    "c2": "f2"
+   },
+   "T011": {
+    "c1": "f1",
+    "c2": "f2",
+    "c3": "f3",
+    "c4": "f4"
+   },
+   "T012": {
+    "c1": "f1",
+    "c2": "f2",
+    "c3": "other",
+    "c4": "other",
+    "c5": "other"
+   },
+   "T013": {
+    "c1": "f3",
+    "c2": "f2",
+    "c3": "f1"
+   },
+   "T014": {
+    "c1": "f2",
+    "c2": "f1",
+    "c3": "f3",
+    "c4": "f4"
+   },
+   "T015": {
+    "c1": "f1 | other",
+    "c2": "f1 | other",
+    "c3": "f2",
+    "c4": "f3",
+    "c5": "other"
+   },
+   "T016": {
+    "c1": "f1",
+    "c2": "f2 | other",
+    "c3": "f2 | other",
+    "c4": "f2 | other"
+   },
+   "T017": {
+    "c1": "f1",
+    "c2": "f2",
+    "c3": "f5 & other",
+    "c4": "f4",
+    "c5": "f3",
+    "c6": "other",
+    "c7": "other",
+    "c8": "other"
+   },
+   "T018": {
+    "c1": "other",
+    "c2": "f2 & other",
+    "c3": "f2 & other",
+    "c4": "f1"
+   },
+   "T019": {
+    "c1": "f2",
+    "c2": "f3",
+    "c3": "f1"
+   },
+   "T020": {
+    "c1": "f2",
+    "c2": "f1",
+    "c3": "other"
+   },
+   "T021": {
+    "c1": "f3",
+    "c2": "f1 | f2"
+   },
+   "T022": {
+    "c1": "other",
+    "c2": "f2",
+    "c3": "f3 & other",
+    "c4": "f3 & other",
+    "c5": "f3 & other"
+   },
+   "T023": {
+    "c1": "f4",
+    "c2": "f2",
+    "c3": "f1",
+    "c4": "f3"
+   },
+   "T024": {
+    "c1": "f1",
+    "c2": "f2 | other",
+    "c3": "f2 | other"
+   },
+   "T025": {
+    "c1": "f1",
+    "c2": "f2",
+    "c3": "other",
+    "c4": "other",
+    "c5": "f3"
+   },
+   "T026": {
+    "c1": "f1",
+    "c2": "f2"
+   },
+   "T027": {
+    "c1": "f1",
+    "c2": "f2 & other",
+    "c3": "f2 & other",
+    "c4": "f4 & other",
+    "c5": "f4 & other",
+    "c6": "f3 | other",
+    "c7": "f3 | other"
+   },
+   "T028": {
+    "c1": "f2",
+    "c2": "f3",
+    "c3": "f1"
+   },
+   "T029": {
+    "c1": "f3 & other",
+    "c2": "f3 & other",
+    "c3": "f4",
+    "c4": "f2",
+    "c5": "f1"
+   },
+   "T030": {
+    "c1": "f1",
+    "c2": "f3",
+    "c3": "f2 & other",
+    "c4": "f2 & other",
+    "c5": "f2 & other",
+    "c6": "f2 & other",
+    "c7": "other",
+    "c8": "other"
+   },
+   "T031": {
+    "c1": "f3 & other",
+    "c2": "f2 & other",
+    "c3": "f1 & other"
+   },
+   "T032": {
+    "c1": "f2 & other",
+    "c2": "f2 & other",
+    "c3": "f1"
+   },
+   "T033": {
+    "c1": "f3",
+    "c2": "!f3",
+    "c3": "f1 | other"
+   },
+   "T034": {
+    "c1": "f2",
+    "c2": "f1",
+    "c3": "f3"
+   },
+   "T035": {
+    "c1": "f2",
+    "c2": "f1"
+   },
+   "T036": {
+    "c1": "f1 | other",
+    "c2": "f1 | other",
+    "c3": "f2 & other",
+    "c4": "f2 & other"
+   },
+   "T037": {
+    "c1": "other",
+    "c2": "f2",
+    "c3": "f1"
+   },
+   "T038": {
+    "c1": "f1 | f2 | f3 | other",
+    "c2": "f2 | other",
+    "c3": "f2 | other",
+    "c4": "f2 | other",
+    "c5": "f3 | other",
+    "c6": "other",
+    "c7": "other",
+    "c8": "other"
+   },
+   "T039": {
+    "c1": "f2",
+    "c2": "f1",
+    "c3": "f3 | other",
+    "c4": "f3 | other",
+    "c5": "other"
+   },
+   "T040": {
+    "c1": "f1",
+    "c2": "other",
+    "c3": "other",
+    "c4": "other",
+    "c5": "other",
+    "c6": "f2",
+    "c7": "other",
+    "c8": "other"
+   },
+   "T041": {
+    "c1": "f1 | f2"
+   },
+   "T042": {
+    "c1": "f3",
+    "c2": "f4",
+    "c3": "f1",
+    "c4": "f2"
+   },
+   "T043": {
+    "c1": "f1",
+    "c2": "f2",
+    "c3": "f3"
+   },
+   "T044": {
+    "c1": "f1",
+    "c2": "f2"
+   },
+   "T045": {
+    "c1": "f2",
+    "c2": "f1",
+    "c3": "f3"
+   },
+   "T046": {
+    "c1": "other",
+    "c2": "f1",
+    "c3": "f2",
+    "c4": "f3",
+    "c5": "f4"
+   },
+   "T047": {
+    "c1": "f1",
+    "c2": "f3",
+    "c3": "f4",
+    "c4": "f2"
+   },
+   "T048": {
+    "c1": "f1 | other",
+    "c2": "f1 | other",
+    "c3": "f2"
+   },
+   "T049": {
+    "c1": "f2 | other",
+    "c2": "other",
+    "c3": "other",
+    "c4": "other"
+   },
+   "T050": {
+    "c1": "f3 | other",
+    "c2": "f1",
+    "c3": "f4 & other",
+    "c4": "f4 & other",
+    "c5": "f2 & other"
+   },
+   "T051": {
+    "c1": "other",
+    "c2": "f1",
+    "c3": "f2",
+    "c4": "other"
+   },
+   "T052": {
+    "c1": "f1 & other",
+    "c2": "f1 & other",
+    "c3": "f3",
+    "c4": "f2",
+    "c5": "f2",
+    "c6": "f4 & other",
+    "c7": "f4 & other"
+   },
+   "T053": {
+    "c1": "f1"
+   },
+   "T054": {
+    "c1": "other",
+    "c2": "f1",
+    "c3": "f3",
+    "c4": "other",
+    "c5": "!f2"
+   },
+   "T055": {
+    "c1": "f2",
+    "c2": "f1"
+   },
+   "T056": {
+    "c1": "f1 & other",
+    "c2": "other"
+   },
+   "T057": {
+    "c1": "(f1 | f2) & other",
+    "c2": "other",
+    "c3": "other",
+    "c4": "other",
+    "c5": "other"
+   },
+   "T058": {
+    "c1": "other",
+    "c2": "f2 | other",
+    "c3": "f1 | other"
+   },
+   "T059": {
+    "c1": "other",
+    "c2": "f1",
+    "c3": "f2"
+   },
+   "T060": {
+    "c1": "f1 & other",
+    "c2": "f1 & other",
+    "c3": "f2 | other",
+    "c4": "f2"
+   }
+  }
+ },
+ "set_sha": "2153cce5c945f42f",
+ "code_sha": "c525b43643161f04",
+ "model": "claude-haiku-5-5",
+ "calls": [
+  {
+   "name": "direct7_001",
+   "prompt_sha": "329788c7faac07f8",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 4.1,
+   "tokens_in": 2199,
+   "tokens_out": 758,
+   "stage": "direct7",
+   "parsed": true
+  },
+  {
+   "name": "direct7_002",
+   "prompt_sha": "ff391a9d45925342",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 3.7,
+   "tokens_in": 2142,
+   "tokens_out": 631,
+   "stage": "direct7",
+   "parsed": true
+  },
+  {
+   "name": "direct7_003",
+   "prompt_sha": "bf67601f7c64aeca",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 1.2,
+   "tokens_in": 2050,
+   "tokens_out": 59,
+   "stage": "direct7",
+   "parsed": true
+  },
+  {
+   "name": "direct7_004",
+   "prompt_sha": "b25dceb0b76e5794",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 2.7,
+   "tokens_in": 1969,
+   "tokens_out": 477,
+   "stage": "direct7",
+   "parsed": true
+  },
+  {
+   "name": "direct8_001",
+   "prompt_sha": "b75a319a312a0c6f",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 4.0,
+   "tokens_in": 2664,
+   "tokens_out": 721,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_002",
+   "prompt_sha": "450cf79a0ed98550",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 1.2,
+   "tokens_in": 2768,
+   "tokens_out": 64,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_003",
+   "prompt_sha": "1ff090ccb970273b",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 5.1,
+   "tokens_in": 2564,
+   "tokens_out": 983,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_004",
+   "prompt_sha": "e1f90b5a32409078",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 3.3,
+   "tokens_in": 2727,
+   "tokens_out": 615,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_005",
+   "prompt_sha": "f3adf8a93c99034e",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 7.7,
+   "tokens_in": 2582,
+   "tokens_out": 1431,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_006",
+   "prompt_sha": "c74666d796dd7ef6",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 4.6,
+   "tokens_in": 2675,
+   "tokens_out": 888,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_007",
+   "prompt_sha": "73497d62324ac330",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 5.8,
+   "tokens_in": 2602,
+   "tokens_out": 1183,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_008",
+   "prompt_sha": "22e7b2f34af3c8e2",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 10.7,
+   "tokens_in": 2464,
+   "tokens_out": 2162,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_009",
+   "prompt_sha": "ae38b2715c56995a",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 5.1,
+   "tokens_in": 2478,
+   "tokens_out": 1034,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_010",
+   "prompt_sha": "325c1e70455d249a",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 4.3,
+   "tokens_in": 2440,
+   "tokens_out": 820,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_011",
+   "prompt_sha": "45f219fc91fd460d",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 4.8,
+   "tokens_in": 2586,
+   "tokens_out": 886,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_012",
+   "prompt_sha": "c08f2b4fefe8dc3f",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 4.5,
+   "tokens_in": 2380,
+   "tokens_out": 822,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_013",
+   "prompt_sha": "5549ae997cfccd76",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 3.6,
+   "tokens_in": 2445,
+   "tokens_out": 586,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_014",
+   "prompt_sha": "7e6adc740ce8c57a",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 3.9,
+   "tokens_in": 2388,
+   "tokens_out": 651,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_015",
+   "prompt_sha": "cede4178a6480fdb",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 6.3,
+   "tokens_in": 2193,
+   "tokens_out": 1107,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_016",
+   "prompt_sha": "9cbe8909684cdc18",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 9.2,
+   "tokens_in": 2253,
+   "tokens_out": 1840,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_017",
+   "prompt_sha": "be3317667604d2a2",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 6.7,
+   "tokens_in": 2217,
+   "tokens_out": 1223,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_018",
+   "prompt_sha": "11e10bef1cfb73ce",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 3.6,
+   "tokens_in": 2218,
+   "tokens_out": 586,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_019",
+   "prompt_sha": "e13962d2a3ad5bd6",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 5.8,
+   "tokens_in": 2191,
+   "tokens_out": 1168,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_020",
+   "prompt_sha": "ef1f77abd32b7ff6",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 5.4,
+   "tokens_in": 2296,
+   "tokens_out": 1061,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_021",
+   "prompt_sha": "8556116a3fa88605",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 1.0,
+   "tokens_in": 2297,
+   "tokens_out": 66,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_022",
+   "prompt_sha": "adf023ba14a64cc4",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 8.6,
+   "tokens_in": 2167,
+   "tokens_out": 1693,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_023",
+   "prompt_sha": "2c90baf70c4e71c6",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 5.6,
+   "tokens_in": 2077,
+   "tokens_out": 1126,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_024",
+   "prompt_sha": "ef23c5db6382c221",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 5.2,
+   "tokens_in": 1982,
+   "tokens_out": 944,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_025",
+   "prompt_sha": "d86bf4b8818bd92a",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 5.0,
+   "tokens_in": 2081,
+   "tokens_out": 935,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_026",
+   "prompt_sha": "aa23265850e2f80e",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 6.8,
+   "tokens_in": 2120,
+   "tokens_out": 1470,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_027",
+   "prompt_sha": "f7b274c13891d89b",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 5.7,
+   "tokens_in": 2033,
+   "tokens_out": 1074,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_028",
+   "prompt_sha": "cfbe2a7af89ccda4",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 5.5,
+   "tokens_in": 2035,
+   "tokens_out": 1101,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_029",
+   "prompt_sha": "2bff91bb9825e050",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 5.2,
+   "tokens_in": 2090,
+   "tokens_out": 971,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_030",
+   "prompt_sha": "fe5c8186d9df24a9",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 4.8,
+   "tokens_in": 2373,
+   "tokens_out": 891,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_031",
+   "prompt_sha": "1269afdbe33476b8",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 1.2,
+   "tokens_in": 2361,
+   "tokens_out": 67,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_032",
+   "prompt_sha": "22548ad7c26df73f",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 5.6,
+   "tokens_in": 2247,
+   "tokens_out": 1094,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_033",
+   "prompt_sha": "494eec6cf4f8f2eb",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 3.3,
+   "tokens_in": 2236,
+   "tokens_out": 598,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_034",
+   "prompt_sha": "736cb03151141c3f",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 6.7,
+   "tokens_in": 2089,
+   "tokens_out": 1324,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_035",
+   "prompt_sha": "e8994df67ce92fdd",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 4.5,
+   "tokens_in": 2037,
+   "tokens_out": 837,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_036",
+   "prompt_sha": "49ebc8fc837f36ba",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 4.3,
+   "tokens_in": 1934,
+   "tokens_out": 808,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_037",
+   "prompt_sha": "375bc71635d9cbf9",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 2.7,
+   "tokens_in": 1926,
+   "tokens_out": 443,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_038",
+   "prompt_sha": "0981ab2723ca1f09",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 4.4,
+   "tokens_in": 1939,
+   "tokens_out": 826,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_039",
+   "prompt_sha": "6733dbe966e3893d",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 3.0,
+   "tokens_in": 2039,
+   "tokens_out": 519,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_040",
+   "prompt_sha": "5168710ba72ee964",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 1.0,
+   "tokens_in": 1970,
+   "tokens_out": 69,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_041",
+   "prompt_sha": "bbca2ec838056e54",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 9.9,
+   "tokens_in": 1925,
+   "tokens_out": 1943,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_042",
+   "prompt_sha": "8d7a9be1610344b4",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 9.7,
+   "tokens_in": 1948,
+   "tokens_out": 2009,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_043",
+   "prompt_sha": "fa6c0f72d35ea382",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 5.4,
+   "tokens_in": 2115,
+   "tokens_out": 1027,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_044",
+   "prompt_sha": "35811d4f5de57f08",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 4.3,
+   "tokens_in": 2189,
+   "tokens_out": 810,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_045",
+   "prompt_sha": "1a8e95b24db58a83",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 4.8,
+   "tokens_in": 2069,
+   "tokens_out": 811,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_046",
+   "prompt_sha": "e0d3040293a65478",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 4.0,
+   "tokens_in": 2216,
+   "tokens_out": 775,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "direct8_047",
+   "prompt_sha": "ceb2a4bae096658c",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 4.0,
+   "tokens_in": 2267,
+   "tokens_out": 784,
+   "stage": "direct8",
+   "parsed": true
+  },
+  {
+   "name": "read_a_001",
+   "prompt_sha": "f0d6c76955e0a069",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 16.0,
+   "tokens_in": 1525,
+   "tokens_out": 3967,
+   "stage": "read_a",
+   "parsed": true
+  },
+  {
+   "name": "read_a_002",
+   "prompt_sha": "28ad7bd13c1f4333",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 16.4,
+   "tokens_in": 1456,
+   "tokens_out": 4230,
+   "stage": "read_a",
+   "parsed": true
+  },
+  {
+   "name": "read_a_003",
+   "prompt_sha": "ea0b04880b2874b3",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 18.6,
+   "tokens_in": 1545,
+   "tokens_out": 4787,
+   "stage": "read_a",
+   "parsed": true
+  },
+  {
+   "name": "read_a_004",
+   "prompt_sha": "65c33546df803f41",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 17.3,
+   "tokens_in": 1562,
+   "tokens_out": 4296,
+   "stage": "read_a",
+   "parsed": true
+  },
+  {
+   "name": "read_a_005",
+   "prompt_sha": "5077988ea61c8f40",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 20.0,
+   "tokens_in": 1667,
+   "tokens_out": 5121,
+   "stage": "read_a",
+   "parsed": true
+  },
+  {
+   "name": "read_a_006",
+   "prompt_sha": "7346ee4b039b0200",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 11.5,
+   "tokens_in": 1565,
+   "tokens_out": 2869,
+   "stage": "read_a",
+   "parsed": true
+  },
+  {
+   "name": "read_a_007",
+   "prompt_sha": "a7843e745a4b3cc4",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 10.8,
+   "tokens_in": 1449,
+   "tokens_out": 2703,
+   "stage": "read_a",
+   "parsed": true
+  },
+  {
+   "name": "read_a_008",
+   "prompt_sha": "6dd7e15571dbbb42",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 3.7,
+   "tokens_in": 1634,
+   "tokens_out": 945,
+   "stage": "read_a",
+   "parsed": true
+  },
+  {
+   "name": "read_a_009",
+   "prompt_sha": "47e1c886f73bad12",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 14.5,
+   "tokens_in": 1462,
+   "tokens_out": 2980,
+   "stage": "read_a",
+   "parsed": true
+  },
+  {
+   "name": "read_a_010",
+   "prompt_sha": "d90653c40fedaf5d",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 31.2,
+   "tokens_in": 1562,
+   "tokens_out": 7266,
+   "stage": "read_a",
+   "parsed": true
+  },
+  {
+   "name": "read_a_011",
+   "prompt_sha": "a866390fb9bb9c1c",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 13.4,
+   "tokens_in": 1438,
+   "tokens_out": 2969,
+   "stage": "read_a",
+   "parsed": true
+  },
+  {
+   "name": "read_a_012",
+   "prompt_sha": "a8608a34f8e4ca25",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 15.8,
+   "tokens_in": 1537,
+   "tokens_out": 3628,
+   "stage": "read_a",
+   "parsed": true
+  },
+  {
+   "name": "read_a_013",
+   "prompt_sha": "9dbaac2488caa819",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 19.7,
+   "tokens_in": 1588,
+   "tokens_out": 4820,
+   "stage": "read_a",
+   "parsed": true
+  },
+  {
+   "name": "read_a_014",
+   "prompt_sha": "cdedd957de845d8b",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 9.9,
+   "tokens_in": 1412,
+   "tokens_out": 2057,
+   "stage": "read_a",
+   "parsed": true
+  },
+  {
+   "name": "read_a_015",
+   "prompt_sha": "30f5923874c979ec",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 14.0,
+   "tokens_in": 1453,
+   "tokens_out": 3398,
+   "stage": "read_a",
+   "parsed": true
+  },
+  {
+   "name": "read_b_001",
+   "prompt_sha": "f0d6c76955e0a069",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 17.0,
+   "tokens_in": 1525,
+   "tokens_out": 4337,
+   "stage": "read_b",
+   "parsed": true
+  },
+  {
+   "name": "read_b_002",
+   "prompt_sha": "28ad7bd13c1f4333",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 16.6,
+   "tokens_in": 1457,
+   "tokens_out": 4045,
+   "stage": "read_b",
+   "parsed": true
+  },
+  {
+   "name": "read_b_003",
+   "prompt_sha": "ea0b04880b2874b3",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 22.0,
+   "tokens_in": 1546,
+   "tokens_out": 5680,
+   "stage": "read_b",
+   "parsed": true
+  },
+  {
+   "name": "read_b_004",
+   "prompt_sha": "65c33546df803f41",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 14.7,
+   "tokens_in": 1563,
+   "tokens_out": 3659,
+   "stage": "read_b",
+   "parsed": true
+  },
+  {
+   "name": "read_b_005",
+   "prompt_sha": "5077988ea61c8f40",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 30.9,
+   "tokens_in": 1666,
+   "tokens_out": 7684,
+   "stage": "read_b",
+   "parsed": true
+  },
+  {
+   "name": "read_b_006",
+   "prompt_sha": "7346ee4b039b0200",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 12.5,
+   "tokens_in": 1567,
+   "tokens_out": 3063,
+   "stage": "read_b",
+   "parsed": true
+  },
+  {
+   "name": "read_b_007",
+   "prompt_sha": "a7843e745a4b3cc4",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 13.4,
+   "tokens_in": 1449,
+   "tokens_out": 3502,
+   "stage": "read_b",
+   "parsed": true
+  },
+  {
+   "name": "read_b_008",
+   "prompt_sha": "6dd7e15571dbbb42",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 25.8,
+   "tokens_in": 1635,
+   "tokens_out": 6251,
+   "stage": "read_b",
+   "parsed": true
+  },
+  {
+   "name": "read_b_009",
+   "prompt_sha": "47e1c886f73bad12",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 11.9,
+   "tokens_in": 1464,
+   "tokens_out": 2906,
+   "stage": "read_b",
+   "parsed": true
+  },
+  {
+   "name": "read_b_010",
+   "prompt_sha": "d90653c40fedaf5d",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 33.9,
+   "tokens_in": 1561,
+   "tokens_out": 8475,
+   "stage": "read_b",
+   "parsed": true
+  },
+  {
+   "name": "read_b_011",
+   "prompt_sha": "a866390fb9bb9c1c",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 8.5,
+   "tokens_in": 1439,
+   "tokens_out": 2025,
+   "stage": "read_b",
+   "parsed": true
+  },
+  {
+   "name": "read_b_012",
+   "prompt_sha": "a8608a34f8e4ca25",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 13.9,
+   "tokens_in": 1536,
+   "tokens_out": 3478,
+   "stage": "read_b",
+   "parsed": true
+  },
+  {
+   "name": "read_b_013",
+   "prompt_sha": "9dbaac2488caa819",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 21.9,
+   "tokens_in": 1586,
+   "tokens_out": 5515,
+   "stage": "read_b",
+   "parsed": true
+  },
+  {
+   "name": "read_b_014",
+   "prompt_sha": "cdedd957de845d8b",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 10.0,
+   "tokens_in": 1410,
+   "tokens_out": 2487,
+   "stage": "read_b",
+   "parsed": true
+  },
+  {
+   "name": "read_b_015",
+   "prompt_sha": "30f5923874c979ec",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 13.1,
+   "tokens_in": 1453,
+   "tokens_out": 3140,
+   "stage": "read_b",
+   "parsed": true
+  },
+  {
+   "name": "formula_001",
+   "prompt_sha": "c2035516988dc3ae",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 6.2,
+   "tokens_in": 1762,
+   "tokens_out": 1200,
+   "stage": "formula",
+   "parsed": true
+  },
+  {
+   "name": "formula_002",
+   "prompt_sha": "6d23fc7f563072a4",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 8.5,
+   "tokens_in": 1503,
+   "tokens_out": 1740,
+   "stage": "formula",
+   "parsed": true
+  },
+  {
+   "name": "formula_003",
+   "prompt_sha": "2c7ad3dbc087aec2",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 4.0,
+   "tokens_in": 1732,
+   "tokens_out": 751,
+   "stage": "formula",
+   "parsed": true
+  },
+  {
+   "name": "formula_004",
+   "prompt_sha": "f35f874d0916e3d3",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 6.5,
+   "tokens_in": 1745,
+   "tokens_out": 1334,
+   "stage": "formula",
+   "parsed": true
+  },
+  {
+   "name": "formula_005",
+   "prompt_sha": "ba55fded4efcc405",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 4.3,
+   "tokens_in": 1817,
+   "tokens_out": 861,
+   "stage": "formula",
+   "parsed": true
+  },
+  {
+   "name": "formula_006",
+   "prompt_sha": "65c6ff5c68a72f63",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 3.7,
+   "tokens_in": 1733,
+   "tokens_out": 719,
+   "stage": "formula",
+   "parsed": true
+  },
+  {
+   "name": "formula_007",
+   "prompt_sha": "b779ac84ba65c570",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 2.9,
+   "tokens_in": 1565,
+   "tokens_out": 517,
+   "stage": "formula",
+   "parsed": true
+  },
+  {
+   "name": "formula_008",
+   "prompt_sha": "5d8d8563064f8b9a",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 6.2,
+   "tokens_in": 1871,
+   "tokens_out": 1238,
+   "stage": "formula",
+   "parsed": true
+  },
+  {
+   "name": "formula_009",
+   "prompt_sha": "88a2789d8ea8570c",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 5.1,
+   "tokens_in": 1550,
+   "tokens_out": 975,
+   "stage": "formula",
+   "parsed": true
+  },
+  {
+   "name": "formula_010",
+   "prompt_sha": "be545a71cc101756",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 3.4,
+   "tokens_in": 1812,
+   "tokens_out": 635,
+   "stage": "formula",
+   "parsed": true
+  },
+  {
+   "name": "formula_011",
+   "prompt_sha": "30a4da449d78f905",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 7.8,
+   "tokens_in": 1526,
+   "tokens_out": 1640,
+   "stage": "formula",
+   "parsed": true
+  },
+  {
+   "name": "formula_012",
+   "prompt_sha": "84b56836fc854cde",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 9.8,
+   "tokens_in": 1722,
+   "tokens_out": 1955,
+   "stage": "formula",
+   "parsed": true
+  },
+  {
+   "name": "formula_013",
+   "prompt_sha": "f9a48e5f82d5e6a2",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 7.2,
+   "tokens_in": 1779,
+   "tokens_out": 1434,
+   "stage": "formula",
+   "parsed": true
+  },
+  {
+   "name": "formula_014",
+   "prompt_sha": "8736ccc152975365",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 9.8,
+   "tokens_in": 1488,
+   "tokens_out": 1858,
+   "stage": "formula",
+   "parsed": true
+  },
+  {
+   "name": "formula_015",
+   "prompt_sha": "66f3e60ce4e7d81c",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 3.6,
+   "tokens_in": 1544,
+   "tokens_out": 643,
+   "stage": "formula",
+   "parsed": true
+  },
+  {
+   "name": "equal_a_001",
+   "prompt_sha": "1c80138776a6a0e5",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 3.7,
+   "tokens_in": 2112,
+   "tokens_out": 798,
+   "stage": "equal_a",
+   "parsed": true
+  },
+  {
+   "name": "equal_a_002",
+   "prompt_sha": "c182e41cfbbd70f1",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 4.3,
+   "tokens_in": 1754,
+   "tokens_out": 817,
+   "stage": "equal_a",
+   "parsed": true
+  },
+  {
+   "name": "equal_a_003",
+   "prompt_sha": "18c6fa2ed091007c",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 5.7,
+   "tokens_in": 2191,
+   "tokens_out": 1203,
+   "stage": "equal_a",
+   "parsed": true
+  },
+  {
+   "name": "equal_a_004",
+   "prompt_sha": "bb1cc5386b356f03",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 3.4,
+   "tokens_in": 2104,
+   "tokens_out": 711,
+   "stage": "equal_a",
+   "parsed": true
+  },
+  {
+   "name": "equal_a_005",
+   "prompt_sha": "ba9c8ffa87735f8d",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 3.8,
+   "tokens_in": 2195,
+   "tokens_out": 817,
+   "stage": "equal_a",
+   "parsed": true
+  },
+  {
+   "name": "equal_a_006",
+   "prompt_sha": "c95cf46d81df210b",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 6.0,
+   "tokens_in": 1972,
+   "tokens_out": 1213,
+   "stage": "equal_a",
+   "parsed": true
+  },
+  {
+   "name": "equal_a_007",
+   "prompt_sha": "a2be3379c4b92996",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 5.3,
+   "tokens_in": 1858,
+   "tokens_out": 1064,
+   "stage": "equal_a",
+   "parsed": true
+  },
+  {
+   "name": "equal_a_008",
+   "prompt_sha": "dde7f79684d09375",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 4.7,
+   "tokens_in": 2067,
+   "tokens_out": 1040,
+   "stage": "equal_a",
+   "parsed": true
+  },
+  {
+   "name": "equal_a_009",
+   "prompt_sha": "a5cc72faf7c17d6e",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 6.6,
+   "tokens_in": 1798,
+   "tokens_out": 1341,
+   "stage": "equal_a",
+   "parsed": true
+  },
+  {
+   "name": "equal_a_010",
+   "prompt_sha": "35f22540b94541a6",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 3.2,
+   "tokens_in": 2319,
+   "tokens_out": 643,
+   "stage": "equal_a",
+   "parsed": true
+  },
+  {
+   "name": "equal_a_011",
+   "prompt_sha": "087d4fdbf5a04a6e",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 3.3,
+   "tokens_in": 1760,
+   "tokens_out": 701,
+   "stage": "equal_a",
+   "parsed": true
+  },
+  {
+   "name": "equal_a_012",
+   "prompt_sha": "70e22cddf4e37fe1",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 3.6,
+   "tokens_in": 2085,
+   "tokens_out": 775,
+   "stage": "equal_a",
+   "parsed": true
+  },
+  {
+   "name": "equal_a_013",
+   "prompt_sha": "e03cfaf653f1dd94",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 7.3,
+   "tokens_in": 1978,
+   "tokens_out": 1555,
+   "stage": "equal_a",
+   "parsed": true
+  },
+  {
+   "name": "equal_a_014",
+   "prompt_sha": "290e4ffefe39c58b",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 8.2,
+   "tokens_in": 1856,
+   "tokens_out": 1688,
+   "stage": "equal_a",
+   "parsed": true
+  },
+  {
+   "name": "equal_a_015",
+   "prompt_sha": "5a2665485a8154ea",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 5.0,
+   "tokens_in": 1550,
+   "tokens_out": 1027,
+   "stage": "equal_a",
+   "parsed": true
+  },
+  {
+   "name": "bridge_a_001",
+   "prompt_sha": "368ce7a5a0eeb5cc",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 4.2,
+   "tokens_in": 2237,
+   "tokens_out": 868,
+   "stage": "bridge_a",
+   "parsed": true
+  },
+  {
+   "name": "bridge_a_002",
+   "prompt_sha": "6d015c8f5d7d1f0e",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 5.3,
+   "tokens_in": 1878,
+   "tokens_out": 1038,
+   "stage": "bridge_a",
+   "parsed": true
+  },
+  {
+   "name": "bridge_a_003",
+   "prompt_sha": "900ce6f1dd94cea0",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 16.4,
+   "tokens_in": 2313,
+   "tokens_out": 3520,
+   "stage": "bridge_a",
+   "parsed": true
+  },
+  {
+   "name": "bridge_a_004",
+   "prompt_sha": "9f6695b707bd40c8",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 6.9,
+   "tokens_in": 2226,
+   "tokens_out": 1462,
+   "stage": "bridge_a",
+   "parsed": true
+  },
+  {
+   "name": "bridge_a_005",
+   "prompt_sha": "0bdbbc3b34e9754d",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 6.0,
+   "tokens_in": 2317,
+   "tokens_out": 1286,
+   "stage": "bridge_a",
+   "parsed": true
+  },
+  {
+   "name": "bridge_a_006",
+   "prompt_sha": "952bee8d08aa63d8",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 7.1,
+   "tokens_in": 2094,
+   "tokens_out": 1380,
+   "stage": "bridge_a",
+   "parsed": true
+  },
+  {
+   "name": "bridge_a_007",
+   "prompt_sha": "7c8ba110dd0f84e6",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 6.1,
+   "tokens_in": 1981,
+   "tokens_out": 1236,
+   "stage": "bridge_a",
+   "parsed": true
+  },
+  {
+   "name": "bridge_a_008",
+   "prompt_sha": "274c19af5590141c",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 7.3,
+   "tokens_in": 2189,
+   "tokens_out": 1484,
+   "stage": "bridge_a",
+   "parsed": true
+  },
+  {
+   "name": "bridge_a_009",
+   "prompt_sha": "55d7cdf59280093b",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 8.5,
+   "tokens_in": 1921,
+   "tokens_out": 1775,
+   "stage": "bridge_a",
+   "parsed": true
+  },
+  {
+   "name": "bridge_a_010",
+   "prompt_sha": "e135c6051c86a2e9",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 7.9,
+   "tokens_in": 2440,
+   "tokens_out": 1653,
+   "stage": "bridge_a",
+   "parsed": true
+  },
+  {
+   "name": "bridge_a_011",
+   "prompt_sha": "fd283a3e8afa8f9e",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 3.8,
+   "tokens_in": 1879,
+   "tokens_out": 752,
+   "stage": "bridge_a",
+   "parsed": true
+  },
+  {
+   "name": "bridge_a_012",
+   "prompt_sha": "bdba03e2f759bb24",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 9.0,
+   "tokens_in": 2206,
+   "tokens_out": 1818,
+   "stage": "bridge_a",
+   "parsed": true
+  },
+  {
+   "name": "bridge_a_013",
+   "prompt_sha": "28b3c74e49358136",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 9.0,
+   "tokens_in": 2100,
+   "tokens_out": 1874,
+   "stage": "bridge_a",
+   "parsed": true
+  },
+  {
+   "name": "bridge_a_014",
+   "prompt_sha": "f400ceb503c40944",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 10.6,
+   "tokens_in": 1977,
+   "tokens_out": 2290,
+   "stage": "bridge_a",
+   "parsed": true
+  },
+  {
+   "name": "bridge_a_015",
+   "prompt_sha": "543490f07e13cecc",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 6.9,
+   "tokens_in": 1672,
+   "tokens_out": 1392,
+   "stage": "bridge_a",
+   "parsed": true
+  },
+  {
+   "name": "equal_b_001",
+   "prompt_sha": "eaf63774fa39f377",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 3.1,
+   "tokens_in": 2115,
+   "tokens_out": 674,
+   "stage": "equal_b",
+   "parsed": true
+  },
+  {
+   "name": "equal_b_002",
+   "prompt_sha": "6e4297f4c7c39f12",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 4.9,
+   "tokens_in": 1690,
+   "tokens_out": 1137,
+   "stage": "equal_b",
+   "parsed": true
+  },
+  {
+   "name": "equal_b_003",
+   "prompt_sha": "9068f3b4602f3142",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 4.8,
+   "tokens_in": 2170,
+   "tokens_out": 999,
+   "stage": "equal_b",
+   "parsed": true
+  },
+  {
+   "name": "equal_b_004",
+   "prompt_sha": "568d0ca9483db0f8",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 4.9,
+   "tokens_in": 2130,
+   "tokens_out": 1086,
+   "stage": "equal_b",
+   "parsed": true
+  },
+  {
+   "name": "equal_b_005",
+   "prompt_sha": "d94600515cc8b20f",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 4.4,
+   "tokens_in": 2226,
+   "tokens_out": 921,
+   "stage": "equal_b",
+   "parsed": true
+  },
+  {
+   "name": "equal_b_006",
+   "prompt_sha": "5ffd85c31251dc41",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 5.7,
+   "tokens_in": 1990,
+   "tokens_out": 1185,
+   "stage": "equal_b",
+   "parsed": true
+  },
+  {
+   "name": "equal_b_007",
+   "prompt_sha": "314d645cc9230ba3",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 4.2,
+   "tokens_in": 1856,
+   "tokens_out": 855,
+   "stage": "equal_b",
+   "parsed": true
+  },
+  {
+   "name": "equal_b_008",
+   "prompt_sha": "9c04eb6c3a861037",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 3.7,
+   "tokens_in": 2271,
+   "tokens_out": 835,
+   "stage": "equal_b",
+   "parsed": true
+  },
+  {
+   "name": "equal_b_009",
+   "prompt_sha": "3a4b9eaa92d355d0",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 8.5,
+   "tokens_in": 1753,
+   "tokens_out": 1758,
+   "stage": "equal_b",
+   "parsed": true
+  },
+  {
+   "name": "equal_b_010",
+   "prompt_sha": "f3f3004c9b8919c8",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 6.5,
+   "tokens_in": 2373,
+   "tokens_out": 1388,
+   "stage": "equal_b",
+   "parsed": true
+  },
+  {
+   "name": "equal_b_011",
+   "prompt_sha": "b269cba9794a0894",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 3.2,
+   "tokens_in": 1693,
+   "tokens_out": 613,
+   "stage": "equal_b",
+   "parsed": true
+  },
+  {
+   "name": "equal_b_012",
+   "prompt_sha": "67592cfd847c54c5",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 5.2,
+   "tokens_in": 2039,
+   "tokens_out": 1049,
+   "stage": "equal_b",
+   "parsed": true
+  },
+  {
+   "name": "equal_b_013",
+   "prompt_sha": "35a3d668c91514b6",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 6.2,
+   "tokens_in": 2186,
+   "tokens_out": 1289,
+   "stage": "equal_b",
+   "parsed": true
+  },
+  {
+   "name": "equal_b_014",
+   "prompt_sha": "944db9b451e7450f",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 4.7,
+   "tokens_in": 1715,
+   "tokens_out": 1002,
+   "stage": "equal_b",
+   "parsed": true
+  },
+  {
+   "name": "equal_b_015",
+   "prompt_sha": "26170432c41d0ba7",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 5.7,
+   "tokens_in": 1843,
+   "tokens_out": 1126,
+   "stage": "equal_b",
+   "parsed": true
+  },
+  {
+   "name": "bridge_b_001",
+   "prompt_sha": "2ea0531263e489de",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 4.6,
+   "tokens_in": 2236,
+   "tokens_out": 871,
+   "stage": "bridge_b",
+   "parsed": true
+  },
+  {
+   "name": "bridge_b_002",
+   "prompt_sha": "adcd98a983a354a1",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 5.1,
+   "tokens_in": 1812,
+   "tokens_out": 1008,
+   "stage": "bridge_b",
+   "parsed": true
+  },
+  {
+   "name": "bridge_b_003",
+   "prompt_sha": "be8bf6b47d1a111a",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 11.6,
+   "tokens_in": 2293,
+   "tokens_out": 2495,
+   "stage": "bridge_b",
+   "parsed": true
+  },
+  {
+   "name": "bridge_b_004",
+   "prompt_sha": "f218fbcd94390916",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 5.0,
+   "tokens_in": 2255,
+   "tokens_out": 1025,
+   "stage": "bridge_b",
+   "parsed": true
+  },
+  {
+   "name": "bridge_b_005",
+   "prompt_sha": "970e5e3caabfbae1",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 6.6,
+   "tokens_in": 2351,
+   "tokens_out": 1380,
+   "stage": "bridge_b",
+   "parsed": true
+  },
+  {
+   "name": "bridge_b_006",
+   "prompt_sha": "ad9fdd87412d2d44",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 6.9,
+   "tokens_in": 2114,
+   "tokens_out": 1447,
+   "stage": "bridge_b",
+   "parsed": true
+  },
+  {
+   "name": "bridge_b_007",
+   "prompt_sha": "49529517ad4c7ad0",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 6.6,
+   "tokens_in": 1980,
+   "tokens_out": 1350,
+   "stage": "bridge_b",
+   "parsed": true
+  },
+  {
+   "name": "bridge_b_008",
+   "prompt_sha": "a73ee8278f178646",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 6.5,
+   "tokens_in": 2394,
+   "tokens_out": 1340,
+   "stage": "bridge_b",
+   "parsed": true
+  },
+  {
+   "name": "bridge_b_009",
+   "prompt_sha": "0c55ff3397a0bf81",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 7.3,
+   "tokens_in": 1876,
+   "tokens_out": 1498,
+   "stage": "bridge_b",
+   "parsed": true
+  },
+  {
+   "name": "bridge_b_010",
+   "prompt_sha": "307b17262090ba5c",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 11.6,
+   "tokens_in": 2495,
+   "tokens_out": 2579,
+   "stage": "bridge_b",
+   "parsed": true
+  },
+  {
+   "name": "bridge_b_011",
+   "prompt_sha": "20d18a0b4954d50e",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 2.7,
+   "tokens_in": 1815,
+   "tokens_out": 487,
+   "stage": "bridge_b",
+   "parsed": true
+  },
+  {
+   "name": "bridge_b_012",
+   "prompt_sha": "fb3140dfe563a0f1",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 7.9,
+   "tokens_in": 2162,
+   "tokens_out": 1550,
+   "stage": "bridge_b",
+   "parsed": true
+  },
+  {
+   "name": "bridge_b_013",
+   "prompt_sha": "cd9acc9eaebc7d9a",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 13.2,
+   "tokens_in": 2308,
+   "tokens_out": 2781,
+   "stage": "bridge_b",
+   "parsed": true
+  },
+  {
+   "name": "bridge_b_014",
+   "prompt_sha": "9a1356838ba0a6e3",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 7.9,
+   "tokens_in": 1839,
+   "tokens_out": 1673,
+   "stage": "bridge_b",
+   "parsed": true
+  },
+  {
+   "name": "bridge_b_015",
+   "prompt_sha": "7a431f8fda14a6a3",
+   "attempts": 1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 11.6,
+   "tokens_in": 1966,
+   "tokens_out": 2460,
+   "stage": "bridge_b",
+   "parsed": true
+  }
+ ]
+}
