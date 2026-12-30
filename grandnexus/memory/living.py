@@ -463,10 +463,12 @@ class PremiseIndex:
             for k in self.rules.get((not pos, pred), ()):
                 st["visits"] += 1
                 st["examined"].add(k)
-                if (k, args[0]) in seen_inst:
-                    continue
-                seen_inst.add((k, args[0]))
-                inst.append((k, args[0]))
+                if (k, args[0]) not in seen_inst:
+                    seen_inst.add((k, args[0]))
+                    inst.append((k, args[0]))
+                # Logbook 352: a premise reached again through another of its literals is resolved on that one, so the
+                # literal it was first reached by is now left to process (skipping it lost the reasoning by cases, and
+                # could hide a contradiction from the write check); `done` ends the cycles
                 for p2, q2 in self.lits[k][1]:
                     if (p2, q2) != (not pos, pred):
                         todo.append((p2, q2, args))
