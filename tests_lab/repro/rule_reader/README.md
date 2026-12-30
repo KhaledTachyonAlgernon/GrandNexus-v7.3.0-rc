@@ -11,8 +11,10 @@ by decision tree. They come from the training split and have been read. The held
 | `retained_dev2_run.json` | dev2 | `rule_retained.py` at 2982007 | one retained formula, three draws |
 | `checklist_dev2_run.json` | dev2 | `rule_checklist.py` at e2e6321 | retained checklist |
 | `controls_dev2_run.json` | dev2 | `rule_checklist.py` at 1ca217b | placebo and same-call lists |
+| `retained_heldout_run.json` | held-out, 66c5761182971107 | `rule_retained.py` at ede436e | the measure of LOGBOOK 347 |
+| `solo_dev2_run.json` | dev2 | `rule_retained.py` at 08efec6 | one direct question per call |
 
-Every score can be recomputed without a model call, for example:
+Every development score can be recomputed without a model call, for example:
 
     python -B tools/rule_retained.py score --set tests_lab/repro/rule_reader/dev2.json --run tests_lab/repro/rule_reader/retained_dev2_run.json
 
