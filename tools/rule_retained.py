@@ -64,14 +64,14 @@ def run(items, call):
     return dict(draws=out)
 
 
-def ask(call, stage, header, entries, size=8):
+def ask(call, stage, header, entries, size=8, pick=lambda v: v):
     """rule_reader.ask_direct with another header."""
     groups, replies = {}, {}
     for c in rr.spread(entries, size):
         groups.setdefault(len(c), []).extend(c)
     for width, group in sorted(groups.items()):
         replies.update(call(f"{stage}{width}", header, group, width))
-    return {k: rr.say(v) for k, v in replies.items()}
+    return {k: rr.say(pick(v)) for k, v in replies.items()}
 
 
 def one_formula(raw, facts):

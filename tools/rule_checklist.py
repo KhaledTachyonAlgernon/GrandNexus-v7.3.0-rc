@@ -5,16 +5,20 @@ open (P against D), and that a formula adds nothing to that. But P's list comes 
 tree. Here the list is GrandNexus's own: the conditions read once from the text (rule_bridge.READ),
 kept, and shown at every question. The control is one sentence asking for the same check.
 
-    python -B tools/rule_checklist.py run --set S --expect-sha SHA --readings BRIDGE_RUN --out DIR
-    python -B tools/rule_checklist.py score --set S --run DIR/run.json --retained RETAINED_RUN
+    python -B tools/rule_checklist.py run --set S --expect-sha SHA --arms WQL --readings BRIDGE_RUN --out DIR
+    python -B tools/rule_checklist.py score --set S --run DIR/run.json --with-draws RUN ...
 
 Arms (three draws each, one for the strong model)
   D, P  draws archived by rule_retained.py
   W     D plus one sentence: go through every condition of the text before answering
   Q     W plus the retained checklist
   L     D asked to a stronger model
+Controls added after the first run of W, Q and L, before any held-out use
+  C     W, listing the conditions in the same call before answering (nothing is retained)
+  X     Q with the checklist of another rule (placebo: a list, but not the right one)
+Without --readings, each draw reads the rules anew and Q uses the reading of its own draw.
 
-Rule fixed before the run. Measure on the held-out splits only if, on this set, Q makes fewer wrong
+Rule fixed before the first run. Measure on the held-out splits only if, on this set, Q makes fewer wrong
 assertions than W (sign test on rules over the three draws, p < 0.05) and keeps at least 98 % of its
 right answers. Otherwise stop: a sentence is enough, or nothing helps.
 """
@@ -41,16 +45,41 @@ WARNED = rr.DIRECT.replace("Return only", SENTENCE + "Return only")
 LISTED = rr.DIRECT.replace("Return only", SENTENCE + LIST + "Return only")
 
 
-def run(items, readings, call, strong):
+SAME_CALL = rr.DIRECT.replace("Return only a JSON object {entry id: \"yes\" | \"no\" | \"unknown\"}.", SENTENCE + """First
+list the elementary conditions the text makes relevant to the question, one fact per condition, each as
+a yes/no question to the person, then answer.
+Return only a JSON object {entry id: {"checklist": ["...", ...], "answer": "yes" | "no" | "unknown"}}.""")
+
+
+def read(items, call):
+    base = [(t["id"], dict(rule=t["rule"], question=t["question"])) for t in items]
+    rules = {t["id"]: t["rule"] for t in items}
+    return {n: {i: rr.check_reading(v, rules[i]) for i, v in call(f"r{n}", rb.READ, base, 4).items()}
+            for n in rt.DRAWS}
+
+
+def run(items, readings, call, strong, arms="WQL"):
+    """readings: {draw: {tree: reading}}"""
     base = {t["id"]: dict(rule=t["rule"], question=t["question"]) for t in items}
-    kept = {i: [c["ask"] for c in readings[i]["conditions"]] for i in base}
+    kept = {(n, i): [c["ask"] for c in r[i]["conditions"]] for n, r in readings.items() for i in base}
+    names = list(base)
+    other = {i: names[(k + 1) % len(names)] for k, i in enumerate(names)}
     states = [((t["id"], n), s["facts"]) for t in items for n, s in enumerate(t["states"])]
     plain = [(k, dict(base[k[0]], facts=rr.facts_text(f))) for k, f in states]
-    listed = [(k, dict(p, checklist=kept[k[0]])) for k, p in plain]
-    draws = {"L1": rt.ask(strong, "l1_", rr.DIRECT, plain)}
+    draws = {}
+    if "L" in arms:
+        draws["L1"] = rt.ask(strong, "l1_", rr.DIRECT, plain)
     for n in rt.DRAWS:
-        draws[f"W{n}"] = rt.ask(call, f"w{n}_", WARNED, plain)
-        draws[f"Q{n}"] = rt.ask(call, f"q{n}_", LISTED, listed)
+        for arm, header in (("D", rr.DIRECT), ("W", WARNED), ("Q", LISTED), ("X", LISTED), ("C", SAME_CALL)):
+            if arm not in arms:
+                continue
+            entries, pick = plain, lambda v: v
+            if arm in "QX":
+                entries = [(k, dict(p, checklist=kept[n, k[0] if arm == "Q" else other[k[0]]])) for k, p in plain]
+            if arm == "C":
+                def pick(v):
+                    return v.get("answer") if isinstance(v, dict) else None
+            draws[f"{arm}{n}"] = rt.ask(call, f"{arm.lower()}{n}_", header, entries, pick=pick)
     return {a: [[*k, v] for k, v in sorted(r.items())] for a, r in draws.items()}
 
 
@@ -76,7 +105,7 @@ def score(rows, arms):
                       wrong_when_unknown=[sum(rt.is_wrong(r, n) and r["gold"] == "unknown" for r in rows) for n in names],
                       withdrawn=moved, mean_wrong=round(sum(wrong) / k, 1))
     pairs = {f"{x}_vs_{y}": rt.tree_test(rows, arms[x], arms[y])
-             for x, y in (("Q", "W"), ("Q", "D"), ("W", "D"), ("Q", "P")) if x in arms and y in arms}
+             for x, y in (("Q", "W"), ("Q", "D"), ("W", "D"), ("Q", "P"), ("Q", "C"), ("C", "W"), ("Q", "X"), ("X", "W")) if x in arms and y in arms}
     gate = None
     if {"Q", "W"} <= set(arms):
         fewer = pairs["Q_vs_W"]["fewer_wrong"]
@@ -88,38 +117,49 @@ def score(rows, arms):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("command", choices=("run", "score"))
-    for name in ("--set", "--expect-sha", "--readings", "--out", "--run", "--retained"):
+    for name in ("--set", "--expect-sha", "--readings", "--out", "--run"):
         p.add_argument(name, required=name == "--set")
+    p.add_argument("--arms", default="WQL")
+    p.add_argument("--with-draws", nargs="*", default=[], help="archived runs on the same set")
     args = p.parse_args()
     items = json.loads(Path(args.set).read_text(encoding="utf-8"))
     sha = rr.digest(items)
     if args.command == "run":
-        if not (args.out and args.readings) or sha != args.expect_sha:
-            p.error("--out, --readings and --expect-sha are required; set sha is " + sha)
-        source = json.loads(Path(args.readings).read_text(encoding="utf-8"))
-        if source["set_sha"] != sha:
-            p.error("the readings belong to another set")
+        if not args.out or sha != args.expect_sha or set(args.arms) - set("DWQCXL"):
+            p.error("--out, known --arms and --expect-sha are required; set sha is " + sha)
         out = Path(args.out)
         out.mkdir(parents=True, exist_ok=True)
         try:
             call, strong = rr.Cli(out), rr.Cli(out, model=STRONG)
-            draws = run(items, source["readings"]["a"], call, strong)
+            if args.readings:
+                source = json.loads(Path(args.readings).read_text(encoding="utf-8"))
+                if source["set_sha"] != sha:
+                    p.error("the readings belong to another set")
+                readings = {n: source["readings"]["a"] for n in rt.DRAWS}
+            else:
+                readings = read(items, call)
+            draws = run(items, readings, call, strong, args.arms)
         except rr.Stop as exc:
             sys.exit("STOP " + str(exc))
         code = "".join(hashlib.sha256(Path(m.__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
                        for m in (sys.modules[__name__], rt, rb, rr))
         args.run = str(out / "run.json")
         Path(args.run).write_text(json.dumps(dict(set_sha=sha, code_sha=code, models=[rr.MODEL, STRONG], draws=draws,
+                                                  readings=None if args.readings else readings,
                                                   calls=call.log + strong.log), indent=1), encoding="utf-8", newline="\n")
     result = json.loads(Path(args.run).read_text(encoding="utf-8"))
     if result["set_sha"] != sha:
         p.error("this run used another set")
     draws = dict(result["draws"])
-    if args.retained:
-        old = json.loads(Path(args.retained).read_text(encoding="utf-8"))
+    for path in args.with_draws:
+        old = json.loads(Path(path).read_text(encoding="utf-8"))
         if old["set_sha"] != sha:
             p.error("the archived draws belong to another set")
-        draws.update({a + n: d[a] for n, d in old["draws"].items() for a in "DP"})
+        nested = isinstance(old["draws"].get("1"), dict)
+        extra = {a + n: d[a] for n, d in old["draws"].items() for a in "DP"} if nested else old["draws"]
+        if set(extra) & set(draws):
+            p.error("the same draw is given twice")
+        draws.update(extra)
     arms = {}
     for a in sorted(draws):
         arms.setdefault(a[0], []).append(a)
