@@ -36,7 +36,7 @@ import pathlib
 import re
 from typing import Any, Dict, List, Optional
 
-from grandnexus.memory.living import (ATOM, QUESTION_TEXT, READ_QUERY, Memory, Structured, goal_of, goal_of_program,
+from grandnexus.memory.living import (ATOM, _line_key, QUESTION_TEXT, READ_QUERY, Memory, Structured, goal_of, goal_of_program,
                                       lexicon_block, question_block, template_fits, unknown_reason, verdict, verdict_note,
                                       verdict_support)
 
@@ -512,7 +512,7 @@ class LivingMemory:
         g0 = goals[0] if goals else ""
         if self.reader != "grammar" or not ATOM.match(g0) or self._decide_grammar(g0)["answer"] != "unknown":
             return []
-        base = list(self.lab.items)
+        base = [self.lab.items[i] for i in self.lab.premises()]       # logbook 357: not the residences since replaced
         cands = self._missing_candidates(g0)
         if order == "regular":                            # sandbox (logbook 140): fewest regularity breaks first
             cands = sorted(cands, key=lambda c: (self._regularity_breaks(c[0], c[1]), c[4]))
@@ -530,8 +530,10 @@ class LivingMemory:
 
     def cases(self) -> dict:
         """person -> (kinds told with an article, {quality: polarity}) from the told statements (grammar reader)."""
-        kinds_named = set()
+        kinds_named, gone = set(), _whole(self.journal)
         for src in self.sources:
+            if src["journal"] in gone:            # logbook 357: a withdrawn text names no kind
+                continue
             for m in re.finditer(r"\bis (?:not )?an? ([a-z][a-z ]*?)[.?]", src["text"]):
                 kinds_named.add(m.group(1).replace(" ", "_"))
         out: dict = {}
@@ -690,7 +692,7 @@ class LivingMemory:
         """The engine's used statements among the lines given to it, explained down to their sources (logbook 130).
         parse numbers one sid per line, s1 for lines[0]."""
         used, answer = self._used_lines(lines, goal)
-        expl = [self.mem.explain(l) for l in used]
+        expl = [self.mem.explain(l, history=_line_key(l) == "not" + _line_key(goal)) for l in used]
         return self._support([s for e in expl for s in e]), all(expl) and answer == ans
 
     @staticmethod

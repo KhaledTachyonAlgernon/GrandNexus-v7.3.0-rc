@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """
 Logbook 355: with the premise selection on, both readers must answer as the engine on what still holds, that is every told
-statement but the residences a move replaced. Offline, 0 API call, fabricated names.
+statement but the residences a move or a denial (logbook 357) replaced. Offline, 0 API call, fabricated names.
 
   python -W ignore tests_lab/test_active_premises_355.py                                # short regression check
   python -W ignore tests_lab/test_active_premises_355.py random READER SEED N [--root PATH]   # N3: READER = grammar or nx
@@ -61,15 +61,27 @@ def reload(lm, mode):
     return out
 
 
+def place(t):
+    """(person, city, told True / denied False) of a residence sentence, else None."""
+    m = re.match(r"^(\w+) (lives|does not live) in (\w+)\.$", t)
+    if m:
+        return m[1], m[3], m[2] == "lives"
+    m = re.match(r"^(not )?lives_in\((\w+), (\w+)\)\.$", t)
+    return (m[2], m[3], not m[1]) if m and m[2] != "X" else None
+
+
 def holds(told):
-    """The told sentences minus the replaced residences, computed here from the sentences, not by the memory."""
-    home, where = {}, r"^(?:(\w+) lives in (\w+)\.|lives_in\((\w+), (\w+)\)\.)$"
-    for t in told:
-        m = re.match(where, t)
-        if m and (m[1] or m[3]) != "X":
-            home[m[1] or m[3]] = m[2] or m[4]
-    return [t for t in told for m in [re.match(where, t)]
-            if not m or (m[1] or m[3]) == "X" or home[m[1] or m[3]] == (m[2] or m[4])]
+    """The told sentences minus the residences replaced or denied since, and the denials taken back (logbook 357),
+    computed here from the sentences, not by the memory."""
+    out = []
+    for i, t in enumerate(told):
+        p, later = place(t), [q for q in map(place, told[i + 1:]) if q]
+        if p and p[2] and any(q[0] == p[0] and (q[2] and q[1] != p[1] or not q[2] and q[1] == p[1]) for q in later):
+            continue
+        if p and not p[2] and any(q[0] == p[0] and q[2] and q[1] == p[1] for q in later):
+            continue
+        out.append(t)
+    return out
 
 
 def engine(lm, told, who, kind):
@@ -88,7 +100,7 @@ def sentence(r, reader):
         if form < 2:
             return f"{who} is {'not ' if no else ''}a {a}."
         if form < 4:
-            return f"{who} lives in {city}."
+            return f"{who} {'does not live' if no and r.random() < .5 else 'lives'} in {city}."
         if form == 4:
             return f"{who} {'cannot' if no else 'can'} swim."
         if form == 5:
@@ -99,7 +111,7 @@ def sentence(r, reader):
     if form < 3:
         return f"{n}{a}({p})."
     if form < 6:
-        return f"lives_in({p}, {city.lower()})."
+        return f"{n if r.random() < .5 else ''}lives_in({p}, {city.lower()})."
     if form == 6:
         return f"lives_in(X, {city.lower()}) => {n}{a}(X)."
     if form == 7:

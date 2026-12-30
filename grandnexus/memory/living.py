@@ -546,17 +546,37 @@ class PremiseIndex:
                                              + sum(1 for k in keys if k in self.lits and self.lits[k][0] == "other")}
 
 
-def _move(mem, person: str, city: str, i: int, key) -> None:
-    """Logbook 355: a residence is told, stored at position i. One city at a time (logbook 77): the tellings of another
-    city stop being premises of the selection; the journal and the episodic memory keep them. `key(position)` is the
-    premise's key in the index."""
-    old, at = mem.lives.get(person, (city, []))
-    if old != city:
-        mem.replaced.update(at)
-        if mem.pindex is not None and not all([mem.pindex.forget(k) for k in dict.fromkeys(key(k) for k in at)]):
-            mem.pindex = None                                   # rebuilt from what holds at the next question
-        at = []
-    mem.lives[person] = (city, at + [i])
+def _move(mem, person: str, city: str, i, key, told: bool = True) -> None:
+    """Logbook 355-357: a residence is told (told=True) or denied, stored at position i (None: a former residence, kept
+    elsewhere). One city at a time (logbook 77) and the later telling wins: the tellings it replaces stop being premises
+    of the category questions; the journal and the episodic memory keep them. `key(position)` is the premise's key in the
+    index."""
+    old, at = mem.lives.get(person, (None, []))
+    if told:
+        gone = (at if old != city else []) + mem.denied.pop((person, city), [])
+        mem.lives[person] = (city, (at if old == city else []) + [i])
+    else:
+        gone = at if old == city else []
+        if gone:
+            del mem.lives[person]
+        if i is not None:
+            mem.denied.setdefault((person, city), []).append(i)
+    mem.replaced.update(gone)
+    if gone and mem.pindex is not None and not all([mem.pindex.forget(k) for k in dict.fromkeys(key(k) for k in gone)]):
+        mem.pindex = None                                       # rebuilt from what holds at the next question
+
+
+def _close(epi, episode, relation: str, person: str, city: str, content: str, **source) -> None:
+    """Logbook 357: a told denial of the current city closes it, as a new city does (EpisodicMemory._supersede): the told
+    events are superseded by the denial, recorded as the negation of a former value. Nothing when the city is not current."""
+    held = [e for e in epi.events.values() if (e.metadata or {}).get("relation") == relation and e.metadata.get("subject") == person
+            and e.metadata.get("value") == city and not e.metadata.get("derived") and not e.metadata.get("superseded_by")]
+    if held:
+        n = epi.add_event(episode, content, metadata={"derived": "told denial of the current value", "relation": relation,
+                                                      "subject": person, "value": city, "negated": True,
+                                                      "superseded_event": held[-1].event_id, **source})
+        for e in held:
+            e.metadata["superseded_by"] = n
 
 
 class Structured:
@@ -584,7 +604,8 @@ class Structured:
         self.episode = None
         self.pindex = None                                      # logbook 237: PremiseIndex, built on first use
         self.lives: dict = {}                                   # logbook 355: person -> (current city, its item indices)
-        self.replaced: set = set()                              # item indices of the residences a move replaced
+        self.replaced: set = set()                              # item indices of the residences no longer true
+        self.denied: dict = {}                                  # logbook 357: (person, city) -> item indices of its denials
 
     def new_session(self) -> None:
         if self.episode is not None:
@@ -604,8 +625,8 @@ class Structured:
         self.items.append(item)
         self.src.append(src)
         m = ATOM.match(item[1]) if item[0] == "fact" else None
-        if m and m.group(2) == "live" and not m.group(1):
-            _move(self, m.group(3), m.group(4), i, lambda k: k)
+        if m and m.group(2) == "live":
+            _move(self, m.group(3), m.group(4), i, lambda k: k, told=not m.group(1))
         if self.pindex is not None:
             self._index(i)
         if item[0] == "fact":
@@ -617,6 +638,8 @@ class Structured:
                 self.live_log.append((a, b))
                 self.epi.add_event(self.episode, item[1], metadata={"subject": a, "relation": "live", "value": b, "idx": i})
                 return
+            if rel == "live":
+                _close(self.epi, self.episode, "live", a, b, item[1], idx=i)      # logbook 357
             src, dst = a, b
         else:
             src, dst = item[1], item[2]
@@ -718,7 +741,8 @@ class Structured:
     def path_graph_idx(self, a: str, b: str) -> list:
         """The indices of the items path_graph returns, in the same order (logbook 130); shared retrieval (logbook 197),
         by reach when the option is on."""
-        return reach_idx(self.graph, a, self.REACH_DEPTH) if self.reach else path_idx(self.graph, a, b)
+        idx = reach_idx(self.graph, a, self.REACH_DEPTH) if self.reach else path_idx(self.graph, a, b)
+        return [i for i in idx if i not in self.replaced]       # logbook 357: a denial taken back is not a premise
 
     def path_semantic(self, a: str, b: str) -> list:
         parent, frontier = {a: None}, [a]
@@ -968,7 +992,8 @@ class Memory:
         self.statements: list = []                 # logbook 237: (line, literal or rule) of every stored statement
         self.pindex = None                         # logbook 237: PremiseIndex, built on first use
         self.lives: dict = {}                      # logbook 355: person -> (current city, its positions in statements)
-        self.replaced: set = set()                 # positions in statements of the residences a move replaced
+        self.replaced: set = set()                 # positions in statements of the residences no longer true
+        self.denied: dict = {}                     # logbook 357: (person, city) -> positions of its denials
         self.last_note = None                      # logbook 249 (S0): the engine's note of the last selected decision
         self.selection, self.budget = False, None  # logbook 237: set by LivingMemory.premise_selection (opt-in)
         self.last_selection = None                 # counters of the last selection (logbook 236 R3)
@@ -1023,6 +1048,8 @@ class Memory:
             elif len(a.args) == 1:
                 self._edge(a.args[0], a.pred, str(lit), src(sid))
             elif len(a.args) == 2:
+                if a.pred == "lives_in" and not lit.vars():      # logbook 357: a told denial closes the current city
+                    _close(self.epi, self.episode, "lives_in", a.args[0], a.args[1], str(lit), src=src(sid))
                 self._edge(a.args[0], a.args[1], str(lit), src(sid))
         for r in prog.rules:
             if r.knowledge:
@@ -1044,11 +1071,14 @@ class Memory:
                         self._edge(b, r.head.atom.pred, str(r))
 
     # ---- logbook 237: premise selection (opt-in, LivingMemory.premise_selection)
+    def _line(self, k: int) -> str:
+        return self.statements[k][0]
+
     def _statement(self, line: str, x) -> None:
         line = line if line.rstrip().endswith(".") else line + "."
         self.statements.append((line, x))
-        if hasattr(x, "atom") and not x.neg and x.atom.pred == "lives_in" and len(x.atom.args) == 2 and not x.vars():
-            _move(self, str(x.atom.args[0]), str(x.atom.args[1]), len(self.statements) - 1, lambda k: self.statements[k][0])
+        if hasattr(x, "atom") and x.atom.pred == "lives_in" and len(x.atom.args) == 2 and not x.vars():
+            _move(self, str(x.atom.args[0]), str(x.atom.args[1]), len(self.statements) - 1, self._line, told=not x.neg)
         if self.pindex is not None:
             self._index(line, x)
 
@@ -1122,9 +1152,15 @@ class Memory:
     def add_former(self, person: str, city: str, src=None) -> None:
         """Logbook 176: a told former residence. Not a superseded current value (nothing closes it), so it is stored
         directly as the negation it means, marked former, with its own source."""
-        self.epi.add_event(self.episode, f"not lives_in({person}, {city})",
-                           metadata={"derived": "told former residence", "former": True, "negated": True,
-                                     "relation": "lives_in", "subject": person, "value": city, "src": src})
+        n = self.epi.add_event(self.episode, f"not lives_in({person}, {city})",
+                               metadata={"derived": "told former residence", "former": True, "negated": True,
+                                         "relation": "lives_in", "subject": person, "value": city, "src": src})
+        for e in self.epi.events.values():                   # logbook 357: told as current before, left since
+            md = e.metadata or {}
+            if (md.get("relation"), md.get("subject"), md.get("value")) == ("lives_in", person, city) \
+                    and not md.get("derived") and not md.get("superseded_by"):
+                md["superseded_by"] = n
+        _move(self, person, city, None, self._line, told=False)
 
     def name_candidates(self, c: str, extra=()) -> list:
         """Logbook 176: the stored persons (and extra ones) whose full name has c as one of its words. Logbook 178-180:
@@ -1180,21 +1216,27 @@ class Memory:
                 rn[c] = cands[0]
         return rn
 
-    def explain(self, line: str) -> list:
+    def explain(self, line: str, history: bool = False) -> list:
         """Logbook 130: the sources that explain one statement given to the engine. A told statement: its latest
         source. The derived negation of a former residence: the superseded residence and the one that superseded it.
         The "one city at a time" negation (logbook 123): the current residence it comes from. [] if none is known.
+        A told denial of what was the current residence (logbook 357): itself; with history=True (the question is about
+        that residence) the residence it ended as well.
         Read from the stored structures and events, never through a retrieval (retrievals update activations)."""
         key = _line_key(line)
+        evs = list(self.epi.events.values())
+        m = re.fullmatch(r"notlives_in\((\w+),(\w+)\)", key)
+        now = [e for e in evs if m and (history or not self.denied.get(m.groups())) and (e.metadata or {}).get("derived")
+               and not e.metadata.get("superseded_by") and _line_key(e.content) == key]
+        if now:                                    # logbook 357: why it is so now, not an earlier denial since taken back
+            return explain_event(self.epi, now[-1], "src")
         if self.line_src.get(key):
             return [self.line_src[key][-1]]
-        evs = list(self.epi.events.values())
         told = [e for e in evs if not (e.metadata or {}).get("derived") and _line_key(e.content) == key
                 and (e.metadata or {}).get("src") is not None]
         if told:                                   # a told residence: its current event, else its latest
             cur = [e for e in told if not e.metadata.get("superseded_by")] or told
             return [cur[-1].metadata["src"]]
-        m = re.fullmatch(r"notlives_in\((\w+),(\w+)\)", key)
         if not m:
             return []
         s, c = m.groups()
@@ -1223,9 +1265,9 @@ class Memory:
                 cur, i = parent[cur]
                 out.insert(0, self.items[i])
             return out
-        if self.reach:
-            return self.reachable(a)
-        return [self.items[i] for i in path_idx(self.graph, a, b)]          # shared retrieval (logbook 197)
+        found = self.reachable(a) if self.reach else [self.items[i] for i in path_idx(self.graph, a, b)]   # logbook 197
+        dead = {_line_key(self._line(k)) for k in self.replaced} - {_line_key(self._line(k)) for ks in self.denied.values() for k in ks}
+        return [x for x in found if _line_key(x) not in dead] if dead else found     # logbook 357: a denial taken back
 
     REACH_DEPTH = 6
 
