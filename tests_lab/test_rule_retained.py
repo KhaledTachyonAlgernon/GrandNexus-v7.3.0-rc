@@ -1,10 +1,14 @@
 """Offline checks of tools/rule_retained.py with a scripted model (no call)."""
+import itertools
+import json
 from pathlib import Path
 import sys
 import unittest
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent / "tools"), str(HERE)]
+import rule_bridge as rb  # noqa: E402
+import rule_reader as rr  # noqa: E402
 import rule_retained as rt  # noqa: E402
 from test_rule_bridge import A, B, C, ITEM  # noqa: E402
 
@@ -69,6 +73,25 @@ class Retained(unittest.TestCase):
 
     def test_conflict_is_not_an_answer(self):
         self.assertEqual(rt.two_formulas(dict(yes_if="f1", no_if="f1"), {"f1": A})(dict(f1=True)), "unknown")
+
+
+class ArchivedFormulas(unittest.TestCase):
+    def test_nx_equals_the_table_on_every_partial_state(self):
+        """LOGBOOK 351: the held-out run used the table alone. No rule text or gold is needed here."""
+        path = HERE / "repro" / "rule_reader" / "retained_heldout_run.json"
+        draws = json.loads(path.read_text(encoding="utf-8"))["draws"]
+        facts, seen, states = {f"f{i}": "" for i in range(1, 60)}, set(), 0
+        for text in (raw.get("yes_if") for d in draws.values() for raw in d["F"].values()):
+            if text in seen:
+                continue
+            seen.add(text)
+            f = rb.definition(text, facts)
+            rules, free = rr.nx_rules(f), sorted(rr.atoms(f) - {"other"})
+            for values in itertools.product((None, True, False), repeat=len(free)):
+                known = {k: v for k, v in zip(free, values) if v is not None}
+                self.assertEqual(rr.nx_decide(rules, known)[0], rr.table(f, known), (text, known))
+                states += 1
+        self.assertEqual((len(seen), states), (73, 4885))
 
 
 if __name__ == "__main__":
