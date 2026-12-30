@@ -7,13 +7,16 @@ to 31 wrong assertions on identical prompts. Here every arm is drawn three times
 
     python -B tools/rule_retained.py run --set set.json --expect-sha SHA --out DIR
     python -B tools/rule_retained.py score --set set.json --run DIR/run.json
+    python -B tools/rule_retained.py verdict --set set.json --run DIR/run.json   (criteria of LOGBOOK 347)
 
 Arms, each drawn three times with the same model
   D   direct answer from the rule and the facts given
   P   the same, also shown the questions not answered yet (the information the formula has)
   F   one formula over the possible facts, then a truth table for every state
   T   one formula for yes and one for no, each only as far as the text supports it, decided by NX
-D3, P3, F3, T3: majority of the three draws, unknown without a majority
+  L   one draw of D with a stronger model (only in the confirmation run)
+  AND, OR   no reading at all: every possible fact must be yes, or any one of them
+Dmaj, Pmaj, Fmaj, Tmaj: majority of the three draws, unknown without a majority
 """
 from __future__ import annotations
 
@@ -45,7 +48,7 @@ Return only a JSON object {entry id: {"yes_if": "...", "no_if": "..."}}.
 """
 
 
-def run(items, call):
+def run(items, call, arms="DPFT", strong=None):
     by = {t["id"]: t for t in items}
     base = {i: dict(rule=t["rule"], question=t["question"]) for i, t in by.items()}
     asked = {i: rb.questions(t) for i, t in by.items()}
@@ -57,10 +60,18 @@ def run(items, call):
     entries = [(i, dict(base[i], facts=asked[i])) for i in by]
     out = {}
     for n in DRAWS:
-        said = {"D": rr.ask_direct(call, f"d{n}_", plain),
-                "P": ask(call, f"p{n}_", INFORMED, informed)}
-        out[str(n)] = dict({a: [[*k, v] for k, v in sorted(r.items())] for a, r in said.items()},
-                           F=call(f"f{n}", rb.DIRECT_FORMULA, entries, 4), T=call(f"t{n}", TWO_SIDED, entries, 4))
+        said = {}
+        if "D" in arms:
+            said["D"] = rr.ask_direct(call, f"d{n}_", plain)
+        if "P" in arms:
+            said["P"] = ask(call, f"p{n}_", INFORMED, informed)
+        if n == 1 and strong:
+            said["L"] = rr.ask_direct(strong, "l1_", plain)
+        row = {a: [[*k, v] for k, v in sorted(r.items())] for a, r in said.items()}
+        for a, header in (("F", rb.DIRECT_FORMULA), ("T", TWO_SIDED)):
+            if a in arms:
+                row[a] = call(f"{a.lower()}{n}", header, entries, 4)
+        out[str(n)] = row
     return dict(draws=out)
 
 
@@ -97,23 +108,23 @@ def two_formulas(raw, facts):
 
 def answers(items, result):
     rows = []
-    said = {(n, a): {(i, s): v for i, s, v in d[a]} for n, d in result["draws"].items() for a in "DP"}
+    said = {(n, a): {(i, s): v for i, s, v in d[a]} for n, d in result["draws"].items() for a in "DPL" if a in d}
     for t in items:
         i, asked = t["id"], rb.questions(t)
         ids = {q: f for f, q in asked.items()}
         ready = {(n, a): make(d[a].get(i), asked) for n, d in result["draws"].items()
-                 for a, make in (("F", one_formula), ("T", two_formulas))}
+                 for a, make in (("F", one_formula), ("T", two_formulas)) if a in d}
         for s, state in enumerate(t["states"]):
             known = {ids[q]: rr.VALUES[a] for q, a in state["facts"]}
             row = dict(tree=i, state=s, gold=state["gold"], known=known)
-            for n in result["draws"]:
-                for a in "DP":
-                    row[a + n] = said[n, a][i, s]
-                for a in "FT":
-                    row[a + n] = ready[n, a](known)
+            row.update({a + n: v[i, s] for (n, a), v in said.items()})
+            row.update({a + n: f(known) for (n, a), f in ready.items()})
+            for name, text in (("AND", " & ".join(asked)), ("OR", " | ".join(asked))):
+                row[name] = one_formula(dict(yes_if=text), asked)(known)
             for a in ARMS:
-                votes = [row[a + n] for n in result["draws"]]
-                row[a + "maj"] = max(set(votes), key=votes.count) if len(set(votes)) < 3 else "unknown"
+                votes = [row[a + n] for n in result["draws"] if a + n in row]
+                if votes:
+                    row[a + "maj"] = max(set(votes), key=votes.count) if len(set(votes)) < 3 else "unknown"
             rows.append(row)
     return rows
 
@@ -156,24 +167,72 @@ def score(rows, draws=("1", "2", "3")):
         return dict(right=sum(r[arm] == r["gold"] for r in rows), decided_right=said - wrong, wrong=wrong,
                     wrong_when_unknown=sum(is_wrong(r, arm) and r["gold"] == "unknown" for r in rows),
                     wrong_rate=round(wrong / max(1, said), 4), withdrawn=withdrawn(rows, arm))
-    arms = {a + n: line(a + n) for a in ARMS for n in (*draws, "maj")}
-    moved = {a: sum(len({r[a + n] for n in draws}) > 1 for r in rows) for a in ARMS}
+    present = [a for a in ARMS if a + "1" in rows[0]]
+    arms = {a + n: line(a + n) for a in present for n in (*draws, "maj")}
+    arms.update({a: line(a) for a in ("L1", "AND", "OR") if a in rows[0]})
+    moved = {a: sum(len({r[a + n] for n in draws}) > 1 for r in rows) for a in present}
     all_of = {a: [a + n for n in draws] for a in ARMS}
     tests = {f"{x}_vs_{y}": tree_test(rows, all_of[x], all_of[y]) for x, y in
-             (("F", "D"), ("F", "P"), ("P", "D"), ("T", "F"), ("T", "P"))}
+             (("F", "D"), ("F", "P"), ("P", "D"), ("T", "F"), ("T", "P")) if {x, y} <= set(present)}
     tests.update({f"{x}maj_vs_{y}maj": tree_test(rows, [x + "maj"], [y + "maj"]) for x, y in
-                  (("F", "D"), ("F", "P"), ("T", "F"), ("T", "P"))})
+                  (("F", "D"), ("F", "P"), ("T", "F"), ("T", "P")) if {x, y} <= set(present)})
     return dict(states=len(rows), trees=len({r["tree"] for r in rows}),
                 decidable=sum(r["gold"] != "unknown" for r in rows), arms=arms, states_that_moved=moved, paired=tests)
 
 
+MARGIN = .03
+
+
+def margin(rows, one, two, f, samples=10000, seed=347):
+    """Difference per state, 95 % bootstrap interval over rules."""
+    import random
+    per = {}
+    for r in rows:
+        d = per.setdefault(r["tree"], [0, 0])
+        d[0] += sum(f(r, a) for a in one) / len(one) - sum(f(r, a) for a in two) / len(two)
+        d[1] += 1
+    trees, rng, draws = list(per.values()), random.Random(seed), []
+    for _ in range(samples):
+        pick = rng.choices(trees, k=len(trees))
+        draws.append(sum(d for d, _ in pick) / sum(n for _, n in pick))
+    draws.sort()
+    return [round(v, 4) for v in (sum(d for d, _ in trees) / sum(n for _, n in trees),
+                                  draws[int(.025 * samples)], draws[int(.975 * samples) - 1])]
+
+
+def verdict(items, result):
+    """Criteria of LOGBOOK 347, written before the held-out run."""
+    rows, d = answers(items, result), {a: [a + n for n in result["draws"]] for a in "DPF"}
+    def right(r, a):
+        return r[a] == r["gold"]
+    formulas = [(r.get(t["id"]), rb.questions(t)) for x in result["draws"].values() for r in [x["F"]] for t in items]
+    read = sum(isinstance(v, dict) and rb.definition(v.get("yes_if"), q) != ("atom", "other") for v, q in formulas)
+    tokens = {a: sum(c["tokens_out"] or 0 for c in result["calls"] if c["stage"][0] == a.lower()) for a in "DPF"}
+    wrong_p, right_p = margin(rows, d["F"], d["P"], is_wrong), margin(rows, d["F"], d["P"], right)
+    fewer = tree_test(rows, d["F"], d["D"])["fewer_wrong"]
+    naive = max(("AND", "OR"), key=lambda a: sum(right(r, a) for r in rows))
+    beats = tree_test(rows, d["F"], [naive] * len(d["F"]))["more_right"]
+    checks = dict(
+        A_fewer_wrong_than_direct=fewer["plus"] > fewer["minus"] and fewer["p"] < .05,
+        B_not_worse_than_informed=wrong_p[2] <= MARGIN and right_p[1] >= -MARGIN,
+        C_half_the_output=tokens["F"] <= .5 * tokens["P"],
+        D_more_right_than_no_reading=beats["plus"] > beats["minus"] and beats["p"] < .05,
+        E_formulas_read=read >= .95 * len(formulas))
+    return dict(PASS=all(checks.values()), checks=checks, F_vs_D=fewer, F_minus_P_wrong=wrong_p,
+                F_minus_P_right=right_p, naive=naive, F_vs_naive=beats, tokens_out=tokens,
+                formulas=[read, len(formulas)],
+                always_unknown_right=sum(r["gold"] == "unknown" for r in rows))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("command", choices=("run", "score"))
+    p.add_argument("command", choices=("run", "score", "verdict"))
     p.add_argument("--set", required=True)
     p.add_argument("--expect-sha")
     p.add_argument("--out")
     p.add_argument("--run")
+    p.add_argument("--arms", default="DPFT")
+    p.add_argument("--strong", help="also draw D once with this model")
     args = p.parse_args()
     items = json.loads(Path(args.set).read_text(encoding="utf-8"))
     if args.command == "run":
@@ -183,24 +242,29 @@ def main():
         out.mkdir(parents=True, exist_ok=True)
         try:
             call = rr.Cli(out)
-            result = run(items, call)
+            strong = rr.Cli(out, model=args.strong) if args.strong else None
+            result = run(items, call, args.arms, strong)
         except rr.Stop as exc:
             sys.exit("STOP " + str(exc))
         code = "".join(hashlib.sha256(Path(f).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
                        for f in (__file__, rb.__file__, rr.__file__))
-        result.update(set_sha=rr.digest(items), code_sha=code, model=rr.MODEL, calls=call.log)
+        result.update(set_sha=rr.digest(items), code_sha=code, model=rr.MODEL, strong=args.strong,
+                      calls=call.log + (strong.log if strong else []))
         args.run = str(out / "run.json")
         Path(args.run).write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     result = json.loads(Path(args.run).read_text(encoding="utf-8"))
     if result["set_sha"] != rr.digest(items):
         p.error("this run used another set")
+    if args.command == "verdict":
+        print(json.dumps(verdict(items, result), indent=1))
+        return
     rows = answers(items, result)
     sound = {t["id"] for t in items if not rb.degenerate(t)}
     calls = result["calls"]
     print(json.dumps({"set": result["set_sha"], "code": result["code_sha"], "all": score(rows),
                       "coherent_gold": score([r for r in rows if r["tree"] in sound]),
-                      "calls": {a: sum(c["stage"][0] == a for c in calls) for a in "dpft"},
-                      "tokens_out": {a: sum(c["tokens_out"] or 0 for c in calls if c["stage"][0] == a) for a in "dpft"},
+                      "calls": {a: sum(c["stage"][0] == a for c in calls) for a in "dpftl"},
+                      "tokens_out": {a: sum(c["tokens_out"] or 0 for c in calls if c["stage"][0] == a) for a in "dpftl"},
                       "unparsed_calls": sum(not c["parsed"] for c in calls)}))
 
 

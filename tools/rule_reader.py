@@ -86,8 +86,10 @@ def trees(records):
 
 
 def freeze(data, count, seed, skip=()):
-    pool = [t for t in trees(json.loads(Path(data).read_text(encoding="utf-8")))
-            if t["id"] not in set(skip)]
+    """skip: items of earlier sets. Their trees and any tree with the same rule text are left out."""
+    ids, texts = {t["source"] for t in skip}, {squash(t["rule"]) for t in skip}
+    records = [r for path in data for r in json.loads(Path(path).read_text(encoding="utf-8"))]
+    pool = [t for t in trees(records) if t["id"] not in ids and squash(t["rule"]) not in texts]
     random.Random(seed).shuffle(pool)
     chosen = pool[:count] if count else pool
     return [dict(t, id=f"T{i:03d}", source=t["id"]) for i, t in enumerate(chosen, 1)]
@@ -523,7 +525,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="command", required=True)
     f = sub.add_parser("freeze")
-    f.add_argument("--data", required=True)
+    f.add_argument("--data", nargs="+", required=True)
     f.add_argument("--trees", type=int, default=0, help="0 = all usable trees")
     f.add_argument("--seed", type=int, default=1)
     f.add_argument("--exclude", nargs="*", default=[], help="frozen sets whose trees are left out")
@@ -537,7 +539,7 @@ def main():
     s.add_argument("--run", required=True)
     args = p.parse_args()
     if args.command == "freeze":
-        skip = [t["source"] for e in args.exclude for t in json.loads(Path(e).read_text(encoding="utf-8"))]
+        skip = [t for e in args.exclude for t in json.loads(Path(e).read_text(encoding="utf-8"))]
         items = freeze(args.data, args.trees, args.seed, skip)
         with open(args.out, "x", encoding="utf-8", newline="\n") as fh:
             fh.write(dump(items) + "\n")

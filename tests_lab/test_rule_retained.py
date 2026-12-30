@@ -49,6 +49,19 @@ class Retained(unittest.TestCase):
             r["X"] = "yes" if len(r["known"]) == 1 else "unknown"
         self.assertEqual(rt.withdrawn(rows, "X")[0], 0)   # nothing extends that state by one fact
 
+    def test_confirmation_arms_and_criteria(self):
+        items = [dict(ITEM, id=f"T{i}") for i in range(12)]
+        result = rt.run(items, Fake(), "DPF", Fake())
+        result["calls"] = [dict(stage=s, tokens_out=n) for s, n in (("d1_8", 100), ("p1_8", 100), ("f1", 40))]
+        rows = rt.answers(items, result)
+        self.assertNotIn("T1", rows[0])
+        self.assertIn("L1", rt.score(rows)["arms"])
+        v = rt.verdict(items, result)
+        self.assertEqual((v["naive"], v["formulas"]), ("AND", [36, 36]))
+        # Here the rule is a plain conjunction: a reading cannot beat the blind one, so the verdict fails.
+        self.assertFalse(v["PASS"])
+        self.assertEqual([k for k, ok in v["checks"].items() if not ok], ["D_more_right_than_no_reading"])
+
     def test_invalid_replies_stay_open(self):
         for raw in (None, {}, dict(yes_if="f9", no_if="f1 &"), dict(yes_if=None, no_if=None)):
             self.assertEqual(rt.one_formula(raw, {"f1": A})(dict(f1=True)), "unknown")
