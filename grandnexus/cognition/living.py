@@ -205,7 +205,7 @@ class LivingMemory:
         """(journal position, session, text, [statement lines]) of every told program not retracted."""
         from grandnexus.nexus_logic import parse
         part = self.retracted_statements()
-        done = {j for j in self.retracted() if j not in part}
+        done = self._retracted_whole()
         ses, out = -1, []
         for j, e in enumerate(self.journal):
             if e[0] == "session":
@@ -824,14 +824,19 @@ class LivingMemory:
                     out.setdefault(j, []).extend(e[3])
         return out
 
+    def _retracted_whole(self) -> set:
+        """Logbook 352: journal positions of the told texts retracted whole (not only some of their statements)."""
+        return {j for e in self.journal if e[0] == "retract" and len(e) < 4 for j in e[2]}
+
     def retract(self, text: str) -> int:
-        """Declare a told text wrong (grammar reader): every telling of it not yet retracted stops counting, as if it
-        had never been told, while the journal keeps it and records the retraction; the memory is rebuilt from the
-        journal (no call). Returns the number of tellings retracted (0: nothing told matches)."""
-        if self.reader != "grammar":
-            raise ValueError("retract: grammar reader only (sandbox, logbook 149)")
-        done = self.retracted()
-        idx = [j for j, e in enumerate(self.journal) if e[0] == "tell" and j not in done and self._norm(e[1]) == self._norm(text)]
+        """Declare a told text wrong (both readers; the translator's since logbook 352): every telling of it not yet
+        retracted stops counting, as if it had never been told, while the journal keeps it and records the retraction;
+        the memory is rebuilt from the journal (no call). Returns the number of tellings retracted (0: nothing told
+        matches)."""
+        self._refuse_if_incomplete("retract")
+        done = self._retracted_whole()                        # a text corrected in part (logbook 154) can still go whole
+        kind = "tell" if self.reader == "grammar" else "program"
+        idx = [j for j, e in enumerate(self.journal) if e[0] == kind and j not in done and self._norm(e[1]) == self._norm(text)]
         if not idx:
             return 0
         self._replay(self.journal + [["retract", text, idx]])
