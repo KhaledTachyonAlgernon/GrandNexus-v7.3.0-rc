@@ -48,7 +48,7 @@ Return only a JSON object {entry id: {"yes_if": "...", "no_if": "..."}}.
 """
 
 
-def run(items, call, arms="DPFT", strong=None):
+def run(items, call, arms="DPFT", strong=None, size=8, draws=DRAWS):
     by = {t["id"]: t for t in items}
     base = {i: dict(rule=t["rule"], question=t["question"]) for i, t in by.items()}
     asked = {i: rb.questions(t) for i, t in by.items()}
@@ -59,12 +59,12 @@ def run(items, call, arms="DPFT", strong=None):
                 for k, f in states]
     entries = [(i, dict(base[i], facts=asked[i])) for i in by]
     out = {}
-    for n in DRAWS:
+    for n in draws:
         said = {}
         if "D" in arms:
-            said["D"] = rr.ask_direct(call, f"d{n}_", plain)
+            said["D"] = rr.ask_direct(call, f"d{n}_", plain, size)
         if "P" in arms:
-            said["P"] = ask(call, f"p{n}_", INFORMED, informed)
+            said["P"] = ask(call, f"p{n}_", INFORMED, informed, size)
         if n == 1 and strong:
             said["L"] = rr.ask_direct(strong, "l1_", plain)
         row = {a: [[*k, v] for k, v in sorted(r.items())] for a, r in said.items()}
@@ -161,6 +161,7 @@ def tree_test(rows, ones, twos):
 
 
 def score(rows, draws=("1", "2", "3")):
+    draws = [n for n in draws if any(a + n in rows[0] for a in ARMS)]
     def line(arm):
         said = sum(r[arm] != "unknown" for r in rows)
         wrong = sum(is_wrong(r, arm) for r in rows)
@@ -232,6 +233,8 @@ def main():
     p.add_argument("--out")
     p.add_argument("--run")
     p.add_argument("--arms", default="DPFT")
+    p.add_argument("--size", type=int, default=8, help="direct questions per call, never two of one rule")
+    p.add_argument("--draws", type=int, default=3)
     p.add_argument("--strong", help="also draw D once with this model")
     args = p.parse_args()
     items = json.loads(Path(args.set).read_text(encoding="utf-8"))
@@ -243,12 +246,12 @@ def main():
         try:
             call = rr.Cli(out)
             strong = rr.Cli(out, model=args.strong) if args.strong else None
-            result = run(items, call, args.arms, strong)
+            result = run(items, call, args.arms, strong, args.size, DRAWS[:args.draws])
         except rr.Stop as exc:
             sys.exit("STOP " + str(exc))
         code = "".join(hashlib.sha256(Path(f).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
                        for f in (__file__, rb.__file__, rr.__file__))
-        result.update(set_sha=rr.digest(items), code_sha=code, model=rr.MODEL, strong=args.strong,
+        result.update(set_sha=rr.digest(items), code_sha=code, model=rr.MODEL, strong=args.strong, size=args.size,
                       calls=call.log + (strong.log if strong else []))
         args.run = str(out / "run.json")
         Path(args.run).write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
@@ -265,6 +268,7 @@ def main():
                       "coherent_gold": score([r for r in rows if r["tree"] in sound]),
                       "calls": {a: sum(c["stage"][0] == a for c in calls) for a in "dpftl"},
                       "tokens_out": {a: sum(c["tokens_out"] or 0 for c in calls if c["stage"][0] == a) for a in "dpftl"},
+                      "questions_per_call": result.get("size", 8),
                       "unparsed_calls": sum(not c["parsed"] for c in calls)}))
 
 
