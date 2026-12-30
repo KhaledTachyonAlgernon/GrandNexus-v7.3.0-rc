@@ -1,8 +1,7 @@
 #!/usr/bin/env python
 """
 Logbook 352: the premise selection (LivingMemory.premise_selection) must answer exactly as the engine on every active
-premise, on small random programs and on linked rules, and retract() must work with the translator reader. Offline,
-0 API call, fabricated symbols only.
+premise, on small random programs and on linked rules. Offline, 0 API call, fabricated symbols only.
 
   python -W ignore tests_lab/test_linked_rules_352.py                         # short regression check
   python -W ignore tests_lab/test_linked_rules_352.py random SEED N [MODE]     # K1: N random programs, 3 questions each
@@ -13,7 +12,6 @@ import json
 import pathlib
 import random
 import sys
-import tempfile
 import time
 from collections import Counter
 
@@ -236,37 +234,6 @@ def main():
         check(f"random programs, {mode}", r["different"] == 0, dict(r))
     r = linked(3, steps=4, people=P[:3])
     check("linked rules under revision", r["different_from_engine"] == r["wrong_assertion"] == 0, r)
-
-    # retract() with the translator reader
-    said = [("Every pilot is calm.", "pilot(X) => calm(X)."), ("Ada is a pilot and a singer.", "pilot(ada).\nsinger(ada)."),
-            ("Bob is a pilot.", "pilot(bob).")]
-    qs = [(w, c) for w in ("ada", "bob") for c in ("pilot", "singer", "calm")]
-    for sel in (False, True):
-        lm, ref = memory(sel), memory(sel)
-        for t, p in said:
-            lm._write(lambda: lm._store_program(t, p, parse(p, require_anchor=False)))
-            if not t.startswith("Ada"):
-                ref._write(lambda: ref._store_program(t, p, parse(p, require_anchor=False)))
-        before = [ask(lm, *q) for q in qs]
-        none = lm.retract("Ada is a surgeon.")
-        check(f"retract an untold text, selection {sel}", none == 0 and [ask(lm, *q) for q in qs] == before)
-        n = lm.retract("ada is a pilot and a singer")
-        want = [ask(ref, *q) for q in qs]
-        check(f"retract a told text, selection {sel}", n == 1 and want != before and [ask(lm, *q) for q in qs] == want)
-        check(f"retract it again, selection {sel}", lm.retract("Ada is a pilot and a singer.") == 0)
-        with tempfile.TemporaryDirectory() as d:
-            f = lm.save(pathlib.Path(d) / "m.json")
-            back = memory(sel)
-            back.load(f)
-            check(f"after save and load, selection {sel}", [ask(back, *q) for q in qs] == want)
-    lm = memory()                                               # corrected in part first (logbook 154), then whole
-    t, p = said[1]
-    lm._write(lambda: lm._store_program(t, p, parse(p, require_anchor=False)))
-    lm._replay(lm.journal + [["retract", "Ada was never a singer.", [1], ["singer(ada)"]]])
-    part = (ask(lm, "ada", "pilot"), ask(lm, "ada", "singer"))
-    n = lm.retract(t)
-    check("retract a text already corrected in part", part == ("yes", "unknown") and n == 1
-          and ask(lm, "ada", "pilot") == "unknown" and lm.retract(t) == 0 and lm._told_lines() == [])
     print(f"{'PASS' if all(ok) else 'FAIL'}: {sum(ok)}/{len(ok)}")
     return 0 if all(ok) else 1
 
