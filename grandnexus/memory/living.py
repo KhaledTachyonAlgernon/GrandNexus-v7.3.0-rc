@@ -244,6 +244,19 @@ class PremiseIndex:
             self.rules[l].append(key)
         self._consistency(key)
 
+    def forget(self, key) -> bool:
+        """Logbook 355: a fact that no longer holds (a replaced residence) leaves the index. Removing a premise from a
+        verified consistent set keeps it consistent; with a witness or an incomplete check the registry says nothing
+        about what is left: False, the caller rebuilds the index. `synced` still counts the fact as seen."""
+        if self.witness or self.undetermined:
+            return False
+        kind, lits = self.lits.get(key, (None, None))
+        if kind == "fact":
+            self.facts[lits[0]] = [k for k in self.facts[lits[0]] if k != key]
+            self.order.remove(key)
+            del self.lits[key]
+        return True
+
     def add_other(self, key, preds) -> None:
         """A rule outside the fragment: its predicates make a selection fall back to every premise."""
         self._new(key, ("other", []))
@@ -533,6 +546,19 @@ class PremiseIndex:
                                              + sum(1 for k in keys if k in self.lits and self.lits[k][0] == "other")}
 
 
+def _move(mem, person: str, city: str, i: int, key) -> None:
+    """Logbook 355: a residence is told, stored at position i. One city at a time (logbook 77): the tellings of another
+    city stop being premises of the selection; the journal and the episodic memory keep them. `key(position)` is the
+    premise's key in the index."""
+    old, at = mem.lives.get(person, (city, []))
+    if old != city:
+        mem.replaced.update(at)
+        if mem.pindex is not None and not all([mem.pindex.forget(k) for k in dict.fromkeys(key(k) for k in at)]):
+            mem.pindex = None                                   # rebuilt from what holds at the next question
+        at = []
+    mem.lives[person] = (city, at + [i])
+
+
 class Structured:
     """The three structured pipelines, fed with the same extracted items."""
 
@@ -557,6 +583,8 @@ class Structured:
         self.epi = EpisodicMemory(EpisodicMemoryConfig(single_valued_relations={"live": "not live({subject},{value})"}))
         self.episode = None
         self.pindex = None                                      # logbook 237: PremiseIndex, built on first use
+        self.lives: dict = {}                                   # logbook 355: person -> (current city, its item indices)
+        self.replaced: set = set()                              # item indices of the residences a move replaced
 
     def new_session(self) -> None:
         if self.episode is not None:
@@ -575,6 +603,9 @@ class Structured:
         i = len(self.items)
         self.items.append(item)
         self.src.append(src)
+        m = ATOM.match(item[1]) if item[0] == "fact" else None
+        if m and m.group(2) == "live" and not m.group(1):
+            _move(self, m.group(3), m.group(4), i, lambda k: k)
         if self.pindex is not None:
             self._index(i)
         if item[0] == "fact":
@@ -600,18 +631,19 @@ class Structured:
     def _index(self, i: int, idx=None) -> None:
         it = self.items[i]
         idx = self.pindex if idx is None else idx
+        # logbook 355: every statement of this reader is about one subject, so a fact or a conclusion that is not a
+        # category is the unary predicate "relation:object" of its subject ("can:swim", "live:in_riga", "sleep:")
         if it[0] == "fact":
-            m = ATOM.match(it[1])
+            m = re.match(r"^(not )?(\w+)\((\w+)(?:,(\w+))?\)$", it[1])
             if m:
                 neg, rel, a, b = m.groups()
-                if rel == "is":
-                    self._merge_risk(idx, (b,))                 # logbook 259 (E2): the category is an engine constant
-                    idx.add_fact(i, (not neg, b, (a,)))
-                else:
-                    idx.add_fact(i, (not neg, rel, (a, b)))
+                self._merge_risk(idx, (b,))                     # logbook 259 (E2): the category is an engine constant
+                idx.add_fact(i, (not neg, b if rel == "is" else f"{rel}:{b or ''}", (a,)))
         elif it[0] == "univ":
             self._merge_risk(idx, (it[1], it[2]))               # logbook 259 (E2): both categories are constants
-            idx.add_rule(i, [(False, it[1]), (not it[3].negated, it[2])])
+            c = it[3]
+            head = it[2] if c.kind == "is" else f"{c.verb if c.kind == 'verb' else c.kind}:{it[2]}"
+            idx.add_rule(i, [(False, it[1]), (not c.negated, head)])
         idx.synced += 1                     # logbook 249 (S0g); 259 (E3): counted only once indexed and checked
 
     @staticmethod
@@ -629,7 +661,8 @@ class Structured:
     def _check_state(self, keys: list, lit: tuple) -> str:
         """Logbook 249 (S0): contradictory / consistent / undetermined (the engine hit its fact limit)."""
         pos, pred, args = lit
-        goal = f"is({args[0]},{pred})" if len(args) == 1 else f"{pred}({args[0]},{args[1]})"
+        # a contradiction is reported whatever the goal: "zz_probe" only names the individual (logbook 355)
+        goal = f"is({args[0]},{'zz_probe' if ':' in pred else pred})"
         ans, note = verdict_note([self.items[k] for k in keys], goal)
         return check_state(ans, note)
 
@@ -642,17 +675,24 @@ class Structured:
             if grouped:
                 idx.begin_rebuild()
             for i in range(len(self.items)):
-                self._index(i, idx)
+                if i in self.replaced:
+                    idx.synced += 1                             # logbook 355: seen, no longer a premise
+                else:
+                    self._index(i, idx)
             if grouped:
                 idx.final_check()
             self.pindex = idx
         return self.pindex
 
+    def premises(self) -> list:
+        """Logbook 355: the item indices that still hold (every item but the residences a move replaced)."""
+        return [i for i in range(len(self.items)) if i not in self.replaced]
+
     def select_idx(self, a: str, b: str, budget=None) -> tuple:
         """(item indices to give the engine, counters) for the question is(a,b)."""
         keys, _route, stats = self.premise_index().select(a, b, budget, stored=len(self.items),     # logbook 257 (F1),
-                                                          everything=lambda: range(len(self.items)),  # 259 (E1: lazy,
-                                                          consts=(a, b))                              # E2: category)
+                                                          everything=self.premises,       # 259 (E1: lazy,
+                                                          consts=(a, b))                  # E2: category)
         return sorted(keys), stats
 
     # ---- "is" questions: items on a path from the person to the asked concept
@@ -927,6 +967,8 @@ class Memory:
         self.line_src: dict = defaultdict(list)    # logbook 130: normalised statement -> its sources, in telling order
         self.statements: list = []                 # logbook 237: (line, literal or rule) of every stored statement
         self.pindex = None                         # logbook 237: PremiseIndex, built on first use
+        self.lives: dict = {}                      # logbook 355: person -> (current city, its positions in statements)
+        self.replaced: set = set()                 # positions in statements of the residences a move replaced
         self.last_note = None                      # logbook 249 (S0): the engine's note of the last selected decision
         self.selection, self.budget = False, None  # logbook 237: set by LivingMemory.premise_selection (opt-in)
         self.last_selection = None                 # counters of the last selection (logbook 236 R3)
@@ -1005,6 +1047,8 @@ class Memory:
     def _statement(self, line: str, x) -> None:
         line = line if line.rstrip().endswith(".") else line + "."
         self.statements.append((line, x))
+        if hasattr(x, "atom") and not x.neg and x.atom.pred == "lives_in" and len(x.atom.args) == 2 and not x.vars():
+            _move(self, str(x.atom.args[0]), str(x.atom.args[1]), len(self.statements) - 1, lambda k: self.statements[k][0])
         if self.pindex is not None:
             self._index(line, x)
 
@@ -1048,12 +1092,19 @@ class Memory:
             idx = PremiseIndex(self._check_state, fresh=True)
             if grouped:
                 idx.begin_rebuild()
-            for line, x in self.statements:
-                self._index(line, x, idx)
+            for k, (line, x) in enumerate(self.statements):
+                if k in self.replaced:
+                    idx.synced += 1                # logbook 355: seen, no longer a premise
+                else:
+                    self._index(line, x, idx)
             if grouped:
                 idx.final_check()
             self.pindex = idx
         return self.pindex
+
+    def premises(self) -> list:
+        """Logbook 355: the stored lines that still hold (every statement but the residences a move replaced)."""
+        return [l for k, (l, _x) in enumerate(self.statements) if k not in self.replaced]
 
     def _select_lines(self, goal: str):
         """The lines to give the engine for a ground unary goal (pred(person) or not pred(person)) when the option is
@@ -1064,7 +1115,7 @@ class Memory:
             return None
         keys, _route, stats = self.premise_index().select(m.group(3), m.group(2), self.budget,
                                                          stored=len(self.statements),      # logbook 257 (F1); 259
-                                                         everything=lambda: dict.fromkeys(l for l, _x in self.statements))
+                                                         everything=lambda: dict.fromkeys(self.premises()))
         self.last_selection = stats
         return list(keys)
 
