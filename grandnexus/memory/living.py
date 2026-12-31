@@ -546,24 +546,43 @@ class PremiseIndex:
                                              + sum(1 for k in keys if k in self.lits and self.lits[k][0] == "other")}
 
 
-def _move(mem, person: str, city: str, i, key, told: bool = True) -> None:
+def _move(mem, person: str, city: str, i, key, told: bool = True, conflict=None) -> None:
     """Logbook 355-357: a residence is told (told=True) or denied, stored at position i (None: a former residence, kept
     elsewhere). One city at a time (logbook 77) and the later telling wins: the tellings it replaces stop being premises
-    of the category questions; the journal and the episodic memory keep them. `key(position)` is the premise's key in the
-    index."""
+    of the questions about the present; the journal and the episodic memory keep them. `key(position)` is the premise's
+    key in the index. conflict (logbook 360): the text that starts at this position both tells and denies this city; it
+    has no order of its own (program lines), so neither replaces the other."""
     old, at = mem.lives.get(person, (None, []))
     if told:
-        gone = (at if old != city else []) + mem.denied.pop((person, city), [])
+        denials = mem.denied.pop((person, city), [])
+        kept = [k for k in denials if conflict is not None and k >= conflict]
+        if kept:
+            mem.denied[person, city] = kept
+        gone = (at if old != city else []) + [k for k in denials if k not in kept] + mem.formers.pop((person, city), [])
         mem.lives[person] = (city, (at if old == city else []) + [i])
     else:
-        gone = at if old == city else []
-        if gone:
+        gone = [k for k in at if conflict is None or k < conflict] if old == city else []
+        if gone and conflict is None:
             del mem.lives[person]
+        elif gone:
+            mem.lives[person] = (city, [k for k in at if k not in gone])
         if i is not None:
             mem.denied.setdefault((person, city), []).append(i)
+    _retire(mem, gone, key)
+
+
+def _retire(mem, gone: list, key) -> None:
+    """The statements at these positions no longer hold: they leave the premises and the index."""
     mem.replaced.update(gone)
-    if gone and mem.pindex is not None and not all([mem.pindex.forget(k) for k in dict.fromkeys(key(k) for k in gone)]):
+    if not gone or mem.pindex is None:
+        return
+    held = {key(k) for _c, at in mem.lives.values() for k in at} | {key(k) for d in (mem.denied, mem.formers) for at in d.values() for k in at}
+    keys = dict.fromkeys(key(k) for k in gone)                  # the same line can still hold from another telling
+    if held & set(keys) or not all([mem.pindex.forget(k) for k in keys]):
         mem.pindex = None                                       # rebuilt from what holds at the next question
+
+
+TOLD_DENIAL = "told denial of the current value"
 
 
 def _close(epi, episode, relation: str, person: str, city: str, content: str, **source) -> None:
@@ -572,7 +591,7 @@ def _close(epi, episode, relation: str, person: str, city: str, content: str, **
     held = [e for e in epi.events.values() if (e.metadata or {}).get("relation") == relation and e.metadata.get("subject") == person
             and e.metadata.get("value") == city and not e.metadata.get("derived") and not e.metadata.get("superseded_by")]
     if held:
-        n = epi.add_event(episode, content, metadata={"derived": "told denial of the current value", "relation": relation,
+        n = epi.add_event(episode, content, metadata={"derived": TOLD_DENIAL, "relation": relation,
                                                       "subject": person, "value": city, "negated": True,
                                                       "superseded_event": held[-1].event_id, **source})
         for e in held:
@@ -606,6 +625,7 @@ class Structured:
         self.lives: dict = {}                                   # logbook 355: person -> (current city, its item indices)
         self.replaced: set = set()                              # item indices of the residences no longer true
         self.denied: dict = {}                                  # logbook 357: (person, city) -> item indices of its denials
+        self.formers: dict = {}                                 # told former residences: translator reader only
 
     def new_session(self) -> None:
         if self.episode is not None:
@@ -774,6 +794,21 @@ class Structured:
     def live_events(self, goal: str) -> list:
         """The events live_episodic reads (one retrieval: it updates activations, so call it once per question)."""
         return self.epi.retrieve_events(text=goal, max_results=4)
+
+    def residence_items(self, a: str, b: str, events: list) -> tuple:
+        """Logbook 360: (items, their explanations) for "does a live in b": the residence events, and the active statements
+        that lead from the person to the city (told denials, rules, the facts they need). A rule about another city than
+        the told current one meets "one city at a time" (logbook 77)."""
+        out, idx = {}, [i for i in path_idx(self.graph, a, b) if i not in self.replaced]
+        for i in idx:
+            out[self.items[i] if self.items[i][0] == "fact" else i] = (self.items[i], [i])
+        for e in events:
+            out.setdefault(("fact", e.content), (("fact", e.content), self.event_items(e)))
+        now = self.lives.get(a)
+        if (now and now[0] != b and any(self.items[i][0] == "univ" for i in idx)
+                and verdict([self.items[i] for i in idx], f"live({a},{b})") == "yes"):
+            out.setdefault(("fact", f"not live({a},{b})"), (("fact", f"not live({a},{b})"), now[1][-1:]))
+        return [x for x, _e in out.values()], [e for _x, e in out.values()]
 
     def event_items(self, e) -> list:
         """Logbook 130: the item indices that explain an event: its own told fact, or, for the derived negation of a
@@ -994,6 +1029,7 @@ class Memory:
         self.lives: dict = {}                      # logbook 355: person -> (current city, its positions in statements)
         self.replaced: set = set()                 # positions in statements of the residences no longer true
         self.denied: dict = {}                     # logbook 357: (person, city) -> positions of its denials
+        self.formers: dict = {}                    # logbook 360: (person, city) -> positions of its told former residences
         self.last_note = None                      # logbook 249 (S0): the engine's note of the last selected decision
         self.selection, self.budget = False, None  # logbook 237: set by LivingMemory.premise_selection (opt-in)
         self.last_selection = None                 # counters of the last selection (logbook 236 R3)
@@ -1024,12 +1060,15 @@ class Memory:
         rn = self._renaming(prog) if self.names else {}
         here_now = {tuple(rn.get(x, x) for x in l.atom.args) for l, _s, k in prog.facts     # logbook 178: a former
                     if not k and not l.neg and l.atom.pred == "lives_in" and len(l.atom.args) == 2}  # residence that the
+        start, said = len(self.statements), {(l.neg, tuple(rn.get(x, x) for x in l.atom.args)) for l, _s, k in prog.facts
+                                             if not k and l.atom.pred == "lives_in"}
         for lit, sid, knowledge in prog.facts:
             if knowledge:
                 continue
             lit = _rename(lit, rn)
-            self._statement(str(lit), lit)
             a = lit.atom
+            both = a.pred == "lives_in" and {(True, tuple(a.args)), (False, tuple(a.args))} <= said    # logbook 360
+            self._statement(str(lit), lit, start if both else None)
             self.preds.add((a.pred, len(a.args)))
             self.consts.update(x for x in a.args if not x[:1].isupper())
             if a.args and (len(a.args) == 1 or a.pred in RESIDENCE_PREDS) and not a.args[0][:1].isupper():
@@ -1041,6 +1080,9 @@ class Memory:
             if self.former and a.pred == "lived_in" and len(a.args) == 2 and not lit.neg:
                 if tuple(a.args) not in here_now:            # same text gives as current (came back) is not stored
                     self.add_former(a.args[0], a.args[1], src(sid))
+                    self.formers.setdefault(tuple(a.args), []).append(len(self.statements) - 1)
+                else:                                        # logbook 360: nor is it a premise about the present
+                    _retire(self, [len(self.statements) - 1], self._line)
             elif a.pred == "lives_in" and len(a.args) == 2 and not lit.neg:
                 self.live_log.append((a.args[0], a.args[1]))
                 self.epi.add_event(self.episode, str(lit), metadata={"subject": a.args[0], "relation": "lives_in", "value": a.args[1],
@@ -1048,7 +1090,7 @@ class Memory:
             elif len(a.args) == 1:
                 self._edge(a.args[0], a.pred, str(lit), src(sid))
             elif len(a.args) == 2:
-                if a.pred == "lives_in" and not lit.vars():      # logbook 357: a told denial closes the current city
+                if a.pred == "lives_in" and not both and not lit.vars():      # logbook 357: a told denial closes the current city
                     _close(self.epi, self.episode, "lives_in", a.args[0], a.args[1], str(lit), src=src(sid))
                 self._edge(a.args[0], a.args[1], str(lit), src(sid))
         for r in prog.rules:
@@ -1074,11 +1116,12 @@ class Memory:
     def _line(self, k: int) -> str:
         return self.statements[k][0]
 
-    def _statement(self, line: str, x) -> None:
+    def _statement(self, line: str, x, conflict=None) -> None:
         line = line if line.rstrip().endswith(".") else line + "."
         self.statements.append((line, x))
         if hasattr(x, "atom") and x.atom.pred == "lives_in" and len(x.atom.args) == 2 and not x.vars():
-            _move(self, str(x.atom.args[0]), str(x.atom.args[1]), len(self.statements) - 1, self._line, told=not x.neg)
+            _move(self, str(x.atom.args[0]), str(x.atom.args[1]), len(self.statements) - 1, self._line, told=not x.neg,
+                  conflict=conflict)
         if self.pindex is not None:
             self._index(line, x)
 
@@ -1216,17 +1259,16 @@ class Memory:
                 rn[c] = cands[0]
         return rn
 
-    def explain(self, line: str, history: bool = False) -> list:
+    def explain(self, line: str) -> list:
         """Logbook 130: the sources that explain one statement given to the engine. A told statement: its latest
         source. The derived negation of a former residence: the superseded residence and the one that superseded it.
         The "one city at a time" negation (logbook 123): the current residence it comes from. [] if none is known.
-        A told denial of what was the current residence (logbook 357): itself; with history=True (the question is about
-        that residence) the residence it ended as well.
+        A told denial that still stands (logbook 357, 360): itself, not the residence it ended.
         Read from the stored structures and events, never through a retrieval (retrievals update activations)."""
         key = _line_key(line)
         evs = list(self.epi.events.values())
         m = re.fullmatch(r"notlives_in\((\w+),(\w+)\)", key)
-        now = [e for e in evs if m and (history or not self.denied.get(m.groups())) and (e.metadata or {}).get("derived")
+        now = [e for e in evs if m and not self.denied.get(m.groups()) and (e.metadata or {}).get("derived")
                and not e.metadata.get("superseded_by") and _line_key(e.content) == key]
         if now:                                    # logbook 357: why it is so now, not an earlier denial since taken back
             return explain_event(self.epi, now[-1], "src")
@@ -1269,6 +1311,50 @@ class Memory:
         dead = {_line_key(self._line(k)) for k in self.replaced} - {_line_key(self._line(k)) for ks in self.denied.values() for k in ks}
         return [x for x in found if _line_key(x) not in dead] if dead else found     # logbook 357: a denial taken back
 
+    def residence_evidence(self, s: str, c: str, current: list) -> list:
+        """Logbook 360: the active statements that bear on lives_in(s, c), residence events apart: starting from it, every
+        rule that mentions something reached about s, in either direction, and the facts about s that are reached. current:
+        the cities s is told to live in now; a rule that places s elsewhere meets "one city at a time" (logbook 77, 123)."""
+        def free(t):
+            return t[:1].isupper() or t[:1] == "_"
+
+        def key(args, bind):                                 # what is said of s: the other arguments, "*" when open
+            return tuple("*" if free(v) else v for v in (bind.get(t, t) for t in args[1:]))
+        live = [x for k, x in enumerate(self.statements) if k not in self.replaced]
+        rules = [(line, [*x.body, x.head]) for line, x in live if hasattr(x, "head")]
+        todo, used = [("lives_in", (c,))], {}
+        reached = set(todo)
+        while todo:
+            pred, rest = todo.pop()
+            for line, lits in rules:
+                for l in lits:
+                    args = l.atom.args
+                    if l.atom.pred != pred or len(args) != len(rest) + 1 or not (free(args[0]) or args[0] == s):
+                        continue
+                    bind = {args[0]: s} if free(args[0]) else {}
+                    if any("*" not in (v, w) and v != w for v, w in zip(key(args, bind), rest)):
+                        continue
+                    bind.update({t: v for t, v in zip(args[1:], rest) if free(t) and v != "*"})
+                    used[line] = True
+                    for x in lits:
+                        if x.atom.args and bind.get(x.atom.args[0], x.atom.args[0]) == s:
+                            k = (x.atom.pred, key(x.atom.args, bind))
+                            if k not in reached:
+                                reached.add(k)
+                                todo.append(k)
+        def about(x):
+            return x.atom.args and x.atom.args[0] == s and any(
+                p == x.atom.pred and len(r) == len(x.atom.args) - 1 and all(v in ("*", w) for v, w in zip(r, x.atom.args[1:]))
+                for p, r in reached)
+        found = [line for line, x in live if line in used or (hasattr(x, "atom") and about(x))]
+        found = list(dict.fromkeys(found))
+        if used and current and c not in current:
+            from grandnexus.nexus_logic import decide, parse
+            lines = [x.rstrip().rstrip(".") + "." for x in found + self.global_rules]
+            if decide(parse("\n".join(lines + [f"? lives_in({s}, {c})."]), require_anchor=False), use_knowledge=False).answer == "yes":
+                found.append(f"not lives_in({s}, {c})")
+        return found
+
     REACH_DEPTH = 6
 
     def reachable(self, a: str) -> list:
@@ -1284,6 +1370,9 @@ class Memory:
             return [f"lives_in({subject}, {vals[-1]})"] + [f"not lives_in({subject}, {v})" for v in dict.fromkeys(vals) if v != vals[-1]]
         found = [e.content for e in self.epi.retrieve_events(text=goal, max_results=4)]
         m = re.match(r"lives_in\((\w+),\s*(\w+)\)$", goal.strip())
+        now = self.lives.get(m.group(1)) if m else None
+        if self.reach and now and _line_key(self._line(now[1][-1])) not in {_line_key(x) for x in found}:
+            found.append(f"lives_in({m.group(1)}, {now[0]})")    # logbook 360: other people's events can crowd it out
         if self.reach and m:
             # Logbook 123: one city at a time. A current residence elsewhere, and nothing said of the city asked,
             # settles "no" (n°122: a work address in Paris left "Does Maya live in Paris?" unknown).
@@ -1293,6 +1382,10 @@ class Memory:
             if cur and f"lives_in({s},{c})" not in {x.rstrip(".") for x in said} \
                     and f"notlives_in({s},{c})" not in {x.rstrip(".") for x in said}:
                 found.append(f"not lives_in({s}, {c})")
+        if m:                                                # logbook 360: the rules and the denials count too
+            s, c = m.groups()
+            have = {_line_key(x) for x in found}
+            found += [x for x in self.residence_evidence(s, c, [now[0]] if now else []) if _line_key(x) not in have]
         return found
 
     def decide(self, question: str, trivial: bool = False, detail: bool = False) -> tuple:

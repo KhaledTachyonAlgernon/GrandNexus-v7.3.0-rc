@@ -137,7 +137,7 @@ def main():
                 got = answers(told)
                 check(f"(a) {tag}: {' '.join(told)}", got == want, got)
             cited = [s["sentence"] for s in told_memory(reader, [lives, no], on).ask("Does Lia live in Riga?", detail=True)["support"]]
-            check(f"(a) {tag}: both sentences are cited", cited == [lives, no], cited)
+            check(f"(a) {tag}: the denial alone is cited (logbook 360)", cited == [no], cited)
     for on in (False, True):
         rule = ["lives_in(X, riga) => sailor(X).", "lives_in(lia, riga)."]
         a = [told_memory("nx", rule + more, on).ask("Is Lia a sailor?") for more in ([], ["not lives_in(lia, riga)."])]

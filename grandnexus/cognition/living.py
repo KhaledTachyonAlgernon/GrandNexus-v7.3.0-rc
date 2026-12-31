@@ -36,7 +36,7 @@ import pathlib
 import re
 from typing import Any, Dict, List, Optional
 
-from grandnexus.memory.living import (ATOM, _line_key, QUESTION_TEXT, READ_QUERY, Memory, Structured, goal_of, goal_of_program,
+from grandnexus.memory.living import (ATOM, QUESTION_TEXT, READ_QUERY, Memory, Structured, goal_of, goal_of_program,
                                       lexicon_block, question_block, template_fits, unknown_reason, verdict, verdict_note,
                                       verdict_support)
 
@@ -331,8 +331,7 @@ class LivingMemory:
         stats = None
         if rel == "live":
             evs = self.lab.live_events(g0)                       # one retrieval, as live_episodic
-            items = [("fact", e.content) for e in evs]
-            expl = [self.lab.event_items(e) for e in evs]
+            items, expl = self.lab.residence_items(a, b, evs)     # logbook 360: the rules and the denials count too
         elif selection and rel == "is":                          # logbook 237: premise selection (opt-in; closed
             idx, stats = self.lab.select_idx(a, b, self.premise_budget)    # questions only, open ones never pass it)
             items = [self.lab.items[i] for i in idx]
@@ -364,16 +363,19 @@ class LivingMemory:
         srcs = [self.lab.src[i] for k in used for i in expl[k]]
         return {"answer": ans, "support": self._support(srcs), "support_complete": all(expl[k] for k in used) and _ans == ans}
 
+    def _residence_events(self, person: str) -> list:
+        """The residence events of one person that hold: the current told one, then the negations of the former ones."""
+        evs = [e for e in self.lab.epi.events.values() if (e.metadata or {}).get("relation") == "live"
+               and (e.metadata or {}).get("subject") == person and not e.metadata.get("superseded_by")]
+        return [e for e in evs if not e.metadata.get("derived")][-1:] + [e for e in evs if e.metadata.get("derived")]
+
     def _residence(self, person: str) -> tuple:
         """(current told value or None, former values, items, explanations) of one person, read from the stored
         residence events (told and derived), never through a retrieval: an open question changes no activation, so the
         yes/no verdicts that follow are the same as without it (criterion O4)."""
-        evs = [e for e in self.lab.epi.events.values()
-               if (e.metadata or {}).get("relation") == "live" and (e.metadata or {}).get("subject") == person]
-        told = [e for e in evs if not e.metadata.get("derived")]
-        cur = [e for e in told if not e.metadata.get("superseded_by")]
-        neg = [e for e in evs if e.metadata.get("derived") and not e.metadata.get("superseded_by")]
-        live = cur[-1:] + neg
+        live = self._residence_events(person)
+        cur = [e for e in live if not e.metadata.get("derived")]
+        neg = [e for e in live if e.metadata.get("derived")]
         items = [("fact", e.content) for e in live]
         expl = [self.lab.event_items(e) for e in live]
         former = list(dict.fromkeys(e.metadata["value"] for e in neg if not cur or e.metadata["value"] != cur[-1].metadata["value"]))
@@ -621,7 +623,10 @@ class LivingMemory:
                 else:
                     cands = []
                 for person, v, pol in cands:
-                    d = self._decide_items(items, expl, f"live({person},{v})")
+                    its, ex = items, expl
+                    if pol == "yes":                             # logbook 360: a city of the present, as the closed question
+                        its, ex = self.lab.residence_items(person, v, self._residence_events(person))
+                    d = self._decide_items(its, ex, f"live({person},{v})")
                     if d["answer"] == pol:
                         elems.append({"value": self._city_word(person if kind == "who_lives" else v, d["support"]),
                                       "polarity": pol, "support": d["support"], "support_complete": d["support_complete"]})
@@ -665,7 +670,10 @@ class LivingMemory:
         for e, v, pol, srcs in cands:
             if v in seen:
                 continue
-            verdict_ = decide(parse(f"{e.content}.\n? lives_in({person}, {v}).", require_anchor=False), use_knowledge=False)
+            lines = [f"{e.content}."]
+            if pol == "yes":                                 # logbook 360: a city of the present, as the closed question
+                lines += [x.rstrip().rstrip(".") + "." for x in self.mem.residence_evidence(person, v, [v]) + self.mem.global_rules]
+            verdict_ = decide(parse("\n".join(lines + [f"? lives_in({person}, {v})."]), require_anchor=False), use_knowledge=False)
             if verdict_.answer == pol:                       # the strict engine settles it from that statement alone
                 seen.add(v)
                 sup = self._support([x for x in srcs if x is not None])
@@ -692,7 +700,7 @@ class LivingMemory:
         """The engine's used statements among the lines given to it, explained down to their sources (logbook 130).
         parse numbers one sid per line, s1 for lines[0]."""
         used, answer = self._used_lines(lines, goal)
-        expl = [self.mem.explain(l, history=_line_key(l) == "not" + _line_key(goal)) for l in used]
+        expl = [self.mem.explain(l) for l in used]
         return self._support([s for e in expl for s in e]), all(expl) and answer == ans
 
     @staticmethod
