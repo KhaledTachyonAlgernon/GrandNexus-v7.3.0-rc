@@ -582,6 +582,57 @@ def _retire(mem, gone: list, key) -> None:
         mem.pindex = None                                       # rebuilt from what holds at the next question
 
 
+def connected(statements: list, goal: tuple) -> tuple:
+    """Logbook 362: (positions of the statements connected to the goal, the names they give as second arguments: the
+    cities a residence can take). A statement is the list of its
+    literals (predicate, arguments), a name in capitals being a variable; the goal is one literal, "*" standing for any
+    name. From what is reached, every rule that mentions it brings in its other literals, in both directions, with no
+    limit on the number of links and for any subject. A selection only: the engine decides on it."""
+    def var(t):
+        return t[:1].isupper() or t[:1] == "_"
+
+    def fits(args, pattern):
+        """The bindings of the literal's variables when it can match the pattern, else None."""
+        bind = {}
+        if len(args) != len(pattern):
+            return None
+        for t, v in zip(args, pattern):
+            if not var(t):
+                if v not in ("*", t):
+                    return None
+            elif bind.get(t, "*") == "*":
+                bind[t] = v
+            elif v not in ("*", bind[t]):
+                return None
+        return bind
+    facts, rules = {}, {}
+    for i, lits in enumerate(statements):
+        for l in lits:
+            (facts if len(lits) == 1 else rules).setdefault(l[0], []).append((i, l[1]))
+    reached, todo, used = {goal}, [goal], set()
+    while todo:
+        pred, pattern = todo.pop()
+        used.update(i for i, args in facts.get(pred, []) if fits(args, pattern) is not None)
+        for i, args in rules.get(pred, []):
+            bind = fits(args, pattern)
+            if bind is None:
+                continue
+            used.add(i)
+            for p, more in statements[i]:
+                k = (p, tuple(bind.get(t, "*") if var(t) else t for t in more))
+                if k not in reached:
+                    reached.add(k)
+                    todo.append(k)
+    return sorted(used), {t for i in used for _p, args in statements[i] for t in args[1:] if not var(t)}
+
+
+def residence_events(epi, relation: str, person: str) -> list:
+    """The residence events of one person that hold: the current told one, then the negations of the former ones."""
+    evs = [e for e in epi.events.values() if (e.metadata or {}).get("relation") == relation
+           and (e.metadata or {}).get("subject") == person and not e.metadata.get("superseded_by")]
+    return [e for e in evs if not e.metadata.get("derived")][-1:] + [e for e in evs if e.metadata.get("derived")]
+
+
 TOLD_DENIAL = "told denial of the current value"
 
 
@@ -795,20 +846,37 @@ class Structured:
         """The events live_episodic reads (one retrieval: it updates activations, so call it once per question)."""
         return self.epi.retrieve_events(text=goal, max_results=4)
 
-    def residence_items(self, a: str, b: str, events: list) -> tuple:
-        """Logbook 360: (items, their explanations) for "does a live in b": the residence events, and the active statements
-        that lead from the person to the city (told denials, rules, the facts they need). A rule about another city than
-        the told current one meets "one city at a time" (logbook 77)."""
-        out, idx = {}, [i for i in path_idx(self.graph, a, b) if i not in self.replaced]
-        for i in idx:
+    def _literals(self, i: int) -> list:
+        """An item as connected() reads it: a category is the predicate "is:category" of its subject."""
+        it = self.items[i]
+
+        def lit(rel, a, b):
+            return (rel, (a, b)) if rel == "live" else (f"{rel}:{b or ''}", (a,))
+        if it[0] == "univ":
+            c = it[3]
+            return [(f"is:{it[1]}", ("X",)), lit(c.verb if c.kind == "verb" else c.kind, "X", it[2])]
+        m = re.match(r"^(?:not )?(\w+)\((\w+)(?:,(\w+))?\)$", it[1])
+        return [lit(*m.groups())] if m else []
+
+    def residence_proof(self, person: str, events=()) -> tuple:
+        """Logbook 360-362: (items, their explanations, the cities they establish) for every question about where the
+        person lives: the residence events, and every active statement connected to it. Two established cities meet "one
+        city at a time" (logbook 77): the items then hold the conflict, whatever the city asked."""
+        keep = self.premises()
+        used, names = connected([self._literals(i) for i in keep], ("live", (person, "*")))
+        out = {}
+        for i in (keep[k] for k in used):
             out[self.items[i] if self.items[i][0] == "fact" else i] = (self.items[i], [i])
-        for e in events:
+        for e in [*(e for e in events if (e.metadata or {}).get("subject") == person), *residence_events(self.epi, "live", person)]:
             out.setdefault(("fact", e.content), (("fact", e.content), self.event_items(e)))
-        now = self.lives.get(a)
-        if (now and now[0] != b and any(self.items[i][0] == "univ" for i in idx)
-                and verdict([self.items[i] for i in idx], f"live({a},{b})") == "yes"):
-            out.setdefault(("fact", f"not live({a},{b})"), (("fact", f"not live({a},{b})"), now[1][-1:]))
-        return [x for x, _e in out.values()], [e for _x, e in out.values()]
+        items, expl = [x for x, _e in out.values()], [e for _x, e in out.values()]
+        now = self.lives.get(person)
+        cities = sorted(names | ({now[0]} if now else set()))
+        found = [c for c in cities if verdict(items, f"live({person},{c})") == "yes"]
+        if len(found) > 1:
+            why = [i for k in verdict_support(items, f"live({person},{found[0]})")[1] for i in expl[k]]
+            items, expl = items + [("fact", f"not live({person},{found[1]})")], expl + [why]
+        return items, expl, found
 
     def event_items(self, e) -> list:
         """Logbook 130: the item indices that explain an event: its own told fact, or, for the derived negation of a
@@ -1029,6 +1097,7 @@ class Memory:
         self.lives: dict = {}                      # logbook 355: person -> (current city, its positions in statements)
         self.replaced: set = set()                 # positions in statements of the residences no longer true
         self.denied: dict = {}                     # logbook 357: (person, city) -> positions of its denials
+        self.because: dict = {}                    # logbook 362: a "one city at a time" line -> the proof it comes from
         self.formers: dict = {}                    # logbook 360: (person, city) -> positions of its told former residences
         self.last_note = None                      # logbook 249 (S0): the engine's note of the last selected decision
         self.selection, self.budget = False, None  # logbook 237: set by LivingMemory.premise_selection (opt-in)
@@ -1266,6 +1335,8 @@ class Memory:
         A told denial that still stands (logbook 357, 360): itself, not the residence it ended.
         Read from the stored structures and events, never through a retrieval (retrievals update activations)."""
         key = _line_key(line)
+        if key in self.because:
+            return [s for x in self.because[key] for s in self.explain(x)]
         evs = list(self.epi.events.values())
         m = re.fullmatch(r"notlives_in\((\w+),(\w+)\)", key)
         now = [e for e in evs if m and not self.denied.get(m.groups()) and (e.metadata or {}).get("derived")
@@ -1311,49 +1382,33 @@ class Memory:
         dead = {_line_key(self._line(k)) for k in self.replaced} - {_line_key(self._line(k)) for ks in self.denied.values() for k in ks}
         return [x for x in found if _line_key(x) not in dead] if dead else found     # logbook 357: a denial taken back
 
-    def residence_evidence(self, s: str, c: str, current: list) -> list:
-        """Logbook 360: the active statements that bear on lives_in(s, c), residence events apart: starting from it, every
-        rule that mentions something reached about s, in either direction, and the facts about s that are reached. current:
-        the cities s is told to live in now; a rule that places s elsewhere meets "one city at a time" (logbook 77, 123)."""
-        def free(t):
-            return t[:1].isupper() or t[:1] == "_"
-
-        def key(args, bind):                                 # what is said of s: the other arguments, "*" when open
-            return tuple("*" if free(v) else v for v in (bind.get(t, t) for t in args[1:]))
+    def residence_proof(self, person: str, lines=()) -> tuple:
+        """Logbook 360-362: (lines, the cities they establish) for every question about where the person lives: the lines
+        given, the residence events, and every active statement connected to it, the rules without a selection of their own
+        (global_rules) included. Two established cities meet "one city at a time" (logbook 77): the lines then hold the
+        conflict, whatever the city asked."""
+        from grandnexus.nexus_logic import decide, parse
         live = [x for k, x in enumerate(self.statements) if k not in self.replaced]
-        rules = [(line, [*x.body, x.head]) for line, x in live if hasattr(x, "head")]
-        todo, used = [("lives_in", (c,))], {}
-        reached = set(todo)
-        while todo:
-            pred, rest = todo.pop()
-            for line, lits in rules:
-                for l in lits:
-                    args = l.atom.args
-                    if l.atom.pred != pred or len(args) != len(rest) + 1 or not (free(args[0]) or args[0] == s):
-                        continue
-                    bind = {args[0]: s} if free(args[0]) else {}
-                    if any("*" not in (v, w) and v != w for v, w in zip(key(args, bind), rest)):
-                        continue
-                    bind.update({t: v for t, v in zip(args[1:], rest) if free(t) and v != "*"})
-                    used[line] = True
-                    for x in lits:
-                        if x.atom.args and bind.get(x.atom.args[0], x.atom.args[0]) == s:
-                            k = (x.atom.pred, key(x.atom.args, bind))
-                            if k not in reached:
-                                reached.add(k)
-                                todo.append(k)
-        def about(x):
-            return x.atom.args and x.atom.args[0] == s and any(
-                p == x.atom.pred and len(r) == len(x.atom.args) - 1 and all(v in ("*", w) for v, w in zip(r, x.atom.args[1:]))
-                for p, r in reached)
-        found = [line for line, x in live if line in used or (hasattr(x, "atom") and about(x))]
-        found = list(dict.fromkeys(found))
-        if used and current and c not in current:
-            from grandnexus.nexus_logic import decide, parse
-            lines = [x.rstrip().rstrip(".") + "." for x in found + self.global_rules]
-            if decide(parse("\n".join(lines + [f"? lives_in({s}, {c})."]), require_anchor=False), use_knowledge=False).answer == "yes":
-                found.append(f"not lives_in({s}, {c})")
-        return found
+        used, names = connected([[(l.atom.pred, tuple(l.atom.args)) for l in ([*x.body, x.head] if hasattr(x, "head") else [x])]
+                                   for _line, x in live], ("lives_in", (person, "*")))
+        out = {}
+        for x in [*lines, *(e.content for e in residence_events(self.epi, "lives_in", person)),
+                  *(live[k][0] for k in used), *self.global_rules]:
+            out.setdefault(_line_key(x), x.rstrip().rstrip(".") + ".")
+        out, now = list(out.values()), self.lives.get(person)
+        cities = sorted(names | ({now[0]} if now else set()))
+        proofs = {c: decide(parse("\n".join(out + [f"? lives_in({person}, {c})."]), require_anchor=False), use_knowledge=False)
+                  for c in cities}
+        found = [c for c in cities if proofs[c].answer == "yes"]
+        if len(found) > 1:
+            self._one_city(out, person, found[1], proofs[found[0]])
+        return out, found, proofs
+
+    def _one_city(self, lines: list, person: str, city: str, proof) -> None:
+        """Adds "not in this city", because of the proof of another one, which explain() then cites."""
+        new = f"not lives_in({person}, {city})."
+        self.because[_line_key(new)] = [lines[int(sid[1:]) - 1] for sid in proof.used if sid[1:].isdigit() and int(sid[1:]) <= len(lines)]
+        lines.append(new)
 
     REACH_DEPTH = 6
 
@@ -1370,23 +1425,19 @@ class Memory:
             return [f"lives_in({subject}, {vals[-1]})"] + [f"not lives_in({subject}, {v})" for v in dict.fromkeys(vals) if v != vals[-1]]
         found = [e.content for e in self.epi.retrieve_events(text=goal, max_results=4)]
         m = re.match(r"lives_in\((\w+),\s*(\w+)\)$", goal.strip())
-        now = self.lives.get(m.group(1)) if m else None
-        if self.reach and now and _line_key(self._line(now[1][-1])) not in {_line_key(x) for x in found}:
-            found.append(f"lives_in({m.group(1)}, {now[0]})")    # logbook 360: other people's events can crowd it out
-        if self.reach and m:
-            # Logbook 123: one city at a time. A current residence elsewhere, and nothing said of the city asked,
-            # settles "no" (n°122: a work address in Paris left "Does Maya live in Paris?" unknown).
-            s, c = m.groups()
-            said = {x.replace(" ", "") for x in found}
-            cur = [x for x in said if re.fullmatch(rf"lives_in\({s},(\w+)\)\.?", x)]
-            if cur and f"lives_in({s},{c})" not in {x.rstrip(".") for x in said} \
-                    and f"notlives_in({s},{c})" not in {x.rstrip(".") for x in said}:
-                found.append(f"not lives_in({s}, {c})")
-        if m:                                                # logbook 360: the rules and the denials count too
-            s, c = m.groups()
-            have = {_line_key(x) for x in found}
-            found += [x for x in self.residence_evidence(s, c, [now[0]] if now else []) if _line_key(x) not in have]
-        return found
+        own = [x for x in found if m and _line_key(x).removeprefix("not").startswith(f"lives_in({m.group(1)},")]
+        return self.residence_lines(*m.groups(), own) if m else found        # other people's events are not evidence here
+
+    def residence_lines(self, person: str, city: str, found=()) -> list:
+        """What the engine reads for "does the person live in the city" (logbook 362). Logbook 123: once one other city is
+        established, a city nothing settles is "no" (n°122: a work address in Paris left "Does Maya live in Paris?"
+        unknown)."""
+        from grandnexus.nexus_logic import decide, parse
+        lines, cities, proofs = self.residence_proof(person, found)
+        if self.reach and len(cities) == 1 and city not in cities and decide(
+                parse("\n".join(lines + [f"? lives_in({person}, {city})."]), require_anchor=False), use_knowledge=False).answer == "unknown":
+            self._one_city(lines, person, city, proofs[cities[0]])
+        return lines
 
     def decide(self, question: str, trivial: bool = False, detail: bool = False) -> tuple:
         """(strict verdict, number of statements used); with detail=True also the goal and the statements (logbook 86)."""
@@ -1395,6 +1446,7 @@ class Memory:
         if g is None:
             return ("unknown", 0, "", []) if detail else ("unknown", 0)
         goal, start, end = g
+        self.because = {}
         if self.names:                                       # logbook 176: the person as stored, or not decided
             who, amb = self.resolve(start)
             if amb:
@@ -1425,6 +1477,7 @@ class Memory:
         if g is None:
             return ("unknown", 0, "", []) if detail else ("unknown", 0)
         goal, lits, universal = g
+        self.because = {}
         if self.names and not universal:                     # logbook 176: persons as stored, or not decided
             rn = {}
             for l in lits:

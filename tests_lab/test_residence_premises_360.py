@@ -51,7 +51,6 @@ def engine(lm, told, person, city):
     """NX on every statement that still holds and one negation per city left; None if they are not consistent."""
     now = T.holds(told)
     now += [denial(lm.reader, p.capitalize(), c.capitalize()) for p, c in sorted(left_cities(told))]
-    current = [q[1] for q in map(T.place, now) if q and q[2] and q[0].lower() == person.lower()]
     if lm.reader == "grammar":
         items = [it for t in now for it in lm._items_of(t)]
         rel, goal = "live({},in_{})", f"live({person.lower()},in_{city.lower()})"
@@ -65,9 +64,12 @@ def engine(lm, told, person, city):
     if ask(rel.format("zed", "nowhere")) == "contradictory":
         return None
     out = ask(goal)
-    # one city at a time: the translator reader answers "no" for any other city (logbook 123), the grammar reader leaves
-    # it unknown unless a rule places the person there
-    if (out == "yes" or lm.reader != "grammar") and current and current[-1].lower() != city.lower():
+    # one city at a time (logbook 362: told or known through a rule): two are a conflict; with one, the translator reader
+    # answers "no" for any other city (logbook 123), the grammar reader leaves it unknown
+    homes = [c for c in CITIES if ask(rel.format(person.lower(), c.lower())) == "yes"]
+    if len(homes) > 1:
+        return "contradictory"
+    if homes and out == "unknown" and lm.reader != "grammar":
         out = ask(goal, no)
     return out
 
