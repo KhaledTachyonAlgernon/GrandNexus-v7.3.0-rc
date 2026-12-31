@@ -1,0 +1,7 @@
+judge A controls 16/16, hard 8/8 ok
+judge B controls 16/16, hard 8/8 ok
+judges agree 66/76; both with the key 38; both against it 28
+S1 validation UNFAVOURABLE {'gn': 7.67, 'claude': 15.0, 'stories': '16/2', 'p': 0.00131, 'ahead': True} FAVOURABLE {'gn': 8.5, 'claude': 22.0, 'stories': '22/2', 'p': 4e-05, 'ahead': True}
+S1 validation -> CHANGE WORDING
+S2 train UNFAVOURABLE {'gn': 1.0, 'claude': 6.0, 'stories': '6/1', 'p': 0.125, 'ahead': False} FAVOURABLE {'gn': 0.0, 'claude': 9.0, 'stories': '9/0', 'p': 0.00391, 'ahead': True}
+S2 train -> CHANGE WORDING
