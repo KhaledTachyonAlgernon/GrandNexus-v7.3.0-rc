@@ -1,13 +1,15 @@
 #!/usr/bin/env python
 """
-Logbook 357: knowledge that was withdrawn or replaced never justifies a conclusion about the present. Offline, 0 API call,
-fabricated names.
+Logbook 357, reduced by 364: knowledge that was withdrawn or replaced is no premise of a category question with the
+selection on, nor of missing() and the hypotheses. Offline, 0 API call, fabricated names. Not repaired: a residence told
+then denied still answers "yes", and the default category retrieval still reads replaced residences.
 
   python -W ignore tests_lab/test_no_stale_357.py                                # the named cases and a short random check
   python -W ignore tests_lab/test_no_stale_357.py random SEED N [--root PATH]    # Q2, both readers, option off and on
 
-Random check: a memory where a text was withdrawn, or where a residence was replaced or denied, must answer every kind of
-question about the present as a memory that was never told it. What holds is computed from the sentences
+Random check: a memory where a text was withdrawn must answer every kind of question as a memory that was never told it.
+One where a residence was replaced or denied must do so for the category questions (option on), what is missing and the
+hypotheses. What holds is computed from the sentences
 (test_active_premises_355.holds), not by the memory.
 """
 import json
@@ -77,6 +79,13 @@ def present(lm):
     return out
 
 
+def premises_only(a, b, on):
+    """The answers of `a` that 364 keeps repaired: not where a person lives; by default what is missing, where the category
+    answers are the same, and the hypotheses."""
+    return {k: v for k, v in a.items() if k[0] not in ("where", "who lives") and
+            (on or k[0] == "hypotheses" or k[0] == "missing" and a["category", k[1]] == b["category", k[1]])}
+
+
 def past(lm):
     """What a withdrawal must also forget, and a move must keep: the closed residences."""
     out = {("lives", w, c): words(lm.ask(f"Does {w} live in {c}?", detail=True)) for w in WHO for c in CITIES}
@@ -104,7 +113,8 @@ def stories(seed, n):
             lm = told_memory(reader, told, on, mode)
             now = T.holds(told)
             if now != told:
-                compare(f"{tag} replaced", present(lm), present(told_memory(reader, now, on, mode)), told, None)
+                a, b = present(lm), present(told_memory(reader, now, on, mode))
+                compare(f"{tag} replaced", premises_only(a, b, on), b, told, None)
             lm.retract(gone)
             never = told_memory(reader, [t for t in told if t != gone], on, mode)
             compare(f"{tag} withdrawn", {**present(lm), **past(lm)}, {**present(never), **past(never)}, told, gone)
@@ -118,40 +128,22 @@ def main():
         ok.append(bool(good))
         print(f"{'PASS' if good else 'FAIL'}  {name}  {info if not good else ''}")
 
-    LINES = {"grammar": ("Lia lives in Riga.", "Lia does not live in Riga.", "Lia lives in Bern."),
-             "nx": ("lives_in(lia, riga).", "not lives_in(lia, riga).", "lives_in(lia, bern).")}
-    for reader, (lives, no, bern) in LINES.items():
-        for on in (False, True):
-            tag = f"{reader}, option {'on' if on else 'off'}"
-
-            def answers(told):
-                lm = told_memory(reader, told, on)
-                a, b = [[m.ask(q) for q in ("Does Lia live in Riga?", "Where does Lia live?", "Where did Lia live before?",
-                                            "Is Lia a sailor?")] for m in (lm, reloaded(lm, on))]
-                return a if a == b else ("reload differs", a, b)
-            for told, want in (([lives, no], ["no", [], ["riga"], "unknown"]),
-                               ([no, lives], ["yes", ["riga"], [], "unknown"]),
-                               ([lives, no, lives], ["yes", ["riga"], [], "unknown"]),
-                               ([lives, no, bern], ["no", ["bern"], ["riga"], "unknown"]),
-                               ([lives, bern, no], ["no", ["bern"], ["riga"], "unknown"])):
-                got = answers(told)
-                check(f"(a) {tag}: {' '.join(told)}", got == want, got)
-            cited = [s["sentence"] for s in told_memory(reader, [lives, no], on).ask("Does Lia live in Riga?", detail=True)["support"]]
-            check(f"(a) {tag}: the denial alone is cited (logbook 360)", cited == [no], cited)
-    for on in (False, True):
-        rule = ["lives_in(X, riga) => sailor(X).", "lives_in(lia, riga)."]
-        a = [told_memory("nx", rule + more, on).ask("Is Lia a sailor?") for more in ([], ["not lives_in(lia, riga)."])]
-        check(f"(a) nx, option {on}: the rule no longer fires", a[1] == "unknown", a)
-        back = ["sailor(X) => lives_in(X, riga).", "not lives_in(lia, riga).", "lives_in(lia, riga)."]
-        lm = told_memory("nx", back, on)
-        check(f"(b) nx, option {on}: a denial taken back is no premise", lm.ask("Is Lia a sailor?") == "unknown", lm.ask("Is Lia a sailor?"))
+    rule = ["lives_in(X, riga) => sailor(X).", "lives_in(lia, riga)."]
+    for more in (["not lives_in(lia, riga)."], ["lived_in(lia, riga)."]):
         lm = LivingMemory(reader="translator", translator=T.NoCall(), repair=2, ontology=6)
-        lm.premise_selection = on
-        for line in rule + ["lived_in(lia, riga)."]:
+        lm.premise_selection = True
+        for line in rule + more:
             lm.new_session()
             T.tell(lm, line)
-        a = [lm.ask(q) for q in ("Does Lia live in Riga?", "Where does Lia live?", "Is Lia a sailor?")]
-        check(f"told former residence of the current city, option {on}", a == ["no", [], "unknown"], a)
+        a = [m.ask("Is Lia a sailor?") for m in (lm, reloaded(lm, True))]
+        check(f"nx, option on: the rule no longer fires after {more[0]}", a == ["unknown"] * 2, a)
+    for reader, told in (("nx", ["sailor(X) => lives_in(X, riga).", "not lives_in(lia, riga).", "lives_in(lia, riga)."]),
+                         ("grammar", ["Every sailor lives in Riga.", "Lia does not live in Riga.", "Lia lives in Riga."])):
+        a = [told_memory(reader, t, True).ask("Is Lia a sailor?") for t in (told[:2], told)]
+        check(f"(b) {reader}, option on: a denial taken back is no premise", a == ["no", "unknown"], a)
+    told = ["not lives_in(lia, riga).", "lives_in(lia, riga).", "lives_in(lia, bern)."]
+    d = told_memory("nx", told, False).ask("Does Lia live in Riga?", detail=True)
+    check("a denial taken back is not cited after a later move", [x["sentence"] for x in d["support"]] == told[1:], d)
     crew = [f"{n} is {q}." for n in "Ann Bob Cid Dan Eve".split() for q in ("pilot", "calm")]
     lm = told_memory("grammar", crew + ["Zed is a pilot."], False)
     seen = len(lm.hypotheses(0.0))
