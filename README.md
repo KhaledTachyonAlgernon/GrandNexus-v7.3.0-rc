@@ -7,8 +7,13 @@
 Claude translates a text and a question into a small logic language (anchored to the text: every statement quotes
 the span it comes from); the reference engine `nexus_logic` decides (yes / no / unknown / contradictory) with a printable
 proof, checked against clingo; the answer is the strict verdict (text only), the background-knowledge verdict is reported apart.
-Measured on FOLIO v2 validation (203 items, 6 runs): 83.1% with 7 asserted errors per run, Claude alone 84.5% with 22-25; on 100 fresh
-train items: 78/100 with 2 asserted errors, Claude alone 79/100 with 11. The learning loop (verified corrections kept as experience,
+Measured on FOLIO v2 validation (203 items, 6 runs) against the published key: 83.1% with 7 asserted errors per run; Claude alone, answering
+in one word without reasoning, 84.5% with 22-25. Part of that key is probably wrong: two blind AI judges, no human, rejected it on 28 of the 76
+items where the two systems differ or err together (validation and train). With their labels GrandNexus still makes fewer asserted errors on
+validation, about 8 per run against 15-22, but it is also less accurate, 82-84% against 86-89% (ranges: the 10 items on which the judges
+disagree). On 100 fresh train items the counts, 2 against 11 with the published key, become 0-1 against 6-9: a difference not established.
+No advantage over a Claude that reasons before answering has been shown (logbook 359).
+The learning loop (verified corrections kept as experience,
 `grandnexus/cognition/experience.py`) was measured by `tools/bench_learning.py` in two pre-registered tests and is **not demonstrated**:
 neither transfer to new texts nor recall of a corrected reading of the same text beats the controls (logbook 62).
 Structured memory on GrandNexus's own history (logbook 285-307): in five runs with different protocols (a PR handover, symbolic change
