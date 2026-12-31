@@ -22,6 +22,7 @@ from test_no_stale_357 import reloaded, told_memory           # noqa: E402
 from test_residence_premises_360 import left_cities           # noqa: E402
 from grandnexus.memory.living import verdict                  # noqa: E402
 from grandnexus.nexus_logic import decide, parse              # noqa: E402
+from grandnexus.nexus_logic.core import Engine                # noqa: E402
 
 WHO, CITIES = ("Vera", "Tom", "Ana"), ("Lima", "York", "Oslo")
 KINDS = ("singer", "surgeon", "doctor", "medic", "helper", "worker", "adult")     # chains of up to six links
@@ -32,12 +33,12 @@ def story(r, reader):
     out = []
 
     def fact(who, name, no):
-        out.append((f"{who} is {'not ' if no else ''}a {name}." if reader == "grammar" else f"{'not ' if no else ''}{name}({who.lower()}).",
-                    {name}, who))
+        out.append((f"{who} is {'not ' if no else ''}a {name}." if reader == "grammar"
+                    else f"{'not ' if no else ''}{name}({who.lower()}).", {name}, who))
 
     def rule(a, b, no):
-        out.append((f"{'No' if no else 'Every'} {a} is a {b}." if reader == "grammar" else f"{a}(X) => {'not ' if no else ''}{b}(X).",
-                    {a, b}, None))
+        out.append((f"{'No' if no else 'Every'} {a} is a {b}." if reader == "grammar"
+                    else f"{a}(X) => {'not ' if no else ''}{b}(X).", {a, b}, None))
 
     def home(a, c, no):
         out.append((f"{'No' if no else 'Every'} {a} lives in {c}." if reader == "grammar"
@@ -183,6 +184,15 @@ def main():
     check("who lives there, through a rule", lm.ask("Who lives in Lima?") == ["vera"], lm.ask("Who lives in Lima?"))
     lm.retract(s[1])
     check("the rule withdrawn", lm.ask("Does Vera live in Lima?") == "unknown" and lm.ask("Who lives in Lima?") == [])
+    for reader in ("grammar", "nx"):                           # a limit reached: "unknown", never yes or no
+        lm = told_memory(reader, s[:2] if reader == "grammar" else [A[t] for t in s[:2]], False)
+        kept = Engine.__init__.__defaults__
+        Engine.__init__.__defaults__ = tuple(1 if d == 50_000 else d for d in kept)
+        try:
+            a = [lm.ask(q) for q in ("Does Vera live in Lima?", "Does Vera live in York?", "Where does Vera live?")]
+        finally:
+            Engine.__init__.__defaults__ = kept
+        check(f"the engine's fact limit, {reader}", 50_000 in kept and a == ["unknown", "unknown", []], a)
     total, bad = stories(7, 120)
     check("W2, random stories", not total["different"], dict(total))
     for b in bad:
