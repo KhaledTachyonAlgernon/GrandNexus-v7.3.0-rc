@@ -65,6 +65,16 @@ def _stmt(line: str) -> str:
     return "not " + re.sub(r"\s+", "", m.group(1)) if m else re.sub(r"\s+", "", st)
 
 
+def _denial(statement: str) -> str:
+    return statement[4:] if statement.startswith("not ") else "not " + statement
+
+
+def _whole(journal: list) -> set:
+    """Journal positions retracted whole: told texts, and since logbook 354 the partial retractions (4 fields) of a
+    correction that was itself retracted."""
+    return {j for e in journal if e[0] == "retract" and len(e) < 4 for j in e[2]}
+
+
 # Logbook 154 (sandbox): a word cue for a retroactive denial ("Ann never lived in Lyon"); "no longer" is not one.
 RETRO = re.compile(r"\b(never|not ever)\b", re.IGNORECASE)
 
@@ -205,7 +215,7 @@ class LivingMemory:
         """(journal position, session, text, [statement lines]) of every told program not retracted."""
         from grandnexus.nexus_logic import parse
         part = self.retracted_statements()
-        done = {j for j in self.retracted() if j not in part}
+        done = _whole(self.journal)
         ses, out = -1, []
         for j, e in enumerate(self.journal):
             if e[0] == "session":
@@ -762,10 +772,10 @@ class LivingMemory:
         in the journal and its sources but stores nothing (logbook 149)."""
         from grandnexus.nexus_logic import parse
         self.reset()
-        retracted = {j for e in journal if e[0] == "retract" and len(e) < 4 for j in e[2]}
+        retracted = _whole(journal)
         partial: dict = {}                       # logbook 154: journal position -> statements retracted from that text
-        for e in journal:
-            if e[0] == "retract" and len(e) >= 4:
+        for k, e in enumerate(journal):
+            if e[0] == "retract" and len(e) >= 4 and k not in retracted:    # logbook 354: unless itself withdrawn
                 for j in e[2]:
                     partial.setdefault(j, set()).update(e[3])
         anchor = getattr(self.translator, "require_anchor", True)
@@ -806,36 +816,54 @@ class LivingMemory:
 
     def retracted(self) -> dict:
         """journal position of a retracted told text -> (session of the retraction, its journal position)."""
-        out, ses = {}, -1
+        out, ses, whole = {}, -1, _whole(self.journal)
         for k, e in enumerate(self.journal):
             if e[0] == "session":
                 ses += 1
-            elif e[0] == "retract":
+            elif e[0] == "retract" and k not in whole:           # logbook 354: a withdrawn correction retracts nothing
                 for j in e[2]:
-                    out[j] = (ses, k)
+                    if self.journal[j][0] != "retract":
+                        out[j] = (ses, k)
         return out
 
     def retracted_statements(self) -> dict:
         """Logbook 154: journal position -> statements retracted from that text (only part of it), else nothing."""
-        out: dict = {}
-        for e in self.journal:
-            if e[0] == "retract" and len(e) >= 4:
+        out, whole = {}, _whole(self.journal)
+        for k, e in enumerate(self.journal):
+            if e[0] == "retract" and len(e) >= 4 and k not in whole:
                 for j in e[2]:
                     out.setdefault(j, []).extend(e[3])
         return out
 
     def retract(self, text: str) -> int:
-        """Declare a told text wrong (grammar reader): every telling of it not yet retracted stops counting, as if it
-        had never been told, while the journal keeps it and records the retraction; the memory is rebuilt from the
-        journal (no call). Returns the number of tellings retracted (0: nothing told matches)."""
-        if self.reader != "grammar":
-            raise ValueError("retract: grammar reader only (sandbox, logbook 149)")
-        done = self.retracted()
-        idx = [j for j, e in enumerate(self.journal) if e[0] == "tell" and j not in done and self._norm(e[1]) == self._norm(text)]
+        """Declare a told text wrong (both readers): every telling of it not yet retracted stops counting, as if it had
+        never been told, while the journal keeps it and records the retraction; the memory is rebuilt from the journal
+        (no call). Returns the number of tellings retracted (0: nothing told matches).
+        Translator reader (logbook 354): when the text was itself a retroactive correction (logbook 154), what it had
+        cancelled comes back too, unless another correction still standing denies the same statement."""
+        self._refuse_if_incomplete("retract")
+        kind = "tell" if self.reader == "grammar" else "program"
+        done, key = _whole(self.journal), self._norm(text)
+        idx = [j for j, e in enumerate(self.journal) if e[0] == kind and j not in done and self._norm(e[1]) == key]
         if not idx:
             return 0
-        self._replay(self.journal + [["retract", text, idx]])
+        undone = [k for k, e in enumerate(self.journal) if e[0] == "retract" and len(e) >= 4 and k not in done
+                  and self._norm(e[1]) == key]
+        self._replay(self.journal + self._still_denied(undone, done | set(idx)) + [["retract", text, idx + undone]])
         return len(idx)
+
+    def _still_denied(self, undone: list, gone: set) -> list:
+        """Logbook 354: the cancellations another standing correction takes over when those of `undone` are withdrawn."""
+        out = []
+        for k in undone:
+            for j in self.journal[k][2]:
+                for st in self.journal[k][3]:
+                    for i, e in enumerate(self.journal):
+                        if i > j and e[0] == "program" and i not in gone and RETRO.search(e[1]) \
+                                and _denial(st) in {_stmt(l) for l in e[2].splitlines()}:
+                            out.append(["retract", e[1], [j], [st]])
+                            break
+        return out
 
     def describe(self) -> Dict[str, Any]:
         return {"reader": self.reader, "session": self.session, "texts": len(self.texts),
