@@ -184,14 +184,17 @@ class Receipt:
 class Translator:
     def __init__(self, client=None, model: str = DEFAULT_MODEL, corrective_rounds: int = 1,
                  require_anchor: bool = True, max_tokens: int = 2000, cache_system: bool = True,
-                 retry_waits=DEFAULT_RETRY_WAITS, sleep=None) -> None:
+                 retry_waits=DEFAULT_RETRY_WAITS, sleep=None, duties: bool = False) -> None:
         """cache_system: the system prompt (identical for every call of a role) is marked for the API prompt cache
         (logbook 63). Per the API documentation, caching has no effect on the generated output: the answer is the one
         that would be obtained without it; only the billing of the cached prefix changes. Prompts shorter than the
-        model's minimum cacheable length are processed without caching and without error."""
+        model's minimum cacheable length are processed without caching and without error.
+        duties (experimental, off by default): reads with the fixed obligation schema, and gives the engine its common
+        clauses when the program uses it (grandnexus/llm_interface/duty_schema.py)."""
         self.client = client or _default_client()
         self.model, self.corrective_rounds, self.require_anchor, self.max_tokens = model, corrective_rounds, require_anchor, max_tokens
         self.cache_system = cache_system
+        self.duties = duties
         self.receipts: List[Receipt] = []
         self.retry_waits, self._sleep = tuple(retry_waits), sleep
         self.retry_log: List[Dict[str, Any]] = []      # one entry per retried transient error (logbook 90)
@@ -201,6 +204,9 @@ class Translator:
         return create_with_retry(self.client, self.retry_waits, self._sleep, self.retry_log, **kw)
 
     def _call(self, system: str, user: str, role: str) -> str:
+        if self.duties and system == SYSTEM_TRANSLATE:
+            from grandnexus.llm_interface.duty_schema import with_duties
+            system = with_duties(system)
         sys_param: Any = ([{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}]
                           if self.cache_system else system)
         resp = self._create(model=self.model, max_tokens=self.max_tokens, system=sys_param,
@@ -234,10 +240,24 @@ class Translator:
             prog = parse(program, source_text=text, require_anchor=self.require_anchor)
         return {"program": program, "parsed": prog, "corrective_rounds": rounds}
 
+    def _add_duty_clauses(self, prog: Program) -> None:
+        if self.duties:
+            from grandnexus.llm_interface.duty_schema import add_clauses
+            add_clauses(prog)
+
+    @property
+    def prompt_version(self) -> str:
+        if not self.duties:
+            return PROMPT_VERSION
+        from grandnexus.llm_interface.duty_schema import DUTY_VERSION
+        return f"{PROMPT_VERSION}+{DUTY_VERSION}"
+
     def answer(self, text: str, query: str, examples: str = "") -> Dict[str, Any]:
         n0 = len(self.receipts)
         t = self.translate(text, query, examples)
         prog: Program = t["parsed"]
+        n_statements = prog.n_statements
+        self._add_duty_clauses(prog)
         full = decide(prog, use_knowledge=True)
         strict = decide(prog, use_knowledge=False)
         return {"answer": full.short(), "answer_strict": strict.short(),
@@ -245,7 +265,7 @@ class Translator:
                 "depends_on_knowledge": full.depends_on_knowledge, "bindings": full.bindings,
                 "proof": full.proof, "note": full.note, "program": t["program"],
                 "rejections": [str(r) for r in prog.rejections], "corrective_rounds": t["corrective_rounds"],
-                "n_statements": prog.n_statements, "prompt_version": PROMPT_VERSION,
+                "n_statements": n_statements, "prompt_version": self.prompt_version,
                 "engine_version": ENGINE_VERSION, **self._tally(n0)}
 
     def reflect_correction(self, text: str, query: str, program: str, got: str, expected: str) -> Dict[str, Any]:
@@ -261,6 +281,7 @@ class Translator:
                "knowledge just to reach the expected answer. Output the complete corrected program in the same format.")
         corrected = extract_program(self._call(SYSTEM_TRANSLATE, msg, "reflect"))
         prog = parse(corrected, source_text=text, require_anchor=self.require_anchor)
+        self._add_duty_clauses(prog)
         strict = decide(prog, use_knowledge=False)
         return {"program": corrected, "verdict_strict": strict.answer, "rejections": [str(r) for r in prog.rejections],
                 **self._tally(n0)}

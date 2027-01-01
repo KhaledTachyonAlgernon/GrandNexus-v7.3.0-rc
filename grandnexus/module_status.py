@@ -45,6 +45,7 @@ _CORE = {
     "grandnexus.memory.induction": "hypotheses induced from told cases, kept apart from the strict channel (logbook 142-144)",
 }
 _SUPPORTED = {
+    "grandnexus.llm_interface.duty_schema": "opt-in obligation schema of the translator, off by default; experimental, no claim",
     "grandnexus.module_status": "this file: the tags and their checks",
     "grandnexus.cognition.experience": "experience memory of the learning loop; measured, no effect shown (logbook 62)",
     "grandnexus.cognition.deliberation": "deliberation experiment (several readings), rejected (logbook 44), bench kept",

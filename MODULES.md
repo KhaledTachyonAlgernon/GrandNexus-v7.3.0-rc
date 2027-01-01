@@ -30,6 +30,7 @@ Generated from `grandnexus/module_status.py` (v7.3.0, logbook 64-65). core: the 
 | `grandnexus.cognition.experience` | supported | experience memory of the learning loop; measured, no effect shown (logbook 62) |
 | `grandnexus.cognition.reasoning.reasoning_core` | supported | home engine, kept for the comparison with the reference engine |
 | `grandnexus.graph.graph_engine` | supported | InMemoryGraphEngine: two-step chains in the living bench, logbook 78-80 |
+| `grandnexus.llm_interface.duty_schema` | supported | opt-in obligation schema of the translator, off by default; experimental, no claim |
 | `grandnexus.llm_interface.llm_engine` | supported | LLM engine used by the JSON translator |
 | `grandnexus.llm_interface.llm_translator` | supported | earlier JSON translator (prompts v1-v4), kept for comparison |
 | `grandnexus.llm_interface.prompt_templates` | supported | templates of the LLM engine |
