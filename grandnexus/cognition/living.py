@@ -835,16 +835,20 @@ class LivingMemory:
                     out.setdefault(j, []).extend(e[3])
         return out
 
-    def retract(self, text: str) -> int:
+    def retract(self, text: str, telling: Optional[int] = None) -> int:
         """Declare a told text wrong (both readers): every telling of it not yet retracted stops counting, as if it had
         never been told, while the journal keeps it and records the retraction; the memory is rebuilt from the journal
         (no call). Returns the number of tellings retracted (0: nothing told matches).
         Translator reader (logbook 354): when the text was itself a retroactive correction (logbook 154), what it had
-        cancelled comes back too, unless another correction still standing denies the same statement."""
+        cancelled comes back too, unless another correction still standing denies the same statement.
+        telling (logbook 366): withdraw only the telling at this journal position (the "journal" field of self.sources
+        and of a cited support), so that two sources with the same words can be withdrawn apart. Returns 0 and changes
+        nothing when that position does not hold a standing telling of this text."""
         self._refuse_if_incomplete("retract")
         kind = "tell" if self.reader == "grammar" else "program"
         done, key = _whole(self.journal), self._norm(text)
-        idx = [j for j, e in enumerate(self.journal) if e[0] == kind and j not in done and self._norm(e[1]) == key]
+        idx = [j for j, e in enumerate(self.journal) if e[0] == kind and j not in done and self._norm(e[1]) == key
+               and (telling is None or j == telling)]
         if not idx:
             return 0
         undone = [k for k, e in enumerate(self.journal) if e[0] == "retract" and len(e) >= 4 and k not in done
