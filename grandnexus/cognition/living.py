@@ -843,7 +843,8 @@ class LivingMemory:
         cancelled comes back too, unless another correction still standing denies the same statement.
         telling (logbook 366): withdraw only the telling at this journal position (the "journal" field of self.sources
         and of a cited support), so that two sources with the same words can be withdrawn apart. Returns 0 and changes
-        nothing when that position does not hold a standing telling of this text."""
+        nothing when that position does not hold a standing telling of this text. The corrections that still stand are
+        then applied again to the tellings that still stand, the choices already made being kept (logbook 367)."""
         self._refuse_if_incomplete("retract")
         kind = "tell" if self.reader == "grammar" else "program"
         done, key = _whole(self.journal), self._norm(text)
@@ -851,6 +852,10 @@ class LivingMemory:
                and (telling is None or j == telling)]
         if not idx:
             return 0
+        if telling is not None:
+            new, void = self._cancellations(done | set(idx))
+            self._replay(self.journal + new + [["retract", text, idx + void]])
+            return 1
         undone = [k for k, e in enumerate(self.journal) if e[0] == "retract" and len(e) >= 4 and k not in done
                   and self._norm(e[1]) == key]
         self._replay(self.journal + self._still_denied(undone, done | set(idx)) + [["retract", text, idx + undone]])
@@ -868,6 +873,49 @@ class LivingMemory:
                             out.append(["retract", e[1], [j], [st]])
                             break
         return out
+
+    def _cancellations(self, gone: set) -> tuple:
+        """Logbook 367: what the retroactive corrections cancel once the journal positions `gone` are withdrawn, as the
+        history told again would (logbook 154), each cancellation belonging to one telling. A correction keeps the
+        sources it already cancelled while they stand; otherwise it cancels the only earlier source that holds what it
+        denies; several, and no choice made: it cancels none. Returns (retract entries to add, positions of those to
+        withdraw). An entry added here names its correction in a fifth field; the one written when a correction is told
+        comes just before it in the journal; one handed over by _still_denied is the first standing telling's."""
+        entries = [(k, e) for k, e in enumerate(self.journal) if e[0] == "retract" and len(e) >= 4 and k not in gone]
+        if not entries and not self.corrections:
+            return [], []
+        lines = {j: [_stmt(l) for l in e[2].splitlines() if _stmt(l)] for j, e in enumerate(self.journal)
+                 if e[0] == "program"}
+        done = _whole(self.journal)
+        made: dict = {}                                     # correction -> {(source, statements): journal position}
+        for k, e in entries:
+            key, after = self._norm(e[1]), self.journal[k + 1] if k + 1 < len(self.journal) else [None]
+            if len(e) >= 5:
+                owner = e[4]
+            elif after[0] == "program" and self._norm(after[1]) == key:
+                owner = k + 1
+            else:
+                owner = next((i for i in lines if i > e[2][0] and i not in done
+                              and self._norm(self.journal[i][1]) == key), None)
+            made.setdefault(owner, {})[(e[2][0], tuple(e[3]))] = k
+        new, kept, cancelled = [], set(), set()             # cancelled: (source, statement)
+        for i in lines:
+            if i in gone or not RETRO.search(self.journal[i][1]):
+                continue
+            denied = {_denial(l) for l in lines[i] if l.startswith("not ")}
+            held = {j: [l for l in lines[j] if l in denied and (j, l) not in cancelled]
+                    for j in lines if j < i and j not in gone}
+            held = {j: ls for j, ls in held.items() if ls}
+            mine = made.get(i, {})
+            chosen = [j for j in held if any(j == src for src, _ls in mine)] or (list(held) if len(held) == 1 else [])
+            for j in chosen:
+                cancelled.update((j, l) for l in held[j])
+                k = mine.get((j, tuple(held[j])))
+                if k is None:
+                    new.append(["retract", self.journal[i][1], [j], held[j], i])
+                else:
+                    kept.add(k)
+        return new, [k for k, _e in entries if k not in kept]
 
     def describe(self) -> Dict[str, Any]:
         return {"reader": self.reader, "session": self.session, "texts": len(self.texts),
