@@ -25,7 +25,7 @@ Generated from `grandnexus/module_status.py` (v7.3.0, logbook 64-65). core: the 
 | `grandnexus.nexus_logic` | core | language spec and reference engine (package) |
 | `grandnexus.nexus_logic.asp` | core | clingo export (differential check, 1,218/1,218) |
 | `grandnexus.nexus_logic.bridge` | core | atoms of the grammar pathway -> nexus_logic program |
-| `grandnexus.nexus_logic.conditions` | core | unknown; yes if <background lines>, beside the firm answer (logbook 378-379) |
+| `grandnexus.nexus_logic.conditions` | core | conditional answers: names the background lines that settle an unknown, beside the firm answer (logbook 378-379) |
 | `grandnexus.nexus_logic.core` | core | parser and reference engine (ref-2.3) |
 | `grandnexus.cognition.deliberation` | supported | deliberation experiment (several readings), rejected (logbook 44), bench kept |
 | `grandnexus.cognition.experience` | supported | experience memory of the learning loop; measured, no effect shown (logbook 62) |

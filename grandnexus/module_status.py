@@ -38,7 +38,7 @@ _CORE = {
     "grandnexus.nexus_logic": "language spec and reference engine (package)",
     "grandnexus.nexus_logic.core": "parser and reference engine (ref-2.3)",
     "grandnexus.nexus_logic.bridge": "atoms of the grammar pathway -> nexus_logic program",
-    "grandnexus.nexus_logic.conditions": "unknown; yes if <background lines>, beside the firm answer (logbook 378-379)",
+    "grandnexus.nexus_logic.conditions": "conditional answers: names the background lines that settle an unknown, beside the firm answer (logbook 378-379)",
     "grandnexus.nexus_logic.asp": "clingo export (differential check, 1,218/1,218)",
     "grandnexus.cognition.living": "profile='living': tell / ask over the structured memory (logbook 102)",
     "grandnexus.memory": "package of the memories (empty __init__); its own modules keep their tags",

@@ -18,10 +18,12 @@ from typing import Any, Dict, FrozenSet, List, Optional
 from .core import CONTRADICTORY, NO, UNKNOWN, YES, Program, Verdict, decide
 
 MAX_RUNS = 64      # engine runs spent on one question
+MAX_GROUPS = 5000  # groups looked at, skipped ones included (they cost no run but their number doubles with each line)
 CONFLICT = " (careful: all the background lines together contradict the text)"
 MAX_SHOWN = 2      # groups written in the text for each side; "sets" always holds them all
 
-# Notes of an "unknown" whose search was finished. Any other note is read as a limit: nothing is shown from it.
+# Notes of an "unknown" whose search was finished: no note (the engine names a limit whenever it meets one, entry 370), or
+# one of these. Any other note is read as a limit: nothing is shown from it.
 _FINISHED = re.compile(r"|no instance derivable|universal question: no counterexample, no derivation"
                        r"|disjunction: \d+ branches disagree \([^)]*\)")
 
@@ -84,10 +86,15 @@ def conditional_answer(prog: Program, strict: Optional[Verdict] = None, full: Op
     def minimal(group: FrozenSet[str]) -> bool:
         return all(finished_unknown(ask(group - {s})) for s in group)
 
-    for group in (frozenset(c) for n in range(1, len(lines) + 1) for c in combinations(lines, n)):
-        if any(c <= group for c in closed):
+    def groups():                                # by size; a line already closed alone is not combined again
+        for n in range(1, len(lines) + 1):
+            yield from map(frozenset, combinations([s for s in lines if frozenset([s]) not in closed], n))
+
+    for i, group in enumerate(groups()):
+        skip = any(c <= group for c in closed)
+        if skip and i < MAX_GROUPS:
             continue
-        if runs >= max_runs:
+        if skip or runs >= max_runs:
             complete = False
             break
         v = ask(group)
