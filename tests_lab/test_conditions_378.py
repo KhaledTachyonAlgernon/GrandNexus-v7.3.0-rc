@@ -46,6 +46,8 @@ check("no condition: no background line", groups("a. a => b. ? c.")[0] is None)
 _, g = groups("dog(rex) | cat(rex). * dog(X) => animal(X). * cat(X) => animal(X). * fish(X) => animal(X). ? animal(rex).")
 check("both lines of a case split are named", g == [("yes", ["dog(X) => animal(X)", "cat(X) => animal(X)"])], g)
 _, g = groups("whale(V) => mammal(V). * mammal(V) => animal(V). ? whale(X) => animal(X).")
+r, g5 = groups("e(V, W) => r(V, W). * r(V, W) => s(V). ? e(A, B) & e(C, D) & e(E, A) => s(A).")
+check("universal question with five variables: the checker answers", len(g5) == 1, g5)
 check("universal question", g == [("yes", ["mammal(V) => animal(V)"])], g)
 
 big = "n(a). n(b). n(c). n(d). n(X) & n(Y) => e(X, Y). p(a). * p(X) => q(X). ? q(a)."
@@ -81,18 +83,29 @@ alone = "not p(a). * not p(X) => q. * q => p(b). ? p(b)."
 for lim in (None, *range(1, 30)):
     if groups(alone, **({"max_facts": lim} if lim else {}))[0] is not None:
         check(f"3 lines that settle the question without the text (limit {lim})", False)
-deep = "not p(b). rel(a, c1). " + " ".join(f"rel(b, c{i})." for i in range(1, 10)) + """
-* p(a) | p(b). * p(V) & rel(V, X) => u(X) | w(X). * p(V) => goal. ? goal."""
-check("3 same, stopped by the default branch limit", not any("p(a) | p(b)" in x[1] and "p(V) => prop(goal)" in x[1] for x in groups(deep)[1]))
-prog = parse("a. not b. * a => b. * a => c. ? c.")
+
+
+def with_engine(fake, prog):
+    """conditional_answer with a replaced decide(); the real one is always put back."""
+    M.decide = lambda p, *x, **k: fake(p, k) or real(p, *x, **k)
+    try:
+        return conditional_answer(prog)
+    finally:
+        M.decide = real
+
+
 real = M.decide
-M.decide = lambda p, *x, **k: M.Verdict("unknown", note="fact limit 9 reached") if k.get("use_knowledge") and sum(r.knowledge for r in p.rules) == 2 else real(p, *x, **k)
-r = conditional_answer(prog)
-M.decide = real
+stop = M.Verdict("unknown", note="too many disjunction branches")
+no_text = lambda p: not any(sid.startswith("s") and not kn for _, sid, kn in p.facts)
+prog = parse("a. b. * a => c. ? c.")
+check("3 control: shown when every search is finished", conditional_answer(prog) is not None)
+r = with_engine(lambda p, k: stop if k.get("use_knowledge") and no_text(p) else None, prog)
+check("3 the check without the text stopped by the branch limit (simulated): nothing shown", r is None, r)
+prog = parse("a. not b. * a => b. * a => c. ? c.")
+r = with_engine(lambda p, k: stop if k.get("use_knowledge") and sum(r.knowledge for r in p.rules) == 2 else None, prog)
 check("3 the conflict is said even when the run with all the lines is stopped", r is not None and r["conflict"], r)
 
 calls = []
-real = M.decide
 M.decide = lambda *a, **k: calls.append(1) or real(*a, **k)
 for t in ("a. * a => b. ? a.", "a. a => b. ? c."):
     p = parse(t)

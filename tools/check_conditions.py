@@ -48,7 +48,6 @@ def satisfiable(clauses) -> bool:
 class Truth:
     def __init__(self, prog) -> None:
         self.ids = {}
-        self.fresh = ["fresh_0_zz", "fresh_1_zz", "fresh_2_zz", "fresh_3_zz"]
         stated = [f[0] for f in prog.facts] + [l for d in prog.disjunctions for l in d[0]]
         stated += [l for r in prog.rules for l in r.body + (r.head,)] + [l for r in prog.drules for l in r.body + r.heads]
         self.q = q = prog.questions[0]
@@ -66,6 +65,7 @@ class Truth:
         self.consts = sorted({a for l in stated for a in self.canon(l).atom.args
                               if not (isinstance(a, str) and a[:1].isupper())}, key=str)
         n = len(self.u.body + (self.u.head,)) and len(set().union(*(b.vars() for b in self.u.body))) if self.kind == "universal" else 0
+        self.fresh = [f"fresh_{i}_zz" for i in range(max(n, 1))]
         self.domain = self.consts + self.fresh[:max(n, 0 if self.consts else 1)]
 
     @staticmethod
