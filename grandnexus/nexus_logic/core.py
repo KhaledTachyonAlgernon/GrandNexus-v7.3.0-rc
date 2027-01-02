@@ -508,22 +508,21 @@ def parse(text: str, source_text: Optional[str] = None, require_anchor: bool = F
 
 # ----------------------------------------------------------------------------- moteur
 class _UnionFind:
+    """Names and numbers that stand for one individual. Representative: a number (the smallest), else the shortest name
+    (readable in proofs); it does not depend on the order of the statements."""
     def __init__(self) -> None:
-        self.parent: Dict[str, str] = {}
+        self.parent: Dict[Term, Term] = {}
 
-    def find(self, x: str) -> str:
+    def find(self, x: Term) -> Term:
         self.parent.setdefault(x, x)
         while self.parent[x] != x:
             self.parent[x] = self.parent[self.parent[x]]
             x = self.parent[x]
         return x
 
-    def union(self, a: str, b: str) -> None:
-        ra, rb = self.find(a), self.find(b)
-        if ra != rb:
-            if (len(rb), rb) < (len(ra), ra):   # representative = shortest name (readable in proofs)
-                ra, rb = rb, ra
-            self.parent[rb] = ra
+    def union(self, a: Term, b: Term) -> None:
+        ra, rb = sorted((self.find(a), self.find(b)), key=lambda t: (1, len(t), t) if isinstance(t, str) else (0, 0, t))
+        self.parent[rb] = ra
 
 
 @dataclass
@@ -552,7 +551,6 @@ class Engine:
         self.reductio, self.extra_facts = reductio, list(extra_facts or [])
         self.extra_clauses = list(extra_clauses or [])        # hypothetical disjunctions (refutation of a formula)
         self.uf = _UnionFind()
-        self.value: Dict[str, Term] = {}
         self.kb: Set[Lit] = set()
         self.index: Dict[Tuple[bool, str, int], List[Lit]] = {}
         self.why: Dict[Lit, Tuple[Optional[Rule], Tuple[Lit, ...], str]] = {}
@@ -598,48 +596,20 @@ class Engine:
             self.pending.append((lits, sid))
 
     # --- construction
-    def _all_terms(self) -> Iterator[Term]:
-        for lit, _, _ in self.prog.facts:
-            yield from lit.atom.args
-        for r in self.prog.rules:
-            for l in r.body + (r.head,):
-                yield from l.atom.args
-        for lits in [d for d, _, _ in self.prog.disjunctions] + [r.body + r.heads for r in self.prog.drules]:
-            for l in lits:
-                yield from l.atom.args
-        for q in self.prog.questions:
-            if q and q[0] == "universal":
-                u = self.prog.universal_questions[q[1]]
-                for l in u.body + (u.head,):
-                    yield from l.atom.args
-                continue
-            if q and q[0] == "formula":
-                for l in itertools.chain.from_iterable(cnf(q[1])):
-                    yield from l.atom.args
-                continue
-            for l in (q[1] if q and q[0] == "disjunctive" else q):
-                yield from l.atom.args
+    def _who(self, t: Term) -> Term:
+        """The individual a name stands for. It depends on the same() and let lines and on the spelling only (typical_x is
+        x), never on the question nor on where the name appears: the same premises always have the same individuals."""
+        if isinstance(t, str):
+            while self.merge_typical and t.startswith("typical_") and len(t) > 8:
+                t = t[8:]
+        return self.uf.find(t)
 
     def canon(self, lit: Lit) -> Lit:
-        """Substitute `let` constants and the same()/typical_ representatives."""
-        def ct(t: Term) -> Term:
-            if isinstance(t, str) and not is_var(t):
-                if t in self.prog.lets:
-                    return self.prog.lets[t]
-                t = self.uf.find(t)
-                return self.value.get(t, t)
-            return t
-        return Lit(Atom(lit.atom.pred, tuple(ct(a) for a in lit.atom.args)), lit.neg)
+        return Lit(Atom(lit.atom.pred, tuple(a if is_var(a) else self._who(a) for a in lit.atom.args)), lit.neg)
 
     def _build(self, with_contrapositives: bool) -> None:
-        for a, b in self.prog.sames:
-            self.uf.union(a, b)
-        if self.merge_typical:
-            for t in list(self._all_terms()):
-                if isinstance(t, str) and not is_var(t) and t.startswith("typical_") and len(t) > 8:
-                    self.uf.union(t, t[8:])
-        for name, value in self.prog.lets.items():       # a name united with a let constant has its value
-            self.value.setdefault(self.uf.find(name), value)
+        for a, b in list(self.prog.sames) + list(self.prog.lets.items()):
+            self.uf.union(self._who(a), self._who(b))
         for lit, sid, kn in self.prog.facts:
             if kn and not self.use_knowledge:
                 continue
@@ -977,7 +947,8 @@ _Clause = Tuple[Tuple[Lit, ...], Tuple[Lit, ...], str]      # broken when the fi
 
 
 def _clause_key(l: Lit, coarse: bool) -> Tuple:
-    return ("prop", l.atom.args[0]) if l.atom.pred == "prop" and not coarse else (l.atom.pred, len(l.atom.args))
+    n = len(l.atom.args)
+    return ("prop", 1, l.atom.args[0]) if l.atom.pred == "prop" and n == 1 and not coarse else (l.atom.pred, n)
 
 
 def _hard_core(prog: Program, use_knowledge: bool) -> List[Tuple[Tuple[Lit, ...], str, bool]]:
@@ -999,7 +970,7 @@ def _eliminate(rows: List[Tuple[Tuple[Lit, ...], str, bool]], coarse: bool) -> L
     when none of the rest is a rule with a negated condition: propagation and the case split are then enough.
     Pure-literal elimination, idea from Antigravity's local v4-v5. coarse=False also tells propositions apart: only after
     their names are united, and not when a variable ranges over them."""
-    coarse = coarse or any(l.atom.pred == "prop" and is_var(l.atom.args[0]) for ls, _, _ in rows for l in ls)
+    coarse = coarse or any(l.atom.pred == "prop" and len(l.atom.args) == 1 and is_var(l.atom.args[0]) for ls, _, _ in rows for l in ls)
     keyed = [(row, {(l.neg, _clause_key(l, coarse)) for l in row[0]}) for row in rows]
     while True:
         if not any(row[2] for row, _ in keyed):
@@ -1108,11 +1079,8 @@ def _premises_state(prog: Program, use_knowledge: bool = True, keep: Optional[Li
     terms: Dict[Term, None] = {}
     for cl, sid, _ in core:
         rules.append((tuple(l.flip() for l in cl if l.neg), tuple(l for l in cl if not l.neg), sid))
-        terms.update((t, None) for l in cl if l.atom.pred != "prop" or is_var(l.atom.args[0]) for t in l.atom.args if not is_var(t))
-    open_prop = any(l.atom.pred == "prop" and is_var(l.atom.args[0]) for t, f, _ in rules for l in t + f)
-    terms.update((t, None) for l in eng.kb if open_prop or l.atom.pred != "prop" for t in l.atom.args)
-    if open_prop:
-        terms.update((l.atom.args[0], None) for t, f, _ in rules for l in t + f if l.atom.pred == "prop" and not is_var(l.atom.args[0]))
+        terms.update((t, None) for l in cl for t in l.atom.args if not is_var(t))
+    terms.update((t, None) for l in eng.kb for t in l.atom.args)
     domain = list(terms) or ["some_individual"]
     steps = 20 * eng.max_facts + 1_000
     found: Dict[frozenset, Tuple[Tuple[Lit, ...], Set[str]]] = {}
