@@ -15,7 +15,7 @@ CASES = {
     "universal with an impossible condition": ("p(X) => q(X).\np(X) => r(X).\nr(X) => s(X).\ns(X) => not p(X).\n"
                                                "? p(X) => q(X).", "unknown"),
     "refuted disjunction, universal question": ("aa | bb.\nnot aa.\nnot bb.\n? p(X) => q(X).", "contradictory"),
-    "f and not f both refuted": ("aa => bb.\naa => not bb.\nnot aa => cc.\nnot aa => not cc.\n? aa | aa.", "unknown"),
+    "f and not f both refuted": ("aa => bb.\naa => not bb.\nnot aa => cc.\nnot aa => not cc.\n? aa | aa.", "contradictory"),
     "universal, variables differing by case": ("p(real, other).\nq(real, other) => bad.\nq(real, other) => not bad.\n"
                                                "p(T, T) => q(T, T).\n? p(Id, ID) => q(Id, ID).", "no"),
     "universal, diagonal rule only": ("p(T, T) => q(T, T).\n? p(Id, ID) => q(Id, ID).", "unknown"),
@@ -24,7 +24,7 @@ CASES = {
     "universal, typical_ alias of the witness": ("mark(fresh_x).\nq(typical_fresh_x_1).\n? p(X) => q(X).", "unknown"),
     "universal, truly general": ("q(fresh_x).\np(X) => q(X).\n? p(X) => q(X).", "yes"),
     "first trial stopped, second finished (Codex G)": ("p(X) => more.\np(X) => a.\np(X) => not a.\nnot p(X) => b.\n"
-                                                      "not p(X) => not b.\n? p(k).", "no"),
+                                                      "not p(X) => not b.\n? p(k).", "contradictory"),
     "same, consistent premises": ("p(X) => more.\np(X) => a.\np(X) => other.\nnot p(X) => b.\nnot p(X) => not b.\n"
                                   "? p(k).", "yes"),
     "goal-directed step without room": ("likes(X, Y) => happy(X).\nnot happy(john).\n? likes(john, mary).", "no"),

@@ -32,6 +32,7 @@ Semantics
 from __future__ import annotations
 
 import ast
+import itertools
 import operator
 import re
 from dataclasses import dataclass, field
@@ -953,13 +954,223 @@ def decide_formula(prog: Program, f, use_knowledge: bool = True, **kw) -> Verdic
     return Verdict("unknown")
 
 
+# --- do the premises have a model? (logbook 376)
+# A finished propagation is a model when every undecided atom is taken as false, unless a rule has a negated condition:
+# 'aa => not aa. not aa => aa.' propagates nothing and has no model. Only programs with such rules are examined.
+_Clause = Tuple[Tuple[Lit, ...], Tuple[Lit, ...], str]      # broken when the first atoms are true and the second false
+
+
+def _clause_key(l: Lit, coarse: bool) -> Tuple:
+    return ("prop", l.atom.args[0]) if l.atom.pred == "prop" and not coarse else (l.atom.pred, len(l.atom.args))
+
+
+def _hard_core(prog: Program, use_knowledge: bool) -> List[Tuple[Tuple[Lit, ...], str]]:
+    """The statements, as clauses, left after removing again and again those with a literal that nothing contradicts
+    (they can always be satisfied). Empty when none of the rest is a rule with a negated condition: propagation and the
+    case split are then enough. Predicate-level pure-literal elimination, idea from Antigravity's local v4-v5."""
+    def on(k: bool) -> bool:
+        return use_knowledge or not k
+    if not any(on(r.knowledge) and any(b.neg for b in r.body) for r in list(prog.rules) + list(prog.drules)):
+        return []
+    rows = [((l,), sid, False) for l, sid, k in prog.facts if on(k)]
+    rows += [(tuple(ls), sid, False) for ls, sid, k in prog.disjunctions if on(k)]
+    rows += [(tuple(b.flip() for b in r.body) + (r.head,), r.sid, any(b.neg for b in r.body)) for r in prog.rules if on(r.knowledge)]
+    rows += [(tuple(b.flip() for b in r.body) + tuple(r.heads), r.sid, any(b.neg for b in r.body)) for r in prog.drules if on(r.knowledge)]
+    coarse = any(l.atom.pred == "prop" and is_var(l.atom.args[0]) for ls, _, _ in rows for l in ls)
+    keyed = [(ls, sid, neg, {(l.neg, _clause_key(l, coarse)) for l in ls}) for ls, sid, neg in rows]
+    while True:
+        present = set().union(*(k for _, _, _, k in keyed))
+        kept = [r for r in keyed if all((not n, k) in present for n, k in r[3])]
+        if not any(neg for _, _, neg, _ in kept):
+            return []
+        if len(kept) == len(keyed):
+            return [(ls, sid) for ls, sid, _, _ in kept]
+        keyed = kept
+
+
+def _join(lits: Sequence[Lit], index: Dict[Tuple[bool, str, int], List[Lit]], subst: Dict[str, Term]) -> Iterator[Dict[str, Term]]:
+    if not lits:
+        yield subst
+        return
+    for g in index.get(lits[0].key, ()):
+        s = match(lits[0], g, subst)
+        if s is not None:
+            yield from _join(lits[1:], index, s)
+
+
+def _solve_group(clauses: List[Tuple[Lit, ...]], budget: List[int]) -> Optional[Dict[Atom, bool]]:
+    """A truth assignment satisfying the ground clauses, None when there is none. budget counts the failed guesses."""
+    occurs: Dict[Atom, List[int]] = {}
+    for i, c in enumerate(clauses):
+        for l in c:
+            occurs.setdefault(l.atom, []).append(i)
+    value: Dict[Atom, bool] = {}
+    trail: List[Atom] = []
+    guesses: List[Tuple[int, Lit]] = []                     # (trail length before the guess, guessed literal)
+
+    def assign(l: Lit) -> bool:                             # False on a conflict
+        todo = [l]
+        while todo:
+            x = todo.pop()
+            if x.atom in value:
+                if value[x.atom] == x.neg:
+                    return False
+                continue
+            value[x.atom] = not x.neg
+            trail.append(x.atom)
+            for i in occurs[x.atom]:
+                free = None
+                for y in clauses[i]:
+                    v = value.get(y.atom)
+                    if v is None:
+                        if free is not None:
+                            break
+                        free = y
+                    elif v != y.neg:
+                        break
+                else:
+                    if free is None:
+                        return False
+                    todo.append(free)
+        return True
+
+    ok = all(assign(c[0]) for c in clauses if len(c) == 1)
+    first = 0
+    while True:
+        while not ok:
+            if not guesses:
+                return None
+            budget[0] -= 1
+            if budget[0] < 0:
+                raise LimitReached("too many disjunction branches")
+            size, l = guesses.pop()
+            for a in trail[size:]:
+                del value[a]
+            del trail[size:]
+            first = 0
+            ok = assign(l.flip())                           # the guess failed: its opposite holds at this level
+        while first < len(clauses) and any(value.get(l.atom) == (not l.neg) for l in clauses[first]):
+            first += 1
+        if first == len(clauses):
+            return value
+        free = [l for l in clauses[first] if l.atom not in value]
+        l = next((x for x in free if x.neg), free[-1])      # false by default, else the conclusion of the rule
+        guesses.append((len(trail), l))
+        ok = assign(l)
+
+
+def _premises_state(prog: Program, use_knowledge: bool = True, keep: Optional[List[Engine]] = None,
+                    **kw) -> Tuple[str, str, Set[str], bool]:
+    """(state, note, statements, knowledge used) of the premises alone: 'sat', 'unsat' (the statements suffice) or 'limit'.
+    The derived facts are kept; every other atom is false until a broken rule instance says otherwise. Broken instances are
+    collected and solved by independent groups until nothing is broken. Every clause is an instance of a statement, so
+    'unsat' is a proof; 'sat' is a checked model over all the constants of the program. The engine built goes to keep."""
+    core = _hard_core(prog, use_knowledge)
+    if not core:
+        return "sat", "", set(), False
+    eng = Engine(prog, use_knowledge=use_knowledge, **kw)
+    if keep is not None:
+        keep.append(eng)
+    if eng.overflow:
+        return "limit", f"fact limit {eng.max_facts} reached", set(), False
+    if eng.inconsistent:
+        return "sat", "", set(), False                      # already visible: the usual path reports it with its proof
+    limit = f"fact limit {eng.max_facts} reached"
+    starred = {sid for _, sid, k in list(prog.facts) + list(prog.disjunctions) if k}
+    starred |= {r.sid for r in list(prog.rules) + list(prog.drules) if r.knowledge}
+    rules: List[_Clause] = []
+    terms: Dict[Term, None] = {}
+    for lits, sid in core:
+        cl = [eng.canon(l) for l in lits]
+        rules.append((tuple(l.flip() for l in cl if l.neg), tuple(l for l in cl if not l.neg), sid))
+        terms.update((t, None) for l in cl if l.atom.pred != "prop" or is_var(l.atom.args[0]) for t in l.atom.args if not is_var(t))
+    open_prop = any(l.atom.pred == "prop" and is_var(l.atom.args[0]) for t, f, _ in rules for l in t + f)
+    terms.update((t, None) for l in eng.kb if open_prop or l.atom.pred != "prop" for t in l.atom.args)
+    if open_prop:
+        terms.update((l.atom.args[0], None) for t, f, _ in rules for l in t + f if l.atom.pred == "prop" and not is_var(l.atom.args[0]))
+    domain = list(terms) or ["some_individual"]
+    steps = 20 * eng.max_facts + 1_000
+    found: Dict[frozenset, Tuple[Tuple[Lit, ...], Set[str]]] = {}
+    budget, solved, true = [MAX_BRANCHES], {}, set()        # true: atoms set to true beyond the derived facts
+    while True:
+        index = {k: list(v) for k, v in eng.index.items() if not k[0]} if true else eng.index
+        for a in true:
+            index.setdefault(Lit(a).key, []).append(Lit(a))
+        fresh = 0
+        for need, avoid, sid in rules:
+            for s in _join(need, index, {}):
+                free = list(dict.fromkeys(v for l in avoid for v in l.atom.args if is_var(v) and v not in s))
+                for values in itertools.product(domain, repeat=len(free)):
+                    steps -= 1
+                    if steps < 0:
+                        return "limit", limit, set(), False
+                    full = {**s, **dict(zip(free, values))} if free else s
+                    no = [subst_lit(l, full) for l in avoid]
+                    if any(l in eng.kb or l.atom in true for l in no):
+                        continue
+                    lits = [subst_lit(l, full).flip() for l in need] + no
+                    left = tuple(dict.fromkeys(l for l in lits if l.flip() not in eng.kb))
+                    name = frozenset(left)
+                    if name in found:
+                        continue
+                    why = {sid}.union(*(eng._used(l.flip()) for l in lits if l.flip() in eng.kb))
+                    if not left:
+                        return "unsat", "", why, bool(why & starred)
+                    found[name] = (left, why)
+                    fresh += 1
+                    if len(eng.kb) + len(found) > eng.max_facts:
+                        return "limit", limit, set(), False
+        if not fresh:
+            return "sat", "", set(), False
+        parent: Dict[Atom, Atom] = {}
+
+        def root(a: Atom) -> Atom:
+            while parent.setdefault(a, a) != a:
+                parent[a] = parent[parent[a]]
+                a = parent[a]
+            return a
+        for left, _ in found.values():
+            for l in left[1:]:
+                parent[root(l.atom)] = root(left[0].atom)
+        groups: Dict[Atom, List[frozenset]] = {}
+        for name, (left, _) in found.items():
+            groups.setdefault(root(left[0].atom), []).append(name)
+        before, solved, true = solved, {}, set()
+        for names in groups.values():
+            key = (names[0], len(names))                    # clauses are only added: same first and size, same group
+            if key in before:
+                value = before[key]
+            else:
+                try:
+                    value = _solve_group([found[n][0] for n in names], budget)
+                except LimitReached as e:
+                    return "limit", str(e), set(), False
+                if value is None:
+                    why = set().union(*(found[n][1] for n in names))
+                    return "unsat", "", why, bool(why & starred)
+            solved[key] = value
+            true.update(a for a, v in value.items() if v)
+
+
 def decide(prog: Program, use_knowledge: bool = True, **kw) -> Verdict:
+    """Entailment of the question. The premises must have a model before yes or no is asserted (_premises_state)."""
+    built: List[Engine] = []                                # reused below: the propagation is the main cost
+    state, note, used, known = _premises_state(prog, use_knowledge, built, **kw)
+    if state == "limit":
+        return Verdict("unknown", note=note)
+    if state == "unsat":
+        return Verdict("contradictory", proof=["CONTRADICTION: the cited statements have no model"], used=sorted(used),
+                       depends_on_knowledge=known, note="the premises have no model (rules with a negated condition)")
+    return _decide(prog, use_knowledge, built, **kw)
+
+
+def _decide(prog: Program, use_knowledge: bool = True, built: Sequence[Engine] = (), **kw) -> Verdict:
     """Entailment under all case splits: a verdict holds only if every consistent branch gives it.
     Without disjunctions this is exactly Engine(prog).answer()."""
     if prog.questions and prog.questions[0] and prog.questions[0][0] == "formula":
         return decide_formula(prog, prog.questions[0][1], use_knowledge, **kw)
     if not prog.disjunctions and not prog.drules:
-        return Engine(prog, use_knowledge=use_knowledge, **kw).answer()   # no disjunction anywhere: single engine
+        return (built[0] if built else Engine(prog, use_knowledge=use_knowledge, **kw)).answer()   # no disjunction anywhere: single engine
     try:
         ls = leaves(prog, use_knowledge, **kw)
     except RuntimeError as e:
