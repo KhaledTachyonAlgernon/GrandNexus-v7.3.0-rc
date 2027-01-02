@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from types import SimpleNamespace
 from typing import Any, Dict, List
 
-from grandnexus.nexus_logic import ENGINE_VERSION, LANGUAGE_SPEC, Program, decide, parse
+from grandnexus.nexus_logic import ENGINE_VERSION, LANGUAGE_SPEC, Program, conditional_answer, decide, parse
 
 PROMPT_VERSION = "v5.4"  # 5.3: disjunction example ; 5.4: compound questions as formulas, "doesn't B or C" convention
 DEFAULT_MODEL = os.environ.get("GN_MODEL", "claude-sonnet-5-5")
@@ -242,6 +242,7 @@ class Translator:
         strict = decide(prog, use_knowledge=False)
         return {"answer": full.short(), "answer_strict": strict.short(),
                 "verdict": full.answer, "verdict_strict": strict.answer,
+                "conditional": conditional_answer(prog, strict, full),   # "unknown; yes if ...", never the answer
                 "depends_on_knowledge": full.depends_on_knowledge, "bindings": full.bindings,
                 "proof": full.proof, "note": full.note, "program": t["program"],
                 "rejections": [str(r) for r in prog.rejections], "corrective_rounds": t["corrective_rounds"],
