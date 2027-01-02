@@ -1,7 +1,10 @@
 """Independent check of the conditional answers of logbook 378 ("unknown; yes if ..."). 0 API call.
 
-The truth is computed without the engine's search: every statement is grounded on the constants of the program (plus
-fresh ones) and decided by a small DPLL. Only the engine's alias table is shared (canon: same / let / typical_x).
+The truth is computed without the engine: names are merged here (same, let, typical_x), every statement is grounded on
+the individuals of the whole program (plus fresh ones) and decided by a small DPLL.
+Two kinds of random programs: "plain", and "hard" (same, typical_x, let, open questions, two arguments, low fact limits).
+A line that logic does not need but the engine does is counted as a note, not as a violation: "needed" is the engine's.
+Exit code 1 on a violation only.
     python -W ignore tools/check_conditions.py --random 5000 --seed 378
 """
 from __future__ import annotations
@@ -14,8 +17,8 @@ from itertools import product
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from grandnexus.nexus_logic import Engine, decide, parse                                    # noqa: E402
-from grandnexus.nexus_logic.conditions import conditional_answer, restrict                  # noqa: E402
+from grandnexus.nexus_logic import Atom, Lit, decide, parse                                    # noqa: E402
+from grandnexus.nexus_logic.conditions import conditional_answer, finished_unknown, keep_names, restrict                  # noqa: E402
 from grandnexus.nexus_logic.core import cnf, subst_lit                                      # noqa: E402
 
 
@@ -44,7 +47,6 @@ def satisfiable(clauses) -> bool:
 
 class Truth:
     def __init__(self, prog) -> None:
-        self.canon = Engine(prog, use_knowledge=True).canon
         self.ids = {}
         self.fresh = ["fresh_0_zz", "fresh_1_zz", "fresh_2_zz", "fresh_3_zz"]
         stated = [f[0] for f in prog.facts] + [l for d in prog.disjunctions for l in d[0]]
@@ -60,10 +62,31 @@ class Truth:
         else:
             self.kind = "literal"
             stated += list(q)
+        self.rep = self.merge(prog, {a for l in stated for a in l.atom.args if isinstance(a, str) and not a[:1].isupper()})
         self.consts = sorted({a for l in stated for a in self.canon(l).atom.args
                               if not (isinstance(a, str) and a[:1].isupper())}, key=str)
         n = len(self.u.body + (self.u.head,)) and len(set().union(*(b.vars() for b in self.u.body))) if self.kind == "universal" else 0
         self.domain = self.consts + self.fresh[:max(n, 0 if self.consts else 1)]
+
+    @staticmethod
+    def merge(prog, names):
+        """{name: representative or let value}: same(a, b), and typical_x with x as soon as typical_x is named anywhere."""
+        names = names | {t for p in prog.sames for t in p} | set(prog.lets)
+        pairs = list(prog.sames) + [(t, t[8:]) for t in names if t.startswith("typical_") and len(t) > 8]
+        group = {t: {t} for p in pairs for t in p} | {t: {t} for t in names}
+        for a, b in pairs:
+            whole = group[a] | group[b]
+            for t in whole:
+                group[t] = whole
+        return {t: next((prog.lets[x] for x in sorted(g) if x in prog.lets), min(g)) for t, g in group.items()}
+
+    def canon(self, l):
+        return Lit(Atom(l.atom.pred, tuple(self.rep.get(a, a) if isinstance(a, str) else a for a in l.atom.args)), l.neg)
+
+    def entails(self, prog, values) -> bool:
+        """Every shown value of an open question holds."""
+        kb = self.theory(prog)
+        return all(not satisfiable(kb + [[-self.lit(subst_lit(l, b)) for l in self.q]]) for b in values)
 
     def lit(self, l) -> int:
         l = self.canon(l)
@@ -95,7 +118,7 @@ class Truth:
             if not satisfiable(kb + [[self.lit(subst_lit(b, s))] for b in self.u.body] + [[-self.lit(subst_lit(self.u.head, s))]]):
                 return "yes"
             clauses = [c for _, c in self.ground([b.flip() for b in self.u.body] + [self.u.head])]
-            return "no" if any(not satisfiable(kb + [c]) for c in clauses) else "unknown"
+            return "no" if not satisfiable(kb + clauses) else "unknown"      # the counterexample may differ by case
         if self.kind == "formula":
             pos, neg = ([[self.lit(l) for l in c] for c in cnf(self.q[1], negate=n)] for n in (False, True))
         else:
@@ -107,16 +130,35 @@ class Truth:
 
 
 def violations(prog, result):
-    """Problems found in the shown groups: [] when each one is enough, consistent and without a superfluous line."""
+    """[] when every shown group is consistent, enough, needs the text and has no superfluous line. What only logic could
+    see (the engine, without any limit, abstains) starts with "note:"."""
     truth, bad = Truth(prog), []
+    everything = frozenset() | {sid for _, sid, k in prog.facts + prog.disjunctions if k} | {r.sid for r in prog.rules + prog.drules if r.knowledge}
+    if result.get("conflict") and truth.verdict(prog) != "contradictory":
+        bad.append("conflict announced, none in truth")
+    if not result.get("conflict") and truth.verdict(restrict(prog, everything)) == "contradictory":
+        bad.append("note: conflict not announced")
+
+    def settled(p, s):
+        values = s["short"].split(", ")
+        if truth.kind == "literal" and any(l.vars() for l in truth.q):
+            var = {v for l in truth.q for v in l.vars()}
+            if len(var) == 1 and s["short"] != "yes":
+                v, = var
+                number = lambda x: int(x) if x.lstrip("-").isdigit() else x
+                return truth.verdict(p) == "yes" and truth.entails(p, [{v: number(x)} for x in values])
+        return truth.verdict(p) == s["answer"]
+
     for s in result["sets"]:
         group = frozenset(s["sids"])
-        got = truth.verdict(restrict(prog, group))
-        if got != s["answer"]:
-            bad.append(f"shown {s['answer']}, truth {got}")
-        for sid in group:
-            if truth.verdict(restrict(prog, group - {sid})) == got:
-                bad.append("superfluous line")
+        if not settled(restrict(prog, group), s):
+            bad.append(f"shown {s['answer']}, truth {truth.verdict(restrict(prog, group))}")
+            continue
+        for less, what in [(restrict(prog, group - {sid}), "superfluous line") for sid in group] + [
+                (restrict(prog, group, text=False), "settled without the text")]:
+            if settled(less, s):
+                engine = decide(keep_names(less, prog), use_knowledge=True)
+                bad.append(("note: " if finished_unknown(engine) else "") + what)
     return bad
 
 
@@ -144,35 +186,71 @@ def random_program(rng) -> str:
     return "\n".join(lines)
 
 
+def hard_program(rng) -> str:
+    names = ["a", "b", "c", "typical_a", "typical_b"] + (["n", "3"] if rng.random() < .3 else [])
+    preds = [("p", 1), ("q", 1), ("r", 1), ("g", 0)] + ([("prop", 2)] if rng.random() < .3 else [("e", 2)] if rng.random() < .3 else [])
+
+    def lit(var=None, neg=.35):
+        pred, n = rng.choice(preds)
+        args = ", ".join((var if var and rng.random() < .8 else rng.choice(names)) for _ in range(n))
+        return ("not " if rng.random() < neg else "") + pred + (f"({args})" if n else "")
+
+    def statement():
+        k = rng.random()
+        if k < .4:
+            return lit()
+        if k < .5:
+            return f"{lit(neg=.1)} | {lit(neg=.1)}"
+        v = "X" if rng.random() < .7 else None
+        return " & ".join(lit(v) for _ in range(rng.choice((1, 1, 2)))) + f" => {lit(v)}" + (f" | {lit(v)}" if rng.random() < .15 else "")
+    lines = [statement() + "." for _ in range(rng.randint(2, 5))] + ["* " + statement() + "." for _ in range(rng.randint(1, 4))]
+    lines += [f"same({rng.choice(names[:5])}, {rng.choice(names[:5])})." for _ in range(rng.choice((0, 0, 1, 1, 2)))]
+    rng.shuffle(lines)
+    if "n" in names:
+        lines.insert(0, "let n = 3.")
+    k = rng.random()
+    lines.append("? " + (f"{rng.choice('pqr')}(X)" if k < .35 else lit() if k < .85 else f"{lit()} {rng.choice('&|')} {lit()}") + ".")
+    return "\n".join(lines)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--random", type=int, default=5000)
     ap.add_argument("--seed", type=int, default=378)
     a = ap.parse_args()
-    rng, count, kept = random.Random(a.seed), Counter(), []
-    for _ in range(a.random):
-        text = random_program(rng)
-        prog = parse(text)
-        if prog.rejections:
-            count["rejected by the parser"] += 1
-            continue
-        strict, full = decide(prog, use_knowledge=False), decide(prog)
-        r = conditional_answer(prog, strict, full)
-        count["programs"] += 1
-        count["firm unknown"] += strict.answer == "unknown"
-        if r is None:
-            continue
-        assert strict.answer == "unknown"
-        count["shown"] += 1
-        count["several groups"] += len(r["sets"]) > 1
-        count["yes and no"] += len({s["answer"] for s in r["sets"]}) > 1
-        for b in violations(prog, r):
-            count["VIOLATION " + b] += 1
-            kept.append((b, text, r["text"]))
-    print(dict(count))
-    for b, text, shown in sorted(kept, key=lambda k: len(k[1]))[:4]:
-        print("---", b, "\n" + text, "\n=>", shown)
-    return 1 if kept else 0
+    failed = 0
+    for kind, make in (("plain", random_program), ("hard", hard_program)):
+        rng, count, kept = random.Random(a.seed), Counter(), []
+        for _ in range(a.random):
+            text = make(rng)
+            prog = parse(text)
+            if prog.rejections:
+                count["rejected by the parser"] += 1
+                continue
+            kw = {"max_facts": rng.randint(2, 14)} if kind == "hard" and rng.random() < .4 else {}
+            strict, full = decide(prog, use_knowledge=False, **kw), decide(prog, **kw)
+            r = conditional_answer(prog, strict, full, **kw)
+            count["programs"] += 1
+            count["firm unknown"] += strict.answer == "unknown"
+            if r is None:
+                continue
+            assert strict.answer == "unknown"
+            count["shown"] += 1
+            count["shown under a low limit"] += bool(kw)
+            count["shown, open question"] += " if " in r["text"] and not prog.questions[0][0] == "formula" and any(
+                l.vars() for l in prog.questions[0] if isinstance(l, Lit))
+            for b in violations(prog, r):
+                count[b if b.startswith("note") else "VIOLATION " + b] += 1
+                if not b.startswith("note"):
+                    kept.append((b, text, r["text"], kw))
+        print(kind, dict(count))
+        seen = set()
+        for b, text, shown, kw in sorted(kept, key=lambda k: len(k[1])):
+            if b not in seen:                        # the shortest example of each kind
+                seen.add(b)
+                print("---", b, kw, "\n" + text, "\n=>", shown)
+        failed += len(kept)
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

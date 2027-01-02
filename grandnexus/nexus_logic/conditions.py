@@ -6,6 +6,8 @@ subsets of the lines; it never changes the firm answer and never adds a statemen
 
 Never shown: a group that contradicts the text (or itself), a group resting on a search stopped by a limit, and a group
 that settles the question without the text (it would only restate the answer).
+"Needed" means needed by the engine: where the engine abstains although the truth is settled, a named line can be more than
+logic requires. Without it, GrandNexus itself would answer "unknown".
 Known limit: the parser does not mark "* same(a, b)." and "* let ..." as background, so they already count as text.
 """
 from __future__ import annotations
@@ -15,9 +17,9 @@ from dataclasses import replace
 from itertools import combinations
 from typing import Any, Dict, FrozenSet, List, Optional
 
-from .core import CONTRADICTORY, NO, UNKNOWN, YES, Program, Verdict, decide
+from .core import CONTRADICTORY, NO, UNKNOWN, YES, Atom, Lit, Program, Verdict, cnf, decide, is_var, subst_lit
 
-MAX_RUNS = 64      # engine runs spent on one question
+MAX_RUNS = 64      # engine runs of the search by size; the line-by-line fallback and the final checks add a few per line
 MAX_GROUPS = 5000  # groups looked at, skipped ones included (they cost no run but their number doubles with each line)
 CONFLICT = " (careful: all the background lines together contradict the text)"
 MAX_SHOWN = 2      # groups written in the text for each side; "sets" always holds them all
@@ -53,6 +55,45 @@ def restrict(prog: Program, keep: FrozenSet[str], text: bool = True) -> Program:
                    drules=[r for r in prog.drules if ok(r.sid, r.knowledge)])
 
 
+_NAMES = "names_kept_by_conditions"
+
+
+def keep_names(prog: Program, names_of: Program) -> Program:
+    """The program plus one inert fact per individual named anywhere in `names_of` (same, let and question included).
+    The engine merges "typical_x" with x, and looks for models, over the names it meets in the statements: without this,
+    dropping a line, or naming someone only in same(), could change who is who and hide a contradiction."""
+    lits = [f[0] for f in names_of.facts] + [l for d in names_of.disjunctions for l in d[0]]
+    for r in names_of.rules + names_of.drules + names_of.universal_questions:
+        lits += r.body + ((r.head,) if hasattr(r, "head") else r.heads)
+    for q in names_of.questions:
+        if q and q[0] == "formula":
+            lits += [l for c in cnf(q[1]) for l in c]
+        elif q and isinstance(q[0], Lit):
+            lits += q
+    names = [t for l in lits if not (l.atom.pred == "prop" and len(l.atom.args) == 1) for t in l.atom.args if not is_var(t)]
+    names += [t for pair in names_of.sames for t in pair] + list(names_of.lets)
+    return replace(prog, facts=prog.facts + [(Lit(Atom(_NAMES, (t,))), f"name{i}", False)
+                                             for i, t in enumerate(dict.fromkeys(names))])
+
+
+def _settle(prog: Program, **kw) -> Verdict:
+    """decide(), but for an open question ("who", "how many") only the values that hold in EVERY branch of a case split:
+    the engine returns the values of one branch."""
+    v = decide(prog, use_knowledge=True, **kw)
+    if v.answer != YES or not v.bindings or not (prog.disjunctions or prog.drules):
+        return v
+    if len(v.bindings) > MAX_RUNS:
+        return Verdict(UNKNOWN, note="too many values to confirm")
+    kept = []
+    for b in v.bindings:
+        w = decide(replace(prog, questions=[tuple(subst_lit(l, b) for l in prog.questions[0])]), use_knowledge=True, **kw)
+        if w.answer == YES:
+            kept.append(b)
+        elif w.answer == UNKNOWN and not finished_unknown(w):
+            return w
+    return replace(v, bindings=kept) if kept else Verdict(UNKNOWN)
+
+
 def conditional_answer(prog: Program, strict: Optional[Verdict] = None, full: Optional[Verdict] = None,
                        max_runs: int = MAX_RUNS, **kw) -> Optional[Dict[str, Any]]:
     """None when there is nothing to say, else {"text", "sets", "conflict", "complete", "runs"}.
@@ -62,22 +103,20 @@ def conditional_answer(prog: Program, strict: Optional[Verdict] = None, full: Op
     if not lines or not prog.questions:
         return None
     strict = strict or decide(prog, use_knowledge=False, **kw)
-    if not finished_unknown(strict):
-        return None
+    if not finished_unknown(strict) or full is not None and finished_unknown(full):
+        return None                              # more premises never lose a conclusion: no subset can settle it
     everything = frozenset(lines)
-    seen: Dict[FrozenSet[str], Verdict] = {frozenset(): strict}
-    if full is not None:
-        seen[everything] = full
+    seen: Dict[FrozenSet[str], Verdict] = {}
     runs = 0
 
     def ask(group: FrozenSet[str]) -> Verdict:
         nonlocal runs
         if group not in seen:
             runs += 1
-            seen[group] = decide(restrict(prog, group), use_knowledge=True, **kw)
+            seen[group] = _settle(keep_names(restrict(prog, group), prog), **kw)
         return seen[group]
 
-    if finished_unknown(ask(everything)):        # more premises never lose a conclusion: no subset can settle it
+    if not finished_unknown(ask(frozenset())) or finished_unknown(ask(everything)):
         return None
     settled: List[FrozenSet[str]] = []
     closed: List[FrozenSet[str]] = []            # no larger group is of interest: already enough, or contradictory
@@ -114,12 +153,17 @@ def conditional_answer(prog: Program, strict: Optional[Verdict] = None, full: Op
                 group -= {s}
         if minimal(group):
             settled.append(group)
-    sets = [{"answer": seen[g].answer, "short": seen[g].short(), "lines": [lines[s] for s in lines if s in g],
-             "sids": [s for s in lines if s in g]}
-            for g in settled if decide(restrict(prog, g, text=False), use_knowledge=True, **kw).answer == UNKNOWN]
+    sets = []
+    for g in settled:
+        alone = _settle(keep_names(restrict(prog, g, text=False), prog), **kw)
+        if finished_unknown(alone):
+            sets.append({"answer": seen[g].answer, "short": seen[g].short(), "lines": [lines[s] for s in lines if s in g],
+                         "sids": [s for s in lines if s in g]})
+        elif alone.answer == UNKNOWN:            # stopped by a limit: the lines may settle the question without the text
+            complete = False
     if not sets:
         return None
-    conflict = seen[everything].answer == CONTRADICTORY
+    conflict = any(v.answer == CONTRADICTORY for v in seen.values())     # a part contradicts the text, so the whole does
     return {"text": render(sets) + (CONFLICT if conflict else ""), "sets": sets, "conflict": conflict,
             "complete": complete, "runs": runs}
 

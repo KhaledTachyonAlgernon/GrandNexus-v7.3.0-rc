@@ -156,7 +156,8 @@ Module status (`MODULES.md`, generated from `grandnexus/module_status.py`): core
 ## Known gaps
 - Engine limits (logbook 375): when two limits are met, the `unknown` names only one of them; the memory can then miss `resource_limit`. The verdict itself stays cautious.
 - Engine (logbook 370): premises made contradictory only through rules with a negated condition are not always recognised; yes or no can then be asserted.
-- Conditional answers (logbook 379): the minimality is the engine's own (where it abstains wrongly, a named line can be superfluous); `* same(...)` and `* let` already count as text in the parser.
+- Open questions with a disjunction (found by Antigravity, logbook 382): the FIRM answer can give a value that holds in one branch only (`a | b. a => p(c1). b => p(c2). ? p(X).` answers c1). Engine defect, not fixed; the conditional answers confirm each value in every branch.
+- Conditional answers (logbook 379, 382): the minimality is the engine's own (where it abstains wrongly, a named line can be superfluous); `* same(...)` and `* let` already count as text in the parser.
 - Remaining FOLIO errors: mostly "unknown" where common sense is needed (refused by design) or a reading is incomplete; label errors: in the blind check (logbook 359) neither judge supports the key on 308, 929, 995, 1335 and 24 other items.
 - Legacy modules keep French comments/logs; slow shutdown and dead addressing in the live mode (see the end of LOGBOOK.md).
 - `tools/bench_folio.py` still writes its results at the end of a run (checkpoint/resume exists in the learning bench only); no Batch mode yet.

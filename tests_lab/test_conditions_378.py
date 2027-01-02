@@ -22,7 +22,8 @@ def groups(text, **kw):
     assert not prog.rejections, prog.rejections
     r = conditional_answer(prog, **kw)
     if r:
-        check("   independent solver agrees", not violations(prog, r), violations(prog, r))
+        bad = [b for b in violations(prog, r) if not b.startswith("note")]
+        check("   independent solver agrees", not bad, bad)
     return r, sorted((s["answer"], s["lines"]) for s in r["sets"]) if r else []
 
 
@@ -65,7 +66,30 @@ check("40 lines, each enough alone: fast and all listed", len(r["sets"]) == 40 a
 pairs = " ".join(f"* a{i}. * a{i} => g." for i in range(20)) + " b. ? g & b."
 t0 = time.time()
 r = conditional_answer(parse(pairs), max_runs=10 ** 6)
-check("many skipped groups: the walk is bounded and said incomplete", r is None or not r["complete"] and time.time() - t0 < 20, time.time() - t0)
+check("many skipped groups: the walk is bounded and said incomplete", (r is None or not r["complete"]) and time.time() - t0 < 20, time.time() - t0)
+
+# Antigravity's counterexamples on a40f2df (STOP of 2027-01-02)
+check("1A who is who does not change when a line is dropped", groups("""same(typical_felix, guest). not passenger(guest). ticket(felix).
+passenger(X) => allowed(X). * ticket(X) => passenger(X). * unrelated(typical_felix). ? allowed(felix).""")[0] is None)
+if "_premises_state" in M.decide.__globals__:       # needs the engine of PR 121, which looks for a model of the premises
+    check("1B an individual named only under prop/2 is seen", groups("""ok(d). prop(a, k) => prop(b, k). prop(a, k) => not prop(b, k).
+* not prop(a, X) => prop(c, X). * not prop(a, X) => not prop(c, X). * ok(X) & prop(a, X) => goal. ? goal.""")[0] is None)
+check("2 a value that holds in one branch only", groups("a | b. * a => p(c1). * b => p(c2). ? p(X).")[0] is None)
+_, g = groups("a | b. * a => p(c1). * b => p(c1). * b => p(c2). ? p(X).")
+check("2 a value that holds in every branch is shown", len(g) == 1 and g[0][1] == ["prop(a) => p(c1)", "prop(b) => p(c1)"], g)
+alone = "not p(a). * not p(X) => q. * q => p(b). ? p(b)."
+for lim in (None, *range(1, 30)):
+    if groups(alone, **({"max_facts": lim} if lim else {}))[0] is not None:
+        check(f"3 lines that settle the question without the text (limit {lim})", False)
+deep = "not p(b). rel(a, c1). " + " ".join(f"rel(b, c{i})." for i in range(1, 10)) + """
+* p(a) | p(b). * p(V) & rel(V, X) => u(X) | w(X). * p(V) => goal. ? goal."""
+check("3 same, stopped by the default branch limit", not any("p(a) | p(b)" in x[1] and "p(V) => prop(goal)" in x[1] for x in groups(deep)[1]))
+prog = parse("a. not b. * a => b. * a => c. ? c.")
+real = M.decide
+M.decide = lambda p, *x, **k: M.Verdict("unknown", note="fact limit 9 reached") if k.get("use_knowledge") and sum(r.knowledge for r in p.rules) == 2 else real(p, *x, **k)
+r = conditional_answer(prog)
+M.decide = real
+check("3 the conflict is said even when the run with all the lines is stopped", r is not None and r["conflict"], r)
 
 calls = []
 real = M.decide
