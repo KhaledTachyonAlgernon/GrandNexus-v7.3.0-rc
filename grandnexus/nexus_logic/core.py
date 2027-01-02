@@ -552,6 +552,7 @@ class Engine:
         self.reductio, self.extra_facts = reductio, list(extra_facts or [])
         self.extra_clauses = list(extra_clauses or [])        # hypothetical disjunctions (refutation of a formula)
         self.uf = _UnionFind()
+        self.value: Dict[str, Term] = {}
         self.kb: Set[Lit] = set()
         self.index: Dict[Tuple[bool, str, int], List[Lit]] = {}
         self.why: Dict[Lit, Tuple[Optional[Rule], Tuple[Lit, ...], str]] = {}
@@ -603,8 +604,18 @@ class Engine:
         for r in self.prog.rules:
             for l in r.body + (r.head,):
                 yield from l.atom.args
+        for lits in [d for d, _, _ in self.prog.disjunctions] + [r.body + r.heads for r in self.prog.drules]:
+            for l in lits:
+                yield from l.atom.args
         for q in self.prog.questions:
-            if q and q[0] in ("universal", "formula"):
+            if q and q[0] == "universal":
+                u = self.prog.universal_questions[q[1]]
+                for l in u.body + (u.head,):
+                    yield from l.atom.args
+                continue
+            if q and q[0] == "formula":
+                for l in itertools.chain.from_iterable(cnf(q[1])):
+                    yield from l.atom.args
                 continue
             for l in (q[1] if q and q[0] == "disjunctive" else q):
                 yield from l.atom.args
@@ -613,7 +624,10 @@ class Engine:
         """Substitute `let` constants and the same()/typical_ representatives."""
         def ct(t: Term) -> Term:
             if isinstance(t, str) and not is_var(t):
-                return self.prog.lets[t] if t in self.prog.lets else self.uf.find(t)
+                if t in self.prog.lets:
+                    return self.prog.lets[t]
+                t = self.uf.find(t)
+                return self.value.get(t, t)
             return t
         return Lit(Atom(lit.atom.pred, tuple(ct(a) for a in lit.atom.args)), lit.neg)
 
@@ -624,6 +638,8 @@ class Engine:
             for t in list(self._all_terms()):
                 if isinstance(t, str) and not is_var(t) and t.startswith("typical_") and len(t) > 8:
                     self.uf.union(t, t[8:])
+        for name, value in self.prog.lets.items():       # a name united with a let constant has its value
+            self.value.setdefault(self.uf.find(name), value)
         for lit, sid, kn in self.prog.facts:
             if kn and not self.use_knowledge:
                 continue
@@ -964,10 +980,9 @@ def _clause_key(l: Lit, coarse: bool) -> Tuple:
     return ("prop", l.atom.args[0]) if l.atom.pred == "prop" and not coarse else (l.atom.pred, len(l.atom.args))
 
 
-def _hard_core(prog: Program, use_knowledge: bool) -> List[Tuple[Tuple[Lit, ...], str]]:
-    """The statements, as clauses, left after removing again and again those with a literal that nothing contradicts
-    (they can always be satisfied). Empty when none of the rest is a rule with a negated condition: propagation and the
-    case split are then enough. Predicate-level pure-literal elimination, idea from Antigravity's local v4-v5."""
+def _hard_core(prog: Program, use_knowledge: bool) -> List[Tuple[Tuple[Lit, ...], str, bool]]:
+    """(clause, statement, rule with a negated condition?) left by _eliminate, comparing predicates only: names are not
+    united yet (same, let, typical_), and no alias can change a predicate."""
     def on(k: bool) -> bool:
         return use_knowledge or not k
     if not any(on(r.knowledge) and any(b.neg for b in r.body) for r in list(prog.rules) + list(prog.drules)):
@@ -976,15 +991,23 @@ def _hard_core(prog: Program, use_knowledge: bool) -> List[Tuple[Tuple[Lit, ...]
     rows += [(tuple(ls), sid, False) for ls, sid, k in prog.disjunctions if on(k)]
     rows += [(tuple(b.flip() for b in r.body) + (r.head,), r.sid, any(b.neg for b in r.body)) for r in prog.rules if on(r.knowledge)]
     rows += [(tuple(b.flip() for b in r.body) + tuple(r.heads), r.sid, any(b.neg for b in r.body)) for r in prog.drules if on(r.knowledge)]
-    coarse = any(l.atom.pred == "prop" and is_var(l.atom.args[0]) for ls, _, _ in rows for l in ls)
-    keyed = [(ls, sid, neg, {(l.neg, _clause_key(l, coarse)) for l in ls}) for ls, sid, neg in rows]
+    return _eliminate(rows, True)
+
+
+def _eliminate(rows: List[Tuple[Tuple[Lit, ...], str, bool]], coarse: bool) -> List[Tuple[Tuple[Lit, ...], str, bool]]:
+    """Remove again and again the clauses with a literal that nothing contradicts (they can always be satisfied). Empty
+    when none of the rest is a rule with a negated condition: propagation and the case split are then enough.
+    Pure-literal elimination, idea from Antigravity's local v4-v5. coarse=False also tells propositions apart: only after
+    their names are united, and not when a variable ranges over them."""
+    coarse = coarse or any(l.atom.pred == "prop" and is_var(l.atom.args[0]) for ls, _, _ in rows for l in ls)
+    keyed = [(row, {(l.neg, _clause_key(l, coarse)) for l in row[0]}) for row in rows]
     while True:
-        present = set().union(*(k for _, _, _, k in keyed))
-        kept = [r for r in keyed if all((not n, k) in present for n, k in r[3])]
-        if not any(neg for _, _, neg, _ in kept):
+        if not any(row[2] for row, _ in keyed):
             return []
+        present = set().union(*(k for _, k in keyed))
+        kept = [(row, keys) for row, keys in keyed if all((not n, k) in present for n, k in keys)]
         if len(kept) == len(keyed):
-            return [(ls, sid) for ls, sid, _, _ in kept]
+            return [row for row, _ in kept]
         keyed = kept
 
 
@@ -1071,6 +1094,9 @@ def _premises_state(prog: Program, use_knowledge: bool = True, keep: Optional[Li
     eng = Engine(prog, use_knowledge=use_knowledge, **kw)
     if keep is not None:
         keep.append(eng)
+    core = _eliminate([(tuple(eng.canon(l) for l in lits), sid, neg) for lits, sid, neg in core], False)
+    if not core:
+        return "sat", "", set(), False
     if eng.overflow:
         return "limit", f"fact limit {eng.max_facts} reached", set(), False
     if eng.inconsistent:
@@ -1080,8 +1106,7 @@ def _premises_state(prog: Program, use_knowledge: bool = True, keep: Optional[Li
     starred |= {r.sid for r in list(prog.rules) + list(prog.drules) if r.knowledge}
     rules: List[_Clause] = []
     terms: Dict[Term, None] = {}
-    for lits, sid in core:
-        cl = [eng.canon(l) for l in lits]
+    for cl, sid, _ in core:
         rules.append((tuple(l.flip() for l in cl if l.neg), tuple(l for l in cl if not l.neg), sid))
         terms.update((t, None) for l in cl if l.atom.pred != "prop" or is_var(l.atom.args[0]) for t in l.atom.args if not is_var(t))
     open_prop = any(l.atom.pred == "prop" and is_var(l.atom.args[0]) for t, f, _ in rules for l in t + f)

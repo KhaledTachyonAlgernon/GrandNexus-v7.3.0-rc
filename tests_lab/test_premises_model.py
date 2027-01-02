@@ -9,6 +9,15 @@ R = "r(X) => not r(X).\nnot r(X) => r(X).\n"
 H = "flag(k).\nnot p(X) => q(X).\nnot p(X) => not q(X).\np(a) => r(a).\n"
 MANY = "\n".join(f"person(n{i})." for i in range(300)) + "\n"
 CASES = {                                                       # program: (strict, with knowledge)
+    "G, two names in prop()": ("same(a, b).\nprop(a) => not prop(a).\nnot prop(a) => prop(b).\n? prop(a).", "contradictory", "contradictory"),
+    "same without the loop": ("same(a, b).\nnot prop(a) => prop(b).\n? prop(a).", "yes", "yes"),
+    "two let names, one value": ("let u = 3.\nlet v = 3.\nprop(u) => not prop(u).\nnot prop(u) => prop(v).\nflag(k).\n? flag(k).",
+                                 "contradictory", "contradictory"),
+    "two let names, two values": ("let u = 3.\nlet v = 4.\nprop(u) => not prop(u).\nnot prop(u) => prop(v).\nflag(k).\n? flag(k).", "yes", "yes"),
+    "same with a let name": ("let u = 3.\nsame(a, u).\np(a).\nnot p(u).\nflag(k).\n? flag(k).", "contradictory", "contradictory"),
+    "same with a let name, question": ("let u = 3.\nsame(a, u).\np(a).\n? p(u).", "yes", "yes"),
+    "typical_ only in a disjunction": ("q(typical_a) | q(typical_a).\nnot q(a).\nflag(k).\n? flag(k).", "contradictory", "contradictory"),
+    "typical_ only in a formula": ("q(a).\n? q(typical_a) | q(typical_a).", "yes", "yes"),
     "two opposite rules": ("aa => not aa.\nnot aa => aa.\nfact(k).\n? fact(k).", "contradictory", "contradictory"),
     "one rule only": ("not aa => aa.\nfact(k).\n? fact(k).", "yes", "yes"),
     "G, other predicate": ("p(X) => not p(X).\n" + R + "? p(k).", "contradictory", "contradictory"),
