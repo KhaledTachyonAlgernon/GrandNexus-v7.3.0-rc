@@ -35,7 +35,7 @@ import ast
 import operator
 import re
 from dataclasses import dataclass, field
-from typing import Dict, Iterator, List, Optional, Sequence, Set, Tuple, Union
+from typing import Dict, Iterable, Iterator, List, Optional, Sequence, Set, Tuple, Union
 
 ENGINE_VERSION = "ref-2.3"  # 2.2: formula questions by refutation ; 2.3: literal questions complete w.r.t. the case split
 MAX_ARITY = 4  # ternary relation + moment; the logbook lost an item on a limit of 2, then 3 arguments
@@ -814,6 +814,7 @@ class Engine:
             return self.answer(())                      # reports "contradictory" as usual
         body = tuple(self.canon(b) for b in q.body)
         head = self.canon(q.head)
+        limited = ""                                    # set by any search below that stopped before its end
         for s in self._matches(body, {}):               # counterexample search
             h = subst_lit(head, s)
             if h.flip() in self.kb:
@@ -824,7 +825,11 @@ class Engine:
                 if trial.inconsistent and not trial.overflow:
                     return Verdict("no", proof=[f"COUNTEREXAMPLE {s}: assuming {h} is inconsistent"],
                                    note="universal refuted by a counterexample (reductio)")
-        fresh = {v: f"fresh_{v.lower()}" for b in body for v in b.vars()}
+                if trial.overflow:
+                    limited = f"fact limit {self.max_facts} reached"
+        if limited:                                     # a counterexample may have been missed
+            return Verdict("unknown", note=limited)
+        fresh = _fresh_vars(self.prog, (v for b in body for v in b.vars()))
         hyp = [subst_lit(b, fresh) for b in body]
         trial = Engine(self.prog, self.use_knowledge, True, self.merge_typical, self.max_facts,
                        reductio=False, extra_facts=self.extra_facts + hyp)
@@ -848,6 +853,29 @@ class Engine:
 
     def answers(self) -> List[Verdict]:
         return [self.answer(q) for q in self.prog.questions] or [self.answer()]
+
+
+def _fresh_vars(prog: Program, variables: Iterable[str]) -> Dict[str, str]:
+    """One witness per variable, distinct from each other and from every constant of the program ('typical_' stems
+    included: they merge). Without this, 'fresh_x' could be a constant of the text, and Id / ID shared one witness.
+    Idea from Antigravity's local v2-v5, after counterexamples by Codex G and a Claude review."""
+    used = set(prog.lets) | {c for pair in prog.sames for c in pair}
+    lits = [l for l, _, _ in prog.facts] + [l for ls, _, _ in prog.disjunctions for l in ls]
+    for r in list(prog.rules) + list(prog.universal_questions):
+        lits += list(r.body) + [r.head]
+    for d in prog.drules:
+        lits += list(d.body) + list(d.heads)
+    used |= {a for l in lits for a in l.atom.args if isinstance(a, str)}
+    used |= {re.sub(r"^(typical_)+", "", a) for a in used}
+    out: Dict[str, str] = {}
+    for v in dict.fromkeys(variables):
+        name, k = f"fresh_{v.lower()}", 0
+        while name in used:
+            k += 1
+            name = f"fresh_{v.lower()}_{k}"
+        used.add(name)
+        out[v] = name
+    return out
 
 
 MAX_BRANCHES = 256

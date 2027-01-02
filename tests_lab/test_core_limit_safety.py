@@ -16,6 +16,13 @@ CASES = {
                                                "? p(X) => q(X).", "unknown"),
     "refuted disjunction, universal question": ("aa | bb.\nnot aa.\nnot bb.\n? p(X) => q(X).", "contradictory"),
     "f and not f both refuted": ("aa => bb.\naa => not bb.\nnot aa => cc.\nnot aa => not cc.\n? aa | aa.", "unknown"),
+    "universal, variables differing by case": ("p(real, other).\nq(real, other) => bad.\nq(real, other) => not bad.\n"
+                                               "p(T, T) => q(T, T).\n? p(Id, ID) => q(Id, ID).", "no"),
+    "universal, diagonal rule only": ("p(T, T) => q(T, T).\n? p(Id, ID) => q(Id, ID).", "unknown"),
+    "universal, constant named fresh_x": ("q(fresh_x).\np(real).\nq(real) => bad.\nq(real) => not bad.\n"
+                                          "? p(X) => q(X).", "no"),
+    "universal, typical_ alias of the witness": ("mark(fresh_x).\nq(typical_fresh_x_1).\n? p(X) => q(X).", "unknown"),
+    "universal, truly general": ("q(fresh_x).\np(X) => q(X).\n? p(X) => q(X).", "yes"),
     "valid yes in every branch": ("left | right.\nleft => claim.\nright => claim.\n? claim.", "yes"),
 }
 bad, limited = [], 0
