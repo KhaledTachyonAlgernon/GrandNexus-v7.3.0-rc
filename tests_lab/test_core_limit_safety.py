@@ -23,6 +23,13 @@ CASES = {
                                           "? p(X) => q(X).", "no"),
     "universal, typical_ alias of the witness": ("mark(fresh_x).\nq(typical_fresh_x_1).\n? p(X) => q(X).", "unknown"),
     "universal, truly general": ("q(fresh_x).\np(X) => q(X).\n? p(X) => q(X).", "yes"),
+    "first trial stopped, second finished (Codex G)": ("p(X) => more.\np(X) => a.\np(X) => not a.\nnot p(X) => b.\n"
+                                                      "not p(X) => not b.\n? p(k).", "no"),
+    "same, consistent premises": ("p(X) => more.\np(X) => a.\np(X) => other.\nnot p(X) => b.\nnot p(X) => not b.\n"
+                                  "? p(k).", "yes"),
+    "goal-directed step without room": ("likes(X, Y) => happy(X).\nnot happy(john).\n? likes(john, mary).", "no"),
+    "limit inside one branch, universal question": ("left | right.\nleft => m1.\nright => m2.\nright => m3.\n"
+                                                    "p(X) & right => q(X).\np(X) & left => q(X).\n? p(X) => q(X).", "yes"),
     "valid yes in every branch": ("left | right.\nleft => claim.\nright => claim.\n? claim.", "yes"),
 }
 bad, limited = [], 0
@@ -37,6 +44,8 @@ for name, (text, expected) in CASES.items():
         limited += "fact limit" in v.note
         if v.answer not in ("unknown", full):
             bad.append(f"{name}: {v.answer} at max_facts={cap}, {full} without the limit")
+        if v.answer == "unknown" != full and "fact limit" not in v.note:
+            bad.append(f"{name}: unknown at max_facts={cap} does not name the limit ({v.note!r})")
     for branches in (0, 1, 2, 3):
         old, core.MAX_BRANCHES = core.MAX_BRANCHES, branches
         try:

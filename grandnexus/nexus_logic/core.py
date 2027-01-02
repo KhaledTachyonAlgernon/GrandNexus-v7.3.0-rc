@@ -758,8 +758,12 @@ class Engine:
         if all(l in self.kb or self._goal_directed(l) for l in gs):
             return self._verdict("yes", list(gs))
         for l in gs:
+            if self.overflow:                               # a goal-directed step had no room left: unfinished
+                break
             if l.flip() in self.kb or self._goal_directed(l.flip()):
                 return self._verdict("no", [l.flip()])
+        if self.overflow:
+            return Verdict("unknown", note=f"fact limit {self.max_facts} reached")
         # Reductio (classical refutation, FOLIO run of 2026-10-25: 10 of 16 "no" items were missed).
         # The knowledge base is consistent here. If assuming the goal makes it inconsistent, the
         # goal is false; if assuming its negation does, the goal is true. Sound: the rules only
@@ -769,7 +773,9 @@ class Engine:
             for hyp, ans in ((g, "no"), (g.flip(), "yes")):
                 trial = Engine(self.prog, self.use_knowledge, True, self.merge_typical, self.max_facts,
                                reductio=False, extra_facts=self.extra_facts + [hyp])
-                if trial.inconsistent and not trial.overflow:
+                if trial.overflow:                          # never let the other trial decide alone (Codex G, PR 119)
+                    return Verdict("unknown", note=f"fact limit {self.max_facts} reached")
+                if trial.inconsistent:
                     c = trial.contradictions[0] if trial.contradictions else None
                     if c is None:                               # a disjunction with every disjunct refuted
                         return Verdict(ans, proof=[f"REDUCTIO: assume {hyp}: a disjunction has all its disjuncts refuted"],
@@ -794,10 +800,14 @@ class Engine:
                 return self._verdict("yes", [l])
         if all(l.flip() in self.kb for l in lits):
             return self._verdict("no", [l.flip() for l in lits])
+        if self.overflow:
+            return Verdict("unknown", note=f"fact limit {self.max_facts} reached")
         if self.reductio:
             trial = Engine(self.prog, self.use_knowledge, True, self.merge_typical, self.max_facts,
                            reductio=False, extra_facts=self.extra_facts + [l.flip() for l in lits])
-            if trial.inconsistent and not trial.overflow:
+            if trial.overflow:
+                return Verdict("unknown", note=f"fact limit {self.max_facts} reached")
+            if trial.inconsistent:
                 return Verdict("yes", proof=[f"REDUCTIO: assuming {' and '.join(str(l.flip()) for l in lits)} is inconsistent"],
                                note="by refutation (reductio ad absurdum)")
         return Verdict("unknown")
@@ -822,7 +832,7 @@ class Engine:
             if self.reductio:
                 trial = Engine(self.prog, self.use_knowledge, True, self.merge_typical, self.max_facts,
                                reductio=False, extra_facts=self.extra_facts + [h])
-                if trial.inconsistent and not trial.overflow:
+                if trial.inconsistent and not trial.overflow:   # a finished counterexample is enough
                     return Verdict("no", proof=[f"COUNTEREXAMPLE {s}: assuming {h} is inconsistent"],
                                    note="universal refuted by a counterexample (reductio)")
                 if trial.overflow:
@@ -935,7 +945,7 @@ def decide_formula(prog: Program, f, use_knowledge: bool = True, **kw) -> Verdic
     neg, neg_note = _sat_state(prog, use_knowledge, cnf(f, negate=True), **kw)
     pos, pos_note = _sat_state(prog, use_knowledge, cnf(f), **kw)
     if "limit" in (neg, pos):
-        return Verdict("unknown", note=neg_note or pos_note)
+        return Verdict("unknown", note=" | ".join(dict.fromkeys(n for n in (neg_note, pos_note) if n)))
     if neg == "unsat" and pos == "sat":
         return Verdict("yes", note="formula entailed (refutation of its negation)")
     if pos == "unsat" and neg == "sat":
@@ -976,9 +986,11 @@ def decide(prog: Program, use_knowledge: bool = True, **kw) -> Verdict:
         v = decide_formula(prog, f, use_knowledge, **kw)
         if v.answer != "unknown" or v.note:                  # a note here is a resource limit: keep it visible
             return v
+    limit = next((v.note for v in vs if v.answer == "unknown" and "fact limit" in v.note), "")   # from any branch
     if len(answers) == 1:
-        return vs[0]
-    return Verdict("unknown", note=f"disjunction: {len(ls)} branches disagree ({', '.join(sorted(answers))})")
+        return Verdict("unknown", note=limit) if limit else vs[0]
+    return Verdict("unknown", note=(f"{limit} | " if limit else "")
+                   + f"disjunction: {len(ls)} branches disagree ({', '.join(sorted(answers))})")
 
 
 def run(program_text: str, source_text: Optional[str] = None, **engine_kw) -> Tuple[Program, Verdict]:
