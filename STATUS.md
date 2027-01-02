@@ -155,7 +155,8 @@ Module status (`MODULES.md`, generated from `grandnexus/module_status.py`): core
 
 ## Known gaps
 - Engine limits (logbook 375): when two limits are met, the `unknown` names only one of them; the memory can then miss `resource_limit`. The verdict itself stays cautious.
-- Engine (logbook 370): premises made contradictory only through rules with a negated condition are not always recognised; yes or no can then be asserted.
+- Engine (logbook 376-384): yes or no now needs premises that have a model, so contradictions hidden in rules with a negated condition are recognised. Such a rule about pairs (X, Y) can reach the fact limit between 100 and 225 people, depending on the rules: a correct yes or no of the former engine is then lost and becomes `unknown`, with the limit named.
+- Engine (logbook 383-384): an open question can be answered from a single branch of a disjunction (`a | b. a => p(c1). b => p(c2). ? p(X).` gives c1).
 - Remaining FOLIO errors: mostly "unknown" where common sense is needed (refused by design) or a reading is incomplete; label errors: in the blind check (logbook 359) neither judge supports the key on 308, 929, 995, 1335 and 24 other items.
 - Legacy modules keep French comments/logs; slow shutdown and dead addressing in the live mode (see the end of LOGBOOK.md).
 - `tools/bench_folio.py` still writes its results at the end of a run (checkpoint/resume exists in the learning bench only); no Batch mode yet.
