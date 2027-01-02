@@ -187,6 +187,7 @@ class TextReasoner(CognitiveModuleBase):
         out["strict_answer"] = strict
         out["answer_with_knowledge"] = r["answer"] if full == "yes" else full
         out["depends_on_knowledge"] = bool(r["depends_on_knowledge"]) and full != strict
+        out["conditional"] = r.get("conditional")       # "unknown; yes if ..." (logbook 378); the answer stays "unknown"
         out["program"] = r["program"]
         out["receipts"] = {"calls": r["calls"], "message_ids": r["message_ids"], "model": r["model"]}
         return out
